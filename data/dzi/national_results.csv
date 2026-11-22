@@ -1,0 +1,36 @@
+year,session,subject,metric,value,source_url
+2024,May,BEL,"students_passed_BEL_DZI (Зрелостници, положили ДЗИ по БЕЛ)",46916,https://mon.bg/nfs/2024/06/prezentacziya-rezultati-mon.pdf
+2024,May,BEL,avg_points,58.48,https://mon.bg/nfs/2024/06/prezentacziya-rezultati-mon.pdf
+2024,May,BEL,avg_points_corrected,59.40,https://mon.bg/nfs/2024/06/prezentacziya-rezultati-mon.pdf
+2024,May,BEL,avg_grade_as_published,4.32 (Добър),https://mon.bg/nfs/2024/06/prezentacziya-rezultati-mon.pdf
+2024,May,BEL,count_100_points,24,https://mon.bg/nfs/2024/06/prezentacziya-rezultati-mon.pdf
+2024,May,BEL,count_0_points,0,https://mon.bg/nfs/2024/06/prezentacziya-rezultati-mon.pdf
+2024,May,BEL,count_grade_slab_2,4325,https://mon.bg/nfs/2024/06/prezentacziya-rezultati-mon.pdf
+2024,May,BEL,count_excellent_>=5.50,5557,https://mon.bg/nfs/2024/06/prezentacziya-rezultati-mon.pdf
+2024,May,II_DZI,students_passed_2nd_DZI,24338,https://mon.bg/nfs/2024/06/prezentacziya-rezultati-mon.pdf
+2024,May,II_DZI,count_grade_slab_2,1765,https://mon.bg/nfs/2024/06/prezentacziya-rezultati-mon.pdf
+2024,May,II_DZI,count_excellent_>=5.50,7096,https://mon.bg/nfs/2024/06/prezentacziya-rezultati-mon.pdf
+2024,May,II_DZI,count_100_points,74,https://mon.bg/nfs/2024/06/prezentacziya-rezultati-mon.pdf
+2025,May,BEL,students_passed_BEL_DZI,48082,https://zamatura.eu/wp-content/uploads/2025/06/maturi-2025-statistika.pdf
+2025,May,BEL,avg_points,57.53,https://zamatura.eu/wp-content/uploads/2025/06/maturi-2025-statistika.pdf
+2025,May,BEL,avg_grade_as_published,4.27 (Добър),https://zamatura.eu/wp-content/uploads/2025/06/maturi-2025-statistika.pdf
+2025,May,BEL,count_100_points,46,https://zamatura.eu/wp-content/uploads/2025/06/maturi-2025-statistika.pdf
+2025,May,BEL,count_0_points,23,https://zamatura.eu/wp-content/uploads/2025/06/maturi-2025-statistika.pdf
+2025,May,BEL,count_grade_slab_2,5697,https://zamatura.eu/wp-content/uploads/2025/06/maturi-2025-statistika.pdf
+2025,May,BEL,count_excellent_>=5.50,5465,https://zamatura.eu/wp-content/uploads/2025/06/maturi-2025-statistika.pdf
+2025,May,II_DZI,students_passed_2nd_DZI,23686,https://zamatura.eu/wp-content/uploads/2025/06/maturi-2025-statistika.pdf
+2025,May,II_DZI,avg_points,69.27,https://zamatura.eu/wp-content/uploads/2025/06/maturi-2025-statistika.pdf
+2025,May,II_DZI,avg_grade_as_published,4.81 (Много добър),https://zamatura.eu/wp-content/uploads/2025/06/maturi-2025-statistika.pdf
+2025,May,II_DZI,count_100_points,134,https://zamatura.eu/wp-content/uploads/2025/06/maturi-2025-statistika.pdf
+2025,May,II_DZI,count_grade_slab_2,1463,https://zamatura.eu/wp-content/uploads/2025/06/maturi-2025-statistika.pdf
+2025,May,II_DZI,count_excellent_>=5.50,8061,https://zamatura.eu/wp-content/uploads/2025/06/maturi-2025-statistika.pdf
+2026,May,BEL,avg_points,60,https://clubz.bg/175747
+2026,May,BEL,avg_grade_as_published,4.39 (Добър),https://clubz.bg/175747
+2026,May,BEL,count_full_marks_both_exams,4,https://clubz.bg/175747
+2026,May,BEL,count_zero_both_exams,1,https://clubz.bg/175747
+2026,May,BEL,count_two_excellent_grades (как е отчетено в БЕЛ раздела),338,https://clubz.bg/175747
+2026,May,BEL,annulled_works (100 идентично съдържание),107,https://clubz.bg/175747
+2026,May,BEL,excellent_grades_change_vs_2025_pct,+42,https://clubz.bg/175747
+2026,May,BEL,low_grades_change_vs_2025_pct,-6,https://clubz.bg/175747
+2026,May,II_DZI,avg_points,71.09,https://danybon.com/obrazovanie/mon-60-t-po-dzi-bel-2026/
+2026,May,II_DZI,avg_grade_as_published,4.89 (Много добър),https://danybon.com/obrazovanie/mon-60-t-po-dzi-bel-2026/

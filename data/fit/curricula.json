@@ -1,0 +1,1178 @@
+{
+  "generated_note": "Собрано от публични страници на университетите; вижте notes за всеки запис. Липсващи данни са null/[].",
+  "records": [
+    {
+      "uni": "SU",
+      "programme": "Право",
+      "direction_code": "3.6",
+      "years": 5,
+      "subjects_year1": [
+        {
+          "name": "История на българската държава и право",
+          "semester": 1,
+          "ects": 11,
+          "type": "задължителна"
+        },
+        {
+          "name": "Международни отношения",
+          "semester": 1,
+          "ects": 9,
+          "type": "задължителна"
+        },
+        {
+          "name": "Обща теория на държавата",
+          "semester": 1,
+          "ects": 8,
+          "type": "задължителна"
+        },
+        {
+          "name": "Обща теория на правото",
+          "semester": 1,
+          "ects": null,
+          "type": "задължителна"
+        },
+        {
+          "name": "Спорт",
+          "semester": 1,
+          "ects": 0,
+          "type": "задължителна"
+        },
+        {
+          "name": "Политология",
+          "semester": 1,
+          "ects": 2,
+          "type": "избираема"
+        },
+        {
+          "name": "Политически и правни учения",
+          "semester": 1,
+          "ects": 2,
+          "type": "избираема"
+        },
+        {
+          "name": "Език и право - І част",
+          "semester": 1,
+          "ects": 2,
+          "type": "избираема"
+        },
+        {
+          "name": "Римско частно право",
+          "semester": 2,
+          "ects": 8,
+          "type": "задължителна"
+        },
+        {
+          "name": "Обща теория на правото",
+          "semester": 2,
+          "ects": 11,
+          "type": "задължителна"
+        },
+        {
+          "name": "Обща икономическа теория",
+          "semester": 2,
+          "ects": 2,
+          "type": "задължителна"
+        },
+        {
+          "name": "Спорт",
+          "semester": 2,
+          "ects": null,
+          "type": "задължителна"
+        },
+        {
+          "name": "Философия на правото",
+          "semester": 2,
+          "ects": 2,
+          "type": "избираема"
+        },
+        {
+          "name": "Увод в конституционното учение",
+          "semester": 2,
+          "ects": 2,
+          "type": "избираема"
+        },
+        {
+          "name": "Организация на правозащитните институции",
+          "semester": 2,
+          "ects": 2,
+          "type": "избираема"
+        },
+        {
+          "name": "Език и право - II част",
+          "semester": 2,
+          "ects": 2,
+          "type": "избираема"
+        },
+        {
+          "name": "Римско публично право",
+          "semester": 2,
+          "ects": 2,
+          "type": "избираема"
+        }
+      ],
+      "url": "https://law.uni-sofia.bg/sites/default/files/%D0%A3%D1%87%D0%B5%D0%B1%D0%BD%D0%B8%20%D0%BF%D0%BB%D0%B0%D0%BD%D0%BE%D0%B2%D0%B5/%D0%A3%D1%87%D0%B5%D0%B1%D0%B5%D0%BD%20%D0%BF%D0%BB%D0%B0%D0%BD%20%D0%BD%D0%B0%20%D1%81%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D0%BD%D0%BE%D1%81%D1%82%20%D0%9F%D1%80%D0%B0%D0%B2%D0%BE.pdf",
+      "notes": "Source PDF 'Учебен план на специалност Право' (law.uni-sofia.bg); no academic year or approval date in the extracted text; first-year table is PDF p.1. Plan has 10 semesters (Курс 1-5 markers). direction 3.6 taken from the task brief, not visible in the PDF text. ECTS for 'Обща теория на правото' (sem 1, 150 h) printed as 0 or missing; sem 2 row with 11 ECTS appears to be the same course, so sem-1 ECTS left null. 'Спорт' sem 1 printed as 0, sem 2 blank (null). Latin language (факултативна) excluded because schema allows only задължителна/избираема. Weekly-load and exam-form columns omitted. Rows with blank type after 'Спорт' skipped. Extraction is from a PDF text layer; verify against the PDF before publishing."
+    },
+    {
+      "uni": "SU",
+      "programme": "Психология",
+      "direction_code": "3.2",
+      "years": 4,
+      "subjects_year1": [
+        {
+          "name": "Експериментална психология 1 част",
+          "semester": 1,
+          "ects": 6,
+          "type": "задължителна"
+        },
+        {
+          "name": "Психолингвистика",
+          "semester": 1,
+          "ects": 3,
+          "type": "задължителна"
+        },
+        {
+          "name": "Въведение в психологията",
+          "semester": 1,
+          "ects": 3,
+          "type": "задължителна"
+        },
+        {
+          "name": "Експериментална психология 2 част",
+          "semester": 2,
+          "ects": 5.5,
+          "type": "задължителна"
+        },
+        {
+          "name": "Когнитивна психология 1 част",
+          "semester": 2,
+          "ects": 5.5,
+          "type": "задължителна"
+        },
+        {
+          "name": "Биологична психология",
+          "semester": 2,
+          "ects": 6.5,
+          "type": "задължителна"
+        }
+      ],
+      "url": "https://phls.uni-sofia.bg/wp-content/uploads/2025/08/%D0%91%D0%B0%D0%BA%D0%B0%D0%BB%D0%B0%D0%B2%D1%8A%D1%80-%D0%9F%D1%81%D0%B8%D1%85%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F-2025.pdf",
+      "notes": "Faculty of Philosophy 2025 plan (code ФФП020125, 'код за випуска, започнал през 2025'), pdf pp.4 (table starts). Qualification text says 4 years; header says 8 semesters. Approval protocol number blank in PDF. Row numbering skips 7 in the extracted table; that row is not visible in the text layer. No year-1 elective block is visible. ECTS decimals (5,5 and 6,5) kept as decimals. Year-1 list = mandatory rows 1-6 only."
+    },
+    {
+      "uni": "SU",
+      "programme": "Компютърни науки",
+      "direction_code": "4.6",
+      "years": 4,
+      "subjects_year1": [
+        {
+          "name": "Алгебра 1",
+          "semester": 1,
+          "ects": 7,
+          "type": "задължителна"
+        },
+        {
+          "name": "Диференциално и интегрално смятане 1",
+          "semester": 1,
+          "ects": 8.5,
+          "type": "задължителна"
+        },
+        {
+          "name": "Дискретни структури",
+          "semester": 1,
+          "ects": 7,
+          "type": "задължителна"
+        },
+        {
+          "name": "Увод в програмирането",
+          "semester": 1,
+          "ects": 7.5,
+          "type": "задължителна"
+        },
+        {
+          "name": "Диференциално и интегрално смятане 2",
+          "semester": 2,
+          "ects": 7.5,
+          "type": "задължителна"
+        },
+        {
+          "name": "Английски език",
+          "semester": 2,
+          "ects": 2,
+          "type": "задължителна"
+        },
+        {
+          "name": "Геометрия",
+          "semester": 2,
+          "ects": 7.5,
+          "type": "задължителна"
+        },
+        {
+          "name": "Езици, автомати и изчислимост",
+          "semester": 2,
+          "ects": 6.5,
+          "type": "задължителна"
+        },
+        {
+          "name": "Обектно-ориентирано програмиране",
+          "semester": 2,
+          "ects": 6.5,
+          "type": "задължителна"
+        }
+      ],
+      "url": "https://fmi.uni-sofia.bg/sites/default/files/curriculums/bachelor/u4_plan_kn_23-24.pdf",
+      "notes": "FMI plan 'Компютърни науки', cohort 2023/2024 (text: 'за випуска, започнал през 2023/2024'); amendments listed up to 2018. Direction 4.6 from task brief, not in PDF text. Roman numeral after each name read as semester (I=1, II=2). ECTS with decimal commas kept as decimals (schema asks int). Electives start from year 2-3 and are not in the year-1 table. Newer cohorts may differ."
+    },
+    {
+      "uni": "SU",
+      "programme": "Информатика",
+      "direction_code": "4.6",
+      "years": null,
+      "subjects_year1": [],
+      "url": null,
+      "notes": "GAP: no current SU/FMI Informatika plan found in 4 searches. Only search hit was FMI 'u4_plan_i_12-13_0.pdf' (2012/13 cohort, outdated; not opened). Direct guesses u4_plan_i_21-22 ... u4_plan_i_25-26 on fmi.uni-sofia.bg returned 404. Direction 4.6 from task brief. Needs a manual check of fmi.uni-sofia.bg bachelor programmes list."
+    },
+    {
+      "uni": "SU",
+      "programme": "Софтуерно инженерство",
+      "direction_code": null,
+      "years": 4,
+      "subjects_year1": [
+        {
+          "name": "Алгебра",
+          "semester": 1,
+          "ects": 7,
+          "type": "задължителна"
+        },
+        {
+          "name": "Диференциално и интегрално смятане 1",
+          "semester": 1,
+          "ects": 8.5,
+          "type": "задължителна"
+        },
+        {
+          "name": "Английски език",
+          "semester": 1,
+          "ects": 1.5,
+          "type": "задължителна"
+        },
+        {
+          "name": "Дискретни структури 1",
+          "semester": 1,
+          "ects": 7,
+          "type": "задължителна"
+        },
+        {
+          "name": "Увод в програмирането",
+          "semester": 1,
+          "ects": 6,
+          "type": "задължителна"
+        },
+        {
+          "name": "Диференциално и интегрално смятане 2",
+          "semester": 2,
+          "ects": 7.5,
+          "type": "задължителна"
+        },
+        {
+          "name": "Геометрия",
+          "semester": 2,
+          "ects": 7.5,
+          "type": "задължителна"
+        },
+        {
+          "name": "Дискретни структури 2",
+          "semester": 2,
+          "ects": 6.5,
+          "type": "задължителна"
+        },
+        {
+          "name": "Компютърен английски език",
+          "semester": 2,
+          "ects": 2,
+          "type": "задължителна"
+        },
+        {
+          "name": "Обектно-ориентирано програмиране",
+          "semester": 2,
+          "ects": 6.5,
+          "type": "задължителна"
+        }
+      ],
+      "url": "https://www.fmi.uni-sofia.bg/sites/default/files/curriculums/bachelor/u4_plan_si_22-23.pdf",
+      "notes": "FMI plan 'Софтуерно инженерство', cohort 2022/2023 (newest of the plans found; 21-22 and 15-16/17-18 also exist, not compared). Direction not stated in the PDF, so null. Printed 'Алгебра I' parsed as name 'Алгебра' plus semester I (verify). Decimal ECTS kept. Rendering not available, so parsing relies on the text layer. Electives start from year 2 and are not included."
+    },
+    {
+      "uni": "SU",
+      "programme": "Журналистика",
+      "direction_code": "3.5",
+      "years": 4,
+      "subjects_year1": [
+        {
+          "name": "Чуждестранна журналистика",
+          "semester": 1,
+          "ects": 8,
+          "type": "задължителна"
+        },
+        {
+          "name": "Медиен език и стилове на писане",
+          "semester": 1,
+          "ects": 8,
+          "type": "задължителна"
+        },
+        {
+          "name": "Социология",
+          "semester": 1,
+          "ects": 5,
+          "type": "задължителна"
+        },
+        {
+          "name": "Теория на журналистиката и медиите",
+          "semester": 1,
+          "ects": 9,
+          "type": "задължителна"
+        },
+        {
+          "name": "История на българската журналистика",
+          "semester": 2,
+          "ects": 9,
+          "type": "задължителна"
+        },
+        {
+          "name": "Журналистически жанрове",
+          "semester": 2,
+          "ects": 8,
+          "type": "задължителна"
+        },
+        {
+          "name": "Радиокомуникация",
+          "semester": 2,
+          "ects": 5,
+          "type": "задължителна"
+        },
+        {
+          "name": "Телевизионна култура и комуникация",
+          "semester": 2,
+          "ects": 5,
+          "type": "задължителна"
+        }
+      ],
+      "url": "https://fjmc.uni-sofia.bg/sites/default/files/2026-07/J-ro-2026.pdf",
+      "notes": "Faculty of Journalism and Mass Communication, 2026 plan (code ФЖЖ010126, dated 31.7.2026), regular form, 8 semesters / 240 credits. Year-1 mandatory table is on pdf p.6. No year-1 electives. Compulsory courses for foreign students omitted. Electives from sem 3 on are profile-based (media profile and thematic profile)."
+    },
+    {
+      "uni": "SU",
+      "programme": "Начална училищна педагогика с чужд език",
+      "direction_code": null,
+      "years": null,
+      "subjects_year1": [
+        {
+          "name": "Въвеждане в специалността",
+          "semester": 1,
+          "ects": 1,
+          "type": "задължителна"
+        },
+        {
+          "name": "Компетентностен подход и иновации в образованието",
+          "semester": 1,
+          "ects": 3,
+          "type": "задължителна"
+        },
+        {
+          "name": "Българска литература за деца",
+          "semester": 1,
+          "ects": 3,
+          "type": "задължителна"
+        },
+        {
+          "name": "Педагогика (Теория на възпитанието)",
+          "semester": 1,
+          "ects": 4,
+          "type": "задължителна"
+        },
+        {
+          "name": "Сравнително образование",
+          "semester": 1,
+          "ects": 3,
+          "type": "задължителна"
+        },
+        {
+          "name": "Информационни и комуникационни технологии в обучението и работа в дигитална среда",
+          "semester": 1,
+          "ects": 3,
+          "type": "задължителна"
+        },
+        {
+          "name": "Чужд език – (практически курс – 1 част)",
+          "semester": 1,
+          "ects": 5,
+          "type": "задължителна"
+        },
+        {
+          "name": "Предучилищна педагогика",
+          "semester": 1,
+          "ects": 3,
+          "type": "задължителна"
+        },
+        {
+          "name": "Театрално изкуство и култура на говора",
+          "semester": 1,
+          "ects": 3,
+          "type": "задължителна"
+        },
+        {
+          "name": "Философия",
+          "semester": 2,
+          "ects": 2,
+          "type": "задължителна"
+        },
+        {
+          "name": "Съвременен български език",
+          "semester": 2,
+          "ects": 5,
+          "type": "задължителна"
+        },
+        {
+          "name": "История на педагогиката и българското образование",
+          "semester": 2,
+          "ects": 4,
+          "type": "задължителна"
+        },
+        {
+          "name": "Функционална морфология на детето (хигиена и здравно възпитание)",
+          "semester": 2,
+          "ects": 2,
+          "type": "задължителна"
+        },
+        {
+          "name": "Обща психология",
+          "semester": 2,
+          "ects": 3,
+          "type": "задължителна"
+        },
+        {
+          "name": "Чужд език (практически курс – 2 част)",
+          "semester": 2,
+          "ects": 5,
+          "type": "задължителна"
+        },
+        {
+          "name": "Чуждестранна литература за деца и юноши",
+          "semester": 2,
+          "ects": 3,
+          "type": "задължителна"
+        },
+        {
+          "name": "Лингвистични особености при усвояване на чужд език в детска възраст",
+          "semester": 2,
+          "ects": 4,
+          "type": "задължителна"
+        }
+      ],
+      "url": "https://fnoi.uni-sofia.bg/wp-content/uploads/2023/04/1.1.-NUPCHE-2021-Web.pdf",
+      "notes": "Plan from 'NUPCHE 2021' file on fnoi.uni-sofia.bg (Faculty of Pre-school and Primary School Pedagogy). Title/programme name and direction are not in the extracted text (no header page); identified by file name and foreign-language parts; VERIFY. Version is 2021, not checked for a newer one. Direction code not stated, so null (brief said 1.2 'or as stated'). Years not verified from text (plan runs to semester VI in the table). Word-joining from text layer fixed in 'в образованието' spacing. All year-1 rows are compulsory (З)."
+    },
+    {
+      "uni": "SU",
+      "programme": "Английска филология",
+      "direction_code": "2.1",
+      "years": null,
+      "subjects_year1": [],
+      "url": null,
+      "notes": "GAP: no Sofia University Bulgarian-language Английска филология plan found in 4 searches. Results were Plovdiv University plans, Sofia English-language pages (eas.uni-sofia.bg, a different programme) and Slavic-philology plans. Direction 2.1 from task brief. Check the ФКНФ site (fcnf.uni-sofia.bg) manually."
+    },
+    {
+      "uni": "SU",
+      "programme": "Политология",
+      "direction_code": "3.3",
+      "years": 4,
+      "subjects_year1": [
+        {
+          "name": "Политическа култура",
+          "semester": 1,
+          "ects": 3,
+          "type": "избираема"
+        },
+        {
+          "name": "Академично писане",
+          "semester": 1,
+          "ects": 3,
+          "type": "избираема"
+        },
+        {
+          "name": "История на Европа 20 век",
+          "semester": 1,
+          "ects": 3,
+          "type": "избираема"
+        },
+        {
+          "name": "Тренинг по комуникативни умения",
+          "semester": 1,
+          "ects": 3,
+          "type": "избираема"
+        },
+        {
+          "name": "Спорт 1 част",
+          "semester": 1,
+          "ects": 2,
+          "type": "избираема"
+        },
+        {
+          "name": "Английски език 1 част",
+          "semester": 1,
+          "ects": 2,
+          "type": "избираема"
+        },
+        {
+          "name": "Немски език 1 част",
+          "semester": 1,
+          "ects": 2,
+          "type": "избираема"
+        },
+        {
+          "name": "Френски език 1 част",
+          "semester": 1,
+          "ects": 2,
+          "type": "избираема"
+        },
+        {
+          "name": "Италиански език 1 част",
+          "semester": 1,
+          "ects": 2,
+          "type": "избираема"
+        },
+        {
+          "name": "Испански език 1 част",
+          "semester": 1,
+          "ects": 2,
+          "type": "избираема"
+        },
+        {
+          "name": "Увод в политическите идеологии",
+          "semester": 2,
+          "ects": 3,
+          "type": "избираема"
+        },
+        {
+          "name": "Обща теория на правото",
+          "semester": 2,
+          "ects": 4,
+          "type": "избираема"
+        },
+        {
+          "name": "Политическа етика",
+          "semester": 2,
+          "ects": 3,
+          "type": "избираема"
+        },
+        {
+          "name": "Теренни изследвания",
+          "semester": 2,
+          "ects": 6,
+          "type": "избираема"
+        },
+        {
+          "name": "Социология за политолози",
+          "semester": 2,
+          "ects": 3,
+          "type": "избираема"
+        },
+        {
+          "name": "Противодействие на политическата корупция",
+          "semester": 2,
+          "ects": 5,
+          "type": "избираема"
+        },
+        {
+          "name": "Древните държави от Шумер до Рим",
+          "semester": 2,
+          "ects": 3,
+          "type": "избираема"
+        },
+        {
+          "name": "Спорт 2 част",
+          "semester": 2,
+          "ects": 2,
+          "type": "избираема"
+        },
+        {
+          "name": "Английски език 2 част",
+          "semester": 2,
+          "ects": 2,
+          "type": "избираема"
+        },
+        {
+          "name": "Немски език 2 част",
+          "semester": 2,
+          "ects": 2,
+          "type": "избираема"
+        },
+        {
+          "name": "Френски език 2 част",
+          "semester": 2,
+          "ects": 2,
+          "type": "избираема"
+        },
+        {
+          "name": "Италиански език 2 част",
+          "semester": 2,
+          "ects": 2,
+          "type": "избираема"
+        },
+        {
+          "name": "Испански език 2 част",
+          "semester": 2,
+          "ects": 2,
+          "type": "избираема"
+        }
+      ],
+      "url": "https://phls.uni-sofia.bg/wp-content/uploads/2025/08/%D0%91%D0%B0%D0%BA%D0%B0%D0%BB%D0%B0%D0%B2%D1%8A%D1%80-%D0%9F%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F-2025.pdf",
+      "notes": "Faculty of Philosophy 2025 plan (code ФФВ070125), regular form, 8 semesters, direction 3.3 stated. The Вид column prints И for every year-1 row, but the table heading above them says 'Задължителни дисциплини'. Recorded as избираема per the printed code; VERIFY against the PDF, as it may be compulsory. Foreign-language rows are alternatives (one language chosen). Approval blank. Extraction from text layer. Sem-1/2 rows mapped; year-1 electives per semester minimums (3 cr sem 1, 8 cr sem 2) are in the plan text and not shown here."
+    },
+    {
+      "uni": "SU",
+      "programme": "Биология",
+      "direction_code": "4.3",
+      "years": null,
+      "subjects_year1": [],
+      "url": null,
+      "notes": "GAP: no Sofia University Biology plan found in 4 searches; results were Plovdiv University plans and SU e-learn course pages (not plans). Direction 4.3 from task brief. Check bio.uni-sofia.bg manually."
+    },
+    {
+      "uni": "SU",
+      "programme": "Химия",
+      "direction_code": "4.2",
+      "years": null,
+      "subjects_year1": [],
+      "url": null,
+      "notes": "GAP: no Sofia University Chemistry bachelor plan found in 4 searches; results were a Faculty of Physics course syllabus (Физика I for Химия, no ECTS shown), Plovdiv and Medical University items. Direction 4.2 from task brief. Check chem.uni-sofia.bg manually."
+    },
+    {
+      "uni": "MU-SOFIA",
+      "programme": "Медицина",
+      "direction_code": "7.1",
+      "years": null,
+      "subjects_year1": [],
+      "url": null,
+      "notes": "GAP: plan not found in ~4 searches. Search hits were MU-Sofia general academic rules (2024/25) and Medical University Varna plans (a different university). Needs manual check on mu-sofia.bg Faculty of Medicine pages. Years not confirmed (MU-Sofia rules mention a six-year programme)."
+    },
+    {
+      "uni": "MU-SOFIA",
+      "programme": "Фармация",
+      "direction_code": "7.3",
+      "years": 5,
+      "subjects_year1": [
+        {
+          "name": "Висша математика",
+          "semester": 1,
+          "ects": null,
+          "type": null
+        },
+        {
+          "name": "Молекулярна биология",
+          "semester": 1,
+          "ects": null,
+          "type": null
+        },
+        {
+          "name": "История на фармацията",
+          "semester": 1,
+          "ects": null,
+          "type": null
+        },
+        {
+          "name": "Обща и неорганична химия",
+          "semester": 1,
+          "ects": null,
+          "type": null
+        },
+        {
+          "name": "Физика и биофизика",
+          "semester": 1,
+          "ects": null,
+          "type": null
+        },
+        {
+          "name": "Латински език",
+          "semester": 1,
+          "ects": null,
+          "type": null
+        },
+        {
+          "name": "Чужд език",
+          "semester": 1,
+          "ects": null,
+          "type": null
+        },
+        {
+          "name": "Спорт",
+          "semester": 1,
+          "ects": null,
+          "type": null
+        },
+        {
+          "name": "Статистически методи във фармацията",
+          "semester": 2,
+          "ects": null,
+          "type": null
+        },
+        {
+          "name": "Физиология на човека",
+          "semester": 2,
+          "ects": null,
+          "type": null
+        },
+        {
+          "name": "Анатомия на човека",
+          "semester": 2,
+          "ects": null,
+          "type": null
+        },
+        {
+          "name": "Обща и неорганична химия",
+          "semester": 2,
+          "ects": null,
+          "type": null
+        },
+        {
+          "name": "Физика и биофизика",
+          "semester": 2,
+          "ects": null,
+          "type": null
+        },
+        {
+          "name": "Латински език",
+          "semester": 2,
+          "ects": null,
+          "type": null
+        },
+        {
+          "name": "Чужд език",
+          "semester": 2,
+          "ects": null,
+          "type": null
+        },
+        {
+          "name": "Спорт",
+          "semester": 2,
+          "ects": null,
+          "type": null
+        }
+      ],
+      "url": "https://pharmfac.mu-sofia.bg/wp-content/uploads/2025/01/%D0%9A%D0%92%D0%90%D0%9B%D0%98%D0%A4%D0%98%D0%9A%D0%90%D0%A6%D0%98%D0%9E%D0%9D%D0%9D%D0%90-%D0%A5%D0%90%D0%A0%D0%90%D0%9A%D0%A2%D0%95%D0%A0%D0%98%D0%A1%D0%A2%D0%98%D0%9A%D0%90-%D0%9D%D0%90-%D0%A1%D0%9F%D0%95%D0%A6%D0%98%D0%90%D0%9B%D0%9D%D0%9E%D0%A1%D0%A2-%D0%A4%D0%90%D0%A0%D0%9C%D0%90%D0%A6%D0%98%D0%AF-%D0%B0%D0%BA%D1%82%D1%83%D0%B0%D0%BB%D0%B8%D0%B7%D0%B8%D1%80%D0%B0%D0%BD%D0%B0.pdf",
+      "notes": "Source is the Pharmacy faculty qualification characteristic PDF (2025), page 5 table 'Първа академична година'. It lists subjects by semester only: no ECTS and no elective/mandatory marking are published in this table, so ects and type are null. Subject pairs were read from two-column PDF text extraction; verify row alignment. Full 10-semester plan not in this file."
+    },
+    {
+      "uni": "MU-PLOVDIV",
+      "programme": "Дентална медицина",
+      "direction_code": "7.2",
+      "years": null,
+      "subjects_year1": [],
+      "url": null,
+      "notes": "GAP: plan not found. Search surfaced only a 2024/25 first-year Dental Medicine physics document (mu-plovdiv.bg/wp-content/uploads/2024/09/1-kurs-DM-BG-2024-2025-I.pdf), but the URL returned HTTP 404 twice, and the 2025/26 academic calendar (mu-plovdiv.bg Academic-plan-2025-2026.pdf) has no course list. Manual check needed on the mu-plovdiv.bg faculty pages."
+    },
+    {
+      "uni": "TU-SOFIA",
+      "programme": "Компютърно и софтуерно инженерство",
+      "direction_code": "5.3",
+      "years": 4,
+      "subjects_year1": [
+        {
+          "name": "Математика I",
+          "semester": 1,
+          "ects": 6,
+          "type": "задължителна"
+        },
+        {
+          "name": "Физика",
+          "semester": 1,
+          "ects": 6,
+          "type": "задължителна"
+        },
+        {
+          "name": "Въведение в програмирането",
+          "semester": 1,
+          "ects": 7,
+          "type": "задължителна"
+        },
+        {
+          "name": "Основи на инженерното проектиране",
+          "semester": 1,
+          "ects": 7,
+          "type": "задължителна"
+        },
+        {
+          "name": "Чужд език I",
+          "semester": 1,
+          "ects": 3,
+          "type": "задължителна"
+        },
+        {
+          "name": "Спорт",
+          "semester": 1,
+          "ects": 1,
+          "type": "задължителна"
+        },
+        {
+          "name": "Професионално ориентиране в ИКТ",
+          "semester": 1,
+          "ects": 1,
+          "type": null
+        },
+        {
+          "name": "Математика II",
+          "semester": 2,
+          "ects": 6,
+          "type": "задължителна"
+        },
+        {
+          "name": "Материалознание",
+          "semester": 2,
+          "ects": 6,
+          "type": "задължителна"
+        },
+        {
+          "name": "Базови програмни езици",
+          "semester": 2,
+          "ects": 6,
+          "type": "задължителна"
+        },
+        {
+          "name": "Електротехника",
+          "semester": 2,
+          "ects": 6,
+          "type": "задължителна"
+        },
+        {
+          "name": "Чужд език II",
+          "semester": 2,
+          "ects": 3,
+          "type": "задължителна"
+        },
+        {
+          "name": "ПРАКТИКУМ",
+          "semester": 2,
+          "ects": 2,
+          "type": "задължителна"
+        },
+        {
+          "name": "Спорт",
+          "semester": 2,
+          "ects": 1,
+          "type": "задължителна"
+        }
+      ],
+      "url": "https://ects.tu-sofia.bg/package_bg/ФКСТ/Бакалавър/CSЕ/year1-BCSE-BG20250402.pdf",
+      "notes": "Source is a 14-page PDF of course characteristics (Характеристика на учебната дисциплина) for year 1 of 'Компютърно и софтуерно инженерство' (BCSE), dated 2025-04-02. Subject list, semester, credits and mandatory status are taken from those pages. 'Професионално ориентиране в ИКТ' is marked 'Факултативна' in its source, which is outside the mandatory/elective schema, so type is null. ECTS are the 'Брой кредити' values. Year 1 total is 31 credits (sem 1) and 30 (sem 2), but this was not checked against a full plan table. Direction 5.3 is the one the document states; the university's Faculty of Computer Systems and Technologies (ФКСТ) is the source faculty."
+    },
+    {
+      "uni": "PU",
+      "programme": "Софтуерни технологии и дизайн",
+      "direction_code": "4.6",
+      "years": 4,
+      "subjects_year1": [],
+      "url": "https://uni-plovdiv.bg/uploads/site/ksk/specialnosti/soft_tehn_i_dizain.pdf",
+      "notes": "GAP: the PDF at this URL is only the qualification characteristic (квалификационна характеристика), with no course list or ECTS. The document states the direction as 4.6 Информатика и компютърни науки (област 4). Searches for the 1st-year plan (via uni-plovdiv.bg, FMI-related plans) found nothing for this specialty. Manual check needed on the uni-plovdiv.bg Faculty of Mathematics and Informatics page. Programme years (4) are from the qualification text."
+    },
+    {
+      "uni": "PU",
+      "programme": "Право",
+      "direction_code": "3.6",
+      "years": 5,
+      "subjects_year1": [
+        {
+          "name": "Обща теория на правото",
+          "semester": 1,
+          "ects": 6,
+          "type": "задължителна"
+        },
+        {
+          "name": "История на държавата и право",
+          "semester": 1,
+          "ects": 6,
+          "type": "задължителна"
+        },
+        {
+          "name": "Римско право",
+          "semester": 1,
+          "ects": 8,
+          "type": "задължителна"
+        },
+        {
+          "name": "Коституционно право",
+          "semester": 1,
+          "ects": 5,
+          "type": "задължителна"
+        },
+        {
+          "name": "Латинска правна терминология и казуистика",
+          "semester": 1,
+          "ects": 4,
+          "type": "задължителна"
+        },
+        {
+          "name": "Спорт",
+          "semester": 1,
+          "ects": 1,
+          "type": "задължителна"
+        },
+        {
+          "name": "Гражданско право – обща част",
+          "semester": 2,
+          "ects": 7,
+          "type": "задължителна"
+        },
+        {
+          "name": "Обща теория на правото",
+          "semester": 2,
+          "ects": 6,
+          "type": "задължителна"
+        },
+        {
+          "name": "Конституционно право",
+          "semester": 2,
+          "ects": 8,
+          "type": "задължителна"
+        },
+        {
+          "name": "Международно публично право",
+          "semester": 2,
+          "ects": 9,
+          "type": "задължителна"
+        },
+        {
+          "name": "Избираема дисциплина 1",
+          "semester": 2,
+          "ects": 2,
+          "type": "избираема"
+        },
+        {
+          "name": "Спорт",
+          "semester": 2,
+          "ects": 1,
+          "type": "задължителна"
+        }
+      ],
+      "url": "https://law.uni-plovdiv.bg/paunov/2018-2019/2026-2027/Ucheben%20Plan%20Pravo%20R%201%20kurs%20-%202026-2027.pdf",
+      "notes": "Official Law Faculty PDF 'Учебен план за 1-ви курс на специалност Право, редовно обучение', ОКС магистър, in force from 2026/2027 (adopted 29.04.2026, approved 18.05.2026). This is the master's-level plan (single 5-year programme, min 10 semesters). Year-1 totals: 30 ECTS (sem 1), 33 ECTS (sem 2), 63 ECTS total. 'Обща теория на правото' appears in both semesters as in the source. Mandatory status is inferred from the table (only 'Избираема дисциплина 1' is marked elective). Subject names are copied as written, including the source spelling 'Коституционно право'. Sport is listed with 1 ECTS in both semesters."
+    },
+    {
+      "uni": "PU",
+      "programme": "Психология",
+      "direction_code": "3.2",
+      "years": null,
+      "subjects_year1": [],
+      "url": null,
+      "notes": "GAP: plan not found in ~4 searches. The results were a Sofia University psychology plan (different university), Sociology and Business Psychology plans from Plovdiv (different programmes), and the Plovdiv Philosophy-History faculty general plan. The logos.uni-plovdiv.bg folder was indexed but no Psychology bachelor plan appeared. Manual check needed on the PU Philosophy-History faculty pages."
+    },
+    {
+      "uni": "UNWE",
+      "programme": "ИКОНОМИКА",
+      "direction_code": "3.8",
+      "years": 4,
+      "subjects_year1": [
+        {
+          "name": "Икономика на предприятието/ Economics of Entreprise",
+          "semester": 1,
+          "ects": 5,
+          "type": "задължителна"
+        },
+        {
+          "name": "Икономическа социология/ Economic Sociology",
+          "semester": 1,
+          "ects": 5,
+          "type": "задължителна"
+        },
+        {
+          "name": "История на икономическите теории/ History of economic Thought",
+          "semester": 1,
+          "ects": 5,
+          "type": "задължителна"
+        },
+        {
+          "name": "Математика I-ва част/ Mathematics I part",
+          "semester": 1,
+          "ects": 5,
+          "type": "задължителна"
+        },
+        {
+          "name": "Основи на икономическата теория/ Principles of Economic Theory",
+          "semester": 1,
+          "ects": 5,
+          "type": "задължителна"
+        },
+        {
+          "name": "Стопанска история/ Economic History",
+          "semester": 1,
+          "ects": 5,
+          "type": "задължителна"
+        },
+        {
+          "name": "Физкултура и спорт/ Physical Culture and Sports",
+          "semester": 1,
+          "ects": 0,
+          "type": "задължителна"
+        },
+        {
+          "name": "Икономика на труда/ Labour Economics",
+          "semester": 2,
+          "ects": 5,
+          "type": "задължителна"
+        },
+        {
+          "name": "Информатика/ Informatics",
+          "semester": 2,
+          "ects": 5,
+          "type": "задължителна"
+        },
+        {
+          "name": "Математика II-ра част/ Mathematics II part",
+          "semester": 2,
+          "ects": 5,
+          "type": "задължителна"
+        },
+        {
+          "name": "Микроикономика/ Microeconomics",
+          "semester": 2,
+          "ects": 5,
+          "type": "задължителна"
+        },
+        {
+          "name": "Основи на правото/ Principles of Law",
+          "semester": 2,
+          "ects": 5,
+          "type": "задължителна"
+        },
+        {
+          "name": "Основи на управлението/ Principles of Management",
+          "semester": 2,
+          "ects": 5,
+          "type": "задължителна"
+        },
+        {
+          "name": "Физкултура и спорт/ Physical Culture and Sports",
+          "semester": 2,
+          "ects": 0,
+          "type": "задължителна"
+        }
+      ],
+      "url": "https://priem.unwe.bg/bg/specialities/download/645",
+      "notes": "Source is a PDF (6 pages) 'УЧЕБЕН ПЛАН', Специалност 3.8.28, Икономика, adopted 3/11.7.2018. The cover says Form of education = ДИСТАНЦИОННО (distance), valid from 2019/2020 for admission 2018/2019. This is NOT the regular (редовно) form plan; the regular-form plan could not be located. Type mapped from the plan code УЗД (Университетска задължителна дисциплина) = задължителна. Physical education has ECTS 0 as published. The first-year block has no elective courses. Official www.unwe.bg pages were 403 (Cloudflare) and blocked; the PDF was obtained from priem.unwe.bg. Plan is from 2018 and may be outdated."
+    },
+    {
+      "uni": "UNWE",
+      "programme": "Финанси",
+      "direction_code": "3.8",
+      "years": null,
+      "subjects_year1": [],
+      "url": null,
+      "notes": "gap: plan not found. Searched priem.unwe.bg (3 queries). Checked download PDFs 1828 (Бизнес информатика и комуникации), 1861 (Бизнес информатика, английски), 2232 (Публична администрация), none is Финанси. Official www.unwe.bg blocked (403). Direction 3.8 as given by the user, not verified on the site."
+    },
+    {
+      "uni": "UNWE",
+      "programme": "Маркетинг",
+      "direction_code": "3.8",
+      "years": null,
+      "subjects_year1": [],
+      "url": null,
+      "notes": "gap: plan not found. Searched priem.unwe.bg. Plan page /bg/specialities/plan/2065 is Търговия и продажби (a different programme; it contains Маркетинг only as a 4th-semester course, not used). Official www.unwe.bg blocked (403). Direction 3.8 as given by the user."
+    },
+    {
+      "uni": "UNWE",
+      "programme": "Бизнес администрация",
+      "direction_code": "3.7",
+      "years": null,
+      "subjects_year1": [],
+      "url": null,
+      "notes": "gap: plan not found. Priem page mentions an 'Учебен план: Бизнес администрация, редовно обучение' dated 2018/2019 but its PDF was not located or opened. Official www.unwe.bg blocked (403). Direction 3.7 as given by the user."
+    },
+    {
+      "uni": "UNWE",
+      "programme": "Международни отношения",
+      "direction_code": "3.3",
+      "years": null,
+      "subjects_year1": [],
+      "url": null,
+      "notes": "gap: plan not found. A search result referenced a 'Учебен план - Международни отношения' (23.6.2022) only on a priem.unwe.bg search page with no plan content; not opened as a plan. Official www.unwe.bg blocked (403). Direction 3.3 as given by the user."
+    },
+    {
+      "uni": "IUE-VARNA",
+      "programme": "Счетоводство и контрол",
+      "direction_code": "3.8",
+      "years": null,
+      "subjects_year1": [],
+      "url": null,
+      "notes": "gap: no programme named 'Счетоводство и контрол' found on ue-varna.bg (2 searches). Closest programmes on the site are 'Счетоводство и одит' (https://ue-varna.bg/bg/subject/366, 4 years, start 2019, plan not parsed) and 'Счетоводство и финанси' (https://ue-varna.bg/bg/subject/368). Not substituted; the lead should confirm the official programme name."
+    },
+    {
+      "uni": "IUE-VARNA",
+      "programme": "Туризъм",
+      "direction_code": "3.9",
+      "years": 4,
+      "subjects_year1": [
+        {
+          "name": "Информатика",
+          "semester": 1,
+          "ects": 9,
+          "type": "задължителна"
+        },
+        {
+          "name": "Микроикономика",
+          "semester": 1,
+          "ects": 9,
+          "type": "задължителна"
+        },
+        {
+          "name": "Физическо възпитание",
+          "semester": 1,
+          "ects": 1,
+          "type": "задължителна"
+        },
+        {
+          "name": "Приложна математика",
+          "semester": 1,
+          "ects": 9,
+          "type": "задължителна"
+        },
+        {
+          "name": "Избираеми дисциплини (1): Френски език / Немски език / Английски език / Руски език / Български език",
+          "semester": 1,
+          "ects": 3,
+          "type": "избираема"
+        },
+        {
+          "name": "Теория на управлението",
+          "semester": 2,
+          "ects": 9,
+          "type": "задължителна"
+        },
+        {
+          "name": "Макроикономика",
+          "semester": 2,
+          "ects": 9,
+          "type": "задължителна"
+        },
+        {
+          "name": "Физическо възпитание",
+          "semester": 2,
+          "ects": 1,
+          "type": "задължителна"
+        },
+        {
+          "name": "Основи на правото",
+          "semester": 2,
+          "ects": 9,
+          "type": "задължителна"
+        },
+        {
+          "name": "Избираеми дисциплини (1): Френски език / Немски език / Английски език / Руски език / Български език",
+          "semester": 2,
+          "ects": 3,
+          "type": "избираема"
+        }
+      ],
+      "url": "https://ue-varna.bg/bg/subject/380",
+      "notes": "Plan table on the page: 'Учебен план Туризъм, ОКС бакалавър', Начална година 2019, 8 semesters, 4 years for regular and distance study. The table gives 'Фундаментални' items and 'Избираеми дисциплини (1)' groups; type is inferred from these headings (fundamental = задължителна, elective group = избираема). Physical education is 1 ECTS with a current-grade form of control. The first-year table is the 2019 version, which may not be the latest; the page was read directly (not a PDF). Year-2 and later items were not extracted."
+    }
+  ]
+}

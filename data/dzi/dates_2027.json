@@ -1,0 +1,69 @@
+{
+  "status": "published",
+  "order": {
+    "number": "РД09-3343/31.08.2026",
+    "date": "2026-08-31",
+    "legal_basis": "чл. 25 ал. 4 от Закона за администрацията; чл. 84 т. 1 от Наредба № 11 от 01.09.2016 г.; за учебната 2026-2027 година",
+    "source_url": "https://www.mon.bg/nfs/2026/08/grafik-dzi-2026-2027-27082026-31082026.pdf",
+    "local_copy": "data/raw/dzi/mon_2026_grafik-dzi-2026-2027.pdf"
+  },
+  "exam_dates": {
+    "may_june": {
+      "bel_mandatory": "2027-05-19 08:30",
+      "second_mandatory_or_professional_qualification": "2027-05-21 08:30",
+      "additional_optional": "2027-05-26 to 2027-06-02"
+    },
+    "aug_sep": {
+      "bel_mandatory": "2027-08-20 08:30",
+      "second_mandatory_or_professional_qualification": "2027-08-23 08:30",
+      "additional_optional": "2027-08-24 to 2027-08-27"
+    }
+  },
+  "application_deadlines_zayavlenia_for_DZI": {
+    "may_june": {
+      "submit_and_register_in_EIISP": "2027-02-04 to 2027-02-19",
+      "note": "вкл. издаване на служебни бележки"
+    },
+    "aug_sep": {
+      "submit_and_register_in_EIISP": "2027-06-21 to 2027-07-02",
+      "note": "вкл. издаване на служебни бележки"
+    }
+  },
+  "admission_and_lists": {
+    "may_june": {
+      "admission_and_служебни бележки за допускане (until)": "2027-05-18",
+      "lists_by_school_building_room (until)": "2027-05-18"
+    },
+    "aug_sep": {
+      "admission_and_служебни бележки за допускане (until)": "2027-08-19",
+      "lists_by_school_building_room (until)": "2027-08-19"
+    }
+  },
+  "grading_period": {
+    "may_june": "2027-05-22 to 2027-06-08",
+    "aug_sep": "2027-08-22 to 2027-09-01"
+  },
+  "results_announced_by": {
+    "may_june": "2027-06-10 (включително)",
+    "aug_sep": "2027-09-03 (включително)"
+  },
+  "template_2026": {
+    "status": "reference only; 2027 is published. 2026 dates from an unofficial Google Docs copy of the 2025/2026 order (not verified on mon.bg).",
+    "source_url": "https://docs.google.com/document/d/1pMBVyVR5yFzZTwfaOoefTWlMS7ee95C2/export?format=pdf",
+    "may_june": {
+      "bel": "2026-05-20",
+      "second": "2026-05-22",
+      "additional": "2026-05-26 to 2026-06-02",
+      "applications": "2026-02-05 to 2026-02-20",
+      "results_by": "2026-06-11"
+    },
+    "aug_sep": {
+      "bel": "2026-08-21",
+      "second": "2026-08-24",
+      "additional": "2026-08-25 to 2026-08-28",
+      "applications": "2026-06-22 to 2026-07-03",
+      "results_by": "2026-09-04"
+    }
+  },
+  "not_checked": "Уебсайтът uchenko.bg и училищните блогове са вторичен източник; датите са сверени с PDF-а на МОН (графика)."
+}

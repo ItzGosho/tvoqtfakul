@@ -1,0 +1,61 @@
+{
+  "uni": "MUS",
+  "year": 2026,
+  "source_url": "https://mu-sofia.bg/wp-content/uploads/2026/01/Spravochnik-_2026.pdf",
+  "exams": [
+    {
+      "code": "BIO",
+      "name": "Биология (Медицина, Дентална медицина, Фармация)",
+      "format": "писмен",
+      "duration": "2 астрономически часа",
+      "structure": "Три типа задачи: (1) тестови задачи от затворен тип; (2) въпроси с кратък отворен отговор; (3) въпроси с разширен отговор. На случаен принцип се изтеглят: една комбинация с тестови въпроси и въпроси с кратък отворен отговор + една комбинация с въпроси с разширен отговор.",
+      "num_questions": null,
+      "points": null,
+      "grading": "Две независими проверки; крайна оценка = средно аритметично при разлика <=0.50, иначе арбитър (задължително арбитриране при >=5.50). Оценка по шестобалната система (Мин. 2.00 - 6.00). Критерии публикувани в деня на изпита.",
+      "dates": {
+        "preliminary": "2026-03-21",
+        "regular": "2026-06-27"
+      },
+      "syllabus_url": null,
+      "past_tests": [],
+      "criteria_urls": [
+        "https://mu-sofia.bg/wp-content/uploads/2026/06/Kriterii_Bio_27062026.pdf",
+        "https://mu-sofia.bg/wp-content/uploads/2023/07/kriterii-biologia-july-2023-1.pdf",
+        "https://mu-sofia.bg/wp-content/uploads/2023/04/Kriterii_biologia_april_2023.pdf",
+        "https://mu-sofia.bg/wp-content/uploads/2022/07/Критерии-Юли-2022.pdf"
+      ],
+      "source_note": "Чл.20.1, Чл.25 от справочника"
+    },
+    {
+      "code": "CHEM",
+      "name": "Химия (Медицина, Дентална медицина, Фармация)",
+      "format": "писмен",
+      "duration": "2 астрономически часа",
+      "structure": "Тест от 22 въпроса: 20 затворени с един верен от четири + 2 отворени (Задача 1 - обща и неорганична химия: изравнени уравнения, йонни, електронни баланси; Задача 2 - органична химия: уравнения/схеми с условия и наименования на продуктите). Разрешени: периодична система, таблица на разтворимост, електроафинитетни редове (осигурени от университета). Без калкулатори.",
+      "num_questions": 22,
+      "points": null,
+      "grading": "Окончателната оценка е средно аритметично от оценките на теста и двете задачи. Две проверки, арбитър при разлика >0.50.",
+      "dates": {
+        "preliminary": "2026-03-22",
+        "regular": "2026-06-28"
+      },
+      "syllabus_url": null,
+      "past_tests": [],
+      "criteria_urls": [
+        "https://mu-sofia.bg/wp-content/uploads/2026/06/Kriterii_redoven_izpit_Himia_28062026.pdf",
+        "https://mu-sofia.bg/wp-content/uploads/2023/07/Kriterii_2023__redoven_izpit.pdf",
+        "https://mu-sofia.bg/wp-content/uploads/2023/04/Kriterii_Chemistry_april_2023.pdf",
+        "https://mu-sofia.bg/wp-content/uploads/2022/07/Krit2022__redoven_izpit.pdf"
+      ],
+      "source_note": "Чл.20.2, Чл.25"
+    }
+  ],
+  "dates_2026": {
+    "documents_regular": "2026-06-10 до 2026-06-24 (13:00)",
+    "preliminary_registration": "2026-03-04 до 2026-03-18",
+    "ranking": "2026-07-10",
+    "paid_places_docs": "2026-07-27 до 2026-07-31",
+    "paid_ranking": "2026-07-31"
+  },
+  "notes": "Програмата (конспект) за кандидат-студентския изпит не е намерена като публичен файл на mu-sofia.bg; примерни/минали тестове не са публикувани - само критерии за оценка. Олимпийци: 6.00."
+}
