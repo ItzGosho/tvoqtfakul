@@ -1,0 +1,74 @@
+edition,direction_code,direction,uni,indicator,value,unit,source_url
+2025,3.4,Социални дейности,ALL,безработица на завършилите (най-висока),3.88,%,https://osis.bg/?p=5629
+2025,9.2,Военно дело,ALL,безработица на завършилите (най-ниска група),<1,%,https://osis.bg/?p=5629
+2025,7.1,Медицина,ALL,безработица на завършилите (най-ниска група),<1,%,https://osis.bg/?p=5629
+2025,7.3,Фармация,ALL,безработица на завършилите (най-ниска група),<1,%,https://osis.bg/?p=5629
+2025,5.9,Металургия,ALL,безработица на завършилите (най-ниска група),<1,%,https://osis.bg/?p=5629
+2025,7.2,Дентална медицина,ALL,безработица на завършилите (най-ниска група),<1,%,https://osis.bg/?p=5629
+2025,5.5,"Транспорт, корабоплаване и авиация",ALL,"дял на завършилите, осигурени в България (най-нисък)",<75,%,https://osis.bg/?p=5629
+2025,8.2,Изобразително изкуство,ALL,"дял на завършилите, осигурени в България (най-нисък)",<75,%,https://osis.bg/?p=5629
+2025,1.1,Теория и управление на образованието,ALL,"дял на завършилите, осигурени в България (най-висок)",94+,%,https://osis.bg/?p=5629
+2025,5.9,Металургия,ALL,"дял на завършилите, осигурени в България (най-висок)",94+,%,https://osis.bg/?p=5629
+2025,7.3,Фармация,ALL,"дял на завършилите, осигурени в България (най-висок)",94+,%,https://osis.bg/?p=5629
+2025,9.2,Военно дело,ALL,"дял на завършилите, осигурени в България (най-висок)",94+,%,https://osis.bg/?p=5629
+2025,9.2,Военно дело,ALL,среден облагаем доход (най-висок),>4700,лв.,https://osis.bg/?p=5629
+2025,4.6,Информатика и компютърни науки,ALL,среден облагаем доход (най-висок),>4700,лв.,https://osis.bg/?p=5629
+2025,9.2,Военно дело,ALL,степен на приложение на висшето образование (над 90%),90+,%,https://www.investor.bg/a/525-obrazovanie/422590-nay-mnogo-sa-studentite-po-ikonomika-pedagogika-i-meditsina-u-nas-prez-2025-g
+2025,7.1,Медицина,ALL,степен на приложение на висшето образование (над 90%),90+,%,https://www.investor.bg/a/525-obrazovanie/422590-nay-mnogo-sa-studentite-po-ikonomika-pedagogika-i-meditsina-u-nas-prez-2025-g
+2025,1.1,Теория и управление на образованието,ALL,степен на приложение на висшето образование (над 90%),90+,%,https://www.investor.bg/a/525-obrazovanie/422590-nay-mnogo-sa-studentite-po-ikonomika-pedagogika-i-meditsina-u-nas-prez-2025-g
+2025,7.2,Дентална медицина,ALL,степен на приложение на висшето образование (над 90%),90+,%,https://www.investor.bg/a/525-obrazovanie/422590-nay-mnogo-sa-studentite-po-ikonomika-pedagogika-i-meditsina-u-nas-prez-2025-g
+2025,3.9,Туризъм,ALL,степен на приложение на висшето образование (най-ниска),25,%,https://www.investor.bg/a/525-obrazovanie/422590-nay-mnogo-sa-studentite-po-ikonomika-pedagogika-i-meditsina-u-nas-prez-2025-g
+2025,7.1,Медицина,ALL,среден успех от дипломата на първокурсниците,5.73,оценка (2–6),https://www.investor.bg/a/525-obrazovanie/422590-nay-mnogo-sa-studentite-po-ikonomika-pedagogika-i-meditsina-u-nas-prez-2025-g
+2025,7.3,Фармация,ALL,среден успех от дипломата на първокурсниците,5.70,оценка (2–6),https://www.investor.bg/a/525-obrazovanie/422590-nay-mnogo-sa-studentite-po-ikonomika-pedagogika-i-meditsina-u-nas-prez-2025-g
+2025,7.2,Дентална медицина,ALL,среден успех от дипломата на първокурсниците,5.63,оценка (2–6),https://www.investor.bg/a/525-obrazovanie/422590-nay-mnogo-sa-studentite-po-ikonomika-pedagogika-i-meditsina-u-nas-prez-2025-g
+2025,4.6,Информатика и компютърни науки,ALL,среден успех от дипломата на първокурсниците,5.62,оценка (2–6),https://www.investor.bg/a/525-obrazovanie/422590-nay-mnogo-sa-studentite-po-ikonomika-pedagogika-i-meditsina-u-nas-prez-2025-g
+2025,4.5,Математика,ALL,среден успех от дипломата на първокурсниците,5.60,оценка (2–6),https://www.investor.bg/a/525-obrazovanie/422590-nay-mnogo-sa-studentite-po-ikonomika-pedagogika-i-meditsina-u-nas-prez-2025-g
+2025,3.8,Икономика,ALL,брой студенти (национално),26996,брой,https://www.investor.bg/a/525-obrazovanie/422590-nay-mnogo-sa-studentite-po-ikonomika-pedagogika-i-meditsina-u-nas-prez-2025-g
+2025,1.2,Педагогика,ALL,брой студенти (национално),16713,брой,https://www.investor.bg/a/525-obrazovanie/422590-nay-mnogo-sa-studentite-po-ikonomika-pedagogika-i-meditsina-u-nas-prez-2025-g
+2025,7.1,Медицина,ALL,брой студенти (национално),13485,брой,https://www.investor.bg/a/525-obrazovanie/422590-nay-mnogo-sa-studentite-po-ikonomika-pedagogika-i-meditsina-u-nas-prez-2025-g
+2025,3.7,Администрация и управление,ALL,брой студенти (национално),11773,брой,https://www.investor.bg/a/525-obrazovanie/422590-nay-mnogo-sa-studentite-po-ikonomika-pedagogika-i-meditsina-u-nas-prez-2025-g
+2025,8.1,Теория на изкуствата,ALL,брой студенти (национално),53,брой,https://www.investor.bg/a/525-obrazovanie/422590-nay-mnogo-sa-studentite-po-ikonomika-pedagogika-i-meditsina-u-nas-prez-2025-g
+2025,7.1,Медицина,ALL,дял чуждестранни студенти,59,%,https://www.investor.bg/a/525-obrazovanie/422590-nay-mnogo-sa-studentite-po-ikonomika-pedagogika-i-meditsina-u-nas-prez-2025-g
+2025,7.2,Дентална медицина,ALL,дял чуждестранни студенти,48,%,https://www.investor.bg/a/525-obrazovanie/422590-nay-mnogo-sa-studentite-po-ikonomika-pedagogika-i-meditsina-u-nas-prez-2025-g
+2025,7.3,Фармация,ALL,дял чуждестранни студенти,16,%,https://www.investor.bg/a/525-obrazovanie/422590-nay-mnogo-sa-studentite-po-ikonomika-pedagogika-i-meditsina-u-nas-prez-2025-g
+2026,3.9,Туризъм,ALL,безработица на завършилите (най-висока),3.58,%,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,3.4,Социални дейности,ALL,безработица на завършилите (висока),3.34,%,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,3.2,Психология,ALL,безработица на завършилите (висока),3.2,%,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,1.2,Педагогика,ALL,безработица на завършилите (висока),3.11,%,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,1.3,Педагогика на обучението по ...,ALL,безработица на завършилите (висока),2.84,%,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,9.2,Военно дело,ALL,безработица на завършилите (най-ниска група),<1,%,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,7.1,Медицина,ALL,безработица на завършилите (най-ниска група),<1,%,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,7.3,Фармация,ALL,безработица на завършилите (най-ниска група),<1,%,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,4.5,Математика,ALL,безработица на завършилите (най-ниска група),<1,%,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,7.2,Дентална медицина,ALL,безработица на завършилите (най-ниска група),<1,%,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,9.2,Военно дело,ALL,степен на приложение на висшето образование (над 90%),90+,%,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,7.1,Медицина,ALL,степен на приложение на висшето образование (над 90%),90+,%,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,7.2,Дентална медицина,ALL,степен на приложение на висшето образование (над 90%),90+,%,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,1.1,Теория и управление на образованието,ALL,степен на приложение на висшето образование (над 90%),90+,%,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,7.3,Фармация,ALL,степен на приложение на висшето образование (над 90%),90+,%,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,3.9,Туризъм,ALL,степен на приложение на висшето образование (най-ниска),25,%,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,1.1,Теория и управление на образованието,ALL,"дял на завършилите, осигурени в България (най-висок)",94+,%,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,7.3,Фармация,ALL,"дял на завършилите, осигурени в България (най-висок)",94+,%,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,9.2,Военно дело,ALL,"дял на завършилите, осигурени в България (най-висок)",94+,%,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,5.5,"Транспорт, корабоплаване и авиация",ALL,"дял на завършилите, осигурени в България (най-нисък)",<76,%,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,8.2,Изобразително изкуство,ALL,"дял на завършилите, осигурени в България (най-нисък)",<76,%,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,9.2,Военно дело,ALL,среден облагаем доход (най-висок),3747,евро,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,4.6,Информатика и компютърни науки,ALL,среден облагаем доход (втори по висок),2553,евро,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,7.1,Медицина,ALL,среден успех от дипломата на първокурсниците,5.72,оценка (2–6),https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,7.3,Фармация,ALL,среден успех от дипломата на първокурсниците,5.70,оценка (2–6),https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,7.2,Дентална медицина,ALL,среден успех от дипломата на първокурсниците,5.68,оценка (2–6),https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,4.5,Математика,ALL,среден успех от дипломата на първокурсниците,5.65,оценка (2–6),https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,3.8,Икономика,ALL,брой студенти (национално),28997,брой,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,1.2,Педагогика,ALL,брой студенти (национално),15824,брой,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,7.1,Медицина,ALL,брой студенти (национално),13643,брой,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,3.7,Администрация и управление,ALL,брой студенти (национално),12811,брой,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,8.1,Теория на изкуствата,ALL,брой студенти (национално),78,брой,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,7.1,Медицина,ALL,дял чуждестранни студенти,58,%,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,7.2,Дентална медицина,ALL,дял чуждестранни студенти,49,%,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,7.3,Фармация,ALL,дял чуждестранни студенти,15,%,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,3.2,Психология,ALL,дял студенти в частни висши училища,38,%,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,3.7,Администрация и управление,ALL,дял студенти в частни висши училища,40,%,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,8.4,Театрално и филмово изкуство,ALL,дял студенти в частни висши училища,67,%,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,,(всички направления),СУ,брой действащи студенти (цялото висше училище),20205,брой,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,,(всички направления),УНСС,брой действащи студенти (цялото висше училище),18486,брой,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-
+2026,,(всички направления),ПУ,брой действащи студенти (цялото висше училище),17005,брой,https://www.bta.bg/bg/news/lik/1220123-narastvashti-dohodi-rekordna-zaetost-sred-visshistite-i-poveche-chuzhdestranni-

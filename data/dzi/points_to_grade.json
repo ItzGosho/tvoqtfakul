@@ -1,0 +1,114 @@
+{
+  "rule_summary": "ДЗИ се оценява в точки от 0 до 100 (записват се с точност до 0,01). Изпитът е успешно положен при резултат от поне 30% от максималния брой точки (30 т.). Шестобалната оценка се определя по скала от точки (словесна и числова оценка).",
+  "rule_sources": [
+    {
+      "what": "Максимум 100 точки и праг 30%",
+      "source_url": "https://www.mon.bg/nfs/2021/09/bel_pril22_n5-2015.pdf",
+      "location": "Приложение № 22 към чл. 11, т. 1 на Наредба № 5 от 2015 г., раздел VI (ОЦЕНЯВАНЕ); същото в math_pril24_n5-2015.pdf, раздел VI"
+    },
+    {
+      "what": "Съпоставяне на точки към оценки: скала 2022",
+      "source_url": "https://bntnews.bg/news/mon-obyavi-novata-skala-za-ocenyavane-na-darzhavnite-zrelostni-izpiti-1197290news.html",
+      "location": "БНТ, 06.06.2022: 'МОН обяви новата скала за оценяване на държавните зрелостни изпити' (вторичен източник, предава скалата на МОН)"
+    },
+    {
+      "what": "Официалната страница на МОН със скалата",
+      "source_url": "https://www.mon.bg/obshto-obrazovanie/darzhavni-zrelostni-izpiti-dzi/skala-za-otsenyavane/",
+      "location": "BLOCKED: 403 (Cloudflare challenge) - да се свали ръчно в браузър и да се сверят граници"
+    },
+    {
+      "what": "Скала 2021 (предишна)",
+      "source_url": "https://www.mon.bg/nfs/2021/06/%D0%94%D0%97%D0%98%202021.pdf",
+      "location": "МОН, ДЗИ 2021 основни резултати, стр. 6 (СКАЛА ЗА ОЦЕНЯВАНЕ). Локално: data/raw/dzi/mon_2021_DZI_2021_overview.pdf"
+    }
+  ],
+  "bands_2022_onwards": [
+    {
+      "grade_word": "Слаб",
+      "grade_number": 2,
+      "points_min": 0,
+      "points_max": 29.99,
+      "published_text": "до 29 т. (БНТ); всичко под 30 т. е под прага за успех",
+      "verified_by_primary": false
+    },
+    {
+      "grade_word": "Среден",
+      "grade_number": 3,
+      "grade_range": "3.00-3.49",
+      "points_min": 30,
+      "points_max": 40.5,
+      "published_text": "30 т. - 40,5 т. (БНТ)",
+      "verified_by_primary": false
+    },
+    {
+      "grade_word": "Добър",
+      "grade_number": 4,
+      "grade_range": "3.50-4.49",
+      "points_min": 41,
+      "points_max": 62,
+      "published_text": "41 т. - 62 т. (БНТ)",
+      "verified_by_primary": false
+    },
+    {
+      "grade_word": "Много добър",
+      "grade_number": 5,
+      "grade_range": "4.50-5.49",
+      "points_min": 62.5,
+      "points_max": 83.5,
+      "published_text": "62,5 т. - 83,5 т. (БНТ)",
+      "verified_by_primary": false
+    },
+    {
+      "grade_word": "Отличен",
+      "grade_number": "5.50-6.00",
+      "points_min": 84,
+      "points_max": 100,
+      "published_text": "84 т. - 100 т. (БНТ, без разделение на 5,50-5,99 и 6)",
+      "verified_by_primary": false,
+      "open_issue": "Границата за 'Отличен 6' в скалата 2022 не е намерена (в скалата 2021 е 95 т.)."
+    }
+  ],
+  "conversion_formula_inferred": {
+    "description": "Вътре в всяка лента: grade = grade_min + (points - points_min) / (points_max - points_min) * (grade_max - grade_min), закръглено надолу до 2 знака (съдържа се в съответствие с публикуваните средни стойности). Това е извод от данните, не е публикувана формула.",
+    "checks": [
+      {
+        "points": 58.48,
+        "expected_published": "Добър 4,32",
+        "formula_result": 4.32,
+        "source": "https://mon.bg/nfs/2024/06/prezentacziya-rezultati-mon.pdf стр. 14"
+      },
+      {
+        "points": 59.4,
+        "expected_published": "Добър 4,36 (с корекцията)",
+        "formula_result": 4.36,
+        "source": "https://mon.bg/nfs/2024/06/prezentacziya-rezultati-mon.pdf стр. 14"
+      },
+      {
+        "points": 72.6,
+        "expected_published": "Много добър 4,97 (НВО 4 клас, НЕ ДЗИ)",
+        "formula_result": 4.97,
+        "source": "не се използва като ДЗИ проверка"
+      },
+      {
+        "points": 60,
+        "expected_published": "Добър 4,39 (ДЗИ БЕЛ 2026)",
+        "formula_result": 4.39,
+        "source": "https://clubz.bg/175747 (вторичен, цитира МОН)"
+      },
+      {
+        "points": 57.53,
+        "expected_published": "Добър 4,27 (ДЗИ БЕЛ 2025)",
+        "formula_result": 4.27,
+        "source": "zamatura.eu статистика 2025 (копие на презентация на МОН)"
+      }
+    ],
+    "note": "Проверката с 58,48 и 59,40 (2024) и 60 (2026) е с ДЗИ данни. Проверката със 72,6/70,53 е от НВО 4 клас и е изключена."
+  },
+  "open_issues": [
+    "Скалата е от вторични източници (БНТ 06.06.2022); първичната страница на МОН е блокирана (403).",
+    "Не са публикувани граници за 5,50-5,99 и 6,00 в скалата 2022.",
+    "Дробни стойности в процепите (29,00-29,99; 40,5-41; 62-62,5; 83,5-84) са неясни.",
+    "Формулата за превръщане не е публикувана; изведена е от наблюдавани средни стойности."
+  ],
+  "not_found": "Наредба 11 (2016 с изменения 2021 и 2023, данни в data/raw/dzi/) не съдържа таблицата за ДЗИ точки-оценки; в нея е само чл. 50 ал. 12 / чл. 52 ал. 16 (записване в точки). Наредба 11 от 2024 (naredba11-2026-ocenjavane_izm0424) е 404 при опита за сваляне."
+}
