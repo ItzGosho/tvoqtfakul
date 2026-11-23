@@ -1,0 +1,356 @@
+# API договор за интерфейса (apps/web)
+
+Документ за този, който пише интерфейса (Vite + React SPA в `apps/web`). Сървърната част е готова и тествана;
+тук е всичко, нужно за екраните. Пълната машинно четима схема (OpenAPI 3) е на:
+
+- основно API: `GET /api/docs/json` (UI: `/api/docs`)
+- услуга за бал: `GET /bal/docs/json` локално `http://localhost:4001/docs/json` (UI: `/docs`)
+
+Типове за TypeScript могат да се генерират: `npx openapi-typescript http://localhost:4000/api/docs/json -o src/api/kurs.d.ts`.
+
+---
+
+## 1. Адреси и локална разработка
+
+В продукция всичко е на един домейн зад Caddy:
+
+| Път | Отива към | Какво е |
+|---|---|---|
+| `/api/*` | `api:4000` | акаунти, профил, класове, админ, AI, календар, БЕЛ |
+| `/bal/*` | `bal:4001` (без префикса `/bal`) | калкулатор за бал, публичен, без вход |
+| всичко друго | `apps/web/dist` | SPA; непознати пътища → `index.html` |
+
+Локално (`npm run dev` в `services/api` и `services/bal`) сложи прокси във `vite.config.ts`:
+
+```ts
+server: {
+  proxy: {
+    '/api': 'http://localhost:4000',
+    '/bal': { target: 'http://localhost:4001', rewrite: (p) => p.replace(/^\/bal/, '') },
+  },
+},
+```
+
+`apps/web/package.json` трябва да се казва `"name": "@kurs/web"` и да има скрипт `build`, който пише в `apps/web/dist`;
+Docker образът на Caddy го сглобява автоматично (`infra/caddy/Dockerfile`).
+
+**Content-Security-Policy** в продукция: `script-src 'self'`, `connect-src 'self'`, без inline скриптове,
+без външни шрифтове/CDN. Всичко трябва да е в бъндъла.
+
+## 2. Вход, сесия, CSRF
+
+- Сесията е **httpOnly бисквитка** `kurs_session` (7 дни). JavaScript не я вижда и не трябва да я пипа.
+  Не пази токени в `localStorage`.
+- Понеже всичко е на един произход, `fetch` праща бисквитката сам (`credentials: 'same-origin'` е по подразбиране).
+- **Всяка** `POST`/`PUT`/`DELETE` към `/api/*` трябва да има заглавка `X-Requested-With: kurs`, иначе 403.
+- Кой е влязъл: `GET /api/auth/me` → `200 { user }` или `401`. Извикай при старт на приложението.
+- При `401` от защитен маршрут → към екрана за вход.
+
+Минимален клиент:
+
+```ts
+export class ApiError extends Error {
+  constructor(public status: number, public body: { message: string; fields?: { field: string; problem: string }[] }) {
+    super(body.message);
+  }
+}
+
+export async function api<T>(method: 'GET' | 'POST' | 'PUT' | 'DELETE', path: string, body?: unknown): Promise<T> {
+  const res = await fetch(path, {
+    method,
+    headers: {
+      ...(body !== undefined && { 'content-type': 'application/json' }),
+      ...(method !== 'GET' && { 'x-requested-with': 'kurs' }),
+    },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  const data = res.status === 204 ? null : await res.json().catch(() => null);
+  if (!res.ok) throw new ApiError(res.status, data ?? { message: res.statusText });
+  return data as T;
+}
+```
+
+## 3. Грешки
+
+Всички грешки имат еднаква форма; `message` е на български и може да се покаже директно:
+
+```json
+{ "statusCode": 400, "error": "Bad Request", "message": "Невалидни данни: body/grades/DZI:BEL must be <= 6",
+  "fields": [{ "field": "body/grades/DZI:BEL", "problem": "must be <= 6" }] }
+```
+
+| Код | Кога | Какво да направи UI |
+|---|---|---|
+| 400 | невалидни данни (има `fields`) | подчертай полетата |
+| 401 | не е влязъл / грешна парола | към вход / съобщение |
+| 403 | няма права, неодобрен учител, CSRF, изключен флаг | съобщението |
+| 404 | няма такъв ресурс | |
+| 409 | дублиран имейл; интервюто е приключило; паралелна заявка | съобщението / презареди |
+| 422 | семантична грешка (непозната специалност, формула не минава проверката, няма съгласие) | съобщението |
+| 429 | лимит на заявките / на AI интервютата за деня | „опитай по-късно“ |
+| 503 | услугата за бал не отговаря; функцията е изключена с флаг | банер „временно недостъпно“ |
+
+## 4. Оценки: формат на ключовете
+
+Оценките са обект `ключ → число 2.00–6.00`:
+
+| Ключ | Значение |
+|---|---|
+| `DZI:BEL` | ДЗИ по БЕЛ (задължителен; **очаквана** оценка, ако още не е положен) |
+| `DZI:MATH`, `DZI:ENG`, … | втори ДЗИ, **общообразователна** подготовка |
+| `DZI2:MATH`, … | втори ДЗИ, **профилирана** подготовка (по-високо ниво) |
+| `DIP:AVG` | общ успех от дипломата |
+| `DIP:MATH`, `DIP:BEL`, … | оценка от дипломата по предмет |
+| `EXAM:BIO`, `EXAM:KSI_MATH`, … | кандидатстудентски изпит на университета |
+
+Кодове на предмети за втори ДЗИ (с имена за падащо меню): `ENG` Английски, `GER` Немски, `FRA` Френски,
+`ESP` Испански, `ITA` Италиански, `RUS` Руски, `MATH` Математика, `BIO` Биология, `CHEM` Химия, `PHYS` Физика,
+`HIST` История, `GEO` География, `PHIL` Философия, `INF` Информатика, `IT` Информационни технологии.
+(Същият списък с имена идва от `POST /bal/v1/second-dzi` в полето `name`.)
+
+**Какво да питаш (решение Q10):** задължително само `DIP:AVG` и `DZI:BEL`; после втори ДЗИ с ниво
+(общообразователна → `DZI:X`, профилирана → `DZI2:X`). Всичко друго се пита **при нужда**: когато специалност
+върне `missing`, покажи „За тази специалност ни трябва още: …“ и поле за всяка липсваща оценка.
+`missing` е списък от групи `{ anyOf: [ключове] }` — стига една оценка от групата.
+
+## 5. Колоните (класификация)
+
+| `column` | Етикет | Значение |
+|---|---|---|
+| `in` | **Влизаш** | балът ≥ минимума от 1-во класиране за последната година (държавна поръчка) |
+| `close` | **На косъм** | под него, но в рамките на грешката на прогнозата (`margin` ≈ 2.26 т.) от най-ниския минимум |
+| `out` | **Нереалистично** | по-далеч |
+| `unknown` | **Няма данни** | университетът не публикува минимуми; покажи бала без оценка |
+
+Други полета: `gapToIn` (колко точки не достигат; отрицателно = над минимума), `paidIn` (влизаш ли платено;
+`null` = няма данни), `thresholds.year` (от коя година е минимумът), `breakdown` (от какво е съставен балът —
+покажи го, журито го харесва). **Задължителен текст под резултатите:** „Прогноза по миналогодишни минимуми,
+не гаранция за прием. Източник: …“ + линк `source.url` на специалността.
+
+Ако полът не е въведен, сравняваме с по-високия от минимумите за мъже/жени (по-предпазливо).
+
+---
+
+## 6. Услуга за бал (`/bal/v1/*`, без вход)
+
+| Метод и път | Тяло | Връща | Екран |
+|---|---|---|---|
+| `GET /bal/v1/universities` | – | `[{ code, name, programmes, publishesMinimums }]` | филтър |
+| `GET /bal/v1/programmes?uni=SU&q=право` | – | `[ProgrammeSummary]` | търсене |
+| `GET /bal/v1/programmes/:id` | – | детайл: `formulaText`, `expr`, `minimums[]`, `source{url,note}`, `variables[]`, `notes` | страница на специалност |
+| `POST /bal/v1/match` | `{ grades, gender?, unis? }` | `{ margin, in[], close[], out[], unknown[], notEligible[] }` | **калкулатор (главният екран)** |
+| `POST /bal/v1/programmes/:id/evaluate` | `{ grades, gender? }` | `Assessment` | детайл с бала |
+| `POST /bal/v1/programmes/:id/invert` | `{ grades, gender?, target? }` | `{ target, options[{ key, current, status, grade }] }` | „Какво ми трябва?“ |
+| `POST /bal/v1/second-dzi` | `{ grades, grade, gender?, targets? }` | `{ total, rows[] }` | сравнение на втори ДЗИ |
+| `POST /bal/v1/evaluate-batch` | `{ grades, gender?, ids[] }` | `{ margin, results[] }` | (ползва се от api) |
+| `GET /bal/v1/accuracy` | – | `{ pairs, mae, median, within1, … }` | „Колко точни сме“ |
+
+`ProgrammeSummary`:
+```json
+{ "id": "su-pravo-redovna", "uni": "SU", "name": "Право", "faculty": "Юридически факултет", "form": "редовна",
+  "year": 2026, "maxBal": 24, "hasMinimums": true, "computable": true, "edited": false }
+```
+
+`Assessment` (`POST /bal/v1/programmes/su-pravo-redovna/evaluate` с `{"grades":{"DZI:BEL":5.5,"DIP:AVG":5.8}}`):
+```json
+{ "programme": { "id": "su-pravo-redovna", "...": "..." }, "bal": 22.3, "column": "close",
+  "thresholds": { "year": 2025, "round1": 23.67, "floor": 23.4 }, "paidIn": false, "gapToIn": 1.37,
+  "breakdown": [ { "key": "DZI:BEL", "grade": 5.5, "coef": 3, "points": 16.5 },
+                 { "key": "DIP:AVG", "grade": 5.8, "coef": 1, "points": 5.8 } ] }
+```
+Ако липсват оценки: `{ "programme": {…}, "bal": null, "column": null, "missing": [{ "anyOf": ["DIP:MATH"] }] }`.
+
+`invert` — пример за Компютърни науки (СУ) с `{"grades":{"DIP:MATH":6,"DIP:AVG":5.5}}`:
+```json
+{ "target": 21.18, "options": [
+  { "key": "DZI:MATH",  "current": null, "status": "needed", "grade": 4.68 },
+  { "key": "DZI:INF",   "current": null, "status": "needed", "grade": 4.68 },
+  { "key": "DZI2:MATH", "current": null, "status": "needed", "grade": 5.52 } ] }
+```
+Покажи: „Трябва ти поне 4.68 на ДЗИ по математика (или 4.68 по информатика)“. `status`: `needed` (трябва `grade`),
+`already` (вече стигаш). Ако няма публикуван минимум → `422`; тогава пусни потребителя да въведе `target` сам.
+Показваме **само оценки**, не точки (точките от ДЗИ ще дойдат след проверка на скалата на МОН — решение Q11).
+
+`second-dzi` — по един ред за всеки предмет и ниво:
+```json
+{ "total": 413, "rows": [
+  { "subject": "MATH", "name": "Математика", "level": "DZI", "eligible": 138, "improves": 44, "in": 41, "close": 25,
+    "lostTargets": ["su-kompyutarni-nauki-redovna"] }, "..." ] }
+```
+`improves` = в колко специалности този ДЗИ **вдига** бала (основната колона за сравнение), `eligible` = колко го
+приемат, `lostTargets` = кои от целите на ученика **губи** с този избор (покажи го в червено).
+
+## 7. Основно API (`/api/*`)
+
+### Вход (`/api/auth`)
+| | Тяло | Връща |
+|---|---|---|
+| `POST /api/auth/register` | `{ email, password (≥10), name, role?: "student"\|"teacher", school? }` | `201 { user }` + бисквитка |
+| `POST /api/auth/login` | `{ email, password }` | `{ user }` + бисквитка; `401` при грешка |
+| `POST /api/auth/logout` | – | `{ ok }` |
+| `POST /api/auth/logout-all` | – | изход от всички устройства |
+| `GET /api/auth/me` | – | `{ user }` / `401` |
+| `PUT /api/auth/password` | `{ current, next }` | `{ ok }` (другите сесии спират) |
+
+`user`: `{ id, email, name, role: "student"|"teacher"|"admin", teacherStatus: "none"|"pending"|"approved"|"rejected", school }`.
+Учител с `teacherStatus: "pending"` вижда екран „Чакаш одобрение от администратор“.
+
+### Профил на ученика (`/api/me`)
+| | Тяло | Връща |
+|---|---|---|
+| `GET /api/me/profile` | – | `{ grades, gender, targets[], graduationYear, fit, updatedAt }` |
+| `PUT /api/me/profile` | всяко поле по избор: `{ grades?, gender?: "m"\|"f"\|null, targets?: string[] (≤20), graduationYear? }` | профила; `422` при непозната специалност |
+| `GET /api/me/overview` | – | `{ profile, targets: { margin, results: [Assessment + id] }, countdown: { belDzi, secondDzi, daysToBelDzi, daysToSecondDzi, dziApplication } }` |
+| `GET /api/me/export` | – | JSON с всички данни (бутон „Изтегли моите данни“) |
+| `DELETE /api/me` | `{ password }` | изтрива профила завинаги |
+
+`targets` са `id` от услугата за бал (бутон „Добави към целите“ на всяка специалност). `fit` е резултатът от AI
+интервюто (виж по-долу) или `null`.
+
+### Класове – ученик
+| | Тяло | Връща |
+|---|---|---|
+| `POST /api/me/classes/join` | `{ code, consent: true }` | `{ class: { id, name } }`; `422` без съгласие |
+| `GET /api/me/classes` | – | `[{ id, name, teacher, joinedAt }]` |
+| `DELETE /api/me/classes/:id` | – | напуска класа (оттегля съгласието) |
+
+**Текст за съгласието (задължителен чекбокс):** „Съгласен съм учителят ми да вижда обобщена статистика за класа
+и моето име, само ако някоя от целите ми е в риск (напр. вторият ми ДЗИ не се приема там). Мога да напусна класа
+по всяко време.“
+
+### Учител (`/api/classes`, само одобрени учители)
+| | Тяло | Връща |
+|---|---|---|
+| `GET /api/classes` | – | `[{ id, name, joinCode, createdAt, members }]` |
+| `POST /api/classes` | `{ name }` | `201 { id, name, joinCode, … }` |
+| `GET /api/classes/:id/dashboard` | – | виж отдолу |
+| `POST /api/classes/:id/rotate-code` | – | `{ joinCode }` |
+| `DELETE /api/classes/:id/members/:studentId` | – | `{ ok }` |
+| `DELETE /api/classes/:id` | – | `{ ok }` |
+
+Табло (реален отговор от демо класа):
+```json
+{ "class": { "id": "…", "name": "12 А (демо)", "joinCode": "DEMO12" },
+  "members": 5, "withGrades": 4, "withTargets": 4, "notStarted": 1,
+  "secondDzi": { "MATH": 2, "ENG": 1, "BIO": 1 },
+  "targetColumns": { "in": 1, "close": 1, "out": 2, "unknown": 3, "notEligible": 1 },
+  "atRisk": [
+    { "studentId": "…", "name": "Елена Рискова", "reasons": ["Вторият ДЗИ (ENG) не се приема за „Компютърни науки“"] },
+    { "studentId": "…", "name": "Георги Медиков", "reasons": ["Всички цели са „Нереалистично“ при сегашните оценки"] } ] }
+```
+Покажи кода за влизане едро (за прожектиране в час). Имена на ученици извън `atRisk` **не съществуват** в API-то
+нарочно (решение Q16).
+
+### AI интервю (`/api/ai`, всеки влязъл)
+| | Тяло | Връща |
+|---|---|---|
+| `GET /api/ai/status` | – | `{ enabled, engine: "claude"\|"demo", reason, maxTurns }` |
+| `POST /api/ai/interviews` | – | `201 { id, engine, reason, reply, turn: 0, maxTurns: 10, done: false }` |
+| `POST /api/ai/interviews/:id/messages` | `{ text (1–1000) }` | `{ reply, done: false, turn, maxTurns, engine }` или `{ reply, done: true, turn, engine, result }` |
+| `GET /api/ai/interviews/:id` | – | `{ status, engine, turn, transcript[], result }` (за възстановяване след презареждане) |
+| `DELETE /api/ai/interviews/:id` | – | прекратява и изтрива разговора |
+
+`result` (същото се записва в `profile.fit`):
+```json
+{ "directions": [ { "code": "4.6", "name": "Информатика и компютърни науки", "why": "Предложено, защото спомена „програм“…" } ],
+  "summary": "…", "engine": "demo", "at": "2026-11-23T16:20:00.000Z" }
+```
+Екран: чат с прогрес „въпрос 3 от 10“. Когато `done: true` → карти с направленията; всяка карта води към
+`GET /api/directions/:code` и към търсене на специалности. Ако `engine === "demo"`, покажи малък етикет
+„Демо режим“ (`reason`: `demo_mode` / `no_api_key` / `monthly_cap`). Текст под чата: „Разговорът се изтрива след
+края. Пазим само предложените направления.“
+
+### Откриване: интереси → университети (без вход; с вход ползва профила)
+
+Логиката и диаграмите са в [docs/moduli/](moduli/README.md) (модули 01, 02, 04, 05, 06).
+
+| | Тяло | Връща |
+|---|---|---|
+| `POST /api/recommendations` | `{ directions?: ["4.6"], grades?, gender?, preferences? }`; празно тяло за влязъл ученик = от профила (`fit`, оценки, предпочитания) | `{ directions, preferences, gradesUsed, universities: [UniversityMatch], abroad: [], note }`; `422`, ако няма направления |
+| `GET /api/universities` | – | `[{ code, name, country, city: { id, name }, website, dorms: { available, priceEur }, workStudyForms, programmes }]` |
+| `GET /api/universities/:code` | – | профил: общежития (`dorms`), работа и учене (`workStudy`), `city` (целият град), `directions: [{ code, name, programmes[] }]`, `calendar` (срокове) |
+| `GET /api/cities` | – | `[{ id, name, universities[] }]` |
+| `GET /api/cities/:id` | – | град: `population`, `costs`, `jobs`, `life[]`, `transport` (всяко число със `sourceUrl`) + `universities[]` |
+| `GET /api/programmes/:id/overview` | – | `{ programme, direction, university, city, curriculum \| null, history[], admission }` |
+| `GET /api/directions/:code` | – | вече връща и `universities: [{ code, name, programmes[] }]` |
+| `GET /bal/v1/programmes?direction=4.6,3.6` | – | специалностите в тези направления; всяка `ProgrammeSummary` има `directionCode` |
+
+`UniversityMatch` = картата на университета + `programmes: [{ id, name, form, directionCode, bal, column, gapToIn, missing }]`,
+`columns: { in, close, out, unknown, missingGrades }`, `reasons[]` (зелено), `warnings[]` (жълто), `score`.
+Подредени са по `score`.
+
+`preferences` (записва се с `PUT /api/me/profile`):
+`{ cities: ["sofia","plovdiv"], needsDorm: true|false|null, workWhileStudying: true|false|null, abroad: true|false|null }`.
+`null` = „не знам“; празен `cities` = „без значение“.
+
+`admission` е в общ формат за България и чужбина (модул 05):
+`{ country, system: "bg-bal"|"other", summary, requirements: [{ kind, title, detail?, keys? }], formula, steps: [{ title, start, end, url, reference }], tuition, sourceUrl }`.
+`steps[].reference: true` = датата е от миналата година, само за ориентир.
+
+`history` = минали години: `[{ year, firstRoundMin, paidMin, rounds[], sourceUrl }]`, най-новата първа.
+`curriculum` = `{ years, subjectsYear1: [{ name, semester, ects, type }], sourceUrl, notes }` или `null`
+(показвай „Учебният план не е публикуван“ + линк към университета).
+
+### Насоки, ДЗИ, календар (без вход)
+| | Връща |
+|---|---|
+| `GET /api/flags` | `{ registration, teacher_registration, ai_interview, demo_mode, teacher_dashboard }` (bool) |
+| `GET /api/directions` | `{ source, directions: [{ code, name, areaCode, areaName, curricula }] }` (52) |
+| `GET /api/directions/:code` | направление + `curricula[]` (предмети в 1-ви курс) + `rsvu[]` (показатели) |
+| `GET /api/dzi` | дати 2027, формат на изпитите, скала, минали изпити |
+| `GET /api/bel/plan?hoursPerWeek=4` | `{ exam, weeksLeft, hoursPerWeek, taskTypes, sources, pastPapers, weeks: [{ week, start, focus[], tasks[], hours, kind: "learn"\|"mock"\|"final" }], note }` |
+| `GET /api/calendar?unis=SU,PU` | `{ dzi[], universities2027[], universities2026Reference[], note }` |
+| `GET /api/calendar.ics?unis=SU,PU` | iCal файл — бутон „Добави в календара“ (линк, не fetch) |
+
+### Администратор (`/api/admin`, роля admin)
+| | Тяло | Връща |
+|---|---|---|
+| `GET /api/admin/stats` | – | `{ users: { student, teacher, admin }, classes, finishedInterviews, pendingTeachers }` |
+| `GET /api/admin/teachers?status=pending` | – | `[{ id, email, name, school, teacherStatus, createdAt }]` |
+| `POST /api/admin/teachers/:id/decision` | `{ approve: bool }` | `{ id, teacherStatus }` |
+| `POST /api/admin/formulas/validate` | `{ expr, maxBal? }` | `{ ok, computedMax, variables[] }` или `{ ok: false, error, position }` |
+| `PUT /api/admin/programmes/:id` | `{ expr, maxBal, sourceUrl, year?, sourceNote?, notes? }` | новия детайл; `422` ако не минава проверката |
+| `POST /api/admin/minimums/import` | `{ csv }` (колони `programme_id,year,round,group,min_bal,source_url`) | `{ imported }` или `422 { errors[{row, error}] }` |
+| `GET /api/admin/audit?limit=50&beforeId=&entity=` | – | `[{ id, action, entity, entityId, before, after, ip, at, actor }]` |
+| `GET /api/admin/flags` / `PUT /api/admin/flags/:key` | `{ enabled }` | флаговете |
+| `GET /api/admin/ai-usage` | – | `{ month, model, calls, inputTokens, outputTokens, costEur, capEur, daily[] }` |
+
+Редактор на формули: поле за `expr`, под него на живо (debounce ~300 ms) `POST /api/admin/formulas/validate`;
+при `ok: false` подчертай знака на `position`. Покажи `computedMax` до `maxBal` („при всички 6.00 = 24 ✓“).
+Граматика: `DZI(BEL)`, `DZI2(MATH)`, `DIP(MATH)`, `EXAM(KSI_MATH)`, `DIP_AVG`, `max(a, b, …)`, `coalesce(a, b, …)`,
+`+`, `*`, числа. Пример: `3*DZI(BEL) + DIP_AVG`, `2*max(DZI(MATH), DZI(INF)) + DIP(MATH) + DIP_AVG`.
+
+## 8. Флагове в интерфейса
+
+Прочети `GET /api/flags` при старт и скрий/изключи: регистрация (`registration`), опцията „Учител“ при
+регистрация (`teacher_registration`), AI интервюто (`ai_interview`), учителските екрани (`teacher_dashboard`).
+`demo_mode: true` → малък банер „Демо режим“.
+
+## 9. Списък на екраните
+
+**Без вход:** начало · университет · град · калкулатор (оценки → трите колони) · специалност (формула, минимуми по години, източник,
+„Какво ми трябва?“, „Добави към целите“) · сравнение на втори ДЗИ · направления · ДЗИ и план за БЕЛ · календар ·
+„Колко точни сме“ (`/bal/v1/accuracy`) · вход / регистрация · поверителност.
+
+**Ученик:** табло (цели с колони, обратно броене до ДЗИ) · профил с оценки · AI интервю + предпочитания · препоръки (университети) · моите класове (вход с код) ·
+настройки (парола, изтегли данните, изтрий профила).
+
+**Учител:** чакащ одобрение · моите класове · табло на клас.
+
+**Администратор:** статистика · учители за одобрение · формули (търсене → редактор) · импорт на минимуми · флагове ·
+одит · разход за AI.
+
+Изисквания от регламента, които зависят от интерфейса: работи на телефон, достъпност (контраст, етикети на полетата,
+навигация с клавиатура), български език.
+
+## 10. Тестови акаунти
+
+Паролата е `SEED_PASSWORD` от `.env` (локално по подразбиране в `docs/DEPLOY.md`).
+
+| Имейл | Роля |
+|---|---|
+| `admin@kurs.test` | администратор |
+| `uchitel@kurs.test` | учител (одобрен), има клас „12 А (демо)“ с код `DEMO12` |
+| `chakasht@kurs.test` | учител, чака одобрение |
+| `uchenik@kurs.test` | ученик с оценки и 3 цели |
+| `uchenik2@kurs.test` … `uchenik5@kurs.test` | ученици в демо класа (единият е в риск заради втория ДЗИ) |
