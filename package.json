@@ -1,0 +1,24 @@
+{
+  "name": "kurs",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "workspaces": [
+    "services/*",
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "docx": "^9.16.0",
+    "prettier": "3.10.1"
+  }
+}

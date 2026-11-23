@@ -1,0 +1,77 @@
+# Цялата система: база, микроуслуга за бал, основно API, Caddy (HTTPS + интерфейс).
+#   cp .env.example .env   # попълни тайните
+#   docker compose up -d --build
+#   docker compose exec api node services/api/dist/seed.js   # тестови акаунти
+name: kurs
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kurs
+      POSTGRES_USER: kurs
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?задай POSTGRES_PASSWORD в .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kurs -d kurs"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [backend]
+
+  bal:
+    build: { context: ., dockerfile: services/bal/Dockerfile }
+    restart: unless-stopped
+    environment:
+      BAL_INTERNAL_TOKEN: ${BAL_INTERNAL_TOKEN:?задай BAL_INTERNAL_TOKEN в .env}
+      BAL_API_KEYS: ${BAL_API_KEYS:-}
+    volumes:
+      - baldata:/var/lib/bal
+    networks: [backend, edge]
+
+  api:
+    build: { context: ., dockerfile: services/api/Dockerfile }
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+      bal: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgres://kurs:${POSTGRES_PASSWORD}@db:5432/kurs
+      JWT_SECRET: ${JWT_SECRET:?задай JWT_SECRET в .env}
+      BAL_URL: http://bal:4001
+      BAL_INTERNAL_TOKEN: ${BAL_INTERNAL_TOKEN}
+      WEB_ORIGIN: https://${DOMAIN:-localhost}
+      COOKIE_SECURE: "true"
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-claude-haiku-5-5}
+      AI_MONTHLY_CAP_EUR: ${AI_MONTHLY_CAP_EUR:-10}
+      SEED_PASSWORD: ${SEED_PASSWORD:-}
+    networks: [backend, edge]
+
+  caddy:
+    build: { context: ., dockerfile: infra/caddy/Dockerfile }
+    restart: unless-stopped
+    depends_on: [api, bal]
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [edge]
+
+# Базата е само във вътрешната мрежа; навън излиза единствено Caddy.
+networks:
+  backend: { internal: true }
+  edge: {}
+
+volumes:
+  pgdata:
+  baldata:
+  caddy_data:
+  caddy_config:
