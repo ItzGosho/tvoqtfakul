@@ -1,0 +1,42 @@
+# Пускане в продукция при git таг v* (напр. v0.3.0). Нужни тайни в GitHub:
+#   тайни VPS_HOST, VPS_USER, VPS_SSH_KEY (частен ключ), VPS_KNOWN_HOSTS (ssh-keyscan -H <host>); променлива DOMAIN
+name: Deploy
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: production
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: SSH ключ
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          echo "${{ secrets.VPS_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+      - name: Обновяване на сървъра
+        env:
+          REF: ${{ github.ref_name }}
+        run: |
+          ssh ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }} "set -e
+            cd /opt/kurs
+            git fetch --tags --force
+            git checkout --force '$REF'
+            docker compose up -d --build --remove-orphans
+            docker image prune -f"
+      - name: Проверка след пускане
+        run: |
+          for i in $(seq 1 30); do
+            curl -fsS https://${{ vars.DOMAIN }}/api/health && exit 0
+            sleep 5
+          done
+          exit 1

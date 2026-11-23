@@ -1,0 +1,36 @@
+# HTTPS сертификатът (Let's Encrypt) се взима автоматично за $DOMAIN.
+{$DOMAIN:localhost} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# Основно API (вход, профил, класове, админ, AI)
+	handle /api/* {
+		reverse_proxy api:4000
+	}
+
+	# Публично API за бал: /bal/v1/... → bal:4001/v1/...
+	handle_path /bal/* {
+		reverse_proxy bal:4001
+	}
+
+	# Интерфейсът (SPA): всички непознати пътища → index.html
+	handle {
+		header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+		header X-Frame-Options "DENY"
+		root * /srv/site
+		try_files {path} /index.html
+		file_server
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}

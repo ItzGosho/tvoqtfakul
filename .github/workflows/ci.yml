@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Миграциите съответстват на схемата
+        working-directory: services/api
+        run: |
+          npx drizzle-kit generate --name ci-check
+          git status --porcelain drizzle | tee /tmp/drift
+          test ! -s /tmp/drift || (echo "Схемата е променена без миграция: npm run db:generate" && exit 1)
+      - name: Проверка за уязвимости в зависимостите за продукция
+        run: npm audit --omit=dev --audit-level=high
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Сглобяване на образите
+        run: |
+          docker build -f services/bal/Dockerfile -t kurs-bal .
+          docker build -f services/api/Dockerfile -t kurs-api .
+          docker build -f infra/caddy/Dockerfile -t kurs-caddy .
+      - name: Системен тест с docker compose
+        env:
+          POSTGRES_PASSWORD: ci-password
+          JWT_SECRET: ci-secret-ci-secret-ci-secret-ci-secret
+          BAL_INTERNAL_TOKEN: ci-internal-token
+          SEED_PASSWORD: ci-seed-password
+        run: |
+          docker compose up -d --build --wait db bal api
+          docker compose exec -T api node services/api/dist/seed.js
+          docker compose exec -T api node -e "fetch('http://127.0.0.1:4000/api/health').then(r=>r.json()).then(j=>{console.log(j);process.exit(j.ok?0:1)})"
+      - if: failure()
+        run: docker compose logs
