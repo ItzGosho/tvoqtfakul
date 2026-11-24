@@ -1,0 +1,32 @@
+{
+  "name": "@kurs/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check:browser": "node scripts/visual-check.mjs",
+    "dev:fixture": "node --import tsx scripts/dev-fixture.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "https://registry.npmjs.org/@fontsource-variable/inter/-/inter-5.3.0.tgz",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router-dom": "https://registry.npmjs.org/react-router-dom/-/react-router-dom-7.18.4.tgz",
+    "react-router": "https://registry.npmjs.org/react-router/-/react-router-7.18.4.tgz",
+    "set-cookie-parser": "2.7.2"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.2",
+    "axe-core": "4.14.0",
+    "playwright": "1.64.1",
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "vitest": "5.1.1"
+  }
+}
