@@ -1,0 +1,132 @@
+/* Страница на специалност: разбивка на бала, таблици */
+
+.detail-grid,
+.editor-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 24px;
+}
+.detail-grid > .panel {
+  align-self: start;
+}
+.editor-grid {
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+}
+.hero-score {
+  font-size: 4rem;
+  letter-spacing: -3px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 15px 0;
+}
+.hero-score small {
+  font-size: 1.25rem;
+  letter-spacing: -0.5px;
+}
+.status-pill {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 7px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.score-panel > .status-pill + p {
+  font-size: 0.9375rem;
+  margin-top: 12px;
+}
+.contribution {
+  margin-top: 22px;
+}
+.contribution > div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  gap: 14px;
+  margin-bottom: 9px;
+  flex-wrap: wrap;
+}
+.contribution strong {
+  font-variant-numeric: tabular-nums;
+}
+meter,
+progress {
+  appearance: none;
+  border: 0;
+  display: block;
+  width: 100%;
+  height: 9px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--border);
+}
+meter::-webkit-meter-bar {
+  background: var(--border);
+  border: 0;
+}
+meter::-webkit-meter-optimum-value,
+progress::-webkit-progress-value {
+  background: var(--accent);
+}
+progress::-webkit-progress-bar {
+  background: var(--border);
+}
+meter::-moz-meter-bar,
+progress::-moz-progress-bar {
+  background: var(--accent);
+}
+.contribution:nth-of-type(even) meter::-webkit-meter-optimum-value {
+  background: #86ae95;
+}
+.inverse-option {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  background: var(--soft);
+  padding: 14px;
+  margin: 12px 0;
+  border-radius: 8px;
+}
+.inverse-option > svg {
+  color: var(--accent);
+}
+.inverse-option p {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.table-scroll {
+  position: relative; /* скритият caption (.sr-only) да остане вътре в скрола */
+  overflow-x: auto;
+  max-width: 100%;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.875rem;
+}
+th {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 600;
+  background: var(--bg);
+  white-space: nowrap;
+}
+th,
+td {
+  padding: 15px 12px;
+  border-bottom: 1px solid var(--border);
+  line-height: 1.5;
+}
+td:first-child,
+th:first-child {
+  padding-left: 8px;
+}
+td .source {
+  font-size: 0.75rem;
+}
+
+/* Широките таблици се скролват в панела си, а не разширяват цялата страница. */
+.panel,
+.detail-grid > * {
+  min-width: 0;
+}

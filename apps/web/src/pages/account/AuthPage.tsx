@@ -1,0 +1,116 @@
+import { useState } from 'react';
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
+import { api } from '../../lib/api';
+import { queryClient, useMutation } from '../../lib/query';
+import { useSession } from '../../lib/session';
+import { Empty, ErrorBox, Field } from '../../components/ui';
+import { Compass, Shield } from '../../components/icons';
+import type { User } from '../../lib/types';
+import { homeFor } from '../../lib/routes';
+
+export function AuthPage({ register = false }: { register?: boolean }) {
+  const { user, flags } = useSession();
+  const navigate = useNavigate();
+  const [search] = useSearchParams();
+  const [role, setRole] = useState('student');
+  const next = search.get('next');
+  const safeNext =
+    next?.startsWith('/') && !next.startsWith('//') && !next.includes('\\') && !/^\/(login|register)/.test(next)
+      ? next
+      : null;
+  const mutation = useMutation({
+    mutationFn: (body: unknown) =>
+      api<{ user: User }>('POST', register ? '/api/auth/register' : '/api/auth/login', body),
+    onSuccess: ({ user }) => {
+      queryClient.clear();
+      queryClient.setQueryData(['/api/auth/me'], { user });
+      navigate(safeNext ?? homeFor(user), { replace: true });
+    },
+  });
+  if (user) return <Navigate to={homeFor(user)} replace />;
+  if (register && flags && !flags.registration)
+    return (
+      <Empty title="Регистрацията временно е спряна">
+        <Link to="/login">Към вход</Link>
+      </Empty>
+    );
+  return (
+    <div className="auth-layout">
+      <section className="auth-story">
+        <Compass size={48} />
+        <p className="eyebrow">ТВОЯТА ПОСОКА. НА ЕДНО МЯСТО.</p>
+        <h1>{register ? 'Направи първата стъпка.' : 'Добре дошъл отново.'}</h1>
+        <p>Запази целите си, проследявай напредъка и се подготви за това, което предстои.</p>
+        <div className="auth-quote">„Не е нужно да знаеш всички отговори, за да намериш своята посока.“</div>
+      </section>
+      <section className="panel auth-form">
+        <h2>{register ? 'Създай профил' : 'Вход в Курс'}</h2>
+        <p className="muted">{register ? 'Няколко данни и започваме.' : 'Продължи оттам, докъдето стигна.'}</p>
+        <form
+          className="stack"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const f = new FormData(e.currentTarget);
+            mutation.mutate({
+              email: f.get('email'),
+              password: f.get('password'),
+              ...(register && { name: f.get('name'), role, ...(role === 'teacher' && { school: f.get('school') }) }),
+            });
+          }}
+        >
+          {register && (
+            <Field label="Име">
+              {(id) => <input id={id} name="name" autoComplete="name" required maxLength={100} />}
+            </Field>
+          )}
+          <Field label="Имейл">
+            {(id) => <input id={id} name="email" type="email" autoComplete="email" required maxLength={200} />}
+          </Field>
+          <Field label="Парола" hint={register ? 'Поне 10 символа.' : undefined}>
+            {(id) => (
+              <input
+                id={id}
+                name="password"
+                type="password"
+                autoComplete={register ? 'new-password' : 'current-password'}
+                required
+                minLength={register ? 10 : undefined}
+                maxLength={200}
+              />
+            )}
+          </Field>
+          {register && flags?.teacher_registration && (
+            <Field label="Аз съм">
+              {(id) => (
+                <select id={id} value={role} onChange={(e) => setRole(e.target.value)}>
+                  <option value="student">Ученик</option>
+                  <option value="teacher">Учител</option>
+                </select>
+              )}
+            </Field>
+          )}
+          {register && role === 'teacher' && (
+            <Field label="Училище">{(id) => <input id={id} name="school" required maxLength={200} />}</Field>
+          )}
+          <ErrorBox error={mutation.error} />
+          <button className="primary" disabled={mutation.isPending}>
+            {mutation.isPending ? 'Момент…' : register ? 'Създай профил' : 'Влез'}
+          </button>
+        </form>
+        <p>
+          {register ? 'Вече имаш профил?' : 'Нямаш профил?'}{' '}
+          {register ? (
+            <Link to="/login">Влез</Link>
+          ) : flags?.registration ? (
+            <Link to="/register">Регистрирай се</Link>
+          ) : (
+            <span>Регистрацията е спряна.</span>
+          )}
+        </p>
+        <small>
+          <Shield size={14} /> Данните ти се пазят в твоя профил. <Link to="/privacy">Поверителност</Link>
+        </small>
+      </section>
+    </div>
+  );
+}

@@ -1,0 +1,40 @@
+/* Футър */
+
+.site-footer {
+  max-width: 1248px;
+  margin: 0 auto;
+  padding: 30px 0 36px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  justify-content: space-between;
+}
+.site-footer .brand {
+  font-size: 1.35rem;
+  letter-spacing: -0.8px;
+}
+.site-footer p {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.site-footer nav {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.site-footer nav a {
+  font-size: 0.75rem;
+  text-decoration: none;
+  color: var(--muted);
+}
+.site-footer > small {
+  font-size: 0.6875rem;
+}
+.breadcrumb {
+  display: inline-block;
+  margin-bottom: 20px;
+  font-size: 0.8125rem;
+  text-decoration: none;
+}

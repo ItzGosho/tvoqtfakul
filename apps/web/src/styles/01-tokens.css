@@ -1,0 +1,62 @@
+/* Цветове и размери (светъл и тъмен режим) */
+
+:root {
+  font-family: 'Inter Variable', Inter, system-ui, sans-serif;
+  font-size: 16px;
+  color: #22352e;
+  background: #f6f8f7;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --bg: #f6f8f7;
+  --surface: #fff;
+  --text: #22352e;
+  --muted: #63716a;
+  --border: #dde5df;
+  --accent: #25624e;
+  --accent-hover: #1b4c3c;
+  --soft: #edf4ef;
+  --green: #28744d;
+  --green-bg: #eaf4ee;
+  --amber: #8d6418;
+  --amber-bg: #fbf3df;
+  --red: #a74d4a;
+  --red-bg: #f9eeec;
+  --shadow: 0 4px 16px #233f2f05;
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --bg: #131d19;
+  --surface: #1b2922;
+  --text: #e4ede7;
+  --muted: #b0bfb5;
+  --border: #36463d;
+  --accent: #9bd2b5;
+  --accent-hover: #b5e3ca;
+  --soft: #263d30;
+  --green: #a0d6b5;
+  --green-bg: #243c2d;
+  --amber: #e2c27e;
+  --amber-bg: #3d3521;
+  --red: #efb0a8;
+  --red-bg: #452c2a;
+  --shadow: none;
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #131d19;
+    --surface: #1b2922;
+    --text: #e4ede7;
+    --muted: #b0bfb5;
+    --border: #36463d;
+    --accent: #9bd2b5;
+    --accent-hover: #b5e3ca;
+    --soft: #263d30;
+    color: var(--text);
+    background: var(--bg);
+    color-scheme: dark;
+  }
+}

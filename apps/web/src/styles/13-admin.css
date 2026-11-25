@@ -1,0 +1,128 @@
+/* Админ панел */
+
+.subnav {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px;
+  padding-bottom: 14px;
+}
+.subnav a {
+  font-size: 0.875rem;
+  white-space: nowrap;
+  text-decoration: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  color: var(--muted);
+}
+.subnav a.active {
+  background: var(--soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.subnav + .field {
+  margin-bottom: 24px;
+  max-width: 500px;
+}
+.formula-input {
+  background: var(--bg);
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  padding: 20px;
+  resize: vertical;
+}
+.formula-error mark {
+  background: var(--red-bg);
+  text-decoration: underline wavy var(--red);
+  color: var(--red);
+}
+.validation-number {
+  font-size: 3.2rem;
+  letter-spacing: -2px;
+  color: var(--accent);
+  margin-top: 25px;
+}
+.variable-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 18px 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.variable-row svg {
+  color: var(--accent);
+}
+.editor-grid aside .panel {
+  margin: 0;
+}
+.editor-grid aside code {
+  font-size: 0.8125rem;
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 16px;
+}
+.flag-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+.flag-row p {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.flag-row input {
+  width: 26px;
+  height: 26px;
+}
+.audit-row {
+  border-bottom: 1px solid var(--border);
+  padding: 18px 0;
+}
+.audit-row summary {
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+.audit-row pre {
+  background: var(--bg);
+  padding: 18px;
+  border-radius: 8px;
+  max-height: 400px;
+  overflow: auto;
+}
+.inline-form {
+  display: flex;
+  align-items: end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.inline-form .field {
+  flex: 1;
+  max-width: 350px;
+}
+.directions-grid {
+  margin-top: 24px;
+}
+.direction-card {
+  position: relative;
+  text-decoration: none;
+  color: var(--text);
+  padding-top: 55px;
+}
+.direction-card small {
+  display: block;
+  font-size: 0.75rem;
+}
+.direction-card h2 {
+  margin: 10px 0 20px;
+}
+.direction-card p {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
