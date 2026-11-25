@@ -1,0 +1,229 @@
+[
+  {
+    "id": "sofia",
+    "name": "София",
+    "population": {
+      "value": 1303813,
+      "year": 2025,
+      "note": "Столична община към 31.12.2025 г. (съвпада с област София (столица))",
+      "sourceUrl": "https://www.nsi.bg/file/35318/naselenie_i_demografski_procesi.pdf"
+    },
+    "costs": {
+      "rentRoomEur": {
+        "min": null,
+        "max": null,
+        "median": 245,
+        "note": "стая в споделено жилище / квартира. Няма източник с диапазон; дадена е медианата на 112 активни обяви за стая в alo.bg към 25.11.2026 г. Офертни цени, не договорени.",
+        "sourceUrl": "https://www.alo.bg/sredni_ceni/imoti-naemi/stai-sakvartiranti/?region_id=22&location_ids=4342",
+        "year": 2026
+      },
+      "rentStudioEur": {
+        "min": 350,
+        "max": 450,
+        "median": 450,
+        "note": "1-стаен апартамент. Диапазон: офертни нива за I тримесечие на 2026 г. от пазарен обзор на Best Place (по данни на imot.bg, Address и др.). Медиана: активни обяви в alo.bg към 25.11.2026 г. И двете са офертни цени, не договорени.",
+        "sourceUrl": "https://bestplace.bg/pazarni-obzori/rental-market-q1-2026/",
+        "medianSourceUrl": "https://www.alo.bg/sredni_ceni/imoti-naemi/apartamenti/?region_id=22&location_ids=4342",
+        "year": 2026
+      },
+      "transportStudentMonthlyEur": {
+        "value": 7.5,
+        "note": "студентска месечна карта за всички линии на градския транспорт, за студенти редовно обучение; годишна карта – 92 €. Цена в евро по Решение № 787/09.10.2025 г. на СОС, в сила от 01.01.2026 г.",
+        "sourceUrl": "https://www.sofia.bg/documents/d/guest/resenie-787_prilozenie-1",
+        "year": 2026
+      }
+    },
+    "jobs": {
+      "unemploymentRate": {
+        "value": 1.7,
+        "unit": "%",
+        "year": 2025,
+        "note": "регистрирана безработица (Агенция по заетостта), средногодишно, област София-град. По Наблюдението на работната сила на НСИ за 2025 г. коефициентът е 1,2%.",
+        "sourceUrl": "https://www.az.government.bg/web/files/StatsFile/478/2308/godishni-danni-za-rbl-2025-g.xlsx"
+      },
+      "averageMonthlyWageEur": {
+        "value": 1932,
+        "year": 2026,
+        "period": "III тримесечие 2026",
+        "note": "средна брутна месечна заплата, област София (столица), предварителни данни на НСИ; средно за страната – 1438 €. Годишните данни за 2025 г. по области още не са публикувани.",
+        "sourceUrl": "https://www.nsi.bg/tsb/wp-content/uploads/2026/11/Trud_3_trim_2026_Pdv.pdf"
+      },
+      "studentJobs": "Най-много работни места има в търговията (20,9% от наетите) и в ИТ, информацията и далекосъобщенията (13,6%). Това означава много почасова работа в търговия и обслужване и стажове в ИТ. Регистрираната безработица (1,7%) е най-ниската от 28-те области.",
+      "studentJobsSourceUrls": [
+        "https://www.nsi.bg/tsb/wp-content/uploads/2026/08/naeti-lica-sredna-rabotna-SOF-2026_1.pdf",
+        "https://www.az.government.bg/web/files/StatsFile/478/2308/godishni-danni-za-rbl-2025-g.xlsx"
+      ]
+    },
+    "life": [
+      {
+        "category": "култура",
+        "text": "17 музея, 36 театъра с 6488 представления през 2025 г. и 17 кина с 85 екрана.",
+        "sourceUrl": "https://www.nsi.bg/tsb/wp-content/uploads/2026/07/kultura-sof_2025_1.pdf"
+      },
+      {
+        "category": "спорт и природа",
+        "text": "Природен парк „Витоша“ е до града. Стига се с градски автобуси (63 до Златните мостове, 66 до Морени) и с кабинковия лифт Симеоново – Алеко (автобус 123 до долната станция).",
+        "sourceUrl": "https://park-vitosha.org/дейности/достъп-транспорт/"
+      },
+      {
+        "category": "студентски живот",
+        "text": "Студентски град засега няма метростанция. Столична община планира разширение на метрото до квартала с пет нови станции.",
+        "sourceUrl": "https://www.bta.bg/bg/news/bulgaria/1119232"
+      }
+    ],
+    "transport": "Метро с 4 линии (около 52 км), включително до летище „Васил Левски“, плюс трамваи, тролейбуси и автобуси.",
+    "transportSourceUrl": "https://www.metropolitan.bg/",
+    "checkedAt": "2026-11-25"
+  },
+  {
+    "id": "plovdiv",
+    "name": "Пловдив",
+    "population": {
+      "value": 333994,
+      "year": 2025,
+      "note": "община Пловдив към 31.12.2025 г.",
+      "sourceUrl": "https://www.nsi.bg/file/35318/naselenie_i_demografski_procesi.pdf"
+    },
+    "costs": {
+      "rentRoomEur": {
+        "min": null,
+        "max": null,
+        "median": 150,
+        "note": "стая в споделено жилище / квартира. Няма източник с диапазон; дадена е медианата на 133 активни обяви за стая в alo.bg към 25.11.2026 г. Офертни цени, не договорени.",
+        "sourceUrl": "https://www.alo.bg/sredni_ceni/imoti-naemi/stai-sakvartiranti/?region_id=16&location_ids=3333",
+        "year": 2026
+      },
+      "rentStudioEur": {
+        "min": 200,
+        "max": 260,
+        "median": 300,
+        "note": "1-стаен апартамент. Диапазон: офертни нива за I тримесечие на 2026 г. (Best Place). Медиана: активни обяви в alo.bg към 25.11.2026 г. Медианата е над диапазона, защото данните са по-нови: по alo.bg наемите на 1-стайни са с 17,3% по-високи от ноември 2025 г. Офертни цени, не договорени.",
+        "sourceUrl": "https://bestplace.bg/pazarni-obzori/rental-market-q1-2026/",
+        "medianSourceUrl": "https://www.alo.bg/sredni_ceni/imoti-naemi/apartamenti/?region_id=16&location_ids=3333",
+        "year": 2026
+      },
+      "transportStudentMonthlyEur": {
+        "value": 8.18,
+        "note": "месечна преференциална карта за ученици, студенти и пенсионери; тримесечна – 24,54 €. Източникът дава 8,18 € и 16 лв. (16 лв. ÷ 1,95583 = 8,18 €). Цената е от местна медия, не от оператора.",
+        "sourceUrl": "https://www.marica.bg/plovdiv/transport/ulesnqvat-pensionerite-s-karti-za-gradskiq-transport-v-plovdiv",
+        "year": 2026
+      }
+    },
+    "jobs": {
+      "unemploymentRate": {
+        "value": 4.3,
+        "unit": "%",
+        "year": 2025,
+        "note": "регистрирана безработица (Агенция по заетостта), средногодишно, област Пловдив; за община Пловдив – 2,9%. По Наблюдението на работната сила на НСИ за 2025 г. коефициентът е 3,3%.",
+        "sourceUrl": "https://www.az.government.bg/web/files/StatsFile/478/2308/godishni-danni-za-rbl-2025-g.xlsx"
+      },
+      "averageMonthlyWageEur": {
+        "value": 1232,
+        "year": 2026,
+        "period": "III тримесечие 2026",
+        "note": "средна брутна месечна заплата, област Пловдив, предварителни данни на НСИ (6-о място от 28 области). Годишните данни за 2025 г. по области още не са публикувани.",
+        "sourceUrl": "https://www.nsi.bg/tsb/wp-content/uploads/2026/11/Trud_3_trim_2026_Pdv.pdf"
+      },
+      "studentJobs": "Най-много работни места има в преработващата промишленост (29,0% от наетите), търговията (15,0%) и здравеопазването (10,8%).",
+      "studentJobsSourceUrls": [
+        "https://www.nsi.bg/tsb/wp-content/uploads/2026/11/Trud_3_trim_2026_Pdv.pdf"
+      ]
+    },
+    "life": [
+      {
+        "category": "култура",
+        "text": "Летният фестивал Opera Open е в Античния театър (около 2200 места). През 2026 г. е от 23 юни до 9 септември с 15 представления.",
+        "sourceUrl": "https://operaplovdiv.bg/en/arenaopen/details"
+      },
+      {
+        "category": "спорт и природа",
+        "text": "Гребният канал е дълъг 2300 м и е бил домакин на Световното първенство по гребане до 23 г.",
+        "sourceUrl": "https://worldrowing.com/2015/02/05/about-the-venue-118265/"
+      },
+      {
+        "category": "студентски живот",
+        "text": "„Капана“ в центъра е квартал на творческите индустрии, развит по проекта „Пловдив 2019“.",
+        "sourceUrl": "https://visitkapana.bg/"
+      }
+    ],
+    "transport": "Градският транспорт е с 29 линии и една карта важи за всички.",
+    "transportSourceUrl": "https://www.marica.bg/plovdiv/transport/ulesnqvat-pensionerite-s-karti-za-gradskiq-transport-v-plovdiv",
+    "checkedAt": "2026-11-25"
+  },
+  {
+    "id": "varna",
+    "name": "Варна",
+    "population": {
+      "value": 331260,
+      "year": 2025,
+      "note": "община Варна към 31.12.2025 г.",
+      "sourceUrl": "https://www.nsi.bg/file/35318/naselenie_i_demografski_procesi.pdf"
+    },
+    "costs": {
+      "rentRoomEur": {
+        "min": null,
+        "max": null,
+        "median": 250,
+        "note": "стая в споделено жилище / квартира. Няма източник с диапазон; дадена е медианата на само 17 активни обяви за стая в alo.bg към 25.11.2026 г., затова е ориентировъчна. Офертни цени, не договорени.",
+        "sourceUrl": "https://www.alo.bg/sredni_ceni/imoti-naemi/stai-sakvartiranti/?region_id=3&location_ids=554",
+        "year": 2026
+      },
+      "rentStudioEur": {
+        "min": 250,
+        "max": 320,
+        "median": 370,
+        "note": "1-стаен апартамент. Диапазон: офертни нива за I тримесечие на 2026 г. (Best Place). Медиана: активни обяви в alo.bg към 25.11.2026 г. Двата източника се разминават (по alo.bg наемите на 1-стайни са с 2,5% по-ниски от ноември 2025 г.). Офертни цени, не договорени.",
+        "sourceUrl": "https://bestplace.bg/pazarni-obzori/rental-market-q1-2026/",
+        "medianSourceUrl": "https://www.alo.bg/sredni_ceni/imoti-naemi/apartamenti/?region_id=3&location_ids=554",
+        "year": 2026
+      },
+      "transportStudentMonthlyEur": {
+        "value": 0,
+        "note": "по информация на оператора „Градски транспорт“ ЕАД картите за ученици и студенти редовно обучение са безплатни. Условията за издаване не са описани – проверете на 0700 10 933.",
+        "sourceUrl": "https://gtvarna.com/prevozni-dokumenti/",
+        "year": 2026
+      }
+    },
+    "jobs": {
+      "unemploymentRate": {
+        "value": 3.5,
+        "unit": "%",
+        "year": 2025,
+        "note": "регистрирана безработица (Агенция по заетостта), средногодишно, област Варна; за община Варна – 2,4%. НСИ не публикува коефициента за област Варна от Наблюдението на работната сила за 2025 г.",
+        "sourceUrl": "https://www.az.government.bg/web/files/StatsFile/478/2308/godishni-danni-za-rbl-2025-g.xlsx"
+      },
+      "averageMonthlyWageEur": {
+        "value": 1351,
+        "year": 2026,
+        "period": "III тримесечие 2026",
+        "note": "средна брутна месечна заплата, област Варна, предварителни данни на НСИ (2-ро място в страната). Годишните данни за 2025 г. по области още не са публикувани.",
+        "sourceUrl": "https://www.nsi.bg/tsb/wp-content/uploads/2026/11/Press-release_37_Labour032026.pdf"
+      },
+      "studentJobs": "Работата е силно сезонна. През II тримесечие на 2026 г. наетите в хотелиерството и ресторантьорството са се увеличили със 78,3%, а през III тримесечие са намалели с 33,1%, така че има много лятна работа в туризма. В края на септември най-много наети има в търговията (17,9%) и промишлеността (12,3%).",
+      "studentJobsSourceUrls": [
+        "https://www.nsi.bg/tsb/wp-content/uploads/2026/08/Press-release_28_Labour022026.pdf",
+        "https://www.nsi.bg/tsb/wp-content/uploads/2026/11/Press-release_37_Labour032026.pdf"
+      ]
+    },
+    "life": [
+      {
+        "category": "култура",
+        "text": "6 музея с 250 хил. посещения, 3 театъра с 616 представления и 5 кина през 2025 г. (данни за областта).",
+        "sourceUrl": "https://www.nsi.bg/tsb/wp-content/uploads/2026/07/Press-release_23_Culture2025.pdf"
+      },
+      {
+        "category": "спорт и природа",
+        "text": "Морската градина е голям парк по брега, създаван от края на XIX век.",
+        "sourceUrl": "https://visit.varna.bg/bg/Sea_Garden_2.html"
+      },
+      {
+        "category": "студентски живот",
+        "text": "Варна е била Европейска младежка столица през 2017 г. с програма за социално предприемачество и младежка заетост.",
+        "sourceUrl": "https://www.youthforum.org/news/varna-bulgaria-awarded-european-youth-capital-2017"
+      }
+    ],
+    "transport": "Градът се обслужва от автобуси и тролейбуси. Линия 409 стига до летището, а линии 9, 31А и тролейбус 82 – до Централна гара.",
+    "transportSourceUrl": "https://visit.varna.bg/en/public-transport-in-varna.html",
+    "checkedAt": "2026-11-25"
+  }
+]
