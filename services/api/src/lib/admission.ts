@@ -1,0 +1,176 @@
+/**
+ * „Какво ти трябва за прием“ в един формат за всички университети.
+ *
+ * За България изискванията се извеждат автоматично от формулата за бал (кои ДЗИ, изпити, оценки от
+ * дипломата участват). За чужбина същият формат се попълва ръчно (езиков сертификат, документи,
+ * такса), затова интерфейсът показва и двата случая с един и същ екран.
+ */
+
+export type RequirementKind =
+  'dzi' | 'exam' | 'diploma' | 'choice' | 'language' | 'document' | 'interview' | 'portfolio' | 'other';
+
+export interface Requirement {
+  kind: RequirementKind;
+  title: string;
+  detail?: string;
+  /** Ключове на оценки, ако изискването е оценка (напр. "DZI:MATH"). */
+  keys?: string[];
+}
+
+export interface AdmissionStep {
+  title: string;
+  start: string | null;
+  end: string | null;
+  url?: string | null;
+  /** true, ако датата е от миналата година и е само за ориентир. */
+  reference?: boolean;
+}
+
+export interface AdmissionInfo {
+  country: string;
+  /** bg-bal: класиране по бал (формула); other: друга система (напр. чужбина). */
+  system: 'bg-bal' | 'other';
+  summary: string;
+  requirements: Requirement[];
+  formula: { text: string; expr: string | null; maxBal: number | null } | null;
+  steps: AdmissionStep[];
+  tuition: { amount: number | null; currency: string; period: string; note?: string; sourceUrl?: string } | null;
+  sourceUrl: string | null;
+}
+
+const SUBJECTS: Record<string, string> = {
+  BEL: 'български език и литература',
+  MATH: 'математика',
+  ENG: 'английски език',
+  GER: 'немски език',
+  FRA: 'френски език',
+  ESP: 'испански език',
+  ITA: 'италиански език',
+  RUS: 'руски език',
+  POR: 'португалски език',
+  RON: 'румънски език',
+  TUR: 'турски език',
+  ARA: 'арабски език',
+  CHN: 'китайски език',
+  JPN: 'японски език',
+  KOR: 'корейски език',
+  LAT: 'латински език',
+  BIO: 'биология',
+  CHEM: 'химия',
+  PHYS: 'физика',
+  HIST: 'история',
+  GEO: 'география',
+  PHIL: 'философия',
+  INF: 'информатика',
+  IT: 'информационни технологии',
+  ART: 'изобразително изкуство',
+  MUS: 'музика',
+  ENTREP: 'предприемачество',
+  CIVIC: 'гражданско образование',
+  PE: 'физическо възпитание и спорт',
+  PERSPSY: 'психология и логика',
+  SOCPSY: 'психология и логика',
+  AVG: 'общ успех',
+};
+
+/** Изпитите в университета имат собствени кодове; за непознатите показваме общ текст. */
+const EXAMS: Record<string, string> = {
+  MATH: 'изпит по математика',
+  KSI_MATH: 'изпит по математика',
+  MATH_TEST: 'тест по математика',
+  BIO: 'изпит по биология',
+  KSI_BIO: 'изпит по биология',
+  CHEM: 'изпит по химия',
+  KSI_CHEM: 'изпит по химия',
+  PHYS: 'изпит по физика',
+  KSI_PHYS: 'изпит по физика',
+  BEL: 'изпит по български език и литература',
+  KSI_BG: 'изпит по български език',
+  ENG: 'изпит по английски език',
+  KSI_ENG: 'изпит по английски език',
+  GER: 'изпит по немски език',
+  KSI_GER: 'изпит по немски език',
+  KSI_FRA: 'изпит по френски език',
+  KSI_ESP: 'изпит по испански език',
+  GEO: 'изпит по география',
+  KSI_GEO_BG: 'изпит по география на България',
+  KSI_HIST_BG: 'изпит по история на България',
+  KSI_INF: 'изпит по информатика',
+  DRAW: 'изпит по рисуване',
+  DRAWING: 'изпит по рисуване',
+  KSI_ART: 'изпит по изобразително изкуство',
+  KSI_MUS: 'изпит по музика',
+  MUS_INSTRUMENT: 'изпит по инструмент',
+  KSI_PE: 'изпит по физическа подготовка',
+  KSI_ACTING_1: 'изпит по актьорско майсторство (I тур)',
+  KSI_ACTING_2: 'изпит по актьорско майсторство (II тур)',
+  KSI_THEOLOGY: 'изпит по богословие',
+  ORAL: 'устен изпит',
+  MOTIV: 'мотивационно писмо или събеседване',
+  ELECTRONIC_TEST: 'електронен тест',
+};
+
+/** "DZI:MATH" → „ДЗИ по математика“. */
+export function gradeKeyName(key: string): string {
+  const [type, code = ''] = key.split(':');
+  const subject = SUBJECTS[code] ?? code;
+  switch (type) {
+    case 'DZI':
+      return `ДЗИ по ${subject}`;
+    case 'DZI2':
+      return `ДЗИ по ${subject} (профилирана подготовка)`;
+    case 'DIP':
+      return code === 'AVG' ? 'общ успех от дипломата' : `оценка по ${subject} от дипломата`;
+    case 'EXAM':
+      return EXAMS[code] ?? `кандидатстудентски изпит (${code})`;
+    default:
+      return key;
+  }
+}
+
+const kindOf = (key: string): RequirementKind =>
+  key.startsWith('EXAM:') ? 'exam' : key.startsWith('DIP:') ? 'diploma' : 'dzi';
+
+/** Групите от `missing` на услугата за бал → изисквания („едно от…“). */
+export function requirementsFromGroups(groups: { anyOf: string[] }[]): Requirement[] {
+  return groups.map(({ anyOf }) => {
+    if (anyOf.length === 1) return { kind: kindOf(anyOf[0]!), title: capitalize(gradeKeyName(anyOf[0]!)), keys: anyOf };
+    const kinds = new Set(anyOf.map(kindOf));
+    return {
+      kind: kinds.size === 1 ? [...kinds][0]! : 'choice',
+      title: `Едно от: ${anyOf.map(gradeKeyName).join(', ')}`,
+      detail: 'Взема се по-добрата от оценките, които имаш.',
+      keys: anyOf,
+    };
+  });
+}
+
+const capitalize = (s: string) => s.charAt(0).toLocaleUpperCase('bg') + s.slice(1);
+
+export function bgAdmission(args: {
+  programme: { formulaText: string; expr: string | null; maxBal: number | null; source: { url: string } };
+  groups: { anyOf: string[] }[];
+  steps: AdmissionStep[];
+  admissionsUrl: string | null;
+}): AdmissionInfo {
+  const { programme: p } = args;
+  return {
+    country: 'BG',
+    system: 'bg-bal',
+    summary:
+      'Класиране по бал. Балът се смята по формулата отдолу; с по-висок бал си по-напред в класирането. ' +
+      'Документите и таксата за кандидатстване са в правилника на университета.',
+    requirements: [
+      ...requirementsFromGroups(args.groups),
+      {
+        kind: 'document',
+        title: 'Диплома за средно образование',
+        detail: 'Подробностите (документи, такса, онлайн или на място) са в правилника за прием.',
+      },
+    ],
+    formula: { text: p.formulaText, expr: p.expr, maxBal: p.maxBal },
+    steps: args.steps,
+    tuition: null,
+    sourceUrl: args.admissionsUrl ?? (p.source.url || null),
+  };
+}
