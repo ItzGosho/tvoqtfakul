@@ -1,0 +1,12 @@
+node_modules
+dist
+data
+services/api/drizzle
+package-lock.json
+*.md
+*.json
+*.yml
+*.yaml
+*.html
+apps/web/screenshots
+survey

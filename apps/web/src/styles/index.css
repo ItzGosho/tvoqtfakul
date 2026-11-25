@@ -1,0 +1,16 @@
+/* Стилове на Курс. Редът на файловете е важен (каскада). */
+@import './01-tokens.css';
+@import './02-base.css';
+@import './03-controls.css';
+@import './04-layout.css';
+@import './05-calculator.css';
+@import './06-feedback.css';
+@import './07-footer.css';
+@import './08-programme.css';
+@import './09-home-auth.css';
+@import './10-student.css';
+@import './11-teacher.css';
+@import './12-interview.css';
+@import './13-admin.css';
+@import './14-explore.css';
+@import './15-responsive.css';

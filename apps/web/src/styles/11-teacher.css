@@ -1,0 +1,126 @@
+/* Учителски екрани */
+
+.class-item {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 15px;
+}
+.class-item p {
+  font-size: 0.8125rem;
+}
+.join-input {
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+}
+.pending-screen {
+  max-width: 670px;
+  margin: 50px auto;
+  padding: 55px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.pending-screen h1 {
+  font-size: 1.9rem;
+}
+.pending-screen p {
+  color: var(--muted);
+}
+.class-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--text);
+  text-decoration: none;
+}
+.class-card .section-line {
+  margin: 0;
+}
+.class-card h2 {
+  font-size: 1.65rem;
+}
+.class-card p {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.class-code-small {
+  font-size: 2rem;
+  letter-spacing: 5px;
+  color: var(--accent);
+}
+.teacher-top {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.teacher-top .panel {
+  margin: 0;
+}
+.join-code-panel {
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.join-code {
+  display: block;
+  font-size: clamp(3rem, 5.5vw, 5rem);
+  font-weight: 650;
+  letter-spacing: 10px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.join-code-panel p:not(.eyebrow) {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-top: 12px;
+}
+.join-code-panel > svg {
+  color: var(--accent);
+  opacity: 0.35;
+}
+.distribution-row {
+  display: grid;
+  grid-template-columns: 150px 1fr 20px;
+  gap: 14px;
+  align-items: center;
+  margin: 22px 0;
+  font-size: 0.875rem;
+}
+.risk-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+.risk-row > div {
+  flex: 1;
+}
+.risk-row .avatar {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+.risk-row p {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.risk-row:last-child {
+  border: 0;
+}
+.interview-layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 28px;
+  max-width: 1100px;
+  margin: 0 auto;
+}

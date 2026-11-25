@@ -1,0 +1,73 @@
+/* Съобщения, празни състояния, скелети при зареждане */
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--soft);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 16px;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.notice p {
+  margin-top: 4px;
+}
+.notice.error {
+  background: var(--red-bg);
+  color: var(--red);
+  border-color: color-mix(in srgb, var(--red) 25%, var(--border));
+}
+.notice.success {
+  background: var(--green-bg);
+  color: var(--green);
+}
+.notice.warning {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+.notice svg {
+  margin-top: 3px;
+}
+.empty {
+  text-align: center;
+  padding: 32px 18px;
+  color: var(--muted);
+}
+.empty > svg {
+  margin-bottom: 12px;
+  opacity: 0.6;
+}
+.empty h3 {
+  color: var(--text);
+  font-size: 0.9375rem;
+}
+.empty p {
+  font-size: 0.8125rem;
+  margin: 9px 0 16px;
+}
+.empty .primary {
+  margin-top: 20px;
+}
+.skeletons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin: 24px 0;
+}
+.skeletons > div {
+  height: 180px;
+  border-radius: 14px;
+  background: linear-gradient(100deg, var(--border), var(--surface), var(--border));
+  background-size: 200% 100%;
+  animation: shimmer 1.8s infinite;
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
