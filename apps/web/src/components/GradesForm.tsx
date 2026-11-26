@@ -1,0 +1,273 @@
+import { useEffect, useState, type ReactNode } from 'react';
+import type { Gender, Grades } from '../lib/types';
+import { Field } from './ui';
+import { gradeName, number, parseGrade, subjects } from '../lib/format';
+import { Calculator, Plus } from './icons';
+export function GradesForm({
+  initial,
+  gender,
+  onSubmit,
+  busy,
+  profile = false,
+  secondExam = true,
+  submitLabel,
+  extra,
+}: {
+  initial: Grades;
+  gender?: Gender;
+  /** Връща текст на грешка, ако страницата иска да спре изпращането. */
+  onSubmit: (grades: Grades, gender?: Gender) => string | void;
+  busy?: boolean;
+  profile?: boolean;
+  /** false = без „Добави втори ДЗИ“ (страницата за избор на втори ДЗИ). */
+  secondExam?: boolean;
+  submitLabel?: string;
+  /** Допълнителни полета преди бутона. */
+  extra?: ReactNode;
+}) {
+  const [values, setValues] = useState<Record<string, string>>({});
+  const [second, setSecond] = useState('');
+  const [level, setLevel] = useState('DZI');
+  const [secondGrade, setSecondGrade] = useState('');
+  const [showSecond, setShowSecond] = useState(false);
+  const [selectedGender, setSelectedGender] = useState(gender ?? '');
+  const [error, setError] = useState('');
+  useEffect(() => {
+    setValues(Object.fromEntries(Object.entries(initial).map(([k, v]) => [k, number(v)])));
+    const key = Object.keys(initial).find((k) => /^DZI2?:/.test(k) && k !== 'DZI:BEL');
+    if (key) {
+      const [l, s] = key.split(':');
+      setLevel(l!);
+      setSecond(s!);
+      setSecondGrade(number(initial[key]));
+      setShowSecond(true);
+    } else {
+      setSecond('');
+      setSecondGrade('');
+      setShowSecond(false);
+    }
+    setSelectedGender(gender ?? '');
+  }, [initial, gender]);
+  const keys = [
+    'DIP:AVG',
+    'DZI:BEL',
+    ...(profile ? Object.keys(values).filter((k) => k !== 'DIP:AVG' && k !== 'DZI:BEL' && !/^DZI2?:/.test(k)) : []),
+  ];
+  return (
+    <form
+      className="grade-form"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const result: Grades = { ...initial };
+        for (const key of keys) {
+          const value = parseGrade(values[key] ?? '');
+          if (value === null) {
+            if (key !== 'DIP:AVG' && key !== 'DZI:BEL' && !values[key]) {
+              delete result[key];
+              continue;
+            }
+            setError('Въведи оценка между 2,00 и 6,00.');
+            return;
+          }
+          result[key] = value;
+        }
+        if (secondExam)
+          Object.keys(result)
+            .filter((k) => /^DZI2?:/.test(k) && k !== 'DZI:BEL')
+            .forEach((k) => delete result[k]);
+        if (secondExam && showSecond && second) {
+          const value = parseGrade(secondGrade);
+          if (value === null) {
+            setError('Въведи оценка за втория ДЗИ между 2,00 и 6,00.');
+            return;
+          }
+          result[`${level}:${second}`] = value;
+        }
+        setError(onSubmit(result, selectedGender === 'm' || selectedGender === 'f' ? selectedGender : undefined) || '');
+      }}
+    >
+      <div className="form-title">
+        <span className="icon-tile">
+          <Calculator />
+        </span>
+        <div>
+          <h2>Твоите оценки</h2>
+          <p>Започни с две числа. Останалото е по желание.</p>
+        </div>
+      </div>
+      <div className="grade-row">
+        {keys.map((key) => (
+          <Field
+            key={key}
+            label={key === 'DZI:BEL' ? 'Очаквана оценка на ДЗИ по БЕЛ' : gradeName(key)}
+            hint={key === 'DIP:AVG' ? 'Може да е очакваният ти успех' : undefined}
+          >
+            {(id) => (
+              <input
+                className="grade-input"
+                id={id}
+                inputMode="decimal"
+                placeholder="5,50"
+                value={values[key] ?? ''}
+                required={key === 'DIP:AVG' || key === 'DZI:BEL'}
+                aria-invalid={!!error}
+                onChange={(e) => setValues({ ...values, [key]: e.target.value })}
+              />
+            )}
+          </Field>
+        ))}
+      </div>
+      {!secondExam ? null : !showSecond ? (
+        <button type="button" className="text-button add-exam" onClick={() => setShowSecond(true)}>
+          <Plus size={16} />
+          Добави втори ДЗИ <span className="muted">по желание</span>
+        </button>
+      ) : (
+        <div className="second-exam">
+          <div className="section-line">
+            <h3>Втори ДЗИ</h3>
+            <button
+              type="button"
+              className="text-button"
+              onClick={() => {
+                setShowSecond(false);
+                setSecond('');
+              }}
+            >
+              Премахни
+            </button>
+          </div>
+          <div className="form-grid">
+            <Field label="Предмет">
+              {(id) => (
+                <select id={id} value={second} onChange={(e) => setSecond(e.target.value)} required>
+                  <option value="">Избери предмет</option>
+                  {Object.entries(subjects)
+                    .filter(([code]) => code !== 'BEL')
+                    .map(([code, name]) => (
+                      <option key={code} value={code}>
+                        {name}
+                      </option>
+                    ))}
+                </select>
+              )}
+            </Field>
+            <Field label="Подготовка">
+              {(id) => (
+                <select id={id} value={level} onChange={(e) => setLevel(e.target.value)}>
+                  <option value="DZI">Общообразователна</option>
+                  <option value="DZI2">Профилирана</option>
+                </select>
+              )}
+            </Field>
+            <Field label="Очаквана оценка">
+              {(id) => (
+                <input
+                  id={id}
+                  inputMode="decimal"
+                  value={secondGrade}
+                  onChange={(e) => setSecondGrade(e.target.value)}
+                  required
+                  placeholder="5,50"
+                />
+              )}
+            </Field>
+          </div>
+        </div>
+      )}
+      {profile && (
+        <Field label="Пол за отделните класирания" hint="Без посочен пол се използва по-високият минимум.">
+          {(id) => (
+            <select id={id} value={selectedGender} onChange={(e) => setSelectedGender(e.target.value)}>
+              <option value="">Не желая да посоча</option>
+              <option value="m">Мъж</option>
+              <option value="f">Жена</option>
+            </select>
+          )}
+        </Field>
+      )}
+      {extra}
+      {error && (
+        <p role="alert" className="field-error">
+          {error}
+        </p>
+      )}
+      <button className="primary" disabled={busy}>
+        {busy ? 'Изчисляване…' : (submitLabel ?? (profile ? 'Запази оценките' : 'Покажи възможностите'))}
+        <Calculator size={17} />
+      </button>
+    </form>
+  );
+}
+export function MissingGrades({
+  groups,
+  grades,
+  onChange,
+}: {
+  groups: { anyOf: string[] }[];
+  grades: Grades;
+  onChange: (g: Grades) => void;
+}) {
+  const [chosen, setChosen] = useState<Record<number, string>>({});
+  const [values, setValues] = useState<Record<number, string>>({});
+  const [error, setError] = useState('');
+  return (
+    <form
+      className="panel stack"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const next = { ...grades };
+        for (let i = 0; i < groups.length; i++) {
+          const key = chosen[i] ?? groups[i]?.anyOf[0];
+          const value = parseGrade(values[i] ?? '');
+          if (!key || value === null) {
+            setError('Въведи поне една оценка от всяка група (2,00–6,00).');
+            return;
+          }
+          next[key] = value;
+        }
+        setError('');
+        onChange(next);
+      }}
+    >
+      <h2>Още една стъпка към твоя бал</h2>
+      <p>За тази специалност ни трябва още една оценка от всяка група:</p>
+      {groups.map((group, i) => (
+        <div className="form-grid" key={i}>
+          <Field label={`Оценка ${i + 1}`}>
+            {(id) => (
+              <select
+                id={id}
+                value={chosen[i] ?? group.anyOf[0]}
+                onChange={(e) => setChosen({ ...chosen, [i]: e.target.value })}
+              >
+                {group.anyOf.map((k) => (
+                  <option key={k} value={k}>
+                    {gradeName(k)}
+                  </option>
+                ))}
+              </select>
+            )}
+          </Field>
+          <Field label="Стойност">
+            {(id) => (
+              <input
+                id={id}
+                inputMode="decimal"
+                required
+                value={values[i] ?? ''}
+                onChange={(e) => setValues({ ...values, [i]: e.target.value })}
+              />
+            )}
+          </Field>
+        </div>
+      ))}
+      {error && (
+        <p role="alert" className="field-error">
+          {error}
+        </p>
+      )}
+      <button className="primary">Изчисли с тези оценки</button>
+    </form>
+  );
+}
