@@ -120,6 +120,27 @@ try {
     await page.screenshot({ path: `screenshots/${name}.png`, fullPage: true });
     report.screenshots.push(name);
   };
+  async function captureRoute(path, name) {
+    await go(path);
+    for (const theme of ['light', 'dark']) {
+      await page.emulateMedia({ colorScheme: theme });
+      await page.evaluate((t) => (document.documentElement.dataset.theme = t), theme);
+      for (const viewport of [
+        { width: 390, height: 844 },
+        { width: 1440, height: 900 },
+      ]) {
+        await page.setViewportSize(viewport);
+        await overflow(path);
+        await accessibility(`${name}-${theme}-${viewport.width}`);
+        await shot(`${name}-${theme}-${viewport.width}`);
+      }
+    }
+    await page.setViewportSize({ width: 360, height: 800 });
+    await overflow(path);
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.evaluate(() => (document.documentElement.dataset.theme = 'light'));
+    await page.setViewportSize({ width: 1440, height: 900 });
+  }
   const axeSource = await readFile(require.resolve('axe-core/axe.min.js'), 'utf8');
   async function accessibility(label) {
     await page.evaluate(axeSource);
@@ -156,14 +177,29 @@ try {
   }
   async function logout() {
     await page.getByRole('button', { name: 'Изход', exact: true }).click();
-    await page.waitForURL('**/calculator');
+    await page.waitForURL(`${base}/`);
     await page.getByRole('link', { name: 'Вход', exact: true }).waitFor();
   }
   await mkdir('screenshots', { recursive: true });
+  await go('/directions');
+  await page.getByRole('button', { name: 'Започни', exact: true }).click();
+  await page.locator('.choice-chips button').first().click();
+  await page.reload();
+  await page.getByRole('button', { name: 'Започни', exact: true }).click();
+  assert.equal(await page.locator('.choice-chips button[aria-pressed="true"]').count(), 1);
+  for (let i = 0; i < 5; i++) {
+    await page.getByRole('button', { name: 'Напред', exact: true }).click();
+    await page.locator('.choice-chips button').first().click();
+  }
+  await page.getByRole('button', { name: 'Покажи посоката', exact: true }).click();
+  await page.waitForURL('**/directions?result=1');
+  await page.locator('.university-card').first().waitFor();
+  await accessibility('guest discovery results');
+  report.checks.push('Guest discovery: six questions, reload persistence and university results');
   await go('/calculator');
   await page.getByLabel('Общ успех от дипломата', { exact: true }).fill('5,80');
   await page.getByLabel('Очаквана оценка на ДЗИ по БЕЛ').fill('5,50');
-  await page.getByRole('button', { name: 'Покажи възможностите' }).click();
+  await page.getByRole('button', { name: 'Покажи шансовете' }).click();
   await page.locator('.programme-card').first().waitFor();
   await page.waitForLoadState('networkidle');
   await shot('calculator');
@@ -172,11 +208,18 @@ try {
   assert.equal(await page.getByRole('link', { name: 'Моите цели' }).count(), 0);
   assert.equal(await page.getByRole('link', { name: 'Моята посока' }).count(), 0);
   report.checks.push('guest nav has no personal items');
+  // Меню по пътя на ученика: „Открий посока“ е първа, календарът е под „Подготовка“.
+  const guestNav = await page.locator('.desktop-nav a').allInnerTexts();
+  assert.deepEqual(
+    guestNav.map((t) => t.trim()),
+    ['Открий посока', 'Калкулатор', 'Подготовка'],
+  );
+  report.checks.push('guest nav order');
   // Втори ДЗИ: един бутон, оценките от калкулатора са попълнени.
   await go('/second-dzi');
-  assert.equal(await page.getByRole('button', { name: 'Покажи възможностите' }).count(), 0);
+  assert.equal(await page.getByRole('button', { name: 'Покажи шансовете' }).isVisible(), false);
   await page.getByRole('button', { name: 'Сравни предметите' }).click();
-  await page.locator('table tbody tr').first().waitFor();
+  await page.locator('.second-dzi-card').first().waitFor();
   await shot('second-dzi');
   report.checks.push('second DZI single form');
   // План за БЕЛ: три етапа вместо 22 карти.
@@ -185,6 +228,23 @@ try {
   assert((await page.locator('.plan-phase').count()) >= 2);
   await shot('dzi-plan');
   report.checks.push('BEL plan grouped into phases');
+  // „Подготовка“ остава активна и в календара; табовете водят между трите страници.
+  await page.getByRole('navigation', { name: 'Подготовка' }).getByRole('link', { name: 'Календар' }).click();
+  await page.waitForURL('**/calendar');
+  assert.equal(await page.locator('.desktop-nav a.active').innerText(), 'Подготовка');
+  report.checks.push('prep tabs');
+  // Началната страница дава двата пътя.
+  await go('/');
+  await page
+    .getByRole('link', { name: /Не знам още/ })
+    .first()
+    .waitFor();
+  await page
+    .getByRole('link', { name: /Знам какво искам/ })
+    .first()
+    .waitFor();
+  assert.match(await page.title(), /^Избери специалност с ясна глава\. · Курс$/);
+  report.checks.push('landing choices and tab title');
   await go('/calculator');
   await page.locator('.programme-card').first().waitFor();
   for (const column of ['in', 'close', 'out'])
@@ -203,13 +263,37 @@ try {
   await page.locator('a.programme-title[href="/programmes/su-pravo-redovna"]:visible').first().click();
   await page.waitForLoadState('networkidle');
   await page.locator('.hero-score').filter({ hasText: '22,30' }).waitFor();
-  await page.getByRole('button', { name: 'Покажи нужните оценки' }).click();
-  await page.locator('.inverse-option').first().waitFor();
+  await page
+    .getByText(/Какво ти трябва: поне/)
+    .first()
+    .waitFor();
   report.checks.push('Law: score 22,30, breakdown, invert');
   await accessibility('programme');
   await page.getByRole('button', { name: 'Добави към целите', exact: true }).click();
-  await page.waitForURL('**/login?**');
-  await login('uchenik@kurs.test');
+  await page.getByRole('dialog').waitFor();
+  await page.keyboard.press('Escape');
+  assert(
+    await page
+      .getByRole('button', { name: 'Добави към целите', exact: true })
+      .evaluate((e) => e === document.activeElement),
+  );
+  await page.getByRole('button', { name: 'Добави към целите', exact: true }).click();
+  await page.getByRole('dialog').getByLabel('Име', { exact: true }).fill('Нов ученик');
+  await page.getByRole('dialog').getByLabel('Имейл', { exact: true }).fill('journey@kurs.test');
+  await page.getByRole('dialog').getByLabel('Парола', { exact: true }).fill('Journey-Test-2026');
+  await page.getByRole('button', { name: 'Създай профил и запази' }).click();
+  await page.getByRole('link', { name: 'Виж в Моите цели', exact: true }).click();
+  await page.waitForURL('**/dashboard');
+  await page.locator('.next-step').waitFor();
+  await page.locator('a.programme-title[href="/programmes/su-pravo-redovna"]').waitFor();
+  const savedProfile = await (await context.request.get(base + '/api/me/profile')).json();
+  assert.equal(savedProfile.grades['DIP:AVG'], 5.8);
+  assert(savedProfile.targets.includes('su-pravo-redovna'));
+  assert(savedProfile.fit?.directions.length);
+  report.checks.push(
+    'Guest save sheet: Escape restores focus; registration preserves grades, discovery and target; dashboard next step',
+  );
+  await captureRoute('/dashboard', 'student-dashboard');
   await shot('student-dashboard');
   await accessibility('student dashboard');
   await go('/profile');
@@ -222,13 +306,13 @@ try {
   await page.getByLabel('Твоят отговор').waitFor();
   await page.getByLabel('Твоят отговор').fill('Харесвам математика и програмиране.');
   await page.getByRole('button', { name: 'Изпрати', exact: true }).click();
-  await page.getByText('Въпрос 2 от 10').waitFor();
+  await page.getByText('Въпрос 2 от 10').first().waitFor();
   await page.reload();
   await page.waitForLoadState('networkidle');
   assert((await page.locator('.messages').innerText()).includes('Харесвам математика'));
   await page.getByLabel('Твоят отговор').fill('Искам да създавам приложения и да работя в екип.');
   await page.getByRole('button', { name: 'Изпрати', exact: true }).click();
-  await page.getByText('Въпрос 3 от 10').waitFor();
+  await page.getByText('Въпрос 3 от 10').first().waitFor();
   await shot('ai-interview');
   await accessibility('AI interview');
   report.checks.push('AI: progress and reload restoration');
@@ -254,13 +338,26 @@ try {
     '/calendar',
     '/classes',
     '/settings',
-    '/accuracy',
+    '/how-it-works',
     '/privacy',
+    '/',
+    '/about',
+    '/calculator',
+    '/programmes/su-pravo-redovna',
+    '/universities/SU',
+    '/cities/sofia',
+    '/profile',
+    '/interview',
+    '/directions?result=1',
   ]) {
     await go(path);
     await page.setViewportSize({ width: 360, height: 800 });
     await overflow(path);
     await page.setViewportSize({ width: 1440, height: 1100 });
+    await captureRoute(
+      path,
+      path === '/' ? 'landing' : path.slice(1).replaceAll('/', '-').replaceAll('?', '-').replaceAll('=', '-'),
+    );
     report.checks.push(`Route ${path}`);
   }
   const ics = await context.request.get(base + '/api/calendar.ics');
@@ -272,6 +369,10 @@ try {
   await page.locator('.class-card').first().click();
   await page.waitForLoadState('networkidle');
   await page.getByText('DEMO12', { exact: true }).waitFor();
+  await captureRoute(new URL(page.url()).pathname, 'teacher-dashboard');
+  await captureRoute('/teacher', 'teacher');
+  await page.locator('.class-card').first().click();
+  await page.waitForLoadState('networkidle');
   await shot('teacher-dashboard');
   await accessibility('teacher dashboard');
   await page.setViewportSize({ width: 360, height: 800 });
@@ -280,12 +381,13 @@ try {
   report.checks.push('Teacher dashboard and join code');
   await logout();
   await login('chakasht@kurs.test');
-  await page.getByRole('heading', { name: 'Чакаш одобрение от администратор' }).waitFor();
+  await page.getByRole('heading', { name: 'Очаквате одобрение от администратор' }).waitFor();
   report.checks.push('Pending teacher');
   await logout();
   await login('admin@kurs.test');
   await go('/admin/formulas/su-pravo-redovna');
   await page.getByText('Формулата е валидна.', { exact: false }).waitFor();
+  await captureRoute('/admin/formulas/su-pravo-redovna', 'formula-editor');
   await shot('formula-editor');
   await accessibility('formula editor');
   await page.getByLabel('Формула', { exact: true }).fill('3*DZI(');
@@ -309,6 +411,7 @@ try {
     await page.setViewportSize({ width: 360, height: 800 });
     await overflow(path);
     await page.setViewportSize({ width: 1440, height: 1100 });
+    await captureRoute(path, path.slice(1).replaceAll('/', '-'));
     report.checks.push(`Admin ${path}`);
   }
   await go('/admin/teachers');
@@ -321,6 +424,8 @@ try {
   await shot('calculator-dark');
   await page.emulateMedia({ colorScheme: 'light' });
   await logout();
+  await captureRoute('/register', 'register');
+  await captureRoute('/login', 'login');
   await go('/dashboard');
   await page.waitForURL('**/login?**');
   report.checks.push('Anonymous protected route redirect');
@@ -334,9 +439,14 @@ try {
   await go('/calculator');
   await page.getByLabel('Общ успех от дипломата', { exact: true }).fill('5,50');
   await page.getByLabel('Очаквана оценка на ДЗИ по БЕЛ').fill('5,00');
-  await page.getByRole('button', { name: 'Покажи възможностите' }).click();
+  await page.getByRole('button', { name: 'Покажи шансовете' }).click();
   await page.getByText('Временно недостъпно', { exact: true }).waitFor();
   report.checks.push('503 unavailable state');
+  assert.deepEqual(
+    report.accessibility.filter((a) => a.violations.length),
+    [],
+    'Accessibility violations',
+  );
   assert.deepEqual(report.consoleErrors, []);
   assert.deepEqual(report.cspViolations, []);
   report.status = 'passed';

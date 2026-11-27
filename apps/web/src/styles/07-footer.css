@@ -38,3 +38,10 @@
   font-size: 0.8125rem;
   text-decoration: none;
 }
+.site-footer nav.footer-group {
+  flex-direction: column;
+  gap: 8px;
+}
+.site-footer nav.footer-group h2 {
+  padding: 0;
+}

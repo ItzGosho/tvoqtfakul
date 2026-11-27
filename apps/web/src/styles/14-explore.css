@@ -125,3 +125,254 @@
   color: var(--muted);
   margin: 10px 0;
 }
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  max-width: 640px;
+  margin: 28px 0 14px;
+}
+.choice {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  text-decoration: none;
+  color: var(--text);
+}
+.choice svg {
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.choice span {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.choice:hover {
+  border-color: var(--accent);
+}
+.interview-cta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.interview-cta > div {
+  flex: 1;
+  min-width: 220px;
+}
+.interview-cta h2 {
+  margin: 0 0 4px;
+}
+@media (max-width: 640px) {
+  .choice-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.choice-chips {
+  border: 0;
+  padding: 0;
+  margin: 1rem 0;
+  min-width: 0;
+}
+.choice-chips legend {
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+.choice-chips > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.choice-chips button {
+  min-height: 44px;
+  text-align: left;
+}
+.choice-chips button[aria-pressed='true'] {
+  background: var(--soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.stepper progress {
+  width: 100%;
+  height: 0.5rem;
+  accent-color: var(--accent);
+}
+.next-step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  background: var(--soft);
+}
+.next-step h2 {
+  max-width: 42rem;
+  font-size: 1.35rem;
+}
+.status-pill {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+.save-sheet {
+  width: min(30rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--text);
+}
+.save-sheet::backdrop {
+  background: var(--text);
+  opacity: 0.5;
+}
+.sheet-close {
+  float: right;
+}
+.history-chart {
+  width: 100%;
+  max-width: 36rem;
+  max-height: 14rem;
+}
+.history-chart rect {
+  fill: var(--accent);
+}
+.history-chart text {
+  fill: var(--text);
+  font-size: 14px;
+}
+.admission-timeline {
+  padding-left: 1.5rem;
+}
+.admission-timeline li {
+  padding: 0.75rem;
+  border-left: 2px solid var(--border);
+}
+.journey-steps {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0;
+  list-style: none;
+  margin: 2rem 0;
+}
+.journey-steps a {
+  display: block;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+.quiz-panel {
+  max-width: 48rem;
+  margin: 0 auto 2rem;
+}
+.quiz-panel .choice-chips button {
+  padding: 1rem;
+}
+.university-card {
+  margin-block: 1.5rem;
+}
+.university-card .cards-grid {
+  margin-block: 1rem;
+}
+.score-row strong small {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+@media (max-width: 640px) {
+  .next-step {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .journey-steps {
+    flex-direction: column;
+  }
+  .quiz-actions {
+    position: sticky;
+    bottom: 5rem;
+    background: var(--surface);
+    padding: 0.75rem 0;
+    z-index: 2;
+  }
+  .save-sheet {
+    padding: 1.25rem;
+  }
+}
+.city-number {
+  display: block;
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+.inline-grades {
+  min-width: 0;
+}
+.programme-card {
+  min-width: 0;
+}
+.programme-card .score-row {
+  flex-wrap: wrap;
+}
+.programme-card .score-row strong {
+  font-size: 1.75rem;
+}
+.programme-card .status-pill {
+  margin-bottom: 0.5rem;
+}
+.filters .choice-chips {
+  max-width: 36rem;
+}
+.filters {
+  flex-wrap: wrap;
+}
+.summary,
+summary {
+  min-height: 44px;
+}
+@media (max-width: 640px) {
+  .page-heading .target-control {
+    position: sticky;
+    bottom: 5rem;
+  }
+  .page-heading:has(.target-control) {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.status-pill.unknown {
+  color: var(--muted);
+  background: var(--bg);
+}
+@media (max-width: 640px) {
+  .page-heading .programme-target {
+    position: fixed;
+    bottom: 5rem;
+    right: 1rem;
+    left: 1rem;
+    z-index: 5;
+    background: var(--surface);
+    padding: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+  }
+  .programme-target > button {
+    width: 100%;
+  }
+  body:has(.programme-target) main {
+    padding-bottom: 7rem;
+  }
+}

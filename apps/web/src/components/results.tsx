@@ -1,22 +1,31 @@
 import { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { SaveSheet } from './SaveSheet';
+import { MissingGrades } from './GradesForm';
+import { Link, useLocation } from 'react-router-dom';
 import { api, useGet } from '../lib/api';
 import { useMutation, queryClient } from '../lib/query';
 import { useSession } from '../lib/session';
 import { AlertCircle, Bookmark, Check, CheckCircle, Clock, X } from './icons';
-import { Empty, ErrorBox, Forecast, Source } from './ui';
+import { Empty, ErrorBox, Forecast } from './ui';
 import { number, unis } from '../lib/format';
-import type { Assessment, Column, Match, Profile, ProgrammeDetail } from '../lib/types';
+import type { Assessment, Column, Match, Profile } from '../lib/types';
 export const columnInfo = {
   in: { label: 'Влизаш', description: 'Балът ти покрива миналогодишния минимум', icon: CheckCircle },
   close: { label: 'На косъм', description: 'С малко повече подготовка си по-близо', icon: Clock },
   out: { label: 'Нереалистично', description: 'Нужна е по-голяма промяна в оценките', icon: X },
   unknown: { label: 'Няма данни', description: 'Има бал, но няма публикуван минимум', icon: AlertCircle },
 };
-export function TargetButton({ id, compact = false }: { id: string; compact?: boolean }) {
+export function TargetButton({
+  id,
+  compact = false,
+  primary = false,
+}: {
+  id: string;
+  compact?: boolean;
+  primary?: boolean;
+}) {
   const { user, grades, gender } = useSession();
-  const navigate = useNavigate();
-  const location = useLocation();
+  const [saving, setSaving] = useState(false);
   const profile = useGet<Profile>('/api/me/profile', user?.role === 'student');
   const saved = profile.data?.targets.includes(id) ?? false;
   const mutation = useMutation({
@@ -33,36 +42,43 @@ export function TargetButton({ id, compact = false }: { id: string; compact?: bo
   });
   if (user && user.role !== 'student') return null;
   return (
-    <div className="target-control">
+    <div className={`target-control ${primary ? 'programme-target' : ''}`}>
       <button
-        className={compact ? 'icon-button bookmark' : 'secondary'}
+        className={compact ? 'icon-button bookmark' : primary ? 'primary' : 'secondary'}
         disabled={mutation.isPending || (user?.role === 'student' && profile.isPending)}
         aria-label={saved ? 'Премахни от целите' : 'Добави към целите'}
         aria-pressed={saved}
-        onClick={() =>
-          user
-            ? mutation.mutate(undefined)
-            : navigate(`/login?next=${encodeURIComponent(location.pathname + location.search)}`)
-        }
+        onClick={() => (user ? mutation.mutate(undefined) : setSaving(true))}
       >
         {saved ? <Check size={18} /> : <Bookmark size={18} />}
         {!compact && (saved ? 'Добавено към целите' : 'Добави към целите')}
       </button>
       <ErrorBox error={mutation.error} />
+      {saving && <SaveSheet id={id} onClose={() => setSaving(false)} />}
     </div>
   );
 }
-function ProgrammeSource({ id }: { id: string }) {
-  const detail = useGet<ProgrammeDetail>(`/bal/v1/programmes/${id}`);
-  return detail.data ? (
-    <Source url={detail.data.source.url}>Източник</Source>
-  ) : (
-    <Link className="source" to={`/programmes/${id}`}>
-      Данни и източник
-    </Link>
+export function ColumnBadge({ column }: { column: Column | null }) {
+  const kind = column ?? 'unknown';
+  const info = columnInfo[kind];
+  const Icon = info.icon;
+  return (
+    <span className={`status-pill ${kind}`}>
+      <Icon size={16} />
+      {info.label}
+    </span>
   );
 }
-export function ProgrammeCard({ result }: { result: Assessment }) {
+export function ProgrammeCard({
+  result,
+  city,
+}: {
+  result: Omit<Assessment, 'programme'> & {
+    programme: Pick<Assessment['programme'], 'id' | 'name' | 'uni' | 'form' | 'maxBal'>;
+  };
+  city?: string;
+}) {
+  const { grades, setGrades } = useSession();
   const p = result.programme;
   return (
     <article className="programme-card">
@@ -77,18 +93,23 @@ export function ProgrammeCard({ result }: { result: Assessment }) {
         {p.name}
       </Link>
       <p className="card-meta">
-        {p.form} · {p.year}
+        {city ? `${city} · ` : ''}
+        {p.form}
       </p>
       <div className="score-row">
         <div>
           <small>Твоят бал</small>
-          <strong>{number(result.bal)}</strong>
+          <strong>
+            {number(result.bal)}
+            {p.maxBal != null && <small> / {number(p.maxBal)}</small>}
+          </strong>
         </div>
         <div className="minimum">
           <small>Минимум {result.thresholds?.year ?? ''}</small>
-          <span>{number(result.thresholds?.round1)}</span>
+          <span>{result.thresholds?.round1 == null ? 'Няма данни' : number(result.thresholds.round1)}</span>
         </div>
       </div>
+      <ColumnBadge column={result.column} />
       <div className={`score-note ${result.column ?? 'unknown'}`}>
         {result.bal == null
           ? 'Нужни са още оценки'
@@ -98,12 +119,21 @@ export function ProgrammeCard({ result }: { result: Assessment }) {
               ? `Не ти достигат ${number(result.gapToIn)} т.`
               : `${number(-result.gapToIn)} т. над минимума`}
       </div>
-      <ProgrammeSource id={p.id} />
+      <Link className="source" to={`/programmes/${p.id}`}>
+        Данни и източник
+      </Link>
+      {!!result.missing?.length && (
+        <details>
+          <summary>Добави липсващите оценки</summary>
+          <MissingGrades groups={result.missing} grades={grades} onChange={setGrades} />
+        </details>
+      )}
     </article>
   );
 }
 function ResultColumn({ kind, results, active }: { kind: Column; results: Assessment[]; active: boolean }) {
   const [limit, setLimit] = useState(4);
+  const { pathname } = useLocation();
   const info = columnInfo[kind];
   const Icon = info.icon;
   return (
@@ -124,7 +154,11 @@ function ResultColumn({ kind, results, active }: { kind: Column; results: Assess
         ))}
         {!results.length && (
           <Empty title="Няма специалности тук">
-            <p>Опитай други оценки или филтри.</p>
+            {pathname === '/calculator' ? (
+              <p>Опитай други оценки или филтри.</p>
+            ) : (
+              <Link to="/calculator">Виж всички специалности в калкулатора</Link>
+            )}
           </Empty>
         )}
       </div>
@@ -136,13 +170,24 @@ function ResultColumn({ kind, results, active }: { kind: Column; results: Assess
     </section>
   );
 }
-export function Results({ match, query = '', uni = '' }: { match: Match; query?: string; uni?: string }) {
+export function Results({
+  match,
+  query = '',
+  uni = '',
+  allowedUnis,
+}: {
+  match: Match;
+  query?: string;
+  uni?: string;
+  allowedUnis?: string[];
+}) {
   const [tab, setTab] = useState<Column>('in');
   const filter = (rows: Assessment[]) =>
     rows.filter(
       (r) =>
         r.programme &&
         (!uni || r.programme.uni === uni) &&
+        (!allowedUnis || allowedUnis.includes(r.programme.uni)) &&
         r.programme.name.toLocaleLowerCase('bg').includes(query.toLocaleLowerCase('bg')),
     );
   const kinds: Column[] = ['in', 'close', 'out'];
@@ -202,7 +247,11 @@ function AdditionalResults({ rows }: { rows: Assessment[] }) {
           Покажи още
         </button>
       )}
-      {!rows.length && <Empty title="Няма специалности в тази група" />}
+      {!rows.length && (
+        <Empty title="Няма специалности в тази група">
+          <Link to="/directions">Открий посока</Link>
+        </Empty>
+      )}
     </>
   );
 }

@@ -1,15 +1,21 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api, useGet } from '../../lib/api';
-import { useQuery } from '../../lib/query';
+import { useQuery, useMutation } from '../../lib/query';
 import { useSession } from '../../lib/session';
+import { number } from '../../lib/format';
+import { InlineGrades } from '../../components/journey';
+import { Forecast } from '../../components/ui';
+import { PrepNav } from '../../components/PrepNav';
 import { GradesForm } from '../../components/GradesForm';
 import { ErrorBox, Field, PageHeading, Skeleton } from '../../components/ui';
 import type { Profile, Programme } from '../../lib/types';
 
 export function SecondDziPage() {
-  const { grades, setGrades, gender, setGender, user } = useSession();
+  const { grades, setGrades, gender, setGender, saveGrades, user } = useSession();
+  const choose = useMutation({ mutationFn: (g: Record<string, number>) => saveGrades(g) });
   const profile = useGet<Profile>('/api/me/profile', user?.role === 'student');
+  const [error, setError] = useState('');
   const [grade, setGrade] = useState('5,50');
   const [submitted, setSubmitted] = useState(5.5);
   const ready = !!grades['DIP:AVG'] && !!grades['DZI:BEL'];
@@ -36,88 +42,127 @@ export function SecondDziPage() {
     <>
       <PageHeading
         eyebrow="СЛЕДВАЩИЯТ ВАЖЕН ИЗБОР"
-        title="Кой втори ДЗИ ти помага най-много?"
+        title="Избери своя втори ДЗИ"
         description="Сравни при една и съща очаквана оценка. Подреждаме по специалности, в които балът ти се повишава."
       />
+      <PrepNav />
       <section className="panel">
-        <GradesForm
-          initial={grades}
-          gender={gender}
-          secondExam={false}
-          submitLabel="Сравни предметите"
-          extra={
-            <Field
-              label="Очаквана оценка на втори ДЗИ"
-              hint="Една и съща за всички предмети, за да е честно сравнението."
+        {ready ? (
+          <>
+            <p>
+              Успех {number(grades['DIP:AVG'])} · ДЗИ по БЕЛ {number(grades['DZI:BEL'])}
+            </p>
+            <form
+              className="stack"
+              onSubmit={(e) => {
+                e.preventDefault();
+                const n = Number(grade.replace(',', '.'));
+                if (n >= 3 && n <= 6) {
+                  setSubmitted(n);
+                  setError('');
+                } else setError('Въведи оценка между 3,00 и 6,00.');
+              }}
             >
-              {(id) => (
-                <input
-                  id={id}
-                  className="grade-input"
-                  inputMode="decimal"
-                  value={grade}
-                  onChange={(e) => setGrade(e.target.value)}
-                  required
-                />
+              <Field label="Очаквана оценка на втори ДЗИ">
+                {(id) => (
+                  <input
+                    id={id}
+                    inputMode="decimal"
+                    value={grade}
+                    onChange={(e) => setGrade(e.target.value)}
+                    required
+                  />
+                )}
+              </Field>
+              {error && (
+                <p className="field-error" role="alert">
+                  {error}
+                </p>
               )}
-            </Field>
-          }
-          onSubmit={(g, s) => {
-            const n = Number(grade.replace(',', '.'));
-            if (!Number.isFinite(n) || n < 3 || n > 6) return 'Въведи оценка за втория ДЗИ между 3,00 и 6,00.';
-            setGrades(g);
-            setGender(s);
-            setSubmitted(n);
-          }}
-        />
+              <button className="primary">Сравни предметите</button>
+            </form>
+            <details>
+              <summary>Промени основните оценки</summary>
+              <InlineGrades />
+            </details>
+          </>
+        ) : (
+          <GradesForm
+            initial={grades}
+            gender={gender}
+            secondExam={false}
+            submitLabel="Сравни предметите"
+            extra={
+              <Field
+                label="Очаквана оценка на втори ДЗИ"
+                hint="Една и съща за всички предмети, за да е честно сравнението."
+              >
+                {(id) => (
+                  <input
+                    id={id}
+                    className="grade-input"
+                    inputMode="decimal"
+                    value={grade}
+                    onChange={(e) => setGrade(e.target.value)}
+                    required
+                  />
+                )}
+              </Field>
+            }
+            onSubmit={(g, s) => {
+              const n = Number(grade.replace(',', '.'));
+              if (!Number.isFinite(n) || n < 3 || n > 6) return 'Въведи оценка за втория ДЗИ между 3,00 и 6,00.';
+              setGrades(g);
+              setGender(s);
+              setSubmitted(n);
+            }}
+          />
+        )}
       </section>
-      <ErrorBox error={q.error} />
+      <ErrorBox error={q.error} retry={() => void q.refetch()} />
+      <ErrorBox error={choose.error} />
+      {choose.isSuccess && (
+        <p role="status">
+          Вторият ДЗИ е избран. <Link to="/calculator">Виж новите си шансове</Link>
+        </p>
+      )}
       {q.isPending && ready ? (
         <Skeleton />
       ) : (
         q.data && (
-          <section className="panel table-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>Предмет и подготовка</th>
-                  <th>Повишава бала</th>
-                  <th>Приемат го</th>
-                  <th>Влизаш</th>
-                  <th>На косъм</th>
-                  <th>Цели в риск</th>
-                </tr>
-              </thead>
-              <tbody>
-                {q.data.rows.map((r) => (
-                  <tr key={`${r.subject}-${r.level}`}>
-                    <td>
-                      <strong>{r.name}</strong>
-                      <small className="block">{r.level === 'DZI2' ? 'Профилирана' : 'Общообразователна'}</small>
-                    </td>
-                    <td>
-                      <strong className="accent">{r.improves}</strong> специалности
-                    </td>
-                    <td>{r.eligible}</td>
-                    <td>{r.in}</td>
-                    <td>{r.close}</td>
-                    <td>
-                      {r.lostTargets.length ? (
-                        <div className="field-error">
-                          {r.lostTargets.map((t) => (
-                            <Link className="block" key={t} to={`/programmes/${t}`}>
-                              {catalogue.data?.find((p) => p.id === t)?.name ?? 'Специалност в риск'}
-                            </Link>
-                          ))}
-                        </div>
-                      ) : (
-                        'Няма'
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <section aria-live="polite">
+            <div className="cards-grid">
+              {q.data.rows.map((r) => (
+                <article className="panel second-dzi-card" key={`${r.subject}-${r.level}`}>
+                  <h2>{r.name}</h2>
+                  <p>{r.level === 'DZI2' ? 'Профилирана' : 'Общообразователна'} подготовка</p>
+                  <p>
+                    <strong className="city-number">{r.improves}</strong> специалности с по-висок бал
+                  </p>
+                  <p>
+                    Приемат го {r.eligible} · Влизаш {r.in} · На косъм {r.close}
+                  </p>
+                  {r.lostTargets.map((t) => (
+                    <p className="field-error" key={t}>
+                      Не се приема за{' '}
+                      <Link to={`/programmes/${t}`}>{catalogue.data?.find((p) => p.id === t)?.name ?? t}</Link>
+                    </p>
+                  ))}
+                  <button
+                    className="secondary"
+                    onClick={() => {
+                      const next = Object.fromEntries(
+                        Object.entries(grades).filter(([k]) => !/^DZI2?:/.test(k) || k === 'DZI:BEL'),
+                      );
+                      choose.mutate({ ...next, [`${r.level}:${r.subject}`]: submitted });
+                    }}
+                  >
+                    Избери този ДЗИ
+                  </button>
+                </article>
+              ))}
+            </div>
+            <Forecast />
           </section>
         )
       )}

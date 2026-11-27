@@ -1,4 +1,5 @@
 import { useId, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { AlertCircle, Check, ExternalLink, Inbox } from './icons';
 import { ApiError, useGet } from '../lib/api';
 import type { ProgrammeDetail } from '../lib/types';
@@ -28,10 +29,12 @@ export function PageHeading({
 export function Field({
   label,
   hint,
+  error,
   children,
 }: {
   label: string;
   hint?: string;
+  error?: string;
   children: (id: string) => ReactNode;
 }) {
   const id = useId();
@@ -40,6 +43,11 @@ export function Field({
       <label htmlFor={id}>{label}</label>
       {children(id)}
       {hint && <small>{hint}</small>}
+      {error && (
+        <p className="field-error" role="alert">
+          {error}
+        </p>
+      )}
     </div>
   );
 }
@@ -86,7 +94,11 @@ export function Empty({ title, children }: { title: string; children?: ReactNode
     <div className="empty">
       <Inbox size={28} />
       <h3>{title}</h3>
-      {children}
+      {children ?? (
+        <Link className="secondary" to="/calculator">
+          Разгледай възможностите
+        </Link>
+      )}
     </div>
   );
 }
@@ -115,8 +127,13 @@ export function Forecast({ url, programmeId }: { url?: string; programmeId?: str
   const href = url ?? source.data?.source.url;
   return (
     <p className="forecast">
-      Прогноза по миналогодишни минимуми, не гаранция за прием. Източник:{' '}
-      {href ? <Source url={href} /> : 'официалните данни в страницата на всяка специалност.'}
+      Прогноза по миналогодишни минимуми, не гаранция за прием.{' '}
+      {href ? (
+        <Source url={href}>Минимумите на университета</Source>
+      ) : (
+        'Източниците са в страницата на всяка специалност.'
+      )}{' '}
+      <Link to="/how-it-works">Как работи прогнозата</Link>
     </p>
   );
 }
@@ -158,4 +175,14 @@ export function Confirm({
       </div>
     </section>
   );
+}
+
+export function authFieldError(error: unknown, field: string): string | undefined {
+  if (!(error instanceof ApiError)) return;
+  if (
+    error.body.fields?.some((item) => item.field.split(/[./]/).includes(field)) ||
+    (error.status === 409 && field === 'email') ||
+    (error.status === 401 && field === 'password')
+  )
+    return error.message;
 }

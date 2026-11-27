@@ -1,26 +1,29 @@
 import { Link } from 'react-router-dom';
 import { Compass } from '../components/icons';
 import { useSession } from '../lib/session';
+import { linkGroups } from './navigation';
 
 export function Footer() {
   const { user } = useSession();
   return (
     <footer className="site-footer">
       <div>
-        <Link className="brand" to="/about">
+        <Link className="brand" to="/">
           <Compass size={22} />
           <span>курс.</span>
         </Link>
         <p>Твоят следващ избор.</p>
       </div>
-      <nav aria-label="Полезни връзки">
-        <Link to="/directions">Направления</Link>
-        <Link to="/second-dzi">Втори ДЗИ</Link>
-        <Link to="/accuracy">Колко точни сме</Link>
-        <Link to="/privacy">Поверителност</Link>
-        {user?.role === 'student' && <Link to="/classes">Моите класове</Link>}
-        {user && <Link to="/settings">Настройки</Link>}
-      </nav>
+      {linkGroups(user).map((g) => (
+        <nav className="footer-group" aria-label={g.title} key={g.title}>
+          <h2>{g.title}</h2>
+          {g.links.map((l) => (
+            <Link key={l.to} to={l.to}>
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+      ))}
       <small>Създадено за по-уверен избор.</small>
     </footer>
   );

@@ -16,7 +16,9 @@ export function TeacherPage() {
         <span className="icon-tile">
           <Clock size={36} />
         </span>
-        <h1>{user?.teacherStatus === 'rejected' ? 'Заявката Ви не е одобрена' : 'Чакаш одобрение от администратор'}</h1>
+        <h1>
+          {user?.teacherStatus === 'rejected' ? 'Заявката Ви не е одобрена' : 'Очаквате одобрение от администратор'}
+        </h1>
         <p>
           Здравейте, {user?.name}.{' '}
           {user?.teacherStatus === 'rejected'

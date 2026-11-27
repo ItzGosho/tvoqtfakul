@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { PrepNav } from '../../components/PrepNav';
 import { useGet } from '../../lib/api';
 import { ErrorBox, Field, PageHeading, Skeleton, Source, Stat } from '../../components/ui';
 import { date } from '../../lib/format';
@@ -44,6 +45,7 @@ export function DziPage() {
         title="Подготви се за ДЗИ."
         description="Важните дати, официалните програми и седмичен план за БЕЛ."
       />
+      <PrepNav />
       <ErrorBox error={q.error} />
       {q.isPending ? (
         <Skeleton />
