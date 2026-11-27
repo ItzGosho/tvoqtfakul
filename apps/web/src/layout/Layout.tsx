@@ -1,16 +1,18 @@
 // Обща рамка на всяка страница: заглавна лента, съдържание, долно меню (телефон) и футър.
-import { NavLink, Outlet } from 'react-router-dom';
+import { Outlet } from 'react-router-dom';
 import { ErrorBox } from '../components/ui';
 import { useSession } from '../lib/session';
 import { Footer } from './Footer';
 import { Header } from './Header';
-import { useRedirectOnUnauthorized } from './hooks';
+import { usePageTitle, useRedirectOnUnauthorized } from './hooks';
 import { navFor } from './navigation';
+import { NavItemLink } from './NavItemLink';
 
 export function Layout() {
   const { user, flags, error } = useSession();
   const nav = navFor(user, flags);
   useRedirectOnUnauthorized();
+  usePageTitle();
 
   return (
     <>
@@ -30,11 +32,8 @@ export function Layout() {
       </main>
       <Footer />
       <nav className="bottom-nav" aria-label="Мобилна навигация">
-        {nav.map(({ to, label, Icon }) => (
-          <NavLink key={to} to={to} end={to === '/admin'}>
-            <Icon size={21} />
-            <span>{label}</span>
-          </NavLink>
+        {nav.map((item) => (
+          <NavItemLink key={item.to} item={item} iconSize={21} />
         ))}
       </nav>
     </>

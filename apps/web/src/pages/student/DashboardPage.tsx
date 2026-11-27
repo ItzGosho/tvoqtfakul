@@ -1,3 +1,4 @@
+import { NextStepCard, nextSteps } from '../../components/journey';
 import { Link } from 'react-router-dom';
 import { useGet } from '../../lib/api';
 import { useSession } from '../../lib/session';
@@ -27,6 +28,16 @@ export function DashboardPage() {
       ) : (
         q.data && (
           <>
+            <NextStepCard step={q.data.next} days={q.data.countdown.daysToBelDzi} />
+            <ol className="journey-steps">
+              {q.data.steps.map((s) => (
+                <li key={s.id}>
+                  <Link to={nextSteps[s.id].to}>
+                    {s.done ? '✓' : '○'} {s.title}
+                  </Link>
+                </li>
+              ))}
+            </ol>
             <div className="dashboard-top">
               <section className="countdown-panel">
                 <Calendar size={28} />
@@ -34,7 +45,7 @@ export function DashboardPage() {
                   <p>ДЗИ по български език и литература</p>
                   <strong>
                     {q.data.countdown.daysToBelDzi}
-                    <span>дни до следващата стъпка</span>
+                    <span>дни до изпита</span>
                   </strong>
                   <small>{date(q.data.countdown.belDzi)}</small>
                 </div>
@@ -68,11 +79,24 @@ export function DashboardPage() {
               </>
             ) : (
               <Empty title="Още нямаш цели. Добави от калкулатора.">
-                <Link className="primary" to="/calculator">
+                <Link className="secondary" to="/calculator">
                   Разгледай възможностите
                 </Link>
               </Empty>
             )}
+            <section className="panel">
+              <h2>Моята посока</h2>
+              {q.data.profile.fit?.directions.map((d) => (
+                <Link className="badge" key={d.code} to={`/directions/${d.code}`}>
+                  {d.name}
+                </Link>
+              ))}
+              <p>
+                <Link className="secondary" to="/directions?result=1">
+                  Виж университетите
+                </Link>
+              </p>
+            </section>
             <div className="cards-grid feature-grid">
               {flags?.ai_interview && (
                 <Link to="/interview" className="panel feature">

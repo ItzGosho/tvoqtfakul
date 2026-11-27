@@ -65,6 +65,7 @@ export interface Fit {
   at: string;
 }
 export interface Profile {
+  preferences: Preferences;
   grades: Grades;
   gender: Gender | null;
   targets: string[];
@@ -72,6 +73,8 @@ export interface Profile {
   fit: Fit | null;
 }
 export interface Overview {
+  steps: { id: StepId; title: string; done: boolean }[];
+  next: StepId;
   profile: Profile;
   targets: { margin: number; results: Assessment[] };
   countdown: {
@@ -133,4 +136,138 @@ export interface Plan {
   pastPapers: { year: number; session: string; url: string; keyUrl: string | null }[];
   weeks: { week: number; start: string; focus: string[]; tasks: string[]; hours: number; kind: string }[];
   note: string | null;
+}
+
+export type StepId = 'direction' | 'grades' | 'targets' | 'secondDzi' | 'prepare';
+export interface Preferences {
+  cities: string[];
+  needsDorm: boolean | null;
+  workWhileStudying: boolean | null;
+  abroad: boolean | null;
+}
+export interface DiscoverQuestion {
+  id: string;
+  title: string;
+  hint?: string;
+  type: 'single' | 'multi';
+  max?: number;
+  optional: boolean;
+  options: { id: string; label: string }[];
+}
+export type DiscoverAnswers = Record<string, string | string[]>;
+export interface UniversitySummary {
+  code: string;
+  name: string;
+  country: string;
+  city: { id: string; name: string };
+  website: string | null;
+  dorms: { available: boolean | null; priceEur: { min: number; max: number } | null };
+  workStudyForms: string[];
+}
+export interface RecommendedProgramme {
+  id: string;
+  name: string;
+  form: string;
+  directionCode: string | null;
+  bal: number | null;
+  column: Column | null;
+  gapToIn: number | null;
+  missing: { anyOf: string[] }[];
+}
+export interface UniversityMatch extends UniversitySummary {
+  programmes: RecommendedProgramme[];
+  columns: Record<Column | 'missingGrades', number>;
+  reasons: string[];
+  warnings: string[];
+  score: number;
+}
+export interface Recommendations {
+  directions: { code: string; name: string; why?: string }[];
+  preferences: Preferences;
+  gradesUsed: boolean;
+  universities: UniversityMatch[];
+  abroad: (UniversitySummary & { programmes: { id: string; name: string }[] })[];
+  note: string;
+  saved?: boolean;
+}
+export interface AdmissionStep {
+  title: string;
+  start: string | null;
+  end: string | null;
+  url?: string | null;
+  reference?: boolean;
+}
+export interface Admission {
+  summary: string;
+  requirements: { kind: string; title: string; detail?: string; keys?: string[] }[];
+  formula: { text: string; expr: string | null; maxBal: number | null } | null;
+  steps: AdmissionStep[];
+  sourceUrl: string | null;
+}
+export interface ProgrammeOverview {
+  programme: ProgrammeDetail;
+  direction: { code: string; name: string } | null;
+  university: UniversitySummary;
+  city: { id: string; name: string } | null;
+  curriculum: {
+    years: number | null;
+    subjectsYear1: { name: string; semester: number | null; ects: number | null; type: string }[];
+    sourceUrl: string | null;
+    notes: string | null;
+  } | null;
+  history: { year: number; firstRoundMin: number | null; paidMin: number | null; sourceUrl: string | null }[];
+  admission: Admission;
+  you: {
+    bal: number | null;
+    column: Column | null;
+    gapToIn: number | null;
+    paidIn: boolean | null;
+    thresholds: Assessment['thresholds'];
+    breakdown: { key: string; name: string; grade: number; coef: number; points: number }[];
+    missing: { anyOf: string[]; names: string[] }[];
+    need: { key: string; name: string; current: number | null; grade: number }[];
+  } | null;
+}
+export interface SourcedNumber {
+  value?: number | null;
+  min?: number | null;
+  max?: number | null;
+  median?: number | null;
+  note?: string;
+  year?: number;
+  period?: string;
+  sourceUrl: string;
+  medianSourceUrl?: string;
+}
+export interface CityDetail {
+  id: string;
+  name: string;
+  population?: SourcedNumber;
+  costs?: Record<string, SourcedNumber>;
+  jobs?: {
+    studentJobs: string;
+    studentJobsSourceUrls: string[];
+    unemploymentRate?: SourcedNumber;
+    averageMonthlyWageEur?: SourcedNumber;
+  };
+  life?: { category: string; text: string; sourceUrl: string }[];
+  transport?: string;
+  transportSourceUrl?: string;
+  universities: UniversitySummary[];
+}
+export interface UniversityDetail {
+  code: string;
+  name: string;
+  website: string | null;
+  city: CityDetail;
+  dorms: {
+    available: boolean | null;
+    summary: string | null;
+    eligibility?: string | null;
+    howToApply?: string | null;
+    sourceUrls: string[];
+  } | null;
+  workStudy: { forms: string[]; summary: string | null; careerCenterUrl?: string | null; sourceUrls: string[] } | null;
+  directions: { code: string | null; name: string; programmes: Programme[] }[];
+  calendar: AdmissionStep[];
 }

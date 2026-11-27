@@ -1,3 +1,8 @@
+import { api } from '../../lib/api';
+import { useQuery } from '../../lib/query';
+import { useSession } from '../../lib/session';
+import { RecommendationResults } from '../../components/RecommendationResults';
+import type { Recommendations } from '../../lib/types';
 import { Link, useParams } from 'react-router-dom';
 import { useGet } from '../../lib/api';
 import { Empty, ErrorBox, PageHeading, Skeleton, Source } from '../../components/ui';
@@ -20,6 +25,11 @@ interface DirectionDetail {
 
 export function DirectionPage() {
   const { code = '' } = useParams();
+  const { grades, gender } = useSession();
+  const recommendations = useQuery({
+    queryKey: ['/api/recommendations', code, grades, gender],
+    queryFn: () => api<Recommendations>('POST', '/api/recommendations', { directions: [code], grades, gender }),
+  });
   const q = useGet<DirectionDetail>(`/api/directions/${code}`);
   if (q.isPending) return <Skeleton />;
   if (!q.data) return <ErrorBox error={q.error} />;
@@ -30,6 +40,8 @@ export function DirectionPage() {
         Направления / {d.code}
       </Link>
       <PageHeading eyebrow={d.areaName} title={d.name} description="Виж как изглежда първата година в университета." />
+      <ErrorBox error={recommendations.error} retry={() => void recommendations.refetch()} />
+      {recommendations.data && <RecommendationResults initial={recommendations.data} />}
       {d.curricula.length ? (
         d.curricula.map((c, i) => (
           <section className="panel" key={i}>
@@ -41,7 +53,7 @@ export function DirectionPage() {
               </Link>
             </div>
             {c.subjects_year1?.length ? (
-              <div className="table-scroll">
+              <div className="table-scroll" tabIndex={0} role="region" aria-label="Таблица (може да се скролва)">
                 <table>
                   <thead>
                     <tr>

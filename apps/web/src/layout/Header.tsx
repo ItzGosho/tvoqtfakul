@@ -1,12 +1,13 @@
 import { useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Compass, LogOut, Menu, Moon, Sun, X } from '../components/icons';
 import { ErrorBox } from '../components/ui';
 import { api } from '../lib/api';
 import { useMutation } from '../lib/query';
 import { useSession } from '../lib/session';
 import { forgetSession, usePageChange, useTheme } from './hooks';
-import type { NavItem } from './navigation';
+import { linkGroups, type NavItem } from './navigation';
+import { NavItemLink } from './NavItemLink';
 
 export function Header({ nav }: { nav: NavItem[] }) {
   const { user } = useSession();
@@ -18,7 +19,7 @@ export function Header({ nav }: { nav: NavItem[] }) {
     mutationFn: () => api('POST', '/api/auth/logout'),
     onSuccess: () => {
       forgetSession();
-      navigate('/calculator');
+      navigate('/');
     },
   });
 
@@ -32,11 +33,8 @@ export function Header({ nav }: { nav: NavItem[] }) {
           </span>
         </Link>
         <nav className="desktop-nav" aria-label="Основна навигация">
-          {nav.map(({ to, label, Icon }) => (
-            <NavLink key={to} to={to} end={to === '/admin'}>
-              <Icon size={17} />
-              {label}
-            </NavLink>
+          {nav.map((item) => (
+            <NavItemLink key={item.to} item={item} iconSize={17} />
           ))}
         </nav>
         <div className="header-actions">
@@ -83,18 +81,16 @@ export function Header({ nav }: { nav: NavItem[] }) {
       </div>
       {menu && (
         <nav id="more-menu" className="more-menu" aria-label="Още страници">
-          <Link to="/about">За Курс</Link>
-          <Link to="/directions">Направления</Link>
-          <Link to="/second-dzi">Сравни втори ДЗИ</Link>
-          {user?.role === 'student' && (
-            <>
-              <Link to="/profile">Профил с оценки</Link>
-              <Link to="/classes">Моите класове</Link>
-            </>
-          )}
-          {user && <Link to="/settings">Настройки</Link>}
-          <Link to="/accuracy">Колко точни сме</Link>
-          <Link to="/privacy">Поверителност</Link>
+          {linkGroups(user).map((g) => (
+            <div className="menu-group" key={g.title}>
+              <h2>{g.title}</h2>
+              {g.links.map((l) => (
+                <Link key={l.to} to={l.to}>
+                  {l.label}
+                </Link>
+              ))}
+            </div>
+          ))}
         </nav>
       )}
       <ErrorBox error={logout.error} />

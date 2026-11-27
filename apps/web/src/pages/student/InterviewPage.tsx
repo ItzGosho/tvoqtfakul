@@ -1,3 +1,7 @@
+import { Stepper } from '../../components/journey';
+import { RecommendationResults } from '../../components/RecommendationResults';
+import { useQuery } from '../../lib/query';
+import type { Recommendations } from '../../lib/types';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { api, useGet } from '../../lib/api';
@@ -62,12 +66,20 @@ export function InterviewPage() {
     },
   });
   const done = interview?.done || interview?.status === 'done' || !!interview?.result;
+  const recommendations = useQuery({
+    queryKey: ['/api/recommendations', interview?.result?.directions],
+    queryFn: () =>
+      api<Recommendations>('POST', '/api/recommendations', {
+        directions: interview?.result?.directions.map((d) => d.code),
+      }),
+    enabled: !!done && !!interview?.result,
+  });
   if (flags && !flags.ai_interview) return <div className="notice warning">AI интервюто е временно недостъпно.</div>;
   return (
     <>
       <PageHeading
         eyebrow="ОТКРИЙ СВОЯТА ПОСОКА"
-        title="Да започнем от това, което те вълнува."
+        title="Какво те вълнува?"
         description="Кратък разговор за интересите ти. Без верни и грешни отговори."
       />
       <div className="interview-layout">
@@ -83,6 +95,7 @@ export function InterviewPage() {
             <li>Разгледай предложените посоки</li>
           </ol>
           <div className="notice">Предложенията са отправна точка. Изборът остава твой.</div>
+          <Link to="/directions">Разгледай всички направления</Link>
         </aside>
         <section className="panel chat-panel">
           <div className="chat-heading">
@@ -102,10 +115,10 @@ export function InterviewPage() {
             {(interview?.engine ?? status.data?.engine) === 'demo' && <span className="badge">Демо режим</span>}
           </div>
           {id && (
-            <progress
-              max={status.data?.maxTurns ?? 10}
-              value={done ? (status.data?.maxTurns ?? 10) : (interview?.turn ?? 0)}
-              aria-label="Напредък на интервюто"
+            <Stepper
+              label="Въпрос"
+              current={Math.min((interview?.turn ?? 0) + 1, status.data?.maxTurns ?? 10)}
+              total={status.data?.maxTurns ?? 10}
             />
           )}
           <ErrorBox error={status.error} />
@@ -228,6 +241,15 @@ export function InterviewPage() {
           )}
         </section>
       </div>
+      <ErrorBox error={recommendations.error} retry={() => void recommendations.refetch()} />
+      {recommendations.data && (
+        <RecommendationResults
+          initial={{
+            ...recommendations.data,
+            directions: interview?.result?.directions ?? recommendations.data.directions,
+          }}
+        />
+      )}
     </>
   );
 }

@@ -3,18 +3,20 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { api, useGet } from '../../lib/api';
 import { useQuery } from '../../lib/query';
 import { useSession } from '../../lib/session';
-import { GradesForm } from '../../components/GradesForm';
+import { InlineGrades, ChoiceChips } from '../../components/journey';
 import { Results, columnInfo } from '../../components/results';
 import { ErrorBox, Field, PageHeading, Skeleton } from '../../components/ui';
 import { Compass, Search, Shield, Sparkles } from '../../components/icons';
 import { unis } from '../../lib/format';
-import type { Match, University } from '../../lib/types';
+import type { Match, University, UniversitySummary } from '../../lib/types';
 
 export function CalculatorPage() {
-  const { grades, setGrades, gender, setGender } = useSession();
+  const { grades, gender } = useSession();
   const [params] = useSearchParams();
   const [query, setQuery] = useState(params.get('q') ?? '');
   const [uni, setUni] = useState('');
+  const [city, setCity] = useState('');
+  const places = useGet<UniversitySummary[]>('/api/universities');
   const universities = useGet<University[]>('/bal/v1/universities');
   const ready = grades['DIP:AVG'] !== undefined && grades['DZI:BEL'] !== undefined;
   const match = useQuery({
@@ -40,17 +42,7 @@ export function CalculatorPage() {
         </div>
       </PageHeading>
       <div className="calculator-intro">
-        <section className="panel grade-panel">
-          <GradesForm
-            initial={grades}
-            gender={gender}
-            busy={match.isFetching}
-            onSubmit={(g, s) => {
-              setGrades(g);
-              setGender(s);
-            }}
-          />
-        </section>
+        <InlineGrades collapsible primary />
         <aside className="guide-panel">
           <span className="eyebrow">ИЗБОРЪТ ЗАПОЧВА ОТ ТЕБ</span>
           <Compass size={40} />
@@ -94,18 +86,26 @@ export function CalculatorPage() {
                 </div>
               )}
             </Field>
-            <Field label="Университет">
-              {(id) => (
-                <select id={id} value={uni} onChange={(e) => setUni(e.target.value)}>
-                  <option value="">Всички университети</option>
-                  {universities.data?.map((u) => (
-                    <option key={u.code} value={u.code}>
-                      {unis[u.code] ?? u.name}
-                    </option>
-                  ))}
-                </select>
-              )}
-            </Field>
+            <ChoiceChips
+              label="Град"
+              value={[city]}
+              options={[
+                { id: '', label: 'Всички градове' },
+                { id: 'sofia', label: 'София' },
+                { id: 'plovdiv', label: 'Пловдив' },
+                { id: 'varna', label: 'Варна' },
+              ]}
+              onChange={(v) => setCity(v[0] ?? '')}
+            />
+            <ChoiceChips
+              label="Университет"
+              options={[
+                { id: '', label: 'Всички' },
+                ...(universities.data ?? []).map((u) => ({ id: u.code, label: unis[u.code] ?? u.name })),
+              ]}
+              value={[uni]}
+              onChange={(v) => setUni(v[0] ?? '')}
+            />
           </div>
         </div>
         <ErrorBox error={universities.error} retry={() => void universities.refetch()} />
@@ -113,7 +113,12 @@ export function CalculatorPage() {
         {match.isPending && ready ? (
           <Skeleton />
         ) : match.data ? (
-          <Results match={match.data} query={query} uni={uni} />
+          <Results
+            match={match.data}
+            query={query}
+            uni={uni}
+            allowedUnis={city ? places.data?.filter((u) => u.city.id === city).map((u) => u.code) : undefined}
+          />
         ) : (
           !match.error && (
             <div className="results-empty">

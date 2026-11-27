@@ -109,7 +109,7 @@ try {
     '/directions/3.6',
     '/dzi',
     '/calendar',
-    '/accuracy',
+    '/how-it-works',
     '/privacy',
   ])
     await render(path);

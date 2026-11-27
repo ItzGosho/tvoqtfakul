@@ -19,7 +19,7 @@ export function useTheme() {
   return { dark, toggle: () => setDark((d) => !d) };
 }
 
-/** При смяна на страницата: скрол горе, заглавие на таба и фокус върху h1 (за екранни четци). */
+/** При смяна на страницата: скрол горе и фокус върху h1 (за екранни четци). */
 export function usePageChange(onChange: () => void) {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -28,11 +28,27 @@ export function usePageChange(onChange: () => void) {
     requestAnimationFrame(() => {
       const heading = document.querySelector('h1');
       if (!heading) return;
-      document.title = `${heading.textContent} · Курс`;
       heading.setAttribute('tabindex', '-1');
       heading.focus({ preventScroll: true });
     });
   }, [pathname]);
+}
+
+/** Заглавието на таба следва h1 на страницата, включително когато h1 се появи след зареждане на данните. */
+export function usePageTitle() {
+  useEffect(() => {
+    const update = () => {
+      const heading = document.querySelector('main h1') as HTMLElement | null;
+      if (!heading) return;
+      const text = (heading.innerText || heading.textContent || '').replace(/\s+/g, ' ').trim();
+      const title = text ? `${text} · Курс` : 'Курс';
+      if (document.title !== title) document.title = title;
+    };
+    const observer = new MutationObserver(update);
+    observer.observe(document.body, { subtree: true, childList: true, characterData: true });
+    update();
+    return () => observer.disconnect();
+  }, []);
 }
 
 /** Изчиства кеша и връща „никой не е влязъл“. */

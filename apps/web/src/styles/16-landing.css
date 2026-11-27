@@ -1,0 +1,167 @@
+.landing {
+  padding-block: 1rem;
+}
+.landing-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+  padding-block: 2rem 3rem;
+}
+.landing h1 {
+  font-size: clamp(2.2rem, 4.6vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  margin: 1rem 0;
+}
+.landing .lede {
+  max-width: 40rem;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+.landing-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+.landing .choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 1.25rem;
+}
+.landing .choice:first-child {
+  border-color: var(--accent);
+  background: var(--soft);
+}
+.landing .choice strong {
+  font-size: 1.05rem;
+}
+.landing .choice span {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.landing-trust {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  align-items: center;
+  color: var(--muted);
+}
+.landing-trust svg {
+  flex-shrink: 0;
+}
+.landing-example {
+  border-top: 4px solid var(--accent);
+}
+.landing-section {
+  padding-block: 3rem;
+}
+.landing-section > h2 {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  margin-bottom: 1.5rem;
+}
+.landing-features {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+.landing-features .feature {
+  padding: 1.4rem;
+}
+.landing-band {
+  background: var(--surface);
+  padding: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}
+.landing-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  padding-left: 1.5rem;
+}
+.landing-steps li::marker {
+  color: var(--accent);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.landing-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-block: 2rem;
+}
+.landing-stats strong {
+  display: block;
+  font-size: 3rem;
+  color: var(--accent);
+}
+.landing-stats span {
+  color: var(--muted);
+}
+.landing-proof {
+  padding: 0;
+  list-style: none;
+}
+.landing-proof li {
+  display: flex;
+  gap: 0.75rem;
+  margin-block: 1rem;
+}
+.landing-proof svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+.landing-teachers {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+.landing-teachers > svg {
+  flex-shrink: 0;
+}
+@media (max-width: 900px) {
+  .landing-hero {
+    grid-template-columns: 1fr;
+  }
+  .landing-features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .landing-hero {
+    padding-top: 0;
+    gap: 1.5rem;
+  }
+  .landing-choices,
+  .landing-features,
+  .landing-steps {
+    grid-template-columns: 1fr;
+  }
+  .landing-choices {
+    gap: 0.75rem;
+  }
+  .landing .choice {
+    padding: 1rem;
+    gap: 0.35rem;
+  }
+  .landing .choice svg {
+    display: none;
+  }
+  .landing-section {
+    padding-block: 2rem;
+  }
+  .landing-band {
+    padding: 1.25rem;
+  }
+  .landing-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .landing-teachers {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

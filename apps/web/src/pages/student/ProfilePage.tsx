@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
 import { useAction, useGet } from '../../lib/api';
 import { useSession } from '../../lib/session';
-import { GradesForm } from '../../components/GradesForm';
+import { InlineGrades, ChoiceChips } from '../../components/journey';
 import { ErrorBox, Field, PageHeading, Skeleton, Success } from '../../components/ui';
 import type { Profile, Programme } from '../../lib/types';
 
 export function ProfilePage() {
-  const { grades, setGrades, gender, setGender } = useSession();
+  const { setGrades, setGender } = useSession();
   const q = useGet<Profile>('/api/me/profile');
   const catalogue = useGet<Programme[]>('/bal/v1/programmes');
   const mutation = useAction<Profile>('PUT', '/api/me/profile', (p) => {
@@ -27,17 +27,44 @@ export function ProfilePage() {
         q.data && (
           <div className="detail-grid">
             <section className="panel">
-              <GradesForm
-                initial={grades}
-                gender={gender}
-                profile
-                busy={mutation.isPending}
-                onSubmit={(grades, gender) => mutation.mutate({ grades, gender: gender ?? null })}
-              />
+              <InlineGrades profile />
               <ErrorBox error={mutation.error} />
               {mutation.isSuccess && <Success>Оценките са запазени.</Success>}
             </section>
             <section className="panel stack">
+              <h2>Предпочитания</h2>
+              <ChoiceChips
+                label="Град"
+                multiple
+                value={q.data.preferences.cities}
+                options={[
+                  { id: 'sofia', label: 'София' },
+                  { id: 'plovdiv', label: 'Пловдив' },
+                  { id: 'varna', label: 'Варна' },
+                ]}
+                onChange={(cities) => mutation.mutate({ preferences: { ...q.data!.preferences, cities } })}
+              />
+              {(['needsDorm', 'workWhileStudying', 'abroad'] as const).map((key) => (
+                <ChoiceChips
+                  key={key}
+                  label={
+                    { needsDorm: 'Общежитие', workWhileStudying: 'Работа, докато учиш', abroad: 'Обучение в чужбина' }[
+                      key
+                    ]
+                  }
+                  value={[q.data!.preferences[key] === null ? 'unknown' : q.data!.preferences[key] ? 'yes' : 'no']}
+                  options={[
+                    { id: 'yes', label: 'Да' },
+                    { id: 'no', label: 'Не' },
+                    { id: 'unknown', label: 'Не знам' },
+                  ]}
+                  onChange={(v) =>
+                    mutation.mutate({
+                      preferences: { ...q.data!.preferences, [key]: v[0] === 'unknown' ? null : v[0] === 'yes' },
+                    })
+                  }
+                />
+              ))}
               <h2>Година на завършване</h2>
               <form
                 className="stack"
@@ -81,7 +108,9 @@ export function ProfilePage() {
                   </div>
                 ))
               ) : (
-                <p>Още нямаш цели. Добави от калкулатора.</p>
+                <p>
+                  Още нямаш цели. <Link to="/calculator">Добави от калкулатора</Link>.
+                </p>
               )}
               <p className="muted">
                 Оценките по отделни предмети се добавят в страницата на специалността, когато са нужни. Запази ги тук,

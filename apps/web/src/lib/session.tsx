@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-import { useQuery } from './query';
+import { queryClient, useQuery } from './query';
 import { api, ApiError, useGet } from './api';
 import type { Flags, Gender, Grades, Profile, User } from './types';
 interface SessionState {
@@ -9,6 +9,7 @@ interface SessionState {
   flags?: Flags;
   grades: Grades;
   setGrades: (v: Grades) => void;
+  saveGrades: (v: Grades, gender?: Gender) => Promise<void>;
   gender?: Gender;
   setGender: (v: Gender | undefined) => void;
 }
@@ -69,6 +70,18 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         flags: flags.data,
         grades,
         setGrades,
+        saveGrades: async (next, sex) => {
+          if (auth.data?.user?.role === 'student') {
+            const saved = await api<Profile>('PUT', '/api/me/profile', {
+              grades: next,
+              ...(sex !== undefined && { gender: sex }),
+            });
+            queryClient.setQueryData(['/api/me/profile'], saved);
+            await queryClient.invalidateQueries();
+          }
+          setGrades(next);
+          if (sex !== undefined) setGender(sex);
+        },
         gender,
         setGender,
       }}

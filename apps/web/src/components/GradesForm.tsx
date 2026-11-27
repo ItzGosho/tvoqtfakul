@@ -1,3 +1,6 @@
+import { useSession } from '../lib/session';
+import { useMutation } from '../lib/query';
+import { ErrorBox } from './ui';
 import { useEffect, useState, type ReactNode } from 'react';
 import type { Gender, Grades } from '../lib/types';
 import { Field } from './ui';
@@ -12,6 +15,7 @@ export function GradesForm({
   secondExam = true,
   submitLabel,
   extra,
+  primary = true,
 }: {
   initial: Grades;
   gender?: Gender;
@@ -24,6 +28,7 @@ export function GradesForm({
   submitLabel?: string;
   /** Допълнителни полета преди бутона. */
   extra?: ReactNode;
+  primary?: boolean;
 }) {
   const [values, setValues] = useState<Record<string, string>>({});
   const [second, setSecond] = useState('');
@@ -192,7 +197,7 @@ export function GradesForm({
           {error}
         </p>
       )}
-      <button className="primary" disabled={busy}>
+      <button className={primary ? 'primary' : 'secondary'} disabled={busy}>
         {busy ? 'Изчисляване…' : (submitLabel ?? (profile ? 'Запази оценките' : 'Покажи възможностите'))}
         <Calculator size={17} />
       </button>
@@ -208,6 +213,13 @@ export function MissingGrades({
   grades: Grades;
   onChange: (g: Grades) => void;
 }) {
+  const { saveGrades } = useSession();
+  const save = useMutation({
+    mutationFn: async (next: Grades) => {
+      await saveGrades(next);
+      onChange(next);
+    },
+  });
   const [chosen, setChosen] = useState<Record<number, string>>({});
   const [values, setValues] = useState<Record<number, string>>({});
   const [error, setError] = useState('');
@@ -227,7 +239,7 @@ export function MissingGrades({
           next[key] = value;
         }
         setError('');
-        onChange(next);
+        save.mutate(next);
       }}
     >
       <h2>Още една стъпка към твоя бал</h2>
@@ -267,7 +279,10 @@ export function MissingGrades({
           {error}
         </p>
       )}
-      <button className="primary">Изчисли с тези оценки</button>
+      <ErrorBox error={save.error} />
+      <button className="secondary" disabled={save.isPending}>
+        Изчисли с тези оценки
+      </button>
     </form>
   );
 }

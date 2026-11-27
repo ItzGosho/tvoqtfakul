@@ -1,4 +1,6 @@
-import { Link, Route, Routes } from 'react-router-dom';
+import { CityPage } from './pages/public/CityPage';
+import { UniversityPage } from './pages/public/UniversityPage';
+import { Link, Navigate, Route, Routes } from 'react-router-dom';
 import { Empty } from './components/ui';
 import { CalculatorPage } from './pages/public/CalculatorPage';
 import { AboutPage } from './pages/public/AboutPage';
@@ -8,7 +10,7 @@ import { DirectionsPage } from './pages/public/DirectionsPage';
 import { DirectionPage } from './pages/public/DirectionPage';
 import { DziPage } from './pages/public/DziPage';
 import { CalendarPage } from './pages/public/CalendarPage';
-import { AccuracyPage } from './pages/public/AccuracyPage';
+import { HowItWorksPage } from './pages/public/HowItWorksPage';
 import { PrivacyPage } from './pages/public/PrivacyPage';
 import { AuthPage } from './pages/account/AuthPage';
 import { SettingsPage } from './pages/account/SettingsPage';
@@ -33,9 +35,11 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route index element={<CalculatorPage />} />
+        <Route index element={<AboutPage />} />
         <Route path="about" element={<AboutPage />} />
         <Route path="calculator" element={<CalculatorPage />} />
+        <Route path="universities/:code" element={<UniversityPage />} />
+        <Route path="cities/:id" element={<CityPage />} />
         <Route path="programmes/:id" element={<ProgrammePage />} />
         <Route path="login" element={<AuthPage />} />
         <Route path="register" element={<AuthPage register />} />
@@ -44,7 +48,8 @@ export default function App() {
         <Route path="directions/:code" element={<DirectionPage />} />
         <Route path="dzi" element={<DziPage />} />
         <Route path="calendar" element={<CalendarPage />} />
-        <Route path="accuracy" element={<AccuracyPage />} />
+        <Route path="how-it-works" element={<HowItWorksPage />} />
+        <Route path="accuracy" element={<Navigate to="/how-it-works" replace />} />
         <Route path="privacy" element={<PrivacyPage />} />
         <Route element={<Protected />}>
           <Route path="interview" element={<InterviewPage />} />

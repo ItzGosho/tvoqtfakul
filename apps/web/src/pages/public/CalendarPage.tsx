@@ -1,6 +1,9 @@
+import { ChoiceChips } from '../../components/journey';
+import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { useGet } from '../../lib/api';
-import { Empty, ErrorBox, Field, PageHeading, Skeleton, Source } from '../../components/ui';
+import { PrepNav } from '../../components/PrepNav';
+import { Empty, ErrorBox, PageHeading, Skeleton, Source } from '../../components/ui';
 import { date, unis } from '../../lib/format';
 import type { University } from '../../lib/types';
 
@@ -36,19 +39,17 @@ export function CalendarPage() {
           Добави в календара
         </a>
       </PageHeading>
-      <Field label="Университет">
-        {(id) => (
-          <select id={id} value={uni} onChange={(e) => setUni(e.target.value)}>
-            <option value="">Всички университети</option>
-            {universities.data?.map((u) => (
-              <option key={u.code} value={u.code}>
-                {unis[u.code]}
-              </option>
-            ))}
-          </select>
-        )}
-      </Field>
-      <ErrorBox error={q.error} />
+      <PrepNav />
+      <ChoiceChips
+        label="Университет"
+        value={[uni]}
+        options={[
+          { id: '', label: 'Всички' },
+          ...(universities.data ?? []).map((u) => ({ id: u.code, label: unis[u.code] ?? u.name })),
+        ]}
+        onChange={(v) => setUni(v[0] ?? '')}
+      />
+      <ErrorBox error={q.error} retry={() => void q.refetch()} />
       {q.isPending ? (
         <Skeleton />
       ) : (
@@ -79,7 +80,9 @@ export function CalendarPage() {
               {q.data.universities2027.length ? (
                 <UniversityEvents events={q.data.universities2027} />
               ) : (
-                <Empty title="Очакваме официалните дати за 2027" />
+                <Empty title="Очакваме официалните дати за 2027">
+                  <Link to="/dzi">Подготви се за ДЗИ</Link>
+                </Empty>
               )}
             </section>
             <details className="panel">
@@ -96,19 +99,30 @@ export function CalendarPage() {
 export function UniversityEvents({ events }: { events: UniversityEvent[] }) {
   return (
     <>
-      {events.map((e, i) => (
-        <div className="list-row" key={i}>
-          <div>
-            <small>{unis[e.uniCode] ?? e.uni}</small>
-            <h3>{e.event}</h3>
-            <p>
-              {date(e.start)}
-              {e.end ? ` – ${date(e.end)}` : ''}
-            </p>
+      {[...events]
+        .sort((a, b) => (a.start ?? '').localeCompare(b.start ?? ''))
+        .map((e, i, sorted) => (
+          <div key={i}>
+            {(i === 0 || sorted[i - 1]?.start?.slice(0, 7) !== e.start?.slice(0, 7)) && (
+              <h3>
+                {e.start
+                  ? new Intl.DateTimeFormat('bg-BG', { month: 'long', year: 'numeric' }).format(new Date(e.start))
+                  : 'Без дата'}
+              </h3>
+            )}
+            <div className="list-row" key={i}>
+              <div>
+                <small>{unis[e.uniCode] ?? e.uni}</small>
+                <h3>{e.event}</h3>
+                <p>
+                  {date(e.start)}
+                  {e.end ? ` – ${date(e.end)}` : ''}
+                </p>
+              </div>
+              <Source url={e.source_url} />
+            </div>
           </div>
-          <Source url={e.source_url} />
-        </div>
-      ))}
+        ))}
     </>
   );
 }

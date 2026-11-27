@@ -3,7 +3,7 @@ import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../../lib/api';
 import { queryClient, useMutation } from '../../lib/query';
 import { useSession } from '../../lib/session';
-import { Empty, ErrorBox, Field } from '../../components/ui';
+import { Empty, ErrorBox, Field, authFieldError } from '../../components/ui';
 import { Compass, Shield } from '../../components/icons';
 import type { User } from '../../lib/types';
 import { homeFor } from '../../lib/routes';
@@ -12,6 +12,7 @@ export function AuthPage({ register = false }: { register?: boolean }) {
   const { user, flags } = useSession();
   const navigate = useNavigate();
   const [search] = useSearchParams();
+  const [visible, setVisible] = useState(false);
   const [role, setRole] = useState('student');
   const next = search.get('next');
   const safeNext =
@@ -59,19 +60,23 @@ export function AuthPage({ register = false }: { register?: boolean }) {
           }}
         >
           {register && (
-            <Field label="Име">
+            <Field label="Име" error={authFieldError(mutation.error, 'name')}>
               {(id) => <input id={id} name="name" autoComplete="name" required maxLength={100} />}
             </Field>
           )}
-          <Field label="Имейл">
+          <Field label="Имейл" error={authFieldError(mutation.error, 'email')}>
             {(id) => <input id={id} name="email" type="email" autoComplete="email" required maxLength={200} />}
           </Field>
-          <Field label="Парола" hint={register ? 'Поне 10 символа.' : undefined}>
+          <Field
+            label="Парола"
+            error={authFieldError(mutation.error, 'password')}
+            hint={register ? 'Поне 10 символа.' : undefined}
+          >
             {(id) => (
               <input
                 id={id}
                 name="password"
-                type="password"
+                type={visible ? 'text' : 'password'}
                 autoComplete={register ? 'new-password' : 'current-password'}
                 required
                 minLength={register ? 10 : undefined}
@@ -79,6 +84,9 @@ export function AuthPage({ register = false }: { register?: boolean }) {
               />
             )}
           </Field>
+          <button type="button" className="text-button" aria-pressed={visible} onClick={() => setVisible(!visible)}>
+            {visible ? 'Скрий паролата' : 'Покажи паролата'}
+          </button>
           {register && flags?.teacher_registration && (
             <Field label="Аз съм">
               {(id) => (
@@ -100,9 +108,9 @@ export function AuthPage({ register = false }: { register?: boolean }) {
         <p>
           {register ? 'Вече имаш профил?' : 'Нямаш профил?'}{' '}
           {register ? (
-            <Link to="/login">Влез</Link>
+            <Link to={`/login${safeNext ? `?next=${encodeURIComponent(safeNext)}` : ''}`}>Влез</Link>
           ) : flags?.registration ? (
-            <Link to="/register">Регистрирай се</Link>
+            <Link to={`/register${safeNext ? `?next=${encodeURIComponent(safeNext)}` : ''}`}>Регистрирай се</Link>
           ) : (
             <span>Регистрацията е спряна.</span>
           )}
