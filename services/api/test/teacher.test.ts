@@ -20,7 +20,7 @@ describe('табло на учителя', () => {
     expect(names).not.toContain('Анна Отличничка');
     expect(names).not.toContain('Никола Новак');
     const elena = d.atRisk.find((s: { name: string }) => s.name === 'Елена Рискова');
-    expect(elena.reasons.join(' ')).toContain('ENG');
+    expect(elena.reasons.join(' ')).toContain('Избраният втори ДЗИ (английски език)');
     // Имената на учениците без риск не излизат никъде в отговора.
     expect(JSON.stringify(d)).not.toContain('Отличничка');
   });

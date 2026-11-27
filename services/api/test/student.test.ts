@@ -21,6 +21,21 @@ describe('профил и табло на ученика', () => {
     expect(o.countdown.daysToBelDzi).toBeGreaterThan(0);
   });
 
+  it('отметки на пътя и следваща стъпка', async () => {
+    const c = await as(env.app, 'uchenik@kurs.test');
+    await c.put('/api/me/profile', { grades: { 'DIP:AVG': 5.5, 'DZI:BEL': 5.8 }, targets: ['su-pravo-redovna'] });
+    const o = (await c.get('/api/me/overview')).json();
+    expect(o.steps.map((x: { id: string; done: boolean }) => [x.id, x.done])).toEqual([
+      ['direction', true],
+      ['grades', true],
+      ['targets', true],
+      ['secondDzi', false],
+    ]);
+    expect(o.next).toBe('secondDzi');
+    await c.put('/api/me/profile', { grades: { 'DIP:AVG': 5.5, 'DZI:BEL': 5.8, 'DZI2:ENG': 5 } });
+    expect((await c.get('/api/me/overview')).json().next).toBe('prepare');
+  });
+
   it('частична промяна не трие другите полета', async () => {
     const c = await as(env.app, 'uchenik@kurs.test');
     await c.put('/api/me/profile', { graduationYear: 2027 });

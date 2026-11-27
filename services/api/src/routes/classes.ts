@@ -8,6 +8,7 @@ import { requireApprovedTeacher } from '../lib/auth.js';
 import { audit } from '../lib/audit.js';
 import { isOn } from '../lib/flags.js';
 import type { BalClient } from '../lib/bal.js';
+import { subjectName } from '../lib/admission.js';
 
 // Без 0/O/1/I, за да не се бъркат при диктуване в час.
 const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -87,7 +88,8 @@ export async function classDashboard(db: Db, bal: BalClient, classId: string) {
         columns.notEligible++;
         // Липсва ДЗИ, който целта изисква, а ученикът вече има избран друг втори ДЗИ → рискът е реален.
         const needsDzi = t.missing?.some((g) => g.anyOf.some((k) => /^DZI2?:/.test(k)));
-        if (needsDzi && sd) reasons.push(`Вторият ДЗИ (${sdKey}) не се приема за „${t.programme?.name ?? t.id}“`);
+        if (needsDzi && sd)
+          reasons.push(`Избраният втори ДЗИ (${subjectName(sdKey)}) не се приема за „${t.programme?.name ?? t.id}“`);
         continue;
       }
       const col = t.column ?? 'unknown';

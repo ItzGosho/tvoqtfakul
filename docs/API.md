@@ -143,7 +143,7 @@ export async function api<T>(method: 'GET' | 'POST' | 'PUT' | 'DELETE', path: st
 | `POST /bal/v1/programmes/:id/invert` | `{ grades, gender?, target? }` | `{ target, options[{ key, current, status, grade }] }` | „Какво ми трябва?“ |
 | `POST /bal/v1/second-dzi` | `{ grades, grade, gender?, targets? }` | `{ total, rows[] }` | сравнение на втори ДЗИ |
 | `POST /bal/v1/evaluate-batch` | `{ grades, gender?, ids[] }` | `{ margin, results[] }` | (ползва се от api) |
-| `GET /bal/v1/accuracy` | – | `{ pairs, mae, median, within1, … }` | „Колко точни сме“ |
+| `GET /bal/v1/accuracy` | – | `{ pairs, mae, median, within1, … }` | „Как работи прогнозата“ (`/how-it-works`) |
 
 `ProgrammeSummary`:
 ```json
@@ -200,12 +200,24 @@ export async function api<T>(method: 'GET' | 'POST' | 'PUT' | 'DELETE', path: st
 |---|---|---|
 | `GET /api/me/profile` | – | `{ grades, gender, targets[], graduationYear, fit, updatedAt }` |
 | `PUT /api/me/profile` | всяко поле по избор: `{ grades?, gender?: "m"\|"f"\|null, targets?: string[] (≤20), graduationYear? }` | профила; `422` при непозната специалност |
-| `GET /api/me/overview` | – | `{ profile, targets: { margin, results: [Assessment + id] }, countdown: { belDzi, secondDzi, daysToBelDzi, daysToSecondDzi, dziApplication } }` |
+| `GET /api/me/overview` | – | `{ profile, targets: { margin, results: [Assessment + id] }, steps: [{ id, title, done }], next, countdown: { belDzi, secondDzi, daysToBelDzi, daysToSecondDzi, dziApplication } }` |
 | `GET /api/me/export` | – | JSON с всички данни (бутон „Изтегли моите данни“) |
 | `DELETE /api/me` | `{ password }` | изтрива профила завинаги |
 
 `targets` са `id` от услугата за бал (бутон „Добави към целите“ на всяка специалност). `fit` е резултатът от AI
-интервюто (виж по-долу) или `null`.
+интервюто или от бързия тест (`engine: "claude" | "demo" | "quiz"`), или `null`.
+
+`steps` е пътят на ученика като отметки, винаги в този ред: `direction` (има `fit`) → `grades` (успех и ДЗИ по
+БЕЛ) → `targets` (поне една цел) → `secondDzi` (избран втори ДЗИ). `next` е първата неотметната стъпка или
+`"prepare"`, когато всичко е готово. Таблото показва една голяма карта „Следваща стъпка“ според `next`:
+
+| `next` | Текст на картата | Бутон → |
+|---|---|---|
+| `direction` | „Още не знаеш какво да учиш? Отговори на 6 въпроса.“ | Открий посока → `/directions` |
+| `grades` | „Въведи успеха си и очакваната оценка на ДЗИ по БЕЛ, за да видиш шансовете си.“ | Въведи оценки → `/profile` |
+| `targets` | „Запази специалностите, които те интересуват, и следи шансовете си тук.“ | Към препоръките → `/directions` |
+| `secondDzi` | „Виж кой втори ДЗИ ти помага най-много за целите ти.“ | Сравни → `/second-dzi` |
+| `prepare` | „Всичко е готово. Остават N дни до ДЗИ по БЕЛ.“ | План за БЕЛ → `/dzi` |
 
 ### Класове – ученик
 | | Тяло | Връща |
@@ -266,12 +278,15 @@ export async function api<T>(method: 'GET' | 'POST' | 'PUT' | 'DELETE', path: st
 
 | | Тяло | Връща |
 |---|---|---|
+| `GET /api/discover/questions` | – | `{ questions: [{ id, title, hint?, type: "multi"\|"single", max?, optional, options: [{ id, label }] }] }`: 6 въпроса на бързия тест |
+| `POST /api/discover` | `{ interests: ["tech"] (1–3), subjects?: ["MATH"] (≤3), workStyle?, cities?: ["sofia"], needsDorm?: "yes"\|"no"\|"unknown", workWhileStudying?: …, grades?, gender? }` | като `POST /api/recommendations`, но `directions[]` имат и `why` („Защото те интересува …“), плюс `saved` (true = записано в профила на влязъл ученик) |
 | `POST /api/recommendations` | `{ directions?: ["4.6"], grades?, gender?, preferences? }`; празно тяло за влязъл ученик = от профила (`fit`, оценки, предпочитания) | `{ directions, preferences, gradesUsed, universities: [UniversityMatch], abroad: [], note }`; `422`, ако няма направления |
 | `GET /api/universities` | – | `[{ code, name, country, city: { id, name }, website, dorms: { available, priceEur }, workStudyForms, programmes }]` |
 | `GET /api/universities/:code` | – | профил: общежития (`dorms`), работа и учене (`workStudy`), `city` (целият град), `directions: [{ code, name, programmes[] }]`, `calendar` (срокове) |
 | `GET /api/cities` | – | `[{ id, name, universities[] }]` |
 | `GET /api/cities/:id` | – | град: `population`, `costs`, `jobs`, `life[]`, `transport` (всяко число със `sourceUrl`) + `universities[]` |
-| `GET /api/programmes/:id/overview` | – | `{ programme, direction, university, city, curriculum \| null, history[], admission }` |
+| `GET /api/programmes/:id/overview` | – | `{ programme, direction, university, city, curriculum \| null, history[], admission, you: null }` |
+| `POST /api/programmes/:id/overview` | `{ grades?, gender? }`; празно тяло за влязъл ученик = оценките от профила | същото + `you` (виж по-долу) |
 | `GET /api/directions/:code` | – | вече връща и `universities: [{ code, name, programmes[] }]` |
 | `GET /bal/v1/programmes?direction=4.6,3.6` | – | специалностите в тези направления; всяка `ProgrammeSummary` има `directionCode` |
 
@@ -286,6 +301,12 @@ export async function api<T>(method: 'GET' | 'POST' | 'PUT' | 'DELETE', path: st
 `admission` е в общ формат за България и чужбина (модул 05):
 `{ country, system: "bg-bal"|"other", summary, requirements: [{ kind, title, detail?, keys? }], formula, steps: [{ title, start, end, url, reference }], tuition, sourceUrl }`.
 `steps[].reference: true` = датата е от миналата година, само за ориентир.
+
+`you` = твоят резултат за специалността или `null` (без оценки или без формула):
+`{ bal, column, gapToIn, paidIn, thresholds, breakdown: [{ key, name, grade, coef, points }], missing: [{ anyOf, names }], need: [{ key, name, current, grade }] }`.
+`need` е празно, освен ако колоната е „На косъм“ или „Нереалистично“: тогава казва каква оценка ти трябва по всеки
+изпит, за да стигнеш минимума („поне 5,96 на ДЗИ по БЕЛ“). Така страницата на специалността показва всичко с една
+заявка, без отделно извикване на `evaluate` и `invert`.
 
 `history` = минали години: `[{ year, firstRoundMin, paidMin, rounds[], sourceUrl }]`, най-новата първа.
 `curriculum` = `{ years, subjectsYear1: [{ name, semester, ects, type }], sourceUrl, notes }` или `null`
@@ -330,9 +351,9 @@ export async function api<T>(method: 'GET' | 'POST' | 'PUT' | 'DELETE', path: st
 
 **Без вход:** начало · университет · град · калкулатор (оценки → трите колони) · специалност (формула, минимуми по години, източник,
 „Какво ми трябва?“, „Добави към целите“) · сравнение на втори ДЗИ · направления · ДЗИ и план за БЕЛ · календар ·
-„Колко точни сме“ (`/bal/v1/accuracy`) · вход / регистрация · поверителност.
+„Как работи прогнозата“ (`/how-it-works`, данни от `/bal/v1/accuracy`) · вход / регистрация · поверителност.
 
-**Ученик:** табло (цели с колони, обратно броене до ДЗИ) · профил с оценки · AI интервю + предпочитания · препоръки (университети) · моите класове (вход с код) ·
+**Ученик:** табло (следваща стъпка, цели с колони, обратно броене до ДЗИ) · профил с оценки · AI интервю + предпочитания · препоръки (университети) · моите класове (вход с код) ·
 настройки (парола, изтегли данните, изтрий профила).
 
 **Учител:** чакащ одобрение · моите класове · табло на клас.
