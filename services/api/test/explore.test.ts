@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { as, setup } from './helpers.js';
+import { as, Client, setup } from './helpers.js';
 import { gradeKeyName, requirementsFromGroups } from '../src/lib/admission.js';
 import { historyFrom } from '../src/lib/programme-info.js';
 
@@ -130,5 +130,86 @@ describe('препоръки: интереси → университети', ()
     const prefs = { cities: ['varna'], needsDorm: true, workWhileStudying: false, abroad: null };
     expect((await c.put('/api/me/profile', { preferences: prefs })).json().preferences).toEqual(prefs);
     expect((await c.put('/api/me/profile', { preferences: { cities: ['<script>'] } })).statusCode).toBe(400);
+  });
+});
+
+describe('честно подреждане на университетите', () => {
+  it('голям университет не печели само с броя специалности', async () => {
+    const r = await post('/api/recommendations', {
+      directions: ['3.8'],
+      grades: { 'DIP:AVG': 5.8, 'DZI:BEL': 5.5 },
+    });
+    expect(r.statusCode).toBe(200);
+    const unis = r.json().universities as { code: string; score: number; programmes: unknown[] }[];
+    // Точките без предпочитания са най-много 3 специалности × 3 + 1 направление.
+    for (const u of unis) expect(u.score).toBeLessThanOrEqual(10);
+  });
+});
+
+describe('бърз тест „Открий посока“', () => {
+  it('въпросите са без точките за направленията', async () => {
+    const q = (await env.app.inject('/api/discover/questions')).json().questions;
+    expect(q.map((x: { id: string }) => x.id)).toEqual([
+      'interests',
+      'subjects',
+      'workStyle',
+      'cities',
+      'needsDorm',
+      'workWhileStudying',
+    ]);
+    expect(q[0].options[0]).toEqual({ id: 'tech', label: 'Програмиране и компютри' });
+  });
+
+  it('гост: направления с обяснение и веднага университети', async () => {
+    const r = await post('/api/discover', {
+      interests: ['tech', 'math'],
+      subjects: ['MATH'],
+      cities: ['sofia'],
+      needsDorm: 'yes',
+    });
+    expect(r.statusCode).toBe(200);
+    const b = r.json();
+    expect(b.directions[0]).toMatchObject({ code: '4.6' });
+    expect(b.directions[0].why).toMatch(/^Защото те интересува „програмиране и компютри“/);
+    expect(b.preferences).toEqual({ cities: ['sofia'], needsDorm: true, workWhileStudying: null, abroad: null });
+    expect(b.universities[0].city.id).toBe('sofia');
+    expect(b.saved).toBe(false);
+  });
+
+  it('непознат отговор → 400', async () => {
+    expect((await post('/api/discover', { interests: ['magic'] })).statusCode).toBe(400);
+    expect((await post('/api/discover', { interests: [] })).statusCode).toBe(400);
+  });
+
+  it('влязъл ученик: резултатът се пази в профила', async () => {
+    const c = new Client(env.app);
+    await c.post('/api/auth/register', { email: 'test-discover@kurs.test', password: 'dobra-parola-1', name: 'Т' });
+    const b = (await c.post('/api/discover', { interests: ['law'], workWhileStudying: 'yes' })).json();
+    expect(b.saved).toBe(true);
+    const p = (await c.get('/api/me/profile')).json();
+    expect(p.fit).toMatchObject({ engine: 'quiz', directions: [{ code: '3.6' }, { code: '3.3' }] });
+    expect(p.preferences.workWhileStudying).toBe(true);
+    expect((await c.post('/api/recommendations', {})).json().directions[0].code).toBe('3.6');
+  });
+});
+
+describe('специалност с твоите оценки', () => {
+  it('бал, разбивка, колона и каква оценка ти трябва', async () => {
+    const r = await post('/api/programmes/su-pravo-redovna/overview', { grades: { 'DIP:AVG': 5.8, 'DZI:BEL': 5.5 } });
+    expect(r.statusCode).toBe(200);
+    const you = r.json().you;
+    expect(you).toMatchObject({ bal: 22.3, column: 'close', gapToIn: 1.37 });
+    expect(you.breakdown[0]).toMatchObject({
+      key: 'DZI:BEL',
+      name: 'ДЗИ по български език и литература',
+      points: 16.5,
+    });
+    expect(you.need).toEqual([
+      { key: 'DZI:BEL', name: 'ДЗИ по български език и литература', current: 5.5, grade: 5.96 },
+    ]);
+  });
+
+  it('без оценки you е null', async () => {
+    expect((await post('/api/programmes/su-pravo-redovna/overview', {})).json().you).toBeNull();
   });
 });

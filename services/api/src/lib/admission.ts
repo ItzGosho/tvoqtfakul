@@ -111,6 +111,9 @@ const EXAMS: Record<string, string> = {
 };
 
 /** "DZI:MATH" → „ДЗИ по математика“. */
+/** Име на предмет по код: MATH → „математика“. */
+export const subjectName = (code: string) => SUBJECTS[code] ?? code;
+
 export function gradeKeyName(key: string): string {
   const [type, code = ''] = key.split(':');
   const subject = SUBJECTS[code] ?? code;

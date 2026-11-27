@@ -116,7 +116,11 @@ export default async function meRoutes(app: FastifyInstance, { db, bal }: Ctx) {
     '/api/me/overview',
     {
       preHandler: requireUser,
-      schema: { ...tag, description: 'Таблото на ученика: бал и колона за всяка цел + дни до ДЗИ.' },
+      schema: {
+        ...tag,
+        description:
+          'Таблото на ученика: бал и колона за всяка цел, дни до ДЗИ, отметките на пътя (`steps`) и следващата стъпка (`next`).',
+      },
     },
     async (req) => {
       const p = await loadProfile(req.user.id);
@@ -131,9 +135,22 @@ export default async function meRoutes(app: FastifyInstance, { db, bal }: Ctx) {
           ).body
         : { margin: null, results: [] };
       const d = dziDates();
+      // Пътят на ученика като отметки; първата неотметната е „следващата стъпка“ на таблото.
+      const steps = [
+        { id: 'direction', title: 'Открий посока', done: !!profile.fit },
+        { id: 'grades', title: 'Въведи оценките си', done: !!profile.grades['DIP:AVG'] && !!profile.grades['DZI:BEL'] },
+        { id: 'targets', title: 'Добави специалности към целите', done: profile.targets.length > 0 },
+        {
+          id: 'secondDzi',
+          title: 'Избери втори ДЗИ',
+          done: Object.keys(profile.grades).some((k) => /^DZI2?:/.test(k) && k !== 'DZI:BEL'),
+        },
+      ];
       return {
         profile,
         targets,
+        steps,
+        next: steps.find((x) => !x.done)?.id ?? 'prepare',
         countdown: {
           belDzi: d.belDzi,
           secondDzi: d.secondDzi,

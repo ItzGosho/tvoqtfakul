@@ -12,10 +12,11 @@ import { eq } from 'drizzle-orm';
 import type { FastifyInstance, FastifyReply } from 'fastify';
 import type { Ctx } from '../app.js';
 import { profiles, type Preferences } from '../db/schema.js';
-import { bgAdmission, type AdmissionStep } from '../lib/admission.js';
+import { bgAdmission, gradeKeyName, type AdmissionStep } from '../lib/admission.js';
 import { uniEvents } from '../lib/calendar.js';
 import { directionByCode } from '../lib/data.js';
 import { cityById, places, universityByCode, universityCard, type UniversityProfile } from '../lib/places.js';
+import { answersSchema, preferencesFrom, QUESTIONS, scoreDirections, type Answers } from '../lib/discover.js';
 import { curriculumFor, historyFrom } from '../lib/programme-info.js';
 import { gradesSchema, preferencesSchema } from './me.js';
 
@@ -45,6 +46,8 @@ const notFound = (reply: FastifyReply, message: string) =>
 
 /** Колко „тежи“ една специалност в подреждането според колоната ѝ. */
 const COLUMN_WEIGHT = { in: 3, close: 2, unknown: 1, out: 0 } as const;
+/** Колко специалности от един университет влизат в точките (иначе големите университети винаги печелят). */
+const TOP_PROGRAMMES = 3;
 
 function admissionSteps(uni: string): AdmissionStep[] {
   const current = uniEvents(2027, [uni]);
@@ -76,6 +79,118 @@ export default async function exploreRoutes(app: FastifyInstance, { db, bal }: C
       for (const a of r.body.results) out.set(a.id, a);
     }
     return out;
+  }
+
+  /** Университети със специалности в направленията `codes`, с бал по оценките и подредени по предпочитанията. */
+  async function recommend(
+    codes: string[],
+    grades: Record<string, number>,
+    gender: 'm' | 'f' | undefined,
+    prefs: Preferences,
+  ) {
+    const gradesUsed = Object.keys(grades).length > 0;
+
+    const found = await programmes(`?direction=${codes.join(',')}`);
+    const assessed = gradesUsed
+      ? await assess(
+          found.map((p) => p.id),
+          grades,
+          gender,
+        )
+      : new Map<string, Assessment>();
+
+    const byUni = new Map<string, ProgrammeSummary[]>();
+    for (const p of found) byUni.set(p.uni, [...(byUni.get(p.uni) ?? []), p]);
+
+    const universities = [...byUni.entries()].map(([code, items]) => {
+      const u: UniversityProfile = universityByCode(code) ?? {
+        code,
+        name: code,
+        country: 'BG',
+        city: '',
+        website: null,
+        admissionsUrl: null,
+        dorms: null,
+        workStudy: null,
+        checkedAt: null,
+      };
+      const list = items.map((p) => {
+        const a = assessed.get(p.id);
+        return {
+          id: p.id,
+          name: p.name,
+          form: p.form,
+          directionCode: p.directionCode,
+          bal: a?.bal ?? null,
+          column: a?.column ?? null,
+          gapToIn: a?.gapToIn ?? null,
+          missing: a?.missing ?? [],
+        };
+      });
+      const columns = { in: 0, close: 0, out: 0, unknown: 0, missingGrades: 0 };
+      for (const p of list) {
+        if (p.column) columns[p.column]++;
+        else columns.missingGrades++;
+      }
+      const reasons: string[] = [];
+      const warnings: string[] = [];
+      // Честно сравнение между голям и малък университет: броим само най-добрите TOP_PROGRAMMES
+      // специалности (не всички) и по 1 точка за всяко твое направление, което университетът предлага.
+      const weightOf = (p: { column: keyof typeof COLUMN_WEIGHT | null }): number =>
+        p.column ? COLUMN_WEIGHT[p.column] : 1;
+      const best = list
+        .map(weightOf)
+        .sort((a, b) => b - a)
+        .slice(0, TOP_PROGRAMMES);
+      const covered = new Set(list.map((p) => p.directionCode)).size;
+      let score = best.reduce((s, w) => s + w, 0) + covered;
+      if (codes.length > 1 && covered > 1) reasons.push(`Предлага ${covered} от твоите направления`);
+      if (prefs.cities.length) {
+        if (prefs.cities.includes(u.city)) {
+          score += 4;
+          reasons.push('В град, който избра');
+        } else warnings.push('Не е в градовете, които избра');
+      }
+      if (prefs.needsDorm) {
+        if (u.dorms?.available) {
+          score += 2;
+          reasons.push('Има общежития');
+        } else warnings.push(u.dorms?.available === false ? 'Няма собствени общежития' : 'Няма данни за общежития');
+      }
+      if (prefs.workWhileStudying) {
+        const flexible = (u.workStudy?.forms ?? []).filter((f) => f !== 'редовна');
+        if (flexible.length) {
+          score += 1;
+          reasons.push(`Има ${flexible.join(' и ')} форма`);
+        }
+      }
+      if (columns.in) reasons.push(`Влизаш в ${columns.in} от специалностите`);
+      return {
+        ...universityCard(u),
+        programmes: list.sort((a, b) => weightOf(b) - weightOf(a)),
+        columns,
+        reasons,
+        warnings,
+        score,
+      };
+    });
+
+    const abroad = places()
+      .universities.filter((u) => u.country !== 'BG' && prefs.abroad !== false)
+      .map((u) => ({
+        ...universityCard(u),
+        programmes: (u.programmes ?? []).filter((p) => codes.includes(p.directionCode)),
+      }))
+      .filter((u) => u.programmes.length);
+
+    return {
+      directions: codes.map((c) => ({ code: c, name: directionByCode(c)?.name ?? c })),
+      preferences: prefs,
+      gradesUsed,
+      universities: universities.sort((a, b) => b.score - a.score),
+      abroad,
+      note: 'Прогноза по миналогодишни минимуми, не гаранция за прием.',
+    };
   }
 
   // ---------- Университети и градове ----------
@@ -157,61 +272,195 @@ export default async function exploreRoutes(app: FastifyInstance, { db, bal }: C
 
   // ---------- Всичко за една специалност ----------
 
+  interface Evaluation {
+    bal: number | null;
+    column: 'in' | 'close' | 'out' | 'unknown' | null;
+    gapToIn: number | null;
+    paidIn?: boolean;
+    thresholds: { year: number; round1: number; floor?: number } | null;
+    breakdown: { key: string; grade: number; coef: number; points: number }[];
+    missing?: { anyOf: string[] }[];
+  }
+
+  /** Твоят бал за специалността и, ако не стига, каква оценка ти трябва за минимума. */
+  async function yourResult(id: string, grades: Record<string, number>, gender?: 'm' | 'f') {
+    const e = await bal.call<Evaluation>('POST', `/v1/programmes/${encodeURIComponent(id)}/evaluate`, {
+      grades,
+      ...(gender && { gender }),
+    });
+    if (e.status !== 200) return null;
+    const { bal: score, column, gapToIn, paidIn, thresholds, breakdown, missing = [] } = e.body;
+    let need: { key: string; name: string; current: number | null; grade: number }[] = [];
+    if (score !== null && (column === 'close' || column === 'out')) {
+      const inv = await bal.call<{
+        options: { key: string; current: number | null; status: string; grade?: number }[];
+      }>('POST', `/v1/programmes/${encodeURIComponent(id)}/invert`, { grades, ...(gender && { gender }) });
+      if (inv.status === 200)
+        need = inv.body.options
+          .filter((o) => o.status === 'needed' && o.grade !== undefined)
+          .map((o) => ({ key: o.key, name: gradeKeyName(o.key), current: o.current, grade: o.grade! }));
+    }
+    return {
+      bal: score,
+      column,
+      gapToIn,
+      paidIn: paidIn ?? null,
+      thresholds,
+      breakdown: breakdown.map((x) => ({ ...x, name: gradeKeyName(x.key) })),
+      missing: missing.map((g) => ({ anyOf: g.anyOf, names: g.anyOf.map(gradeKeyName) })),
+      need,
+    };
+  }
+
+  async function programmeOverview(id: string, grades: Record<string, number>, gender?: 'm' | 'f') {
+    const abroad = places()
+      .universities.flatMap((u) => (u.programmes ?? []).map((p) => ({ u, p })))
+      .find(({ p }) => p.id === id);
+    if (abroad) {
+      return {
+        programme: { id: abroad.p.id, name: abroad.p.name, uni: abroad.u.code, language: abroad.p.language },
+        direction: directionByCode(abroad.p.directionCode) ?? null,
+        university: universityCard(abroad.u),
+        city: cityById(abroad.u.city) ?? null,
+        curriculum: null,
+        history: [],
+        admission: abroad.p.admission,
+        you: null,
+      };
+    }
+
+    const r = await bal.call<{
+      id: string;
+      uni: string;
+      name: string;
+      directionCode: string | null;
+      formulaText: string;
+      expr: string | null;
+      maxBal: number | null;
+      computable: boolean;
+      source: { url: string };
+      minimums: { year: number; round: string; group: string; minBal: number; sourceUrl: string }[];
+    }>('GET', `/v1/programmes/${encodeURIComponent(id)}`);
+    if (r.status === 404) return null;
+    const p = r.body;
+    const groups = p.computable ? ((await assess([p.id], {})).get(p.id)?.missing ?? []) : [];
+    const u = universityByCode(p.uni);
+    return {
+      programme: p,
+      direction: p.directionCode ? (directionByCode(p.directionCode) ?? null) : null,
+      university: u ? universityCard(u) : { code: p.uni, name: p.uni },
+      city: u ? (cityById(u.city) ?? null) : null,
+      curriculum: curriculumFor(p.uni, p.name),
+      history: historyFrom(p.minimums),
+      admission: bgAdmission({
+        programme: p,
+        groups,
+        steps: admissionSteps(p.uni),
+        admissionsUrl: u?.admissionsUrl ?? null,
+      }),
+      you: p.computable && Object.keys(grades).length ? await yourResult(p.id, grades, gender) : null,
+    };
+  }
+
+  const overviewDescription =
+    'Всичко за специалността на едно място: направление, университет, град, учебен план, минали години, какво ти трябва за прием.';
+
   app.get<{ Params: { id: string } }>(
+    '/api/programmes/:id/overview',
+    { schema: { ...tag, description: overviewDescription } },
+    async (req, reply) => (await programmeOverview(req.params.id, {})) ?? notFound(reply, 'Няма такава специалност'),
+  );
+
+  app.post<{ Params: { id: string }; Body: { grades?: Record<string, number>; gender?: 'm' | 'f' } | undefined }>(
     '/api/programmes/:id/overview',
     {
       schema: {
         ...tag,
-        description:
-          'Всичко за специалността на едно място: направление, университет, град, учебен план, минали години, какво ти трябва за прием.',
+        description: `${overviewDescription} С оценки (или от профила на влезлия ученик) добавя \`you\`: твоя бал, разбивка, колона и каква оценка ти трябва за минимума.`,
+        body: {
+          type: 'object',
+          additionalProperties: false,
+          properties: { grades: gradesSchema, gender: { type: 'string', enum: ['m', 'f'] } },
+        },
       },
     },
     async (req, reply) => {
-      const abroad = places()
-        .universities.flatMap((u) => (u.programmes ?? []).map((p) => ({ u, p })))
-        .find(({ p }) => p.id === req.params.id);
-      if (abroad) {
-        return {
-          programme: { id: abroad.p.id, name: abroad.p.name, uni: abroad.u.code, language: abroad.p.language },
-          direction: directionByCode(abroad.p.directionCode) ?? null,
-          university: universityCard(abroad.u),
-          city: cityById(abroad.u.city) ?? null,
-          curriculum: null,
-          history: [],
-          admission: abroad.p.admission,
-        };
-      }
+      const [profile] =
+        req.user && !req.body?.grades ? await db.select().from(profiles).where(eq(profiles.userId, req.user.id)) : [];
+      const grades = req.body?.grades ?? profile?.grades ?? {};
+      const gender = req.body?.gender ?? profile?.gender ?? undefined;
+      return (await programmeOverview(req.params.id, grades, gender)) ?? notFound(reply, 'Няма такава специалност');
+    },
+  );
 
-      const r = await bal.call<{
-        id: string;
-        uni: string;
-        name: string;
-        directionCode: string | null;
-        formulaText: string;
-        expr: string | null;
-        maxBal: number | null;
-        computable: boolean;
-        source: { url: string };
-        minimums: { year: number; round: string; group: string; minBal: number; sourceUrl: string }[];
-      }>('GET', `/v1/programmes/${encodeURIComponent(req.params.id)}`);
-      if (r.status === 404) return notFound(reply, 'Няма такава специалност');
-      const p = r.body;
-      const groups = p.computable ? ((await assess([p.id], {})).get(p.id)?.missing ?? []) : [];
-      const u = universityByCode(p.uni);
-      return {
-        programme: p,
-        direction: p.directionCode ? (directionByCode(p.directionCode) ?? null) : null,
-        university: u ? universityCard(u) : { code: p.uni, name: p.uni },
-        city: u ? (cityById(u.city) ?? null) : null,
-        curriculum: curriculumFor(p.uni, p.name),
-        history: historyFrom(p.minimums),
-        admission: bgAdmission({
-          programme: p,
-          groups,
-          steps: admissionSteps(p.uni),
-          admissionsUrl: u?.admissionsUrl ?? null,
-        }),
-      };
+  // ---------- Бърз тест „Открий посока“ (без вход, без AI) ----------
+
+  app.get(
+    '/api/discover/questions',
+    {
+      schema: {
+        ...tag,
+        description: 'Въпросите на бързия тест: интереси, силни предмети, стил на работа, град, общежитие, работа.',
+      },
+    },
+    async () => ({
+      questions: QUESTIONS.map((q) => ({ ...q, options: q.options.map(({ id, label }) => ({ id, label })) })),
+    }),
+  );
+
+  app.post<{ Body: Answers & { grades?: Record<string, number>; gender?: 'm' | 'f' } }>(
+    '/api/discover',
+    {
+      config: { rateLimit: { max: 30, timeWindow: '1 minute' } },
+      schema: {
+        ...tag,
+        description:
+          'Отговорите от бързия тест → направления с обяснение защо и веднага университетите за тях (като POST /api/recommendations). За влязъл ученик записва направленията и предпочитанията в профила.',
+        body: {
+          ...answersSchema,
+          properties: {
+            ...answersSchema.properties,
+            grades: gradesSchema,
+            gender: { type: 'string', enum: ['m', 'f'] },
+          },
+        },
+      },
+    },
+    async (req) => {
+      const { grades: bodyGrades, gender: bodyGender, ...answers } = req.body;
+      const available = new Set((await programmes('')).map((p) => p.directionCode).filter((c): c is string => !!c));
+      const scored = scoreDirections(answers, available);
+      const prefs = preferencesFrom(answers);
+      const directions = scored.map((d) => ({
+        code: d.code,
+        name: directionByCode(d.code)?.name ?? d.code,
+        why: d.why,
+      }));
+
+      const [profile] = req.user ? await db.select().from(profiles).where(eq(profiles.userId, req.user.id)) : [];
+      let saved = false;
+      if (req.user?.role === 'student') {
+        const fit = {
+          directions,
+          summary: 'От бързия тест „Открий посока“.',
+          engine: 'quiz' as const,
+          at: new Date().toISOString(),
+        };
+        await db
+          .insert(profiles)
+          .values({ userId: req.user.id, fit, preferences: prefs })
+          .onConflictDoUpdate({ target: profiles.userId, set: { fit, preferences: prefs, updatedAt: new Date() } });
+        saved = true;
+      }
+      const grades = bodyGrades ?? profile?.grades ?? {};
+      const gender = bodyGender ?? profile?.gender ?? undefined;
+      const rec = await recommend(
+        directions.map((d) => d.code),
+        grades,
+        gender,
+        prefs,
+      );
+      return { ...rec, directions, saved };
     },
   );
 
@@ -261,101 +510,7 @@ export default async function exploreRoutes(app: FastifyInstance, { db, bal }: C
       const gender = req.body?.gender ?? profile?.gender ?? undefined;
       const prefs: Preferences = req.body?.preferences ??
         profile?.preferences ?? { cities: [], needsDorm: null, workWhileStudying: null, abroad: null };
-      const gradesUsed = Object.keys(grades).length > 0;
-
-      const found = await programmes(`?direction=${codes.join(',')}`);
-      const assessed = gradesUsed
-        ? await assess(
-            found.map((p) => p.id),
-            grades,
-            gender,
-          )
-        : new Map<string, Assessment>();
-
-      const byUni = new Map<string, ProgrammeSummary[]>();
-      for (const p of found) byUni.set(p.uni, [...(byUni.get(p.uni) ?? []), p]);
-
-      const universities = [...byUni.entries()].map(([code, items]) => {
-        const u: UniversityProfile = universityByCode(code) ?? {
-          code,
-          name: code,
-          country: 'BG',
-          city: '',
-          website: null,
-          admissionsUrl: null,
-          dorms: null,
-          workStudy: null,
-          checkedAt: null,
-        };
-        const list = items.map((p) => {
-          const a = assessed.get(p.id);
-          return {
-            id: p.id,
-            name: p.name,
-            form: p.form,
-            directionCode: p.directionCode,
-            bal: a?.bal ?? null,
-            column: a?.column ?? null,
-            gapToIn: a?.gapToIn ?? null,
-            missing: a?.missing ?? [],
-          };
-        });
-        const columns = { in: 0, close: 0, out: 0, unknown: 0, missingGrades: 0 };
-        for (const p of list) {
-          if (p.column) columns[p.column]++;
-          else columns.missingGrades++;
-        }
-        const reasons: string[] = [];
-        const warnings: string[] = [];
-        let score = list.reduce((s, p) => s + (p.column ? COLUMN_WEIGHT[p.column] : 1), 0);
-        if (prefs.cities.length) {
-          if (prefs.cities.includes(u.city)) {
-            score += 4;
-            reasons.push('В град, който избра');
-          } else warnings.push('Не е в градовете, които избра');
-        }
-        if (prefs.needsDorm) {
-          if (u.dorms?.available) {
-            score += 2;
-            reasons.push('Има общежития');
-          } else warnings.push(u.dorms?.available === false ? 'Няма собствени общежития' : 'Няма данни за общежития');
-        }
-        if (prefs.workWhileStudying) {
-          const flexible = (u.workStudy?.forms ?? []).filter((f) => f !== 'редовна');
-          if (flexible.length) {
-            score += 1;
-            reasons.push(`Има ${flexible.join(' и ')} форма`);
-          }
-        }
-        if (columns.in) reasons.push(`Влизаш в ${columns.in} от специалностите`);
-        return {
-          ...universityCard(u),
-          programmes: list.sort(
-            (a, b) => (b.column ? COLUMN_WEIGHT[b.column] : 1) - (a.column ? COLUMN_WEIGHT[a.column] : 1),
-          ),
-          columns,
-          reasons,
-          warnings,
-          score,
-        };
-      });
-
-      const abroad = places()
-        .universities.filter((u) => u.country !== 'BG' && prefs.abroad !== false)
-        .map((u) => ({
-          ...universityCard(u),
-          programmes: (u.programmes ?? []).filter((p) => codes.includes(p.directionCode)),
-        }))
-        .filter((u) => u.programmes.length);
-
-      return {
-        directions: codes.map((c) => ({ code: c, name: directionByCode(c)?.name ?? c })),
-        preferences: prefs,
-        gradesUsed,
-        universities: universities.sort((a, b) => b.score - a.score),
-        abroad,
-        note: 'Прогноза по миналогодишни минимуми, не гаранция за прием.',
-      };
+      return recommend(codes, grades, gender, prefs);
     },
   );
 }

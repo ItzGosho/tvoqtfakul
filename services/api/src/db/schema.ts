@@ -43,7 +43,7 @@ export type Grades = Record<string, number>;
 export interface FitResult {
   directions: { code: string; name: string; why: string }[];
   summary: string;
-  engine: 'claude' | 'demo';
+  engine: 'claude' | 'demo' | 'quiz';
   at: string;
 }
 
