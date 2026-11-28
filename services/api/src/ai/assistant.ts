@@ -242,7 +242,7 @@ export function claudeAssistant(opts: { apiKey: string; model: string; client?: 
               max_uses: 3,
               allowed_domains: WEB_DOMAINS,
               allowed_callers: ['direct'],
-              user_location: { type: 'approximate', country: 'BG', timezone: 'Europe/Sofia' },
+              // user_location не се задава: API-то не поддържа код BG (400); домейните и без това са българските.
             },
           ],
           output_config: { effort: 'low' },
