@@ -7,13 +7,15 @@ import { Empty, ErrorBox, Field, authFieldError } from '../../components/ui';
 import { Compass, Shield } from '../../components/icons';
 import type { User } from '../../lib/types';
 import { homeFor } from '../../lib/routes';
+import { unis } from '../../lib/format';
 
 export function AuthPage({ register = false }: { register?: boolean }) {
   const { user, flags } = useSession();
   const navigate = useNavigate();
   const [search] = useSearchParams();
   const [visible, setVisible] = useState(false);
-  const [role, setRole] = useState('student');
+  const [role, setRole] = useState(search.get('role') === 'consultant' ? 'consultant' : 'student');
+  const [uni, setUni] = useState('');
   const next = search.get('next');
   const safeNext =
     next?.startsWith('/') && !next.startsWith('//') && !next.includes('\\') && !/^\/(login|register)/.test(next)
@@ -41,11 +43,11 @@ export function AuthPage({ register = false }: { register?: boolean }) {
         <Compass size={48} />
         <p className="eyebrow">ТВОЯТА ПОСОКА. НА ЕДНО МЯСТО.</p>
         <h1>{register ? 'Направи първата стъпка.' : 'Добре дошъл отново.'}</h1>
-        <p>Запази целите си, проследявай напредъка и се подготви за това, което предстои.</p>
+        <p>Запази направленията и специалностите си, питай консултант и следи сроковете.</p>
         <div className="auth-quote">„Не е нужно да знаеш всички отговори, за да намериш своята посока.“</div>
       </section>
       <section className="panel auth-form">
-        <h2>{register ? 'Създай профил' : 'Вход в Курс'}</h2>
+        <h2>{register ? 'Създай профил' : 'Вход'}</h2>
         <p className="muted">{register ? 'Няколко данни и започваме.' : 'Продължи оттам, докъдето стигна.'}</p>
         <form
           className="stack"
@@ -55,7 +57,17 @@ export function AuthPage({ register = false }: { register?: boolean }) {
             mutation.mutate({
               email: f.get('email'),
               password: f.get('password'),
-              ...(register && { name: f.get('name'), role, ...(role === 'teacher' && { school: f.get('school') }) }),
+              ...(register && {
+                name: f.get('name'),
+                role,
+                ...(role === 'teacher' && { school: f.get('school') }),
+                ...(role === 'consultant' && {
+                  consultantUni: uni || null,
+                  consultantTitle: f.get('title'),
+                  consultantProofUrl: f.get('proof'),
+                  consultantHours: [1, 2, 3, 4, 5].map((day) => ({ day, from: '10:00', to: '16:00' })),
+                }),
+              }),
             });
           }}
         >
@@ -87,15 +99,51 @@ export function AuthPage({ register = false }: { register?: boolean }) {
           <button type="button" className="text-button" aria-pressed={visible} onClick={() => setVisible(!visible)}>
             {visible ? 'Скрий паролата' : 'Покажи паролата'}
           </button>
-          {register && flags?.teacher_registration && (
+          {register && (flags?.consultants !== false || flags?.teacher_registration) && (
             <Field label="Аз съм">
               {(id) => (
                 <select id={id} value={role} onChange={(e) => setRole(e.target.value)}>
-                  <option value="student">Ученик</option>
-                  <option value="teacher">Учител</option>
+                  <option value="student">Кандидат-студент</option>
+                  {flags?.consultants !== false && <option value="consultant">Кариерен консултант</option>}
+                  {flags?.teacher_registration && <option value="teacher">Учител</option>}
                 </select>
               )}
             </Field>
+          )}
+          {register && role === 'consultant' && (
+            <>
+              <Field
+                label="Университет"
+                hint="Общият консултант помага по общи въпроси и за университети без свой консултант."
+              >
+                {(id) => (
+                  <select id={id} value={uni} onChange={(e) => setUni(e.target.value)}>
+                    <option value="">Общ консултант (не съм към университет)</option>
+                    {Object.entries(unis).map(([code, name]) => (
+                      <option key={code} value={code}>
+                        {name}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </Field>
+              <Field label="Длъжност" error={authFieldError(mutation.error, 'consultantTitle')}>
+                {(id) => (
+                  <input id={id} name="title" required minLength={2} maxLength={120} placeholder="Кариерен център" />
+                )}
+              </Field>
+              <Field
+                label="Линк към официална страница, на която си посочен"
+                hint="Напр. страницата на кариерния център с екипа. Администратор я проверява преди одобрение."
+                error={authFieldError(mutation.error, 'consultantProofUrl')}
+              >
+                {(id) => <input id={id} name="proof" type="url" required pattern="https://.*" maxLength={500} />}
+              </Field>
+              <p className="muted">
+                {uni ? 'Използвай служебния си имейл на университета. ' : ''}Работното време по подразбиране е пон–пет
+                10:00–16:00; ще можеш да го смениш след вход.
+              </p>
+            </>
           )}
           {register && role === 'teacher' && (
             <Field label="Училище">{(id) => <input id={id} name="school" required maxLength={200} />}</Field>

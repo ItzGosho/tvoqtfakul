@@ -2,15 +2,15 @@
 FROM node:22-slim AS build
 WORKDIR /app
 COPY . .
-RUN npm ci --no-audit --no-fund && npm run build -w @kurs/api
+RUN npm ci --no-audit --no-fund && npm run build -w @tvoqtfakul/api
 
 FROM node:22-slim AS deps
 WORKDIR /app
 COPY . .
-RUN npm ci --omit=dev --no-audit --no-fund -w @kurs/api
+RUN npm ci --omit=dev --no-audit --no-fund -w @tvoqtfakul/api
 
 FROM node:22-slim
-ENV NODE_ENV=production KURS_DATA_DIR=/app/data PORT=4000
+ENV NODE_ENV=production TVOQTFAKUL_DATA_DIR=/app/data PORT=4000
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY --from=build /app/services/api/dist ./services/api/dist

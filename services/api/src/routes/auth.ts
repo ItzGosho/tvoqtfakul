@@ -1,7 +1,9 @@
 import { eq, sql } from 'drizzle-orm';
 import type { FastifyInstance } from 'fastify';
 import type { Ctx } from '../app.js';
-import { users, profiles } from '../db/schema.js';
+import { users, profiles, type WorkingHours } from '../db/schema.js';
+import { emailMatchesUni, hoursSchema, uniDomain } from '../lib/consultants.js';
+import { universityByCode } from '../lib/places.js';
 import { getDummyHash, hashPassword, requireUser, verifyPassword } from '../lib/auth.js';
 import { audit } from '../lib/audit.js';
 import { isOn } from '../lib/flags.js';
@@ -16,6 +18,8 @@ export const publicUser = (u: {
   role: string;
   teacherStatus: string;
   school?: string | null;
+  consultantUni?: string | null;
+  consultantTitle?: string | null;
 }) => ({
   id: u.id,
   email: u.email,
@@ -23,18 +27,35 @@ export const publicUser = (u: {
   role: u.role,
   teacherStatus: u.teacherStatus,
   school: u.school ?? null,
+  ...(u.role === 'consultant' && {
+    consultantUni: u.consultantUni ?? null,
+    consultantTitle: u.consultantTitle ?? null,
+  }),
 });
 
 export default async function authRoutes(app: FastifyInstance, { db, session }: Ctx) {
   const tag = { tags: ['вход'] };
 
-  app.post<{ Body: { email: string; password: string; name: string; role?: 'student' | 'teacher'; school?: string } }>(
+  app.post<{
+    Body: {
+      email: string;
+      password: string;
+      name: string;
+      role?: 'student' | 'teacher' | 'consultant';
+      school?: string;
+      consultantUni?: string | null;
+      consultantTitle?: string;
+      consultantProofUrl?: string;
+      consultantHours?: WorkingHours;
+    };
+  }>(
     '/api/auth/register',
     {
       config: { rateLimit: { max: 10, timeWindow: '1 hour' } },
       schema: {
         ...tag,
-        description: 'Регистрация. Учителите чакат одобрение от администратор, преди да създават класове.',
+        description:
+          'Регистрация. Кариерните консултанти чакат одобрение от администратор: служебен имейл на домейна на университета (за общ консултант – всеки имейл) и линк към официална страница, на която са посочени.',
         body: {
           type: 'object',
           required: ['email', 'password', 'name'],
@@ -43,19 +64,33 @@ export default async function authRoutes(app: FastifyInstance, { db, session }: 
             email: emailSchema,
             password: passwordSchema,
             name: { type: 'string', minLength: 1, maxLength: 100 },
-            role: { type: 'string', enum: ['student', 'teacher'] },
+            role: { type: 'string', enum: ['student', 'teacher', 'consultant'] },
             school: { type: 'string', maxLength: 200 },
+            consultantUni: { type: ['string', 'null'], pattern: '^[A-Z]{2,6}$' },
+            consultantTitle: { type: 'string', minLength: 2, maxLength: 120 },
+            consultantProofUrl: { type: 'string', format: 'uri', pattern: '^https://', maxLength: 500 },
+            consultantHours: hoursSchema,
           },
         },
       },
     },
     async (req, reply) => {
       const role = req.body.role ?? 'student';
-      if (!(await isOn(db, 'registration')))
-        return reply.code(403).send({ statusCode: 403, error: 'Forbidden', message: 'Регистрацията е затворена' });
+      const forbid = (message: string) => reply.code(403).send({ statusCode: 403, error: 'Forbidden', message });
+      const invalid = (message: string) => reply.code(422).send({ statusCode: 422, error: 'Unprocessable', message });
+      if (!(await isOn(db, 'registration'))) return forbid('Регистрацията е затворена');
       if (role === 'teacher' && !(await isOn(db, 'teacher_registration')))
-        return reply.code(403).send({ statusCode: 403, error: 'Forbidden', message: 'Учителските заявки са спрени' });
+        return forbid('Учителските заявки са спрени');
       const email = req.body.email.trim().toLowerCase();
+      if (role === 'consultant') {
+        if (!(await isOn(db, 'consultants'))) return forbid('Регистрацията на консултанти е спряна');
+        const uni = req.body.consultantUni ?? null;
+        if (uni && !universityByCode(uni)) return invalid('Непознат университет');
+        if (uni && !emailMatchesUni(email, uni))
+          return invalid(`Използвай служебния си имейл на домейна @${uniDomain(uni)}`);
+        if (!req.body.consultantProofUrl || !req.body.consultantTitle)
+          return invalid('Посочи длъжност и линк към официална страница, на която си посочен');
+      }
       const [exists] = await db.select({ id: users.id }).from(users).where(eq(users.email, email));
       if (exists)
         return reply.code(409).send({ statusCode: 409, error: 'Conflict', message: 'Вече има профил с този имейл' });
@@ -66,8 +101,14 @@ export default async function authRoutes(app: FastifyInstance, { db, session }: 
           passwordHash: await hashPassword(req.body.password),
           name: req.body.name.trim(),
           role,
-          teacherStatus: role === 'teacher' ? 'pending' : 'none',
+          teacherStatus: role === 'teacher' || role === 'consultant' ? 'pending' : 'none',
           school: req.body.school?.trim() || null,
+          ...(role === 'consultant' && {
+            consultantUni: req.body.consultantUni ?? null,
+            consultantTitle: req.body.consultantTitle!.trim(),
+            consultantProofUrl: req.body.consultantProofUrl!,
+            consultantHours: req.body.consultantHours ?? [],
+          }),
         })
         .returning();
       await db.insert(profiles).values({ userId: u!.id });
@@ -99,6 +140,10 @@ export default async function authRoutes(app: FastifyInstance, { db, session }: 
       const ok = await verifyPassword(u?.passwordHash ?? (await getDummyHash()), req.body.password);
       if (!u || !ok)
         return reply.code(401).send({ statusCode: 401, error: 'Unauthorized', message: 'Грешен имейл или парола' });
+      if (u.blocked)
+        return reply
+          .code(403)
+          .send({ statusCode: 403, error: 'Forbidden', message: 'Профилът е блокиран от администратор' });
       session.setSession(reply, u);
       return { user: publicUser(u) };
     },

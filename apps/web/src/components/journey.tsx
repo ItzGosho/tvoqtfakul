@@ -59,7 +59,7 @@ export function Stepper({ current, total, label = 'Стъпка' }: { current: n
   );
 }
 export const nextSteps: Record<StepId, { text: string; label: string; to: string }> = {
-  direction: { text: 'Още не знаеш какво да учиш? Отговори на 6 въпроса.', label: 'Открий посока', to: '/directions' },
+  direction: { text: 'Още не знаеш какво да учиш? Отговори на 8 въпроса.', label: 'Открий посока', to: '/directions' },
   grades: {
     text: 'Въведи успеха си и очакваната оценка на ДЗИ по БЕЛ, за да видиш шансовете си.',
     label: 'Въведи оценки',

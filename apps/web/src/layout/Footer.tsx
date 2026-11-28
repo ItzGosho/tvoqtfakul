@@ -10,9 +10,9 @@ export function Footer() {
       <div>
         <Link className="brand" to="/">
           <Compass size={22} />
-          <span>курс.</span>
+          <span>твоят факултет.</span>
         </Link>
-        <p>Твоят следващ избор.</p>
+        <p>Избери какво да учиш.</p>
       </div>
       {linkGroups(user).map((g) => (
         <nav className="footer-group" aria-label={g.title} key={g.title}>

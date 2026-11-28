@@ -3,12 +3,12 @@ import { as, setup } from './helpers.js';
 import { secondDzi } from '../src/routes/classes.js';
 
 let env: Awaited<ReturnType<typeof setup>>;
-beforeAll(async () => (env = await setup()));
+beforeAll(async () => (env = await setup({ flags: { teacher_registration: true, teacher_dashboard: true } })));
 afterAll(async () => env.close());
 
 describe('табло на учителя', () => {
   it('показва агрегати и имена само на учениците в риск', async () => {
-    const t = await as(env.app, 'uchitel@kurs.test');
+    const t = await as(env.app, 'uchitel@tvoqtfakul.test');
     const [demo] = (await t.get('/api/classes')).json();
     expect(demo.members).toBe(5);
     const d = (await t.get(`/api/classes/${demo.id}/dashboard`)).json();
@@ -26,7 +26,7 @@ describe('табло на учителя', () => {
   });
 
   it('създава клас с код без объркващи знаци и сменя кода', async () => {
-    const t = await as(env.app, 'uchitel@kurs.test');
+    const t = await as(env.app, 'uchitel@tvoqtfakul.test');
     const c = (await t.post('/api/classes', { name: '11 Б' })).json();
     expect(c.joinCode).toMatch(/^[A-HJ-NP-Z2-9]{6}$/);
     const r = (await t.post(`/api/classes/${c.id}/rotate-code`)).json();
@@ -35,9 +35,9 @@ describe('табло на учителя', () => {
   });
 
   it('флагът teacher_dashboard изключва таблото', async () => {
-    const admin = await as(env.app, 'admin@kurs.test');
+    const admin = await as(env.app, 'admin@tvoqtfakul.test');
     await admin.put('/api/admin/flags/teacher_dashboard', { enabled: false });
-    const t = await as(env.app, 'uchitel@kurs.test');
+    const t = await as(env.app, 'uchitel@tvoqtfakul.test');
     expect((await t.get('/api/classes')).statusCode).toBe(503);
     await admin.put('/api/admin/flags/teacher_dashboard', { enabled: true });
     expect((await t.get('/api/classes')).statusCode).toBe(200);

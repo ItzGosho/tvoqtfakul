@@ -5,9 +5,11 @@ export interface User {
   id: string;
   email: string;
   name: string;
-  role: 'student' | 'teacher' | 'admin';
+  role: 'student' | 'teacher' | 'admin' | 'consultant';
   teacherStatus: 'none' | 'pending' | 'approved' | 'rejected';
   school: string | null;
+  consultantUni?: string | null;
+  consultantTitle?: string | null;
 }
 export interface Flags {
   registration: boolean;
@@ -15,6 +17,8 @@ export interface Flags {
   ai_interview: boolean;
   demo_mode: boolean;
   teacher_dashboard: boolean;
+  consultants?: boolean;
+  assistant?: boolean;
 }
 export interface Programme {
   id: string;
@@ -23,6 +27,7 @@ export interface Programme {
   faculty: string;
   form: string;
   year: number;
+  directionCode?: string | null;
   maxBal: number | null;
   hasMinimums: boolean;
   computable: boolean;
@@ -126,6 +131,10 @@ export interface Direction {
   areaCode: string;
   areaName: string;
   curricula: number;
+  hasProgrammes?: boolean;
+  summary?: string | null;
+  schoolSubjects?: string[];
+  note?: string | null;
 }
 export interface Plan {
   exam: { date: string; durationMinutes: number; maxPoints: number; passPoints: number };
@@ -181,8 +190,27 @@ export interface UniversityMatch extends UniversitySummary {
   warnings: string[];
   score: number;
 }
+export interface DirectionPick {
+  id: string;
+  name: string;
+  form: string;
+  uni: string;
+  uniName: string;
+  city: { id: string; name: string };
+  bal: number | null;
+  column: 'in' | 'close' | 'out' | 'unknown' | null;
+}
 export interface Recommendations {
-  directions: { code: string; name: string; why?: string }[];
+  directions: {
+    code: string;
+    name: string;
+    why?: string;
+    warning?: string | null;
+    summary?: string | null;
+    programmes?: DirectionPick[];
+    more?: number;
+  }[];
+  abroadNote?: string;
   preferences: Preferences;
   gradesUsed: boolean;
   universities: UniversityMatch[];
@@ -270,4 +298,159 @@ export interface UniversityDetail {
   workStudy: { forms: string[]; summary: string | null; careerCenterUrl?: string | null; sourceUrls: string[] } | null;
   directions: { code: string | null; name: string; programmes: Programme[] }[];
   calendar: AdmissionStep[];
+  amenities: UniversityAmenities | null;
+  contact: Contact | null;
+}
+type Src<T> = (T & { sourceUrl?: string | null }) | null;
+export interface UniversityAmenities {
+  checkedAt: string | null;
+  dormPrices: Src<{
+    min: number | null;
+    max: number | null;
+    currency: string | null;
+    per: string | null;
+    year: string | null;
+    note?: string | null;
+  }>;
+  workAndStudy: {
+    forms?: string[];
+    individualPlan?: Src<{ available: boolean | null; summary: string | null }>;
+    note?: string | null;
+  } | null;
+  fees: { summary?: string | null; sourceUrl?: string | null } | null;
+  scholarships: Src<{ summary: string | null }>;
+  erasmus: Src<{ available: boolean | null; summary: string | null }>;
+  careerCenter: Src<{ available: boolean | null; summary: string | null; url?: string | null }>;
+  studentLife: Src<{ sport?: string | null; clubs?: string | null; canteen?: string | null }>;
+  accessibility: Src<{ summary: string | null }>;
+  gaps: string[];
+}
+
+export interface Sourced {
+  title: string;
+  url: string;
+}
+export interface DirectionProfile {
+  code: string;
+  name: string;
+  summary: string;
+  whatYouStudy: string[];
+  years: { bachelor: number | null; master: number | null; integratedMaster: number | null; note: string | null };
+  careers: { title: string; nkpd: string | null }[];
+  employment: { indicator: string; value: string; unit: string; year: number | null; sourceUrl: string | null }[];
+  goodFit: { text: string; basis: string }[];
+  mayNotLike: { text: string; basis: string }[];
+  schoolSubjects: string[];
+  sources: Sourced[];
+  gaps: string[];
+  checkedAt: string | null;
+  fitLabel: string;
+}
+export interface AmenitySummary {
+  dorms: boolean | null;
+  dormPrice: {
+    min: number | null;
+    max: number | null;
+    currency: string | null;
+    per: string | null;
+    year: string | null;
+    sourceUrl?: string | null;
+  } | null;
+  forms: string[];
+  individualPlan: boolean | null;
+  fee: {
+    directionCode: string;
+    stateFundedPerYear: number | null;
+    paidPerYear: number | null;
+    currency: string | null;
+    year: string | null;
+    note?: string | null;
+    sourceUrl: string | null;
+  } | null;
+  scholarships: boolean | null;
+  erasmus: boolean | null;
+  careerCenter: boolean | null;
+  accessibility: boolean | null;
+  checkedAt: string | null;
+}
+export interface Contact {
+  uni: string;
+  name: string;
+  email: string | null;
+  phone: string | null;
+  url: string | null;
+  sourceUrl?: string | null;
+}
+export interface WhereToStudy {
+  uni: string;
+  uniName: string;
+  city: string | null;
+  programmes: { id: string; name: string; form: string }[];
+  amenities: AmenitySummary;
+  contact: Contact;
+}
+export interface Escalation {
+  uni: string | null;
+  uniName: string | null;
+  target: 'uni' | 'general' | 'none';
+  consultants: number;
+  online: boolean;
+  needsLogin: boolean;
+  contact: Contact | null;
+}
+export interface AssistantAnswer {
+  answered: boolean;
+  answer: string;
+  sources: Sourced[];
+  escalate: Escalation | null;
+  engine: 'claude' | 'demo';
+  remaining: number | null;
+  expiresInHours: number;
+}
+export interface ChatMessage {
+  role: 'user' | 'assistant';
+  text: string;
+  sources?: Sourced[];
+  escalate?: Escalation | null;
+  at: string;
+}
+export type AskContext =
+  | { kind: 'direction' | 'programme' | 'university'; id: string }
+  | { kind: 'compare'; ids: string[] }
+  | { kind: 'general' };
+export interface ConsultantCard {
+  id: string;
+  name: string;
+  title: string | null;
+  uni: string | null;
+  uniName: string | null;
+  hours: { day: number; from: string; to: string }[];
+  hoursText: string;
+  online: boolean;
+}
+export interface MyQuestion {
+  id: string;
+  uni: string | null;
+  uniName: string | null;
+  text: string;
+  context: string | null;
+  status: 'open' | 'answered' | 'closed' | 'reported';
+  answer: string | null;
+  answeredAt: string | null;
+  seenAt: string | null;
+  createdAt: string;
+  answeredByName: string | null;
+  answeredByTitle: string | null;
+}
+export interface InboxQuestion {
+  id: string;
+  uni: string | null;
+  text: string;
+  context: string | null;
+  sharedDirections: { code: string; name: string }[] | null;
+  status: MyQuestion['status'];
+  answer: string | null;
+  answeredAt: string | null;
+  createdAt: string;
+  askerFirstName: string;
 }

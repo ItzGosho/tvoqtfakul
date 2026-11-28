@@ -8,7 +8,7 @@ import type { Profile, User } from '../lib/types';
 
 export function readDiscoverAnswers() {
   try {
-    return JSON.parse(sessionStorage.getItem('kurs:discover') ?? '{}') as Record<string, string | string[]>;
+    return JSON.parse(sessionStorage.getItem('tvoqtfakul:discover') ?? '{}') as Record<string, string | string[]>;
   } catch {
     return {};
   }

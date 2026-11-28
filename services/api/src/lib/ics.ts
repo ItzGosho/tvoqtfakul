@@ -46,7 +46,7 @@ export function buildIcs(name: string, events: IcsEvent[], now = new Date()): st
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Kurs//Kalendar//BG',
+    'PRODID:-//Tvoqtfakul//Kalendar//BG',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     `X-WR-CALNAME:${esc(name)}`,

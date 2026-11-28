@@ -24,8 +24,8 @@ globalThis.fetch = async (input, init) => {
     headers: { ...(init?.headers as Record<string, string>), ...(cookie ? { cookie } : {}) },
     payload: init?.body as string | undefined,
   });
-  const session = r.cookies.find((c) => c.name === 'kurs_session');
-  if (session) cookie = session.value ? `kurs_session=${session.value}` : '';
+  const session = r.cookies.find((c) => c.name === 'tvoqtfakul_session');
+  if (session) cookie = session.value ? `tvoqtfakul_session=${session.value}` : '';
   return new Response(r.body, { status: r.statusCode, headers: r.headers as Record<string, string> });
 };
 async function load(path: string) {
@@ -113,7 +113,7 @@ try {
     '/privacy',
   ])
     await render(path);
-  await login('uchenik@kurs.test');
+  await login('uchenik@tvoqtfakul.test');
   for (const path of ['/api/me/overview', '/api/me/classes', '/api/ai/status', '/bal/v1/programmes']) await load(path);
   for (const path of ['/dashboard', '/profile', '/classes', '/settings', '/interview', '/second-dzi'])
     await render(path);
@@ -145,7 +145,7 @@ try {
   checks.push('AI completes with directions and erases transcript');
   assert((await fixture.app.inject('/api/calendar.ics')).body.includes('BEGIN:VCALENDAR'));
   checks.push('ICS calendar');
-  await login('uchitel@kurs.test');
+  await login('uchitel@tvoqtfakul.test');
   const classes = (await load('/api/classes')) as { id: string }[];
   const classId = classes[0]!.id;
   const dash = (await load(`/api/classes/${classId}/dashboard`)) as ClassDashboard;
@@ -153,10 +153,10 @@ try {
   assert(dash.atRisk.length);
   await render('/teacher');
   await render(`/teacher/classes/${classId}`);
-  await login('chakasht@kurs.test');
+  await login('chakasht@tvoqtfakul.test');
   assert((await render('/teacher')).includes('Чакаш одобрение от администратор'));
   checks.push('Pending teacher gate');
-  await login('admin@kurs.test');
+  await login('admin@tvoqtfakul.test');
   for (const path of [
     '/api/admin/stats',
     '/api/admin/teachers?status=pending',
@@ -199,7 +199,7 @@ try {
   await api('POST', `/api/admin/teachers/${teachers[0]!.id}/decision`, { approve: true });
   assert.equal((await api<User[]>('GET', '/api/admin/teachers?status=pending')).length, 0);
   checks.push('Teacher approval');
-  await login('uchenik@kurs.test');
+  await login('uchenik@tvoqtfakul.test');
   fixture.setBalDown(true);
   try {
     await api('GET', '/api/me/overview');

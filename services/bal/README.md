@@ -4,8 +4,8 @@
 
 ```bash
 npm install          # от корена на репото
-npm run dev -w @kurs/bal     # http://localhost:4001, документация: /docs
-npm test -w @kurs/bal        # 42 теста
+npm run dev -w @tvoqtfakul/bal     # http://localhost:4001, документация: /docs
+npm test -w @tvoqtfakul/bal        # 42 теста
 ```
 
 ## Крайни точки
@@ -31,7 +31,7 @@ npm test -w @kurs/bal        # 42 теста
 а минимум се приема само ако не е над максимума на формулата.
 
 Променливи на средата: `PORT` (4001), `BAL_INTERNAL_TOKEN`, `BAL_OVERRIDES_FILE`, `BAL_API_KEYS` (ключове за 10× лимит),
-`KURS_DATA_DIR`.
+`TVOQTFAKUL_DATA_DIR`.
 
 Оценките се подават като `{"DZI:BEL": 5.5, "DIP:AVG": 5.8, "DZI2:ENG": 5}`.
 

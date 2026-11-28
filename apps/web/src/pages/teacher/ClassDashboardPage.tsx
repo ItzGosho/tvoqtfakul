@@ -35,7 +35,7 @@ export function ClassDashboardPage() {
           <div>
             <p className="eyebrow">КОД ЗА ПРИСЪЕДИНЯВАНЕ</p>
             <strong className="join-code">{d.class.joinCode}</strong>
-            <p>Курс · Моите класове · Влез с код</p>
+            <p>tvoqtfakul.tech · Моите класове · Влез с код</p>
           </div>
           <Users size={52} />
         </section>

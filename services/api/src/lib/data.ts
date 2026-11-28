@@ -8,8 +8,8 @@ import { fileURLToPath } from 'node:url';
 import { parseCsv } from './csv.js';
 
 export function dataDir(): string {
-  if (process.env.KURS_DATA_DIR) return resolve(process.env.KURS_DATA_DIR);
-  // src/lib/data.ts и dist/lib/data.js са на еднаква дълбочина → kurs/data
+  if (process.env.TVOQTFAKUL_DATA_DIR) return resolve(process.env.TVOQTFAKUL_DATA_DIR);
+  // src/lib/data.ts и dist/lib/data.js са на еднаква дълбочина → tvoqtfakul/data
   return resolve(dirname(fileURLToPath(import.meta.url)), '../../../../data');
 }
 

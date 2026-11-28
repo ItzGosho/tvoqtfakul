@@ -4,7 +4,7 @@ import { Empty, ErrorBox, Skeleton } from '../components/ui';
 import { homeFor } from '../lib/routes';
 import { TeacherPage } from '../pages/teacher/TeacherPage';
 
-export function Protected({ role }: { role?: 'student' | 'teacher' | 'admin' }) {
+export function Protected({ role }: { role?: 'student' | 'teacher' | 'admin' | 'consultant' }) {
   const { user, loading, error, flags } = useSession();
   const location = useLocation();
   if (loading) return <Skeleton />;

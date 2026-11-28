@@ -7,10 +7,13 @@ import { ChoiceChips, InlineGrades } from './journey';
 import { UniversityCard } from './UniversityCard';
 import { Empty, ErrorBox, Forecast, Skeleton } from './ui';
 import type { Direction, Recommendations } from '../lib/types';
+const COLUMN_LABEL = { in: 'влизаш', close: 'близо', out: 'не достига', unknown: 'няма минимум' } as const;
+
 export function RecommendationResults({ initial }: { initial: Recommendations }) {
   const { grades, gender } = useSession();
   const [codes, setCodes] = useState(initial.directions.map((d) => d.code));
   const [adding, setAdding] = useState(false);
+  const [showUnis, setShowUnis] = useState(false);
   const all = useGet<{ directions: Direction[] }>('/api/directions', adding);
   const query = useQuery({
     queryKey: ['/api/recommendations', codes, initial.preferences, grades, gender],
@@ -43,7 +46,24 @@ export function RecommendationResults({ initial }: { initial: Recommendations })
                 </button>
               </div>
               {d && 'why' in d && <p>{d.why}</p>}
-              <Link to={`/directions/${code}`}>Разгледай направлението</Link>
+              {d && 'warning' in d && d.warning && <p className="notice">{d.warning}</p>}
+              {d && 'summary' in d && d.summary && <p className="muted">{d.summary}</p>}
+              {d && 'programmes' in d && !!d.programmes?.length && (
+                <ul className="plain direction-picks">
+                  {d.programmes.map((p) => (
+                    <li key={p.id}>
+                      <Link to={`/programmes/${p.id}`}>{p.name}</Link>
+                      <small>
+                        {' '}
+                        {p.uniName} · {p.city.name}
+                        {p.column && ` · ${COLUMN_LABEL[p.column]}`}
+                      </small>
+                    </li>
+                  ))}
+                  {!!d.more && <li className="muted">и още {d.more} в университетите по-долу</li>}
+                </ul>
+              )}
+              <Link to={`/directions/${code}`}>Какво представлява →</Link>
             </article>
           );
         })}
@@ -80,10 +100,12 @@ export function RecommendationResults({ initial }: { initial: Recommendations })
       ) : (
         data && (
           <>
-            <h2>Университетите за теб</h2>
-            {data.universities.map((u) => (
-              <UniversityCard key={u.code} university={u} />
-            ))}
+            <button className="secondary" onClick={() => setShowUnis(!showUnis)} aria-expanded={showUnis}>
+              {showUnis
+                ? 'Скрий университетите'
+                : `Всички университети за тези направления (${data.universities.length})`}
+            </button>
+            {showUnis && data.universities.map((u) => <UniversityCard key={u.code} university={u} />)}
             {!data.universities.length && (
               <Empty title="Няма специалности в тези направления">
                 <button className="secondary" onClick={() => setAdding(true)}>
@@ -92,16 +114,7 @@ export function RecommendationResults({ initial }: { initial: Recommendations })
               </Empty>
             )}
             <Forecast />
-            {data.abroad.length > 0 && (
-              <section>
-                <h2>В чужбина</h2>
-                {data.abroad.map((u) => (
-                  <Link className="panel" key={u.code} to={`/universities/${u.code}`}>
-                    {u.name}
-                  </Link>
-                ))}
-              </section>
-            )}
+            <p className="muted">{data.abroadNote ?? 'Чужбина: ще бъде добавено.'}</p>
           </>
         )
       )}

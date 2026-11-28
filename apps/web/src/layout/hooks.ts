@@ -41,7 +41,7 @@ export function usePageTitle() {
       const heading = document.querySelector('main h1') as HTMLElement | null;
       if (!heading) return;
       const text = (heading.innerText || heading.textContent || '').replace(/\s+/g, ' ').trim();
-      const title = text ? `${text} · Курс` : 'Курс';
+      const title = text ? `${text} · Твоят факултет` : 'Твоят факултет';
       if (document.title !== title) document.title = title;
     };
     const observer = new MutationObserver(update);
@@ -66,7 +66,7 @@ export function useRedirectOnUnauthorized() {
       forgetSession();
       navigate(`/login?next=${encodeURIComponent(location.pathname + location.search)}`, { replace: true });
     };
-    window.addEventListener('kurs:unauthorized', listener);
-    return () => window.removeEventListener('kurs:unauthorized', listener);
+    window.addEventListener('tvoqtfakul:unauthorized', listener);
+    return () => window.removeEventListener('tvoqtfakul:unauthorized', listener);
   }, [navigate, location]);
 }

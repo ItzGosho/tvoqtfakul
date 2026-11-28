@@ -17,7 +17,7 @@ const Session = createContext<SessionState | null>(null);
 
 // Оценките на гост се пазят само в този таб (sessionStorage), за да не се губят при презареждане.
 // Нищо не се изпраща към сървъра; затварянето на таба ги изтрива.
-const GUEST_GRADES = 'kurs:guest-grades';
+const GUEST_GRADES = 'tvoqtfakul:guest-grades';
 function readGuestGrades(): Grades {
   try {
     return JSON.parse(sessionStorage.getItem(GUEST_GRADES) ?? '{}') as Grades;

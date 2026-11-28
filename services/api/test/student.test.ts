@@ -8,7 +8,7 @@ afterAll(async () => env.close());
 
 describe('профил и табло на ученика', () => {
   it('записва оценки и цели и смята бала през услугата за бал', async () => {
-    const c = await as(env.app, 'uchenik@kurs.test');
+    const c = await as(env.app, 'uchenik@tvoqtfakul.test');
     const r = await c.put('/api/me/profile', {
       grades: { 'DIP:AVG': 5.5, 'DZI:BEL': 5.8 },
       targets: ['su-pravo-redovna'],
@@ -22,7 +22,7 @@ describe('профил и табло на ученика', () => {
   });
 
   it('отметки на пътя и следваща стъпка', async () => {
-    const c = await as(env.app, 'uchenik@kurs.test');
+    const c = await as(env.app, 'uchenik@tvoqtfakul.test');
     await c.put('/api/me/profile', { grades: { 'DIP:AVG': 5.5, 'DZI:BEL': 5.8 }, targets: ['su-pravo-redovna'] });
     const o = (await c.get('/api/me/overview')).json();
     expect(o.steps.map((x: { id: string; done: boolean }) => [x.id, x.done])).toEqual([
@@ -37,7 +37,7 @@ describe('профил и табло на ученика', () => {
   });
 
   it('частична промяна не трие другите полета', async () => {
-    const c = await as(env.app, 'uchenik@kurs.test');
+    const c = await as(env.app, 'uchenik@tvoqtfakul.test');
     await c.put('/api/me/profile', { graduationYear: 2027 });
     const p = (await c.get('/api/me/profile')).json();
     expect(p.targets).toEqual(['su-pravo-redovna']);
@@ -45,7 +45,7 @@ describe('профил и табло на ученика', () => {
   });
 
   it('отхвърля невалидни оценки и непознати специалности', async () => {
-    const c = await as(env.app, 'uchenik@kurs.test');
+    const c = await as(env.app, 'uchenik@tvoqtfakul.test');
     expect((await c.put('/api/me/profile', { grades: { 'DZI:BEL': 7 } })).statusCode).toBe(400);
     expect((await c.put('/api/me/profile', { grades: { "'; drop table users;--": 5 } })).statusCode).toBe(400);
     const bad = await c.put('/api/me/profile', { targets: ['nyama-takava'] });
@@ -54,7 +54,7 @@ describe('профил и табло на ученика', () => {
   });
 
   it('при спряна услуга за бал връща 503, а не 500', async () => {
-    const c = await as(env.app, 'uchenik@kurs.test');
+    const c = await as(env.app, 'uchenik@tvoqtfakul.test');
     env.setBalDown(true);
     const r = await c.get('/api/me/overview');
     env.setBalDown(false);
@@ -81,11 +81,11 @@ describe('класове от страна на ученика', () => {
 
 describe('GDPR', () => {
   it('износ на данните', async () => {
-    const c = await as(env.app, 'uchenik@kurs.test');
+    const c = await as(env.app, 'uchenik@tvoqtfakul.test');
     const r = await c.get('/api/me/export');
     expect(r.headers['content-disposition']).toContain('attachment');
     const d = r.json();
-    expect(d.user.email).toBe('uchenik@kurs.test');
+    expect(d.user.email).toBe('uchenik@tvoqtfakul.test');
     expect(d.profile.targets).toEqual(['su-pravo-redovna']);
     expect(JSON.stringify(d)).not.toContain('passwordHash');
   });
@@ -104,7 +104,7 @@ describe('GDPR', () => {
   });
 
   it('администраторът не може да изтрие сам себе си', async () => {
-    const c = await as(env.app, 'admin@kurs.test');
+    const c = await as(env.app, 'admin@tvoqtfakul.test');
     expect((await c.del('/api/me', { password: PASSWORD })).statusCode).toBe(403);
   });
 });

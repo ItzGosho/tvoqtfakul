@@ -8,3 +8,6 @@ data/raw/
 .DS_Store
 *.log
 apps/web/screenshots/
+
+# Сурови отговори от анкетата (не се качват в repo-то)
+/*.csv

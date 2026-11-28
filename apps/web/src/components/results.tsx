@@ -175,11 +175,14 @@ export function Results({
   query = '',
   uni = '',
   allowedUnis,
+  directions,
 }: {
   match: Match;
   query?: string;
   uni?: string;
   allowedUnis?: string[];
+  /** Само специалности в тези направления; празно/undefined = всички. */
+  directions?: string[];
 }) {
   const [tab, setTab] = useState<Column>('in');
   const filter = (rows: Assessment[]) =>
@@ -188,6 +191,7 @@ export function Results({
         r.programme &&
         (!uni || r.programme.uni === uni) &&
         (!allowedUnis || allowedUnis.includes(r.programme.uni)) &&
+        (!directions?.length || directions.includes(r.programme.directionCode ?? '')) &&
         r.programme.name.toLocaleLowerCase('bg').includes(query.toLocaleLowerCase('bg')),
     );
   const kinds: Column[] = ['in', 'close', 'out'];

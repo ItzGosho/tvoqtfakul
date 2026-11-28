@@ -8,11 +8,17 @@ import { Results, columnInfo } from '../../components/results';
 import { ErrorBox, Field, PageHeading, Skeleton } from '../../components/ui';
 import { Compass, Search, Shield, Sparkles } from '../../components/icons';
 import { unis } from '../../lib/format';
-import type { Match, University, UniversitySummary } from '../../lib/types';
+import type { Match, Profile, University, UniversitySummary } from '../../lib/types';
 
 export function CalculatorPage() {
-  const { grades, gender } = useSession();
+  const { user, grades, gender } = useSession();
   const [params] = useSearchParams();
+  const profile = useGet<Profile>('/api/me/profile', user?.role === 'student');
+  // „Твоите направления“: от линка (?direction=4.6) или от теста/интервюто в профила.
+  const mine = params.get('direction')
+    ? params.get('direction')!.split(',')
+    : (profile.data?.fit?.directions.map((d) => d.code) ?? []);
+  const [onlyMine, setOnlyMine] = useState(true);
   const [query, setQuery] = useState(params.get('q') ?? '');
   const [uni, setUni] = useState('');
   const [city, setCity] = useState('');
@@ -28,9 +34,9 @@ export function CalculatorPage() {
   return (
     <>
       <PageHeading
-        eyebrow="ТВОЯТ СЛЕДВАЩ ИЗБОР"
-        title="Виж накъде можеш да поемеш."
-        description="Твоите оценки. Реални възможности. По-ясен избор."
+        eyebrow="КАНДИДАТСТВАНЕ"
+        title="Калкулатор на бала"
+        description="Сметни бала си по официалната формула и го сравни с минималния бал от миналата година."
       >
         <div className="heading-stamp">
           <Shield size={18} />
@@ -64,6 +70,20 @@ export function CalculatorPage() {
           </div>
         </aside>
       </div>
+      <ol className="calc-steps">
+        <li>
+          <strong>Въведи оценките си.</strong> Успех от дипломата и ДЗИ по БЕЛ стигат за начало; другите изпити добави
+          после.
+        </li>
+        <li>
+          <strong>Виж бала си за всяка специалност.</strong> Смятаме го по формулата на университета, с линк към
+          документа.
+        </li>
+        <li>
+          <strong>Сравни с минимума.</strong> „Влизаш“, „На косъм“ или „Нереалистично“ спрямо последното класиране. Това
+          е прогноза, не гаранция.
+        </li>
+      </ol>
       <section className="results-section">
         <div className="section-line results-toolbar">
           <div>
@@ -86,6 +106,17 @@ export function CalculatorPage() {
                 </div>
               )}
             </Field>
+            {mine.length > 0 && (
+              <ChoiceChips
+                label="Направления"
+                value={[onlyMine ? 'mine' : 'all']}
+                options={[
+                  { id: 'mine', label: `Моите направления (${mine.length})` },
+                  { id: 'all', label: 'Всички' },
+                ]}
+                onChange={(v) => setOnlyMine(v[0] !== 'all')}
+              />
+            )}
             <ChoiceChips
               label="Град"
               value={[city]}
@@ -118,6 +149,7 @@ export function CalculatorPage() {
             query={query}
             uni={uni}
             allowedUnis={city ? places.data?.filter((u) => u.city.id === city).map((u) => u.code) : undefined}
+            directions={onlyMine ? mine : undefined}
           />
         ) : (
           !match.error && (

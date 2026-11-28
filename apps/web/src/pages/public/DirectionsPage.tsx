@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { api, useGet } from '../../lib/api';
 import { useQuery, useMutation, queryClient } from '../../lib/query';
 import { useSession } from '../../lib/session';
-import { ChoiceChips, Stepper, NextStepCard } from '../../components/journey';
+import { ChoiceChips, Stepper } from '../../components/journey';
 import { readDiscoverAnswers } from '../../components/SaveSheet';
 import { RecommendationResults } from '../../components/RecommendationResults';
 import { ErrorBox, PageHeading, Skeleton } from '../../components/ui';
@@ -14,7 +14,7 @@ export function DirectionsPage() {
   const [params, setParams] = useSearchParams();
   const results = params.has('result');
   const [started, setStarted] = useState(false);
-  const [catalogue, setCatalogue] = useState(false);
+  const [catalogue, setCatalogue] = useState(params.has('catalogue'));
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState(readDiscoverAnswers);
   const questions = useGet<{ questions: DiscoverQuestion[] }>('/api/discover/questions');
@@ -37,7 +37,7 @@ export function DirectionsPage() {
   });
   useEffect(() => {
     try {
-      sessionStorage.setItem('kurs:discover', JSON.stringify(answers));
+      sessionStorage.setItem('tvoqtfakul:discover', JSON.stringify(answers));
     } catch {
       /* memory-only fallback */
     }
@@ -51,7 +51,7 @@ export function DirectionsPage() {
       <>
         <PageHeading title="Твоята посока" description="Започни от интересите си и сравни възможностите." />
         <RecommendationResults initial={result} />
-        <p>Това е насока, не присъда. Разгледай и другите направления.</p>
+        <p>Това е насока, не присъда. Разгледай и другите направления или сравни няколко.</p>
         <div className="actions">
           <button
             className="secondary"
@@ -63,6 +63,9 @@ export function DirectionsPage() {
           >
             Промени отговорите
           </button>
+          <Link className="secondary" to="/compare">
+            Сравни направления
+          </Link>
           <button className="text-button" onClick={() => setCatalogue(!catalogue)}>
             Разгледай всички направления
           </button>
@@ -73,12 +76,14 @@ export function DirectionsPage() {
             Искаш по-подробно? <Link to={user ? '/interview' : '/login?next=%2Finterview'}>Говори с AI</Link>
           </p>
         )}
-        <NextStepCard step="targets" to="/calculator" />
       </>
     );
   return (
     <>
-      <PageHeading title="Открий какво ти пасва" description="6 въпроса · около минута · без регистрация" />
+      <PageHeading
+        title="Открий какво ти пасва"
+        description={`${questions.data?.questions.length ?? 8} въпроса · около минута · без регистрация`}
+      />
       <ErrorBox error={questions.error} retry={() => void questions.refetch()} />
       <ErrorBox error={stored.error} retry={() => void stored.refetch()} />
       {results && stored.isPending ? (
@@ -151,7 +156,7 @@ export function DirectionsPage() {
         </section>
       )}
       <button className="text-button" onClick={() => setCatalogue(!catalogue)}>
-        Или разгледай всички 52 направления
+        {catalogue ? 'Скрий каталога' : 'Или разгледай всички 52 направления'}
       </button>
       {catalogue && <DirectionCatalogue />}
     </>

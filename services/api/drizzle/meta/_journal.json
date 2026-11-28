@@ -15,6 +15,13 @@
       "when": 1795610627649,
       "tag": "0001_preferences",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795813702687,
+      "tag": "0002_consultants_assistant",
+      "breakpoints": true
     }
   ]
 }

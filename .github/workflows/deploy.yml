@@ -28,7 +28,7 @@ jobs:
           REF: ${{ github.ref_name }}
         run: |
           ssh ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }} "set -e
-            cd /opt/kurs
+            cd /opt/tvoqtfakul
             git fetch --tags --force
             git checkout --force '$REF'
             docker compose up -d --build --remove-orphans

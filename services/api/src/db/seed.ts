@@ -4,7 +4,16 @@
  */
 import { eq } from 'drizzle-orm';
 import type { Db } from './index.js';
-import { classes, classMembers, profiles, users, type FitResult, type Grades, type Preferences } from './schema.js';
+import {
+  classes,
+  classMembers,
+  profiles,
+  users,
+  type FitResult,
+  type Grades,
+  type Preferences,
+  type WorkingHours,
+} from './schema.js';
 import { hashPassword } from '../lib/auth.js';
 
 export const DEMO_CLASS_CODE = 'DEMO12';
@@ -12,8 +21,9 @@ export const DEMO_CLASS_CODE = 'DEMO12';
 interface SeedUser {
   email: string;
   name: string;
-  role: 'student' | 'teacher' | 'admin';
+  role: 'student' | 'teacher' | 'admin' | 'consultant';
   teacherStatus?: 'none' | 'pending' | 'approved';
+  consultant?: { uni: string | null; title: string; proofUrl: string; hours: WorkingHours };
   school?: string;
   grades?: Grades;
   targets?: string[];
@@ -23,23 +33,77 @@ interface SeedUser {
 }
 
 export const SEED_USERS: SeedUser[] = [
-  { email: 'admin@kurs.test', name: 'Администратор', role: 'admin' },
+  { email: 'admin@tvoqtfakul.test', name: 'Администратор', role: 'admin' },
+  // Демо консултанти: измислени, ясно означени като демо (не са истински служители).
   {
-    email: 'uchitel@kurs.test',
+    email: 'konsultant-su@tvoqtfakul.test',
+    name: 'Демо консултант СУ',
+    role: 'consultant',
+    teacherStatus: 'approved',
+    consultant: {
+      uni: 'SU',
+      title: 'Кариерен център (демо профил)',
+      proofUrl: 'https://www.uni-sofia.bg',
+      hours: [
+        { day: 1, from: '10:00', to: '17:00' },
+        { day: 2, from: '10:00', to: '17:00' },
+        { day: 3, from: '10:00', to: '17:00' },
+        { day: 4, from: '10:00', to: '17:00' },
+        { day: 5, from: '10:00', to: '17:00' },
+      ],
+    },
+  },
+  {
+    email: 'konsultant@tvoqtfakul.test',
+    name: 'Демо общ консултант',
+    role: 'consultant',
+    teacherStatus: 'approved',
+    consultant: {
+      uni: null,
+      title: 'Общ кариерен консултант (демо профил)',
+      proofUrl: 'https://tvoqtfakul.tech',
+      hours: [
+        { day: 1, from: '08:00', to: '22:00' },
+        { day: 2, from: '08:00', to: '22:00' },
+        { day: 3, from: '08:00', to: '22:00' },
+        { day: 4, from: '08:00', to: '22:00' },
+        { day: 5, from: '08:00', to: '22:00' },
+        { day: 6, from: '08:00', to: '22:00' },
+        { day: 7, from: '08:00', to: '22:00' },
+      ],
+    },
+  },
+  {
+    email: 'konsultant-chaka@tvoqtfakul.test',
+    name: 'Демо консултант ПУ (чака одобрение)',
+    role: 'consultant',
+    teacherStatus: 'pending',
+    consultant: {
+      uni: 'PU',
+      title: 'Център за кариерно развитие (демо профил)',
+      proofUrl: 'https://uni-plovdiv.bg',
+      hours: [
+        { day: 2, from: '13:00', to: '16:00' },
+        { day: 4, from: '13:00', to: '16:00' },
+      ],
+    },
+  },
+  {
+    email: 'uchitel@tvoqtfakul.test',
     name: 'Мария Учителска',
     role: 'teacher',
     teacherStatus: 'approved',
     school: 'Демо гимназия',
   },
   {
-    email: 'chakasht@kurs.test',
+    email: 'chakasht@tvoqtfakul.test',
     name: 'Петър Чакащ',
     role: 'teacher',
     teacherStatus: 'pending',
     school: 'Друго училище',
   },
   {
-    email: 'uchenik@kurs.test',
+    email: 'uchenik@tvoqtfakul.test',
     name: 'Иван Ученик',
     role: 'student',
     grades: { 'DIP:AVG': 5.5, 'DIP:BEL': 5.5, 'DIP:MATH': 6, 'DZI:BEL': 5, 'DZI:MATH': 5 },
@@ -58,7 +122,7 @@ export const SEED_USERS: SeedUser[] = [
     inDemoClass: true,
   },
   {
-    email: 'uchenik2@kurs.test',
+    email: 'uchenik2@tvoqtfakul.test',
     name: 'Елена Рискова',
     role: 'student',
     // Втори ДЗИ английски, но иска Компютърни науки (там се приема математика) → в риск.
@@ -67,7 +131,7 @@ export const SEED_USERS: SeedUser[] = [
     inDemoClass: true,
   },
   {
-    email: 'uchenik3@kurs.test',
+    email: 'uchenik3@tvoqtfakul.test',
     name: 'Георги Медиков',
     role: 'student',
     grades: { 'DIP:AVG': 4.2, 'DZI:BEL': 3.5, 'DZI:BIO': 4, 'EXAM:BIO': 3.5, 'EXAM:CHEM': 3.5 },
@@ -75,14 +139,14 @@ export const SEED_USERS: SeedUser[] = [
     inDemoClass: true,
   },
   {
-    email: 'uchenik4@kurs.test',
+    email: 'uchenik4@tvoqtfakul.test',
     name: 'Анна Отличничка',
     role: 'student',
     grades: { 'DIP:AVG': 5.9, 'DIP:BEL': 6, 'DZI:BEL': 5.8, 'DZI:MATH': 5.6, 'DIP:MATH': 6 },
     targets: ['su-pravo-redovna', 'unwe-ikonomika-redovna'],
     inDemoClass: true,
   },
-  { email: 'uchenik5@kurs.test', name: 'Никола Новак', role: 'student', inDemoClass: true },
+  { email: 'uchenik5@tvoqtfakul.test', name: 'Никола Новак', role: 'student', inDemoClass: true },
 ];
 
 export async function seed(db: Db, password: string): Promise<{ created: string[] }> {
@@ -104,6 +168,12 @@ export async function seed(db: Db, password: string): Promise<{ created: string[
         teacherStatus: u.teacherStatus ?? 'none',
         school: u.school,
         passwordHash: hash,
+        ...(u.consultant && {
+          consultantUni: u.consultant.uni,
+          consultantTitle: u.consultant.title,
+          consultantProofUrl: u.consultant.proofUrl,
+          consultantHours: u.consultant.hours,
+        }),
       })
       .returning({ id: users.id });
     ids.set(u.email, row!.id);
@@ -117,7 +187,7 @@ export async function seed(db: Db, password: string): Promise<{ created: string[
     });
     created.push(u.email);
   }
-  const teacherId = ids.get('uchitel@kurs.test')!;
+  const teacherId = ids.get('uchitel@tvoqtfakul.test')!;
   let [cls] = await db.select().from(classes).where(eq(classes.joinCode, DEMO_CLASS_CODE));
   if (!cls)
     [cls] = await db.insert(classes).values({ name: '12 А (демо)', teacherId, joinCode: DEMO_CLASS_CODE }).returning();

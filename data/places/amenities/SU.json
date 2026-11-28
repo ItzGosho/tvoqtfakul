@@ -1,0 +1,440 @@
+{
+  "code": "SU",
+  "checkedAt": "2026-11-27",
+  "contacts": {
+    "admissionsEmail": null,
+    "admissionsPhone": "02/9308 400, 02/9308 522, 02/9308 544",
+    "admissionsUrl": "https://www.uni-sofia.bg/index.php/bul/priem/priem_za_obrazovatelno_kvalifikacionna_stepen_bakalav_r_i_magist_r_sled_sredno_obrazovanie/kandidatstudentska_kampaniya_2026",
+    "address": "гр. София, бул. „Цар Освободител“ 15, Ректорат (сектор „Прием на студенти“)",
+    "note": "Регистрацията за изпити е само онлайн през online.uni-sofia.bg. Общ имейл за кандидатстудентска информация не е посочен на страницата на кампанията.",
+    "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/priem/priem_za_obrazovatelno_kvalifikacionna_stepen_bakalav_r_i_magist_r_sled_sredno_obrazovanie/kandidatstudentska_kampaniya_2026"
+  },
+  "dormPrices": {
+    "min": 21.1,
+    "max": 66.75,
+    "currency": "BGN",
+    "per": "месец",
+    "year": "2025/2026",
+    "note": "На човек, изчислено от заповедта за наемите (в сила от 01.10.2025): наемът за жилището (2,81 лв./кв.м) се дели на броя легла – от ~21,10 лв. (стая с тераса за трима, бл. 42Б/51) до ~66,75 лв. (гарсониера за двама, бл. 52/55/57). Отделно: ток по индивидуален електромер + дял за общите части, семестриална такса 15 лв., гаранционен депозит 100/125 лв. Наемите са за учебно време с включени 4 куб. м вода на човек месечно. Наеми за 2026/2027 (в евро) не са публикувани на сайта на Комисията по настаняване.",
+    "sourceUrl": "https://students.uni-sofia.bg/kn/wp-content/uploads/2025/09/РД-19-47204.08.2025.pdf.pdf"
+  },
+  "workAndStudy": {
+    "forms": [
+      "редовна",
+      "задочна"
+    ],
+    "individualPlan": {
+      "available": true,
+      "summary": "Индивидуалният учебен план в СУ е за ускорено обучение – два курса едновременно или две специалности, в по-кратък срок; веднъж за цялото обучение. Право имат студенти (бакалаври и магистри по регулирана професия), завършили първи и втори курс с успех поне отличен 5,50; разрешава деканът при условия на факултетния съвет. Не е специален режим за работещи студенти.",
+      "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/54350/453322/file/ПУДСУ 2024-11-27.pdf"
+    },
+    "note": "Задочна форма има в част от направленията – в таблицата с таксите за 2026/2027 има задочни такси напр. за Педагогика, Право, Филология, История, Социални дейности, Науки за земята; за Икономика, Психология, Информатика и Медицина задочно обучение няма.",
+    "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/357984/2294533/version/4/file/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0+%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0.pdf"
+  },
+  "fees": {
+    "summary": "Таксите за държавна поръчка са утвърдени с РМС № 438 от 03.06.2026 г. и обявени със заповед на ректора РД-19-276/15.06.2026 (с изменения). Таксите за платено обучение (бакалавър и магистър след средно) са със заповед РД-19-290/30.06.2026 и РД-19-321/31.07.2026. Плаща се на две равни вноски в началото на всеки семестър (зимен: редовно до 30.09.2026, задочно до 31.08.2026; летен: редовно до 14.02.2027, задочно до 17.01.2027). Освободени от такса (веднъж за степен): кръгли сираци, лица с 70%+ трайни увреждания, военноинвалиди, отгледани в институция/приемно семейство. Суми в евро, редовно/задочно, за граждани на България и ЕС/ЕИП.",
+    "byDirection": [
+      {
+        "directionCode": "1.2",
+        "stateFundedPerYear": 270,
+        "stateFundedPerYearPartTime": 270,
+        "paidPerYear": 2320,
+        "paidPerYearPartTime": 960,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/357984/2294533/version/4/file/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0+%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0.pdf",
+        "paidSourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/359133/2301345/version/2/file/%D0%A2%D0%90%D0%9A%D0%A1%D0%98+2026-2027-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%BD%D0%BE.pdf"
+      },
+      {
+        "directionCode": "1.3",
+        "stateFundedPerYear": 270,
+        "stateFundedPerYearPartTime": 270,
+        "paidPerYear": 2030,
+        "paidPerYearPartTime": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/357984/2294533/version/4/file/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0+%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0.pdf",
+        "paidSourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/359133/2301345/version/2/file/%D0%A2%D0%90%D0%9A%D0%A1%D0%98+2026-2027-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%BD%D0%BE.pdf",
+        "stateFundedRange": [
+          0,
+          270
+        ],
+        "paidRange": [
+          1760,
+          2030
+        ],
+        "note": "Държавна поръчка: приетите през 2025/2026 и 2026/2027 плащат 270 € (редовно и задочно); приетите до 2024/2025 са освободени. Защитените специалности „Математика и информатика“, „Учител по природни науки в основна степен“, „Физика и информатика“, „Физика и математика“ и „Химия и информатика“ са освободени от такса. Платено обучение: 1760 € редовно / 590 € задочно за тези пет специалности, 2030 € редовно (без задочно) за останалите."
+      },
+      {
+        "directionCode": "2.1",
+        "stateFundedPerYear": 310,
+        "stateFundedPerYearPartTime": 200,
+        "paidPerYear": 2855,
+        "paidPerYearPartTime": 1050,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/357984/2294533/version/4/file/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0+%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0.pdf",
+        "paidSourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/359133/2301345/version/2/file/%D0%A2%D0%90%D0%9A%D0%A1%D0%98+2026-2027-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%BD%D0%BE.pdf",
+        "stateFundedRange": [
+          0,
+          310
+        ],
+        "paidRange": [
+          2545,
+          2855
+        ],
+        "note": "Освободени от такса (държавна поръчка, редовно): Арменистика и кавказология, Унгарска, Румънска, Новогръцка и Класическа филология, Индология, Иранистика, Африканистика. Платено за тях: 2545 € (без задочно); за останалите филологии 2855 € / 1050 € задочно."
+      },
+      {
+        "directionCode": "2.2",
+        "stateFundedPerYear": 310,
+        "stateFundedPerYearPartTime": 200,
+        "paidPerYear": 2250,
+        "paidPerYearPartTime": 850,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/357984/2294533/version/4/file/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0+%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0.pdf",
+        "paidSourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/359133/2301345/version/2/file/%D0%A2%D0%90%D0%9A%D0%A1%D0%98+2026-2027-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%BD%D0%BE.pdf"
+      },
+      {
+        "directionCode": "2.3",
+        "stateFundedPerYear": 310,
+        "stateFundedPerYearPartTime": 200,
+        "paidPerYear": 2920,
+        "paidPerYearPartTime": 1070,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/357984/2294533/version/4/file/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0+%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0.pdf",
+        "paidSourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/359133/2301345/version/2/file/%D0%A2%D0%90%D0%9A%D0%A1%D0%98+2026-2027-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%BD%D0%BE.pdf"
+      },
+      {
+        "directionCode": "2.4",
+        "stateFundedPerYear": 0,
+        "stateFundedPerYearPartTime": 0,
+        "paidPerYear": null,
+        "paidPerYearPartTime": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/357984/2294533/version/4/file/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0+%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0.pdf",
+        "paidSourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/359133/2301345/version/2/file/%D0%A2%D0%90%D0%9A%D0%A1%D0%98+2026-2027-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%BD%D0%BE.pdf",
+        "note": "Освободени от такса (държавна поръчка); платено обучение няма („няма“ в таблицата)."
+      },
+      {
+        "directionCode": "3.1",
+        "stateFundedPerYear": 310,
+        "stateFundedPerYearPartTime": null,
+        "paidPerYear": 1780,
+        "paidPerYearPartTime": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/357984/2294533/version/4/file/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0+%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0.pdf",
+        "paidSourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/359133/2301345/version/2/file/%D0%A2%D0%90%D0%9A%D0%A1%D0%98+2026-2027-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%BD%D0%BE.pdf",
+        "stateFundedRange": [
+          0,
+          310
+        ],
+        "paidRange": [
+          1470,
+          1780
+        ],
+        "note": "„Хебраистика“: освободена при държавна поръчка; платено 1470 €. Задочно обучение няма."
+      },
+      {
+        "directionCode": "3.2",
+        "stateFundedPerYear": 310,
+        "stateFundedPerYearPartTime": null,
+        "paidPerYear": 2070,
+        "paidPerYearPartTime": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/357984/2294533/version/4/file/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0+%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0.pdf",
+        "paidSourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/359133/2301345/version/2/file/%D0%A2%D0%90%D0%9A%D0%A1%D0%98+2026-2027-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%BD%D0%BE.pdf"
+      },
+      {
+        "directionCode": "3.3",
+        "stateFundedPerYear": 310,
+        "stateFundedPerYearPartTime": null,
+        "paidPerYear": 1770,
+        "paidPerYearPartTime": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/357984/2294533/version/4/file/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0+%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0.pdf",
+        "paidSourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/359133/2301345/version/2/file/%D0%A2%D0%90%D0%9A%D0%A1%D0%98+2026-2027-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%BD%D0%BE.pdf"
+      },
+      {
+        "directionCode": "3.4",
+        "stateFundedPerYear": 310,
+        "stateFundedPerYearPartTime": 310,
+        "paidPerYear": 1610,
+        "paidPerYearPartTime": 750,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/357984/2294533/version/4/file/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0+%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0.pdf",
+        "paidSourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/359133/2301345/version/2/file/%D0%A2%D0%90%D0%9A%D0%A1%D0%98+2026-2027-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%BD%D0%BE.pdf"
+      },
+      {
+        "directionCode": "3.5",
+        "stateFundedPerYear": 310,
+        "stateFundedPerYearPartTime": 200,
+        "paidPerYear": 1930,
+        "paidPerYearPartTime": 740,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/357984/2294533/version/4/file/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0+%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0.pdf",
+        "paidSourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/359133/2301345/version/2/file/%D0%A2%D0%90%D0%9A%D0%A1%D0%98+2026-2027-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%BD%D0%BE.pdf"
+      },
+      {
+        "directionCode": "3.6",
+        "stateFundedPerYear": 410,
+        "stateFundedPerYearPartTime": 310,
+        "paidPerYear": 2230,
+        "paidPerYearPartTime": 920,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/357984/2294533/version/4/file/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0+%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0.pdf",
+        "paidSourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/359133/2301345/version/2/file/%D0%A2%D0%90%D0%9A%D0%A1%D0%98+2026-2027-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%BD%D0%BE.pdf"
+      },
+      {
+        "directionCode": "3.7",
+        "stateFundedPerYear": 310,
+        "stateFundedPerYearPartTime": null,
+        "paidPerYear": 1470,
+        "paidPerYearPartTime": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/357984/2294533/version/4/file/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0+%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0.pdf",
+        "paidSourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/359133/2301345/version/2/file/%D0%A2%D0%90%D0%9A%D0%A1%D0%98+2026-2027-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%BD%D0%BE.pdf"
+      },
+      {
+        "directionCode": "3.8",
+        "stateFundedPerYear": 310,
+        "stateFundedPerYearPartTime": null,
+        "paidPerYear": 1710,
+        "paidPerYearPartTime": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/357984/2294533/version/4/file/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0+%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0.pdf",
+        "paidSourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/359133/2301345/version/2/file/%D0%A2%D0%90%D0%9A%D0%A1%D0%98+2026-2027-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%BD%D0%BE.pdf"
+      },
+      {
+        "directionCode": "3.9",
+        "stateFundedPerYear": 310,
+        "stateFundedPerYearPartTime": null,
+        "paidPerYear": 1220,
+        "paidPerYearPartTime": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/357984/2294533/version/4/file/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0+%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0.pdf",
+        "paidSourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/359133/2301345/version/2/file/%D0%A2%D0%90%D0%9A%D0%A1%D0%98+2026-2027-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%BD%D0%BE.pdf"
+      },
+      {
+        "directionCode": "4.1",
+        "stateFundedPerYear": 0,
+        "stateFundedPerYearPartTime": 0,
+        "paidPerYear": 4920,
+        "paidPerYearPartTime": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/357984/2294533/version/4/file/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0+%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0.pdf",
+        "paidSourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/359133/2301345/version/2/file/%D0%A2%D0%90%D0%9A%D0%A1%D0%98+2026-2027-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%BD%D0%BE.pdf",
+        "note": "Държавна поръчка – освободени от такса."
+      },
+      {
+        "directionCode": "4.2",
+        "stateFundedPerYear": 0,
+        "stateFundedPerYearPartTime": 0,
+        "paidPerYear": null,
+        "paidPerYearPartTime": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/357984/2294533/version/4/file/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0+%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0.pdf",
+        "paidSourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/359133/2301345/version/2/file/%D0%A2%D0%90%D0%9A%D0%A1%D0%98+2026-2027-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%BD%D0%BE.pdf",
+        "note": "Държавна поръчка – освободени от такса; платено обучение няма."
+      },
+      {
+        "directionCode": "4.3",
+        "stateFundedPerYear": 460,
+        "stateFundedPerYearPartTime": 260,
+        "paidPerYear": null,
+        "paidPerYearPartTime": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/357984/2294533/version/4/file/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0+%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0.pdf",
+        "paidSourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/359133/2301345/version/2/file/%D0%A2%D0%90%D0%9A%D0%A1%D0%98+2026-2027-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%BD%D0%BE.pdf",
+        "note": "Платено обучение за новоприети няма (2875 €/1565 € са само за приетите до 2024/2025)."
+      },
+      {
+        "directionCode": "4.4",
+        "stateFundedPerYear": 460,
+        "stateFundedPerYearPartTime": 230,
+        "paidPerYear": 3830,
+        "paidPerYearPartTime": 1360,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/357984/2294533/version/4/file/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0+%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0.pdf",
+        "paidSourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/359133/2301345/version/2/file/%D0%A2%D0%90%D0%9A%D0%A1%D0%98+2026-2027-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%BD%D0%BE.pdf"
+      },
+      {
+        "directionCode": "4.5",
+        "stateFundedPerYear": 0,
+        "stateFundedPerYearPartTime": 0,
+        "paidPerYear": null,
+        "paidPerYearPartTime": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/357984/2294533/version/4/file/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0+%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0.pdf",
+        "paidSourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/359133/2301345/version/2/file/%D0%A2%D0%90%D0%9A%D0%A1%D0%98+2026-2027-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%BD%D0%BE.pdf",
+        "note": "Държавна поръчка – освободени от такса; платено обучение за новоприети няма (4210 € е само за приетите до 2024/2025)."
+      },
+      {
+        "directionCode": "4.6",
+        "stateFundedPerYear": 460,
+        "stateFundedPerYearPartTime": null,
+        "paidPerYear": 4020,
+        "paidPerYearPartTime": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/357984/2294533/version/4/file/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0+%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0.pdf",
+        "paidSourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/359133/2301345/version/2/file/%D0%A2%D0%90%D0%9A%D0%A1%D0%98+2026-2027-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%BD%D0%BE.pdf"
+      },
+      {
+        "directionCode": "5.3",
+        "stateFundedPerYear": 410,
+        "stateFundedPerYearPartTime": null,
+        "paidPerYear": 2700,
+        "paidPerYearPartTime": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/357984/2294533/version/4/file/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0+%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0.pdf",
+        "paidSourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/359133/2301345/version/2/file/%D0%A2%D0%90%D0%9A%D0%A1%D0%98+2026-2027-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%BD%D0%BE.pdf"
+      },
+      {
+        "directionCode": "5.11",
+        "stateFundedPerYear": 460,
+        "stateFundedPerYearPartTime": 260,
+        "paidPerYear": null,
+        "paidPerYearPartTime": 1300,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/357984/2294533/version/4/file/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0+%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0.pdf",
+        "paidSourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/359133/2301345/version/2/file/%D0%A2%D0%90%D0%9A%D0%A1%D0%98+2026-2027-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%BD%D0%BE.pdf",
+        "note": "Платено редовно обучение за новоприети няма; платено задочно – 1300 € (добавено със заповед РД-19-321/31.07.2026)."
+      },
+      {
+        "directionCode": "7.1",
+        "stateFundedPerYear": 480,
+        "stateFundedPerYearPartTime": null,
+        "paidPerYear": 5350,
+        "paidPerYearPartTime": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/357984/2294533/version/4/file/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0+%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0.pdf",
+        "paidSourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/359133/2301345/version/2/file/%D0%A2%D0%90%D0%9A%D0%A1%D0%98+2026-2027-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%BD%D0%BE.pdf",
+        "note": "„Медицина“ на английски език – платено 8000 €."
+      },
+      {
+        "directionCode": "7.3",
+        "stateFundedPerYear": 480,
+        "stateFundedPerYearPartTime": null,
+        "paidPerYear": 4975,
+        "paidPerYearPartTime": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/357984/2294533/version/4/file/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0+%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0.pdf",
+        "paidSourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/359133/2301345/version/2/file/%D0%A2%D0%90%D0%9A%D0%A1%D0%98+2026-2027-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%BD%D0%BE.pdf",
+        "note": "„Фармация“ на английски език – платено 6000 €."
+      },
+      {
+        "directionCode": "7.5",
+        "stateFundedPerYear": 0,
+        "stateFundedPerYearPartTime": null,
+        "paidPerYear": 3930,
+        "paidPerYearPartTime": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/357984/2294533/version/4/file/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0+%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0.pdf",
+        "paidSourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/359133/2301345/version/2/file/%D0%A2%D0%90%D0%9A%D0%A1%D0%98+2026-2027-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%BD%D0%BE.pdf",
+        "note": "„Медицинска сестра“: приетите през 2025/2026 и 2026/2027 са освободени; приетите до 2024/2025 плащат 370 €."
+      },
+      {
+        "directionCode": "8.2",
+        "stateFundedPerYear": 410,
+        "stateFundedPerYearPartTime": null,
+        "paidPerYear": 2260,
+        "paidPerYearPartTime": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/357984/2294533/version/4/file/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0+%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0.pdf",
+        "paidSourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/359133/2301345/version/2/file/%D0%A2%D0%90%D0%9A%D0%A1%D0%98+2026-2027-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%BD%D0%BE.pdf"
+      },
+      {
+        "directionCode": "8.3",
+        "stateFundedPerYear": 410,
+        "stateFundedPerYearPartTime": null,
+        "paidPerYear": 2520,
+        "paidPerYearPartTime": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/357984/2294533/version/4/file/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0+%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0.pdf",
+        "paidSourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/359133/2301345/version/2/file/%D0%A2%D0%90%D0%9A%D0%A1%D0%98+2026-2027-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%BD%D0%BE.pdf"
+      }
+    ],
+    "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/studenti/taksi_i_studentsko_kreditirane/godishni_taksi_za_uchebnata_2026_2027_g",
+    "sourceUrls": [
+      "https://www.uni-sofia.bg/index.php/bul/studenti/taksi_i_studentsko_kreditirane/godishni_taksi_za_uchebnata_2026_2027_g",
+      "https://www.uni-sofia.bg/index.php/bul/content/download/357983/2294529/version/1/file/%D0%B7%D0%B0%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4+%D0%A0%D0%94+19-276-15-06-2026-%D0%B3%D0%BE%D0%B4%D0%B8%D1%88%D0%BD%D0%B8+%D1%82%D0%B0%D0%BA%D1%81%D0%B8+2026-2027.pdf",
+      "https://www.uni-sofia.bg/index.php/bul/content/download/357984/2294533/version/4/file/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D1%8A%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0+%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0.pdf",
+      "https://www.uni-sofia.bg/index.php/bul/content/download/359133/2301345/version/2/file/%D0%A2%D0%90%D0%9A%D0%A1%D0%98+2026-2027-%D0%BF%D0%BB%D0%B0%D1%82%D0%B5%D0%BD%D0%BE.pdf",
+      "https://www.uni-sofia.bg/index.php/bul/content/download/360489/2310247/version/1/file/%D0%97%D0%B0%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4+%D0%A0%D0%94+19-321+%D0%BE%D1%82+31.07.2026.pdf"
+    ]
+  },
+  "scholarships": {
+    "summary": "Държавни стипендии само за редовни студенти в държавна поръчка; първокурсниците в първи семестър не могат да получат стипендия за успех. Видове (зимен семестър 2026/2027): за успех (мин. добър 4,00 и всички изпити взети) – от 78 € (успех под 5,00) до 127,82 € (успех 6,00) месечно; за успех в приоритетни направления – по същата скала; целогодишни „без ограничения“ 127,82 € за студенти с трайни увреждания, без двама родители, с родители с увреждания, родители на дете до 6 г. и отгледани в институция/приемно семейство; допълнителна 71,58 € месечно за отлични резултати от ДЗИ при прием в „Педагогика“ и „Педагогика на обучението по…“. Кандидатства се онлайн в student.uni-sofia.bg с данните от СУСИ; за зимния семестър 2026/2027 – 20.10–02.11.2026. Има и именни и външни стипендии.",
+    "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/content/download/365120/2337748/version/1/file/%D0%9F%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0+%D0%B7%D0%B0+%D1%81%D1%82%D0%B8%D0%BF%D0%B5%D0%BD%D0%B4%D0%B8%D0%B8_%D0%B7%D0%B8%D0%BC%D0%B5%D0%BD+%D1%81%D0%B5%D0%BC%D0%B5%D1%81%D1%82%D1%8A%D1%80_2026-2027.pdf",
+    "sourceUrls": [
+      "https://www.uni-sofia.bg/index.php/bul/content/download/365120/2337748/version/1/file/%D0%9F%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0+%D0%B7%D0%B0+%D1%81%D1%82%D0%B8%D0%BF%D0%B5%D0%BD%D0%B4%D0%B8%D0%B8_%D0%B7%D0%B8%D0%BC%D0%B5%D0%BD+%D1%81%D0%B5%D0%BC%D0%B5%D1%81%D1%82%D1%8A%D1%80_2026-2027.pdf",
+      "https://www.uni-sofia.bg/index.php/bul/studenti/stipendii"
+    ]
+  },
+  "erasmus": {
+    "available": true,
+    "summary": "Еразъм+ мобилност за обучение 2026/2027: за бакалаври с поне 2 завършени семестъра и среден успех поне добър 4,00 (не и в последния семестър), с владеене на езика на обучение. Месечна субсидия 674 € (напр. Германия, Франция, Италия, Испания, Нидерландия) или 606 € (напр. Хърватия, Унгария, Полша, Румъния, Турция, Сърбия) плюс еднократна сума за пътни. Списъкът включва 32 приемащи държави. Кандидатства се до 3 университета; кандидатстването за 2026/2027 беше 20.02–06.03.2026. Общ брой партньорски университети не е посочен (договорите са по факултети).",
+    "sourceUrl": "https://erasmus.uni-sofia.bg/site/su/blog/2026/02/04/ka131_2026-2027/"
+  },
+  "careerCenter": {
+    "available": true,
+    "summary": "Сектор „Кариерно развитие“ и факултетни кариерни центрове. Обяви за работа и стаж в алумни портала (alumni.uni-sofia.bg/?q=jobs), кариерен календар, обучения (напр. за CV и интервю). Факултетни кариерни събития през 2026: Ден на кариерното развитие във Факултета по химия и фармация (13.05.2026, 38 компании и организации), Кариерен форум 10.0 на Стопанския факултет (19.05.2026), „Кариера в ESG“ (19–23.10.2026).",
+    "url": "https://www.uni-sofia.bg/index.php/bul/studenti/karierno_razvitie_na_studenti_i_alumni",
+    "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/studenti/karierno_razvitie_na_studenti_i_alumni"
+  },
+  "studentLife": {
+    "sport": "Департамент по спорт: аеробика, баскетбол, волейбол, джудо, йога, карате, лека атлетика, народни танци, пилатес, плуване, ски, спортни танци, катерене, тенис, тенис на маса, фехтовка, фитнес, футбол, шах и др. Спортът се записва веднъж в началото на годината онлайн; дали е задължителен зависи от специалността. Контакт: sportdepartment@uni-sofia.bg, Ректорат, стая 120.",
+    "clubs": "Студентски съвет и студентски организации, напр. Бизнес клуб, Студентски дипломатически клуб, ELSA, Асоциация на студентите по медицина, клуб за екология UNECO, AIESEC, Студентски туристически клуб „Алеко Константинов“.",
+    "canteen": "4 студентски стола на ПСБО с обяд: в Ректората, в Студентски град (до бл. 35), на бул. „Шипченски проход“ 69А и във Физическия факултет (бул. „Джеймс Баучер“ 5). Работното време не е посочено.",
+    "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/universitet_t/departamenti/departament_po_sport/za_studentite",
+    "sourceUrls": [
+      "https://www.uni-sofia.bg/index.php/bul/universitet_t/departamenti/departament_po_sport/za_studentite",
+      "https://www.uni-sofia.bg/index.php/bul/studenti/studentski_organizacii",
+      "https://www.uni-sofia.bg/index.php/bul/universitet_t/samostoyatelni_zvena/podelenie_socialno_bitovo_obsluzhvane/studentski_stolove"
+    ]
+  },
+  "accessibility": {
+    "summary": "Университетски център за подпомагане на студенти със специални образователни потребности (към ФНОИ) – за студенти със сензорни, физически и множествени увреждания, дислексия/дисграфия/дискалкулия и аутизъм; дигитална колекция от 660+ заглавия, видеа на жестов език, безплатна правна помощ от Правна клиника „Социални права на хората с увреждания“ (socialclinic@uni-sofia.bg). Университетската библиотека има специално място с брайлов принтер и дисплей; заявки: mediateka@libsu.uni-sofia.bg. Студенти с 70%+ увреждания са освободени от такса за обучение и получават целогодишна стипендия 127,82 €. Пряк контакт (телефон/имейл) на центъра не е посочен.",
+    "sourceUrl": "https://www.uni-sofia.bg/index.php/bul/universitet_t/centrove/universitetski_cent_r_za_podpomagane_na_studenti_s_s_specialni_obrazovatelni_potrebnosti",
+    "sourceUrls": [
+      "https://www.uni-sofia.bg/index.php/bul/universitet_t/centrove/universitetski_cent_r_za_podpomagane_na_studenti_s_s_specialni_obrazovatelni_potrebnosti",
+      "https://fnoi.uni-sofia.bg/?page_id=10886",
+      "https://erasmus.uni-sofia.bg/site/income/during-your-mobility/student-disability-services/"
+    ]
+  },
+  "gaps": [
+    "contacts.admissionsEmail: на страницата на кампания 2026 няма общ имейл за прием (само телефони).",
+    "dormPrices: наемите за 2026/2027 (в евро) не са публикувани; данните са от заповедта за 2025/2026 в лева.",
+    "fees: таксите в таблицата важат за новоприети; за 1.3, 2.1 и 3.1 таксата зависи от конкретната специалност (виж note/диапазон).",
+    "fees: направление 7.4 „Обществено здраве“ (Медицинска рехабилитация и ерготерапия, 380 €/1390 €) не е сред нашите програми и не е включено.",
+    "erasmus: общ брой партньорски университети не е посочен.",
+    "careerCenter: няма отделен телефон/имейл на сектор „Кариерно развитие“ на страницата.",
+    "studentLife.canteen: страницата за столовете е от 2008 г. (редактирана 2024), без работно време.",
+    "accessibility: няма публикуван списък на достъпните сгради с рампи/асансьори и няма пряк контакт на центъра."
+  ]
+}

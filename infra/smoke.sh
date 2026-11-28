@@ -1,19 +1,41 @@
 #!/usr/bin/env bash
-# Системен тест на работещата система през Caddy (HTTPS).
-#   SEED_PASSWORD=… infra/smoke.sh https://kurs-bg.com
-set -u
+# Системен тест на работещата система през Caddy. Спира с код 1 при първата грешка.
+#   SEED_PASSWORD=… infra/smoke.sh https://tvoqtfakul.tech
+set -euo pipefail
 B=${1:-https://localhost}
+PW=${SEED_PASSWORD:?задай SEED_PASSWORD}
 J=$(mktemp)
-c() { curl -k -s "$@"; }
-echo "health: $(c $B/api/health)"
-c -o /dev/null -w "root %{http_code}; csp=%header{content-security-policy}\n" $B/ | cut -c1-80
-echo "bal: $(c $B/bal/v1/universities | head -c 120)"
-BODY=$(printf '{"email":"uchitel@kurs.test","password":"%s"}' "${SEED_PASSWORD:?задай SEED_PASSWORD}")
-echo "login: $(c -c $J -H 'x-requested-with: kurs' -H "origin: $B" -H 'content-type: application/json' --data-raw "$BODY" $B/api/auth/login)"
-ID=$(c -b $J $B/api/classes | python3 -c "import json,sys;print(json.load(sys.stdin)[0]['id'])")
-c -b $J $B/api/classes/$ID/dashboard | python3 -m json.tool
-c -o /dev/null -w "docs %{http_code}\n" $B/api/docs/
-c -I $B/api/health | grep -iE "strict|x-content|^server"
-echo "csrf без заглавка: $(c -o /dev/null -w '%{http_code}' -H 'content-type: application/json' -d '{}' $B/api/auth/login)"
-echo "ics: $(c $B/api/calendar.ics | head -3 | tr -d '\r' | tr '\n' ' ')"
-rm -f $J
+trap 'rm -f "$J"' EXIT
+c() { curl -k -s --fail-with-body "$@"; }
+H=(-H 'x-requested-with: tvoqtfakul' -H "origin: $B" -H 'content-type: application/json')
+ok() { echo "✓ $1"; }
+need() { python3 -c "import json,sys; d=json.load(sys.stdin); assert $1, d" || { echo "✗ $2"; exit 1; }; }
+
+c "$B/api/health" | need "d['ok']" 'health'
+ok health
+c -o /dev/null -D - "$B/" | grep -qi "content-security-policy: default-src 'self'" && ok 'CSP на началната страница'
+c "$B/bal/v1/universities" | need "len(d) == 8" 'bal: 8 университета'
+ok 'bal: 8 университета'
+c "$B/api/discover/questions" | need "len(d['questions']) == 8" 'тест: 8 въпроса'
+ok 'тест: 8 въпроса'
+c "$B/api/directions" | need "sum(1 for x in d['directions'] if x['hasProgrammes']) == 38" '38 направления със специалности'
+ok '38 направления със специалности'
+c "$B/api/directions/4.6" | need "d['profile'] and d['whereToStudy']" 'профил и „Къде се учи“'
+ok 'профил и „Къде се учи“ за 4.6'
+c "${H[@]}" -d '{"kind":"direction","ids":["4.6","3.6"]}' "$B/api/compare" | need "len(d['items']) == 2" 'сравнение'
+ok 'сравнение'
+c "${H[@]}" -d '{"question":"Има ли общежития в Пловдив?","context":{"kind":"direction","id":"4.6"}}' \
+  "$B/api/assistant/ask" | need "d['answered'] and d['sources']" 'помощник с източник'
+ok 'помощник отговаря с източник'
+c "${H[@]}" -d '{"question":"Кой ще спечели световното по футбол?"}' "$B/api/assistant/ask" |
+  need "not d['answered'] and d['escalate']" 'помощник: няма информация → ескалация'
+ok 'помощник: няма информация → ескалация'
+c -c "$J" "${H[@]}" --data-raw "$(printf '{"email":"konsultant@tvoqtfakul.test","password":"%s"}' "$PW")" \
+  "$B/api/auth/login" | need "d['user']['role'] == 'consultant'" 'вход на консултант'
+ok 'вход на консултант'
+c -b "$J" "$B/api/consultant/questions" >/dev/null && ok 'кутия на консултанта'
+code=$(curl -k -s -o /dev/null -w '%{http_code}' -H 'content-type: application/json' -d '{}' "$B/api/auth/login")
+[ "$code" = 403 ] && ok "CSRF без заглавка → $code" || { echo "✗ CSRF без заглавка → $code"; exit 1; }
+c "$B/api/calendar.ics" | head -1 | grep -q BEGIN:VCALENDAR && ok 'iCal'
+c -o /dev/null "$B/api/docs/" && ok 'OpenAPI документация'
+echo 'Всичко е наред.'

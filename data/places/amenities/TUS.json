@@ -1,0 +1,204 @@
+{
+  "code": "TUS",
+  "checkedAt": "2026-11-27",
+  "contacts": {
+    "admissionsEmail": "ucheben@tu-sofia.bg",
+    "admissionsPhone": "02 965-2638",
+    "admissionsUrl": "https://priem.tu-sofia.bg",
+    "note": "Контактите на сайта за прием са на Дирекция „Учебна дейност“: директор, стая 2301, тел. 02 965-2638. Учебна дейност: тел. 02 965-2174, 02 965-2176, 02 965-3601, 02 965-3621. Подготвителни курсове: ipmi-k@tu-sofia.bg, (02) 965 33-79.",
+    "sourceUrl": "https://priem.tu-sofia.bg/bg/useful-information-bachelore/"
+  },
+  "dormPrices": {
+    "min": null,
+    "max": null,
+    "currency": "EUR",
+    "per": "месец",
+    "year": null,
+    "note": "Сумите не са публикувани на проверените страници. Наемът и консумативите се плащат всеки месец до 25-о число: на касите на отдел „Студентски общежития и столове“ (до зала 1152, Ректорат) или онлайн през „Е-Студент“. Правилникът за общежитията не съдържа суми, но предвижда намален наем за определени категории (напр. право да се плаща 30% от месечния наем).",
+    "sourceUrl": "https://tu-sofia.bg/bg/student-dormitories",
+    "extraSourceUrls": [
+      "https://priem.tu-sofia.bg/media/traki_files/9204f22cae1545588657851283a29f08.pdf"
+    ]
+  },
+  "workAndStudy": {
+    "forms": [
+      "редовна",
+      "задочна"
+    ],
+    "individualPlan": {
+      "available": true,
+      "summary": "По Правилника за обучение (2026, раздел 6) индивидуален учебен план и график за сесиите могат да ползват само студенти с увреждания (70%+), военноинвалиди и военнопострадали, бременни студентки и майки с деца до 6 г. Те могат и да отсъстват до 50% от лекциите и семинарите, да сменят редовна и задочна форма след всеки семестър и да се запишат условно в по-горен курс с до 4 невзети изпита. Разрешава деканът. Отделно правило за работещи студенти не е открито.",
+      "sourceUrl": "https://priem.tu-sofia.bg/media/traki_files/931a3bd3989a4039be8391b2f14ea7c6.pdf"
+    },
+    "note": "Задочно обучение има само при някои бакалавърски специалности. На страницата с таксите задочна форма имат „Автоматика, информационна и управляваща техника“, „Автотранспортна техника“, „Бизнес управление“ и „Авиационна техника и технологии“ (Пловдив).",
+    "sourceUrl": "https://priem.tu-sofia.bg/bg/fees-bachelor/"
+  },
+  "fees": {
+    "summary": "Държавна поръчка: годишните такси за 2026/2027 се утвърждават от Министерския съвет. Приложение № 8 за ТУ – София е от проекта, публикуван на strategy.bg на 24.03.2026. МС утвърди таксите на 3.06.2026 със същата средна такса (545 €). На priem.tu-sofia.bg семестриалните такси са точно половината от годишните в приложението, напр. 307,50 € = 615/2 и 385 € = 770/2. Такса за кандидатстване: 30 € за всеки изпит, вкл. признаване на матура. В правилника за прием не е открит прием срещу заплащане за български граждани в ОКС „бакалавър“. Освободени от такси: кръгли сираци, с увреждания 70%+, военноинвалиди и военнопострадали, младежи с мярка за закрила. Вторият близнак плаща 50%.",
+    "byDirection": [
+      {
+        "directionCode": "1.2",
+        "stateFundedPerYear": 252,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Педагогика (ФиК – Сливен), редовна форма: 126 €/семестър. Задочна: няма данни.",
+        "sourceUrl": "https://www.strategy.bg/download/1319057",
+        "universityPageUrl": "https://priem.tu-sofia.bg/bg/fees-bachelor/"
+      },
+      {
+        "directionCode": "1.3",
+        "stateFundedPerYear": 252,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Педагогика на обучението по математика, физика и информатика, редовна форма: 126 €/семестър.",
+        "sourceUrl": "https://www.strategy.bg/download/1319057",
+        "universityPageUrl": "https://priem.tu-sofia.bg/bg/fees-bachelor/"
+      },
+      {
+        "directionCode": "3.7",
+        "stateFundedPerYear": 410,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Бизнес управление, редовна форма: 205 €/семестър. Задочна форма: 285 €/год. (142,50 €/семестър).",
+        "sourceUrl": "https://www.strategy.bg/download/1319057",
+        "universityPageUrl": "https://priem.tu-sofia.bg/bg/fees-bachelor/"
+      },
+      {
+        "directionCode": "4.5",
+        "stateFundedPerYear": 615,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Приложна математика и информатика; Анализ на данни: 307,50 €/семестър. В приложението към РМС „Математика“ е със звездичка. Забележката в документа говори изрично само за 5.4, затова евентуално освобождаване за 4.5 не е потвърдено. Задочна форма: 445 €/год.",
+        "sourceUrl": "https://www.strategy.bg/download/1319057",
+        "universityPageUrl": "https://priem.tu-sofia.bg/bg/fees-bachelor/"
+      },
+      {
+        "directionCode": "4.6",
+        "stateFundedPerYear": 770,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Информатика и софтуерни науки: 385 €/семестър.",
+        "sourceUrl": "https://www.strategy.bg/download/1319057",
+        "universityPageUrl": "https://priem.tu-sofia.bg/bg/fees-bachelor/"
+      },
+      {
+        "directionCode": "5.1",
+        "stateFundedPerYear": 615,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Технически науки: 307,50 €/семестър. Задочна форма: 410 €/год.",
+        "sourceUrl": "https://www.strategy.bg/download/1319057",
+        "universityPageUrl": "https://priem.tu-sofia.bg/bg/fees-bachelor/"
+      },
+      {
+        "directionCode": "5.2",
+        "stateFundedPerYear": 615,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Технически науки: 307,50 €/семестър. Задочна форма: 410 €/год.",
+        "sourceUrl": "https://www.strategy.bg/download/1319057",
+        "universityPageUrl": "https://priem.tu-sofia.bg/bg/fees-bachelor/"
+      },
+      {
+        "directionCode": "5.3",
+        "stateFundedPerYear": 770,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Комуникационна и компютърна техника: 385 €/семестър. Задочна форма: 540 €/год.",
+        "sourceUrl": "https://www.strategy.bg/download/1319057",
+        "universityPageUrl": "https://priem.tu-sofia.bg/bg/fees-bachelor/"
+      },
+      {
+        "directionCode": "5.4",
+        "stateFundedPerYear": null,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Източниците си противоречат: в проекта на решението на МС студентите в „Енергетика“ са освободени от такса, а сайтът на ТУ-София показва 307,50 € на семестър. Провери при университета.",
+        "sourceUrl": "https://www.strategy.bg/download/1319057",
+        "universityPageUrl": "https://priem.tu-sofia.bg/bg/fees-bachelor/"
+      },
+      {
+        "directionCode": "5.5",
+        "stateFundedPerYear": 615,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Технически науки: 307,50 €/семестър. Задочна форма: 410 €/год.",
+        "sourceUrl": "https://www.strategy.bg/download/1319057",
+        "universityPageUrl": "https://priem.tu-sofia.bg/bg/fees-bachelor/"
+      },
+      {
+        "directionCode": "5.13",
+        "stateFundedPerYear": 615,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Общо инженерство – по реда „Технически науки“ в приложението: 307,50 €/семестър на страницата на ТУ (напр. „Инженерен дизайн“, „Инженерна логистика“).",
+        "sourceUrl": "https://www.strategy.bg/download/1319057",
+        "universityPageUrl": "https://priem.tu-sofia.bg/bg/fees-bachelor/"
+      }
+    ],
+    "adoptionSourceUrl": "https://press.azbuki.bg/news/novini-2026/ministerskiyat-savet-utvardi-taksite-za-obuchenie-na-studenti-i-doktoranti-za-2026-2027-g/",
+    "universityPageUrl": "https://priem.tu-sofia.bg/bg/fees-bachelor/",
+    "sourceUrl": "https://www.strategy.bg/download/1319057"
+  },
+  "scholarships": {
+    "summary": "Заповед № 3378/08.10.2026 за зимния семестър 2026/2027 определя следните месечни стипендии:\n- за успех: 127 € при 6,00 и 120 € при 5,50–5,99;\n- за успех и доход: 100 € (доход до 1 900 € на член от семейството);\n- 100 € без изискване за успех за сираци, студенти с увреждания и др.;\n- социални: доход до 2 500 € на член от семейството, изплащат се 12 месеца;\n- 1 300 стипендии по 120 € за приоритетните направления 1.2, 4.5, 4.6, 5.1–5.5 и 5.12;\n- 110 € за постижения;\n- 71,58 € за първокурсници с отлични резултати от матурите в някои направления.\nУсловия: успех поне 4,00 и не повече от един невзет изпит. Заявление-декларация се подава в „Е-Студент“.",
+    "year": "2026/2027 (зимен семестър)",
+    "sourceUrl": "https://d3v.cloud.tu-sofia.bg/storage/download/documents/others/%D0%97%D0%B0%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4%203378%2008102026.pdf"
+  },
+  "erasmus": {
+    "available": true,
+    "summary": "ТУ – София има Еразъм харта 2021–2027 и мобилност по „Еразъм+“ за обучение и практика. По време на мобилността студентът запазва стипендията, здравното осигуряване и общежитието (Правилник за обучение, чл. 61–64). Признаването на дисциплините се уговаря предварително.",
+    "sourceUrl": "https://priem.tu-sofia.bg/media/traki_files/931a3bd3989a4039be8391b2f14ea7c6.pdf",
+    "extraSourceUrls": [
+      "https://tu-sofia.bg/bg/student-mobility",
+      "https://old.tu-sofia.bg/Erasmus/index.html"
+    ]
+  },
+  "careerCenter": {
+    "available": true,
+    "summary": "Кариерният център свързва студенти и възпитаници с работодатели. Предлага обяви за стаж и работа, помощ с CV, мотивационно писмо и LinkedIn, подготовка за интервю, кариерно и безплатно психологическо консултиране, срещи с работодатели и изложения. Стажове се публикуват всяка седмица на career.tu-sofia.bg. Центърът е в Академична сграда 12, стая 12113.",
+    "url": "https://career-alumni.tu-sofia.bg/",
+    "sourceUrl": "https://tu-sofia.bg/bg/careers-and-alumni",
+    "extraSourceUrls": [
+      "https://tu-sofia.bg/bg/internships-for-students"
+    ]
+  },
+  "studentLife": {
+    "sport": "Департаментът по физическо възпитание и спорт организира аеробика, баскетбол, ветроходство, волейбол, гребане, катерене, лека атлетика, народни танци, планинарство, ски, плуване, тенис и др. Има университетски спортен комплекс и Университетски спортен клуб, който участва в състезания на федерациите. Има и бази за почивка на преференциални цени.",
+    "clubs": "Студентски съвет; ESTIEM (студенти по индустриален инженеринг и мениджмънт, мрежа от 75 локални групи в 29 страни); Студентски клуб „Роботика“.",
+    "canteen": "Два студентски стола (в Ректората и в бл. 59, вх. „В“), средно 700 души на ден. Работят пн–пт 11:30–14:30 и 16:00–20:00 ч.",
+    "sourceUrl": "https://tu-sofia.bg/bg/sport-and-recreation",
+    "extraSourceUrls": [
+      "https://tu-sofia.bg/bg/student-organizations",
+      "https://tu-sofia.bg/bg/student-dormitories"
+    ]
+  },
+  "accessibility": {
+    "summary": "ТУ – София има публикувана Политика за равен достъп до образование и заетост на хората с увреждания: облекчения при кандидатстване и прием, достъпна и подкрепяща среда. Облекченията по раздел 6 от Правилника за обучение са индивидуален план, до 50% отсъствия, смяна на формата на обучение и освобождаване от такси при 70%+ увреждания. Има и Декларация за достъпност на сайта. Данни за отделен център или за достъпни сгради не са открити.",
+    "sourceUrl": "https://tu-sofia.bg/bg/politika-za-xora-s-uvrezdaniia",
+    "extraSourceUrls": [
+      "https://priem.tu-sofia.bg/media/traki_files/931a3bd3989a4039be8391b2f14ea7c6.pdf"
+    ]
+  },
+  "gaps": [
+    "dormPrices: наемите в общежитията на ТУ – София не са публикувани на проверените страници.",
+    "fees.byDirection.paidPerYear: не е открита такса за платено обучение в ОКС „бакалавър“ за български граждани; правилникът за прием не споменава платен прием.",
+    "fees: окончателното приложение към РМС от 3.06.2026 не е отваряно. Таксите са от проекта (strategy.bg, 24.03.2026), но съвпадат със семестриалните такси на priem.tu-sofia.bg.",
+    "fees 5.4: противоречие – по РМС студентите в „Енергетика“ не плащат такса, а страницата на ТУ показва 307,50 €/семестър.",
+    "fees 4.5: звездичката при „Математика“ в приложението към РМС не е обяснена.",
+    "erasmus: броят на партньорите/държавите не е открит.",
+    "accessibility: няма данни за достъпност на сградите или отделно звено за студенти с увреждания.",
+    "workAndStudy.individualPlan: няма правило за индивидуален план за работещи студенти."
+  ]
+}
