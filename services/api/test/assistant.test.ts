@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { Client, as, setup } from './helpers.js';
-import type { AssistantEngine } from '../src/ai/assistant.js';
+import { sentences, type AssistantEngine } from '../src/ai/assistant.js';
 import { Knowledge, tokenize, unisMentioned } from '../src/ai/knowledge.js';
 import { assistantChats } from '../src/db/schema.js';
 import { GUEST_DAILY_LIMIT } from '../src/routes/assistant.js';
@@ -135,5 +135,48 @@ describe('демо двигател: мястото от въпроса е с п
     expect(body.answered).toBe(true);
     expect(body.sources.length).toBeGreaterThan(0);
     for (const s of body.sources) expect(s.title).toMatch(/Пловдив/);
+  });
+});
+
+describe('демо двигател: не отговаря с несвързани откъси', () => {
+  const ask = (question: string, context?: object) =>
+    new Client(demo.app)
+      .post('/api/assistant/ask', { question, ...(context ? { context } : {}) })
+      .then((r) => r.json());
+
+  it('въпрос за второ висше в държавна поръчка не връща „Право“ и „Корабоплаване“', async () => {
+    const body = await ask('ако вече съм магистър по нещо може ли да уча в държавна поръчка по друга специалност');
+    const titles = body.sources.map((s: { title: string }) => s.title).join(' | ');
+    expect(titles).not.toMatch(/Право|корабоплаване/i);
+  });
+
+  it('отговорът е кратък: само изреченията, свързани с въпроса', async () => {
+    const body = await ask('Колко струва общежитието в Пловдив?');
+    expect(body.answered).toBe(true);
+    expect(body.answer.length).toBeLessThan(1100);
+    expect(body.answer).toMatch(/€|евро|EUR/);
+  });
+});
+
+describe('демо двигател: изречения и честота на думите', () => {
+  it('не реже след „ул.“, „г.“ и „напр.“', () => {
+    expect(sentences('Съвет (ул. „Цар Асен“ 24). Бакалавър 4 г., магистър 1 г.. Клубове, напр. Алумни. Край.')).toEqual(
+      ['Съвет (ул. „Цар Асен“ 24).', 'Бакалавър 4 г., магистър 1 г..', 'Клубове, напр. Алумни.', 'Край.'],
+    );
+  });
+  it('служебни думи като „докато“ не правят въпроса „непознат“', async () => {
+    const r = (
+      await new Client(demo.app).post('/api/assistant/ask', { question: 'Мога ли да работя докато уча в ТУ?' })
+    ).json();
+    expect(r.answered).toBe(true);
+  });
+  it('„Колко години се учи?“ запазва обобщаващото първо изречение', async () => {
+    const r = (
+      await new Client(demo.app).post('/api/assistant/ask', {
+        question: 'Колко години се учи?',
+        context: { kind: 'direction', id: '4.6' },
+      })
+    ).json();
+    expect(r.answer).toMatch(/бакалавър 4 г\./);
   });
 });

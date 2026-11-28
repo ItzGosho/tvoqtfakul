@@ -36,7 +36,8 @@ const STOP = new Set(
     'и в във на за с със от до по при към след през без над под пред между да не ли се си ще е са съм си сме сте бъде ' +
     'има няма как какво какви каква какъв кой коя кое кои колко къде кога защо дали може мога можеш искам трябва ' +
     'този тази това тези там тук ми ти му ѝ ни ви им мен теб нас вас аз ти той тя то ние вие те моя мой мое мои ' +
-    'много малко още вече само също или ако че но а нещо някой всеки всички най по-  the a an is of'
+    'много малко още вече само също или ако че но а нещо някой всеки всички най по- докато когато защото понеже ' +
+    'обаче нали който която което които дори вместо значи даже the a an is of'
   ).split(/\s+/),
 );
 
@@ -369,20 +370,34 @@ export class Knowledge {
   search(query: string, boost: string[] = [], limit = 8) {
     const q = [...new Set(contentStems(query))];
     const n = this.docs.length;
+    // Непозната дума („футбол“) е най-рядка: idf като за дума в 1 откъс.
+    const idfOf = (s: string) => Math.log(1 + n / (this.df.get(s) ?? 1));
+    const total = q.reduce((a, s) => a + idfOf(s), 0);
+    // Най-рядката от думите, които изобщо ги има в данните (непознатите се броят в coverage).
+    const rarest = q.filter((s) => this.df.has(s)).sort((a, b) => idfOf(b) - idfOf(a))[0];
     const scored = this.docs.map((doc, i) => {
       const { title, body } = Object.fromEntries(this.stems[i]!) as Record<'title' | 'body', Set<string>>;
       let score = 0;
       let matched = 0;
+      let weight = 0;
       for (const s of q) {
         if (!body.has(s)) continue;
         matched++;
-        const idf = Math.log(1 + n / (this.df.get(s) ?? 1));
-        score += idf * (title.has(s) ? 1.5 : 1);
+        weight += idfOf(s);
+        score += idfOf(s) * (title.has(s) ? 1.5 : 1);
       }
       const ctx = doc.tags.filter((t) => boost.includes(t)).length;
       // Контекстът помага само ако има и съвпадение по думи.
       if (matched) score += ctx * 2.5;
-      return { doc, score, matched, coverage: q.length ? matched / q.length : 0 };
+      // coverage е по тежест: „магистър“, „уча“, „специалност“ са навсякъде и не стигат сами.
+      // rarestHit: откъсът съдържа най-рядката дума от въпроса (обикновено същността му).
+      return {
+        doc,
+        score,
+        matched,
+        coverage: total ? weight / total : 0,
+        rarestHit: rarest === undefined || body.has(rarest),
+      };
     });
     return scored
       .filter((s) => s.matched > 0)
