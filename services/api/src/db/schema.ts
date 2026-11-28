@@ -208,6 +208,8 @@ export interface AssistantMessage {
   role: 'user' | 'assistant';
   text: string;
   sources?: { title: string; url: string }[];
+  /** Отговорът е от търсене в официалните сайтове, не от проверените ни данни. */
+  web?: boolean;
   escalate?: {
     uni: string | null;
     uniName: string | null;

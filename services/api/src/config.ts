@@ -11,6 +11,8 @@ export interface Config {
   anthropicApiKey: string | undefined;
   aiModel: string;
   aiMonthlyCapEur: number;
+  /** Търсене в официалните сайтове, когато данните ни нямат отговор (AI_WEB_SEARCH=0 го спира). */
+  aiWebSearch: boolean;
   usdToEur: number;
   aiInterviewsPerDay: number;
   dataDir: string | undefined;
@@ -36,6 +38,7 @@ export function loadConfig(): Config {
     anthropicApiKey: process.env.ANTHROPIC_API_KEY || undefined,
     aiModel: process.env.AI_MODEL ?? 'claude-sonnet-5-5',
     aiMonthlyCapEur: Number(process.env.AI_MONTHLY_CAP_EUR ?? 80),
+    aiWebSearch: process.env.AI_WEB_SEARCH !== '0',
     usdToEur: Number(process.env.USD_TO_EUR ?? 0.92),
     aiInterviewsPerDay: Number(process.env.AI_INTERVIEWS_PER_DAY ?? 3),
     dataDir: process.env.TVOQTFAKUL_DATA_DIR,
@@ -55,6 +58,7 @@ export function testConfig(over: Partial<Config> = {}): Config {
     anthropicApiKey: undefined,
     aiModel: 'claude-haiku-5-5',
     aiMonthlyCapEur: 10,
+    aiWebSearch: true,
     usdToEur: 0.92,
     aiInterviewsPerDay: 3,
     dataDir: undefined,

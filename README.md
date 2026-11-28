@@ -44,7 +44,7 @@ docker compose exec api node services/api/dist/seed.js
 
 ```bash
 npm install
-npm test          # 199 теста; PostgreSQL в паметта (PGlite), не иска Docker
+npm test          # 206 теста; PostgreSQL в паметта (PGlite), не иска Docker
 npm run build -w apps/web && npm run check:browser -w apps/web   # всички екрани в браузър + axe
 npm run typecheck
 ```

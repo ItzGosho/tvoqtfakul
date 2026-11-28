@@ -50,6 +50,10 @@ export const Sun = icon([
   'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
   'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
 ]);
+export const Globe = icon([
+  'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',
+  'M2 12h20M12 2c3 3 4 6 4 10s-1 7-4 10c-3-3-4-6-4-10s1-7 4-10',
+]);
 export const Search = icon(['M19 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0', 'm15 15 6 6']);
 export const Plus = icon(['M12 5v14M5 12h14']);
 export const Bookmark = icon(['M6 3h12v19l-6-4-6 4V3']);

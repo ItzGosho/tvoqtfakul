@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { api, ApiError } from '../lib/api';
 import { useSession } from '../lib/session';
-import { ExternalLink, Sparkles, X } from './icons';
+import { ExternalLink, Globe, Sparkles, X } from './icons';
 import { ErrorBox } from './ui';
 import type { AskContext, AssistantAnswer, ChatMessage, Escalation } from '../lib/types';
 
@@ -189,7 +189,14 @@ export function AskPanel({ context, label }: { context: AskContext; label?: stri
       const next: ChatMessage[] = [
         ...messages,
         { role: 'user', text: q, at },
-        { role: 'assistant', text: r.answer, sources: r.sources, escalate: r.escalate, at: new Date().toISOString() },
+        {
+          role: 'assistant',
+          text: r.answer,
+          sources: r.sources,
+          web: r.web,
+          escalate: r.escalate,
+          at: new Date().toISOString(),
+        },
       ];
       setMessages(next);
       if (!user) writeGuest(next);
@@ -226,14 +233,20 @@ export function AskPanel({ context, label }: { context: AskContext; label?: stri
             </button>
           </div>
           <p className="muted">
-            Отговарям само по проверените данни на сайта и посочвам източника. Ако нямам информация, ще те насоча към
-            консултант или към университета. Разговорът се пази 6 часа{user ? '' : ' само в този браузър'}.
+            Отговарям по проверените данни на сайта, а ако там няма отговор, търся в официалните сайтове на
+            университетите и МОН. Винаги посочвам източника. Ако не намеря нищо сигурно, ще те насоча към консултант или
+            към университета. Разговорът се пази 6 часа{user ? '' : ' само в този браузър'}.
           </p>
           <div className="ask-messages" aria-live="polite" tabIndex={0} role="region" aria-label="Разговор с помощника">
             {messages.map((m, i) => (
               <div key={i} className={`ask-message ${m.role}`}>
                 <span className="eyebrow">{m.role === 'user' ? 'Ти' : 'Помощник'}</span>
                 <p>{m.text}</p>
+                {m.web && (
+                  <p className="ask-web-note">
+                    <Globe size={14} /> Намерих го онлайн, в официален сайт. Не е проверено от нас: отвори източника.
+                  </p>
+                )}
                 {!!m.sources?.length && (
                   <ul className="ask-sources">
                     {m.sources.map((s) => (

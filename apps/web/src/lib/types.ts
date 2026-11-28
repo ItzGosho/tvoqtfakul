@@ -415,6 +415,7 @@ export interface AssistantAnswer {
   answered: boolean;
   answer: string;
   sources: Sourced[];
+  web?: boolean;
   escalate: Escalation | null;
   engine: 'claude' | 'demo';
   remaining: number | null;
@@ -424,6 +425,8 @@ export interface ChatMessage {
   role: 'user' | 'assistant';
   text: string;
   sources?: Sourced[];
+  /** Намерено с търсене в официалните сайтове, не в проверените данни на сайта. */
+  web?: boolean;
   escalate?: Escalation | null;
   at: string;
 }

@@ -12,7 +12,7 @@ import { and, eq, lt, sql } from 'drizzle-orm';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { Ctx } from '../app.js';
 import { aiUsage, assistantChats, assistantGuestUsage, type AssistantMessage } from '../db/schema.js';
-import { costUsd, spentThisMonthUsd } from '../ai/budget.js';
+import { costUsd, spentThisMonthUsd, WEB_SEARCH_USD, type TokenUsage } from '../ai/budget.js';
 import { demoAssistant, NO_INFO, type AssistantEngine, type AssistantReply } from '../ai/assistant.js';
 import { Knowledge, unisMentioned, type KnowledgeDoc, type ProgrammeLite } from '../ai/knowledge.js';
 import { admissionsContact } from '../lib/amenities.js';
@@ -260,24 +260,41 @@ export default async function assistantRoutes(app: FastifyInstance, { db, bal, c
         out = await demoAssistant.answer({ question, history, hits, contextLabel: ctx.label, boost: ctx.boost });
         used = 'demo';
       }
-      if (out.usage)
-        await db.insert(aiUsage).values({
+      const record = (u: { model: string } & TokenUsage, searches = 0) =>
+        db.insert(aiUsage).values({
           userId: req.user?.id ?? null,
-          model: out.usage.model,
-          inputTokens: out.usage.input_tokens,
-          outputTokens: out.usage.output_tokens,
-          cacheReadTokens: out.usage.cache_read_input_tokens ?? 0,
-          cacheWriteTokens: out.usage.cache_creation_input_tokens ?? 0,
-          costUsd: costUsd(out.usage.model, out.usage),
+          model: u.model,
+          inputTokens: u.input_tokens,
+          outputTokens: u.output_tokens,
+          cacheReadTokens: u.cache_read_input_tokens ?? 0,
+          cacheWriteTokens: u.cache_creation_input_tokens ?? 0,
+          costUsd: costUsd(u.model, u) + searches * WEB_SEARCH_USD,
         });
+      if (out.usage) await record(out.usage);
 
       const seen = new Set<string>();
       // Само реални откъси: двигателят може да посочи несъществуващ номер.
-      const sources = out.used
+      let sources = out.used
         .filter((i) => hits[i])
         .map((i) => hits[i]!.doc)
         .filter((d) => !seen.has(d.url) && seen.add(d.url))
         .map((d) => ({ title: d.title, url: d.url }));
+
+      // Данните ни нямат отговор → търсим в официалните сайтове (само с Claude и под месечния таван).
+      let web = false;
+      if (!out.answered && used === 'claude' && eng.searchWeb && config.aiWebSearch) {
+        try {
+          const w = await eng.searchWeb({ question, history, contextLabel: ctx.label });
+          await record(w.usage, w.searches);
+          if (w.answered) {
+            out = { answered: true, answer: w.answer, used: [] };
+            sources = w.sources;
+            web = true;
+          }
+        } catch (e) {
+          req.log.warn({ err: e }, 'Търсенето онлайн се провали');
+        }
+      }
 
       let escalate: AssistantMessage['escalate'] = null;
       if (!out.answered) {
@@ -299,7 +316,7 @@ export default async function assistantRoutes(app: FastifyInstance, { db, bal, c
         const messages: AssistantMessage[] = [
           ...(chat?.messages ?? []),
           { role: 'user' as const, text: question, at },
-          { role: 'assistant' as const, text: answer, sources, escalate, at },
+          { role: 'assistant' as const, text: answer, sources, web, escalate, at },
         ].slice(-40);
         await db
           .insert(assistantChats)
@@ -311,6 +328,7 @@ export default async function assistantRoutes(app: FastifyInstance, { db, bal, c
         answered: out.answered,
         answer,
         sources,
+        web,
         escalate,
         engine: used,
         remaining,

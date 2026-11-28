@@ -27,6 +27,9 @@ export function costUsd(model: string, u: TokenUsage): number {
   return (u.input_tokens * p.input + read * p.input * 0.1 + write * p.input * 1.25 + u.output_tokens * p.output) / 1e6;
 }
 
+/** Търсене в интернет (web_search): $10 за 1000 търсения, отделно от токените. */
+export const WEB_SEARCH_USD = 0.01;
+
 export function monthStart(now = new Date()): Date {
   return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
 }
