@@ -9,6 +9,7 @@ import {
   BorderStyle,
   Document,
   HeadingLevel,
+  ImageRun,
   LevelFormat,
   Packer,
   Paragraph,
@@ -21,7 +22,7 @@ import {
 
 const here = dirname(fileURLToPath(import.meta.url));
 const input = process.argv[2] ?? join(here, 'dokumentaciya.md');
-const output = process.argv[3] ?? join(here, 'Kurs-dokumentaciya.docx');
+const output = process.argv[3] ?? join(here, 'Tvoqtfakul-dokumentaciya.docx');
 const FONT = 'Times New Roman';
 const SIZE = 24; // половин пунктове → 12 pt
 const LINE = 360; // 1.5 реда
@@ -78,7 +79,7 @@ function table(rows) {
 }
 
 // Сливане на пренесените редове: продължение на абзац или на точка от списък.
-const special = (l) => !l.trim() || /^(#{1,3} |```|\||\s*[-*] |\d+\. |\[(Снимк|Схема))/.test(l);
+const special = (l) => !l.trim() || /^(#{1,3} |```|\||\s*[-*] |\d+\. |\[(Снимк|Схема)|!\[)/.test(l);
 const lines = [];
 for (const l of md.split('\n')) {
   const prev = lines.at(-1);
@@ -135,6 +136,30 @@ for (let i = 0; i < lines.length; i++) {
     children.push(para(num[1], { numbering: { reference: 'num', level: 0 }, alignment: AlignmentType.LEFT }));
     continue;
   }
+  // ![подпис](snimki/файл.png) → снимка на цялата ширина (16,5 см) с подпис отдолу.
+  const pic = line.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+  if (pic) {
+    const data = readFileSync(join(here, pic[2]));
+    const w = data.readUInt32BE(16),
+      h = data.readUInt32BE(20);
+    const width = 624; // px при 96 dpi ≈ 16,5 см
+    children.push(
+      new Paragraph({
+        alignment: AlignmentType.CENTER,
+        spacing: { before: 120 },
+        children: [new ImageRun({ type: 'png', data, transformation: { width, height: Math.round((width * h) / w) } })],
+      }),
+    );
+    if (pic[1])
+      children.push(
+        new Paragraph({
+          alignment: AlignmentType.CENTER,
+          spacing: { after: 120 },
+          children: runs(pic[1], { italics: true, size: SIZE - 4 }),
+        }),
+      );
+    continue;
+  }
   const img = line.match(/^\[(Снимк[аи]|Схема)[^\]]*\]$/);
   if (img) {
     children.push(
@@ -146,8 +171,8 @@ for (let i = 0; i < lines.length; i++) {
 }
 
 const doc = new Document({
-  creator: 'Курс',
-  title: 'Курс – документация',
+  creator: 'Твоят факултет',
+  title: 'Твоят факултет – документация',
   styles: { default: { document: { run: { font: FONT, size: SIZE } } } },
   numbering: {
     config: [

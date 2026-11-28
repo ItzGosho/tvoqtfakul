@@ -1,6 +1,6 @@
 # data/calendar — покритие, празнини, блокирани източници
 
-Дата на сверяване: 2026-11-22. Сурови файлове: `/Users/itzgosho/Desktop/all/NOIT/kurs/data/raw/calendar/`.
+Дата на сверяване: 2026-11-22. Сурови файлове: `/Users/itzgosho/Desktop/all/NOIT/tvoqtfakul/data/raw/calendar/`.
 
 ## Файлове
 - `2026.json` — 43 записа: СУ 11, УНСС 15, МУ-София 12, ТУ-София 4, ПУ 1. Три записа имат `start: null` (срок без начало, вж. по-долу).

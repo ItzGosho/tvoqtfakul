@@ -31,11 +31,18 @@ export function DirectionCatalogue() {
                 (d.name + ' ' + d.areaName).toLocaleLowerCase('bg').includes(query.toLocaleLowerCase('bg')),
               )
               .map((d) => (
-                <Link className="panel direction-card" key={d.code} to={`/directions/${d.code}`}>
+                <Link
+                  className={`panel direction-card ${d.hasProgrammes === false ? 'no-programmes' : ''}`}
+                  key={d.code}
+                  to={`/directions/${d.code}`}
+                >
                   <span className="direction-code">{d.code}</span>
                   <small>{d.areaName}</small>
                   <h2>{d.name}</h2>
-                  <p>{d.curricula ? `${d.curricula} учебни плана` : 'Разгледай направлението'}</p>
+                  {d.summary && <p>{d.summary}</p>}
+                  {d.hasProgrammes === false && (
+                    <small className="muted">Още нямаме специалности в нашите 8 университета.</small>
+                  )}
                 </Link>
               ))}
           </div>

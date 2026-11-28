@@ -1,3 +1,4 @@
+import { ProgrammeRow, UniversityMissingGrades } from './UniversityProgrammes';
 import { Link } from 'react-router-dom';
 import { ProgrammeCard } from './results';
 import { useGet } from '../lib/api';
@@ -36,21 +37,33 @@ export function UniversityCard({ university: u }: { university: UniversityMatch 
           </span>
         ))}
       </div>
+      <UniversityMissingGrades name={u.name} rows={u.programmes} />
+      <ul className="programme-list">
+        {u.programmes
+          .slice(0, 3)
+          .filter((p) => p.bal == null)
+          .map((p) => (
+            <ProgrammeRow key={p.id} id={p.id} name={p.name} form={p.form} />
+          ))}
+      </ul>
       <div className="cards-grid">
-        {u.programmes.slice(0, 3).map((p) => (
-          <ProgrammeCard
-            key={p.id}
-            city={u.city.name}
-            result={{
-              ...p,
-              programme: {
+        {u.programmes
+          .slice(0, 3)
+          .filter((p) => p.bal != null)
+          .map((p) => (
+            <ProgrammeCard
+              key={p.id}
+              city={u.city.name}
+              result={{
                 ...p,
-                uni: u.code,
-                maxBal: catalogue.data?.find((item) => item.id === p.id)?.maxBal ?? null,
-              },
-            }}
-          />
-        ))}
+                programme: {
+                  ...p,
+                  uni: u.code,
+                  maxBal: catalogue.data?.find((item) => item.id === p.id)?.maxBal ?? null,
+                },
+              }}
+            />
+          ))}
       </div>
       <Link className="secondary" to={`/universities/${u.code}`}>
         Виж всички {u.programmes.length}

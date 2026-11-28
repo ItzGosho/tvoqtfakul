@@ -17,13 +17,14 @@ export async function api<T>(method: 'GET' | 'POST' | 'PUT' | 'DELETE', path: st
     method,
     headers: {
       ...(body !== undefined && { 'content-type': 'application/json' }),
-      ...(method !== 'GET' && { 'x-requested-with': 'kurs' }),
+      ...(method !== 'GET' && { 'x-requested-with': 'tvoqtfakul' }),
     },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   const data = res.status === 204 ? null : await res.json().catch(() => null);
   if (!res.ok) {
-    if (res.status === 401 && !path.startsWith('/api/auth/')) window.dispatchEvent(new Event('kurs:unauthorized'));
+    if (res.status === 401 && !path.startsWith('/api/auth/'))
+      window.dispatchEvent(new Event('tvoqtfakul:unauthorized'));
     throw new ApiError(res.status, data ?? { message: res.statusText || 'Връзката със сървъра е прекъсната.' });
   }
   return data as T;

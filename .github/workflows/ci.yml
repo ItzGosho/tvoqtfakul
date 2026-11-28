@@ -38,9 +38,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Сглобяване на образите
         run: |
-          docker build -f services/bal/Dockerfile -t kurs-bal .
-          docker build -f services/api/Dockerfile -t kurs-api .
-          docker build -f infra/caddy/Dockerfile -t kurs-caddy .
+          docker build -f services/bal/Dockerfile -t tvoqtfakul-bal .
+          docker build -f services/api/Dockerfile -t tvoqtfakul-api .
+          docker build -f infra/caddy/Dockerfile -t tvoqtfakul-caddy .
       - name: Системен тест с docker compose
         env:
           POSTGRES_PASSWORD: ci-password

@@ -28,6 +28,10 @@ import { MinimumsPage } from './pages/admin/MinimumsPage';
 import { FlagsPage } from './pages/admin/FlagsPage';
 import { AuditPage } from './pages/admin/AuditPage';
 import { UsagePage } from './pages/admin/UsagePage';
+import { ConsultantsAdminPage } from './pages/admin/ConsultantsAdminPage';
+import { ComparePage } from './pages/public/ComparePage';
+import { QuestionsPage } from './pages/student/QuestionsPage';
+import { ConsultantPage } from './pages/consultant/ConsultantPage';
 import { Protected } from './layout/Protected';
 import { Layout } from './layout/Layout';
 
@@ -46,6 +50,7 @@ export default function App() {
         <Route path="second-dzi" element={<SecondDziPage />} />
         <Route path="directions" element={<DirectionsPage />} />
         <Route path="directions/:code" element={<DirectionPage />} />
+        <Route path="compare" element={<ComparePage />} />
         <Route path="dzi" element={<DziPage />} />
         <Route path="calendar" element={<CalendarPage />} />
         <Route path="how-it-works" element={<HowItWorksPage />} />
@@ -59,6 +64,10 @@ export default function App() {
           <Route path="dashboard" element={<DashboardPage />} />
           <Route path="profile" element={<ProfilePage />} />
           <Route path="classes" element={<StudentClassesPage />} />
+          <Route path="questions" element={<QuestionsPage />} />
+        </Route>
+        <Route element={<Protected role="consultant" />}>
+          <Route path="consultant" element={<ConsultantPage />} />
         </Route>
         <Route element={<Protected role="teacher" />}>
           <Route path="teacher" element={<TeacherPage />} />
@@ -67,6 +76,7 @@ export default function App() {
         <Route element={<Protected role="admin" />}>
           <Route path="admin" element={<AdminPage />} />
           <Route path="admin/teachers" element={<TeachersAdminPage />} />
+          <Route path="admin/consultants" element={<ConsultantsAdminPage />} />
           <Route path="admin/formulas" element={<FormulasPage />} />
           <Route path="admin/formulas/:id" element={<FormulaEditorPage />} />
           <Route path="admin/minimums" element={<MinimumsPage />} />
@@ -78,8 +88,8 @@ export default function App() {
           path="*"
           element={
             <Empty title="Тази страница не съществува">
-              <Link className="primary" to="/calculator">
-                Към калкулатора
+              <Link className="primary" to="/directions">
+                Открий посока
               </Link>
             </Empty>
           }

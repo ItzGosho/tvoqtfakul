@@ -1,5 +1,5 @@
 /**
- * Основното REST API на „Курс“: акаунти, роли, профил, класове, админ панел, AI интервю,
+ * Основното REST API на „Твоят факултет“: акаунти, роли, профил, класове, админ панел, AI интервю,
  * календар и план за БЕЛ. Баловете се смятат от отделната микроуслуга `bal` (виж lib/bal.ts).
  * Документация (OpenAPI): GET /api/docs
  */
@@ -16,6 +16,7 @@ import { BalUnavailableError, type BalClient } from './lib/bal.js';
 import { registerAuth } from './lib/auth.js';
 import { ensureFlags } from './lib/flags.js';
 import type { InterviewEngine } from './ai/types.js';
+import type { AssistantEngine } from './ai/assistant.js';
 import authRoutes from './routes/auth.js';
 import meRoutes from './routes/me.js';
 import classRoutes from './routes/classes.js';
@@ -23,6 +24,9 @@ import adminRoutes from './routes/admin.js';
 import aiRoutes from './routes/ai.js';
 import infoRoutes from './routes/info.js';
 import exploreRoutes from './routes/explore.js';
+import consultantRoutes from './routes/consultants.js';
+import assistantRoutes from './routes/assistant.js';
+import compareRoutes from './routes/compare.js';
 
 export interface Ctx {
   db: Db;
@@ -30,6 +34,8 @@ export interface Ctx {
   config: Config;
   /** Двигател с Claude; null → само демо двигател. */
   ai: InterviewEngine | null;
+  /** AI помощник „Попитай“ с Claude; null → демо (отговаря директно от откъсите). */
+  assistant: AssistantEngine | null;
   session: ReturnType<typeof registerAuth>;
 }
 
@@ -38,6 +44,7 @@ export interface BuildOptions {
   bal: BalClient;
   config: Config;
   ai?: InterviewEngine | null;
+  assistant?: AssistantEngine | null;
   logger?: boolean;
   /** Глобален лимит заявки/минута от IP (тестовете го вдигат). */
   rateLimitMax?: number;
@@ -60,14 +67,14 @@ export async function buildApp(opts: BuildOptions): Promise<FastifyInstance> {
   await app.register(swagger, {
     openapi: {
       info: {
-        title: 'Курс – основно API',
+        title: 'Твоят факултет – основно API',
         description:
-          'Акаунти и роли (ученик, учител, администратор), профил с оценки, класове, админ панел, AI интервю, календар, план за БЕЛ.\n\n' +
-          'Вход: httpOnly бисквитка `kurs_session`. Всяка POST/PUT/DELETE заявка трябва да има заглавка `X-Requested-With: kurs`.',
+          'Акаунти и роли (кандидат, кариерен консултант, администратор), профил с оценки, откриване на направления, AI помощник и AI интервю, въпроси към консултанти, календар, план за БЕЛ.\n\n' +
+          'Вход: httpOnly бисквитка `tvoqtfakul_session`. Всяка POST/PUT/DELETE заявка трябва да има заглавка `X-Requested-With: tvoqtfakul`.',
         version: '0.1.0',
         license: { name: 'GPL-3.0', url: 'https://www.gnu.org/licenses/gpl-3.0.html' },
       },
-      components: { securitySchemes: { session: { type: 'apiKey', in: 'cookie', name: 'kurs_session' } } },
+      components: { securitySchemes: { session: { type: 'apiKey', in: 'cookie', name: 'tvoqtfakul_session' } } },
     },
   });
   await app.register(swaggerUi, { routePrefix: '/api/docs' });
@@ -111,7 +118,14 @@ export async function buildApp(opts: BuildOptions): Promise<FastifyInstance> {
     return reply.code(status).send({ statusCode: status, error: e.name, message: e.message });
   });
 
-  const ctx: Ctx = { db: opts.db, bal: opts.bal, config: opts.config, ai: opts.ai ?? null, session };
+  const ctx: Ctx = {
+    db: opts.db,
+    bal: opts.bal,
+    config: opts.config,
+    ai: opts.ai ?? null,
+    assistant: opts.assistant ?? null,
+    session,
+  };
   await app.register(authRoutes, ctx);
   await app.register(meRoutes, ctx);
   await app.register(classRoutes, ctx);
@@ -119,5 +133,8 @@ export async function buildApp(opts: BuildOptions): Promise<FastifyInstance> {
   await app.register(aiRoutes, ctx);
   await app.register(infoRoutes, ctx);
   await app.register(exploreRoutes, ctx);
+  await app.register(consultantRoutes, ctx);
+  await app.register(assistantRoutes, ctx);
+  await app.register(compareRoutes, ctx);
   return app;
 }

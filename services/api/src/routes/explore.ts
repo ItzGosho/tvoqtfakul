@@ -18,6 +18,8 @@ import { directionByCode } from '../lib/data.js';
 import { cityById, places, universityByCode, universityCard, type UniversityProfile } from '../lib/places.js';
 import { answersSchema, preferencesFrom, QUESTIONS, scoreDirections, type Answers } from '../lib/discover.js';
 import { curriculumFor, historyFrom } from '../lib/programme-info.js';
+import { profileByCode } from '../lib/profiles.js';
+import { admissionsContact, amenities } from '../lib/amenities.js';
 import { gradesSchema, preferencesSchema } from './me.js';
 
 interface ProgrammeSummary {
@@ -175,20 +177,14 @@ export default async function exploreRoutes(app: FastifyInstance, { db, bal }: C
       };
     });
 
-    const abroad = places()
-      .universities.filter((u) => u.country !== 'BG' && prefs.abroad !== false)
-      .map((u) => ({
-        ...universityCard(u),
-        programmes: (u.programmes ?? []).filter((p) => codes.includes(p.directionCode)),
-      }))
-      .filter((u) => u.programmes.length);
-
     return {
       directions: codes.map((c) => ({ code: c, name: directionByCode(c)?.name ?? c })),
       preferences: prefs,
       gradesUsed,
       universities: universities.sort((a, b) => b.score - a.score),
-      abroad,
+      // Чужбина: ще бъде добавено (още нямаме проверени данни).
+      abroad: [] as never[],
+      abroadNote: 'Чужбина: ще бъде добавено. Все още нямаме проверени данни.',
       note: 'Прогноза по миналогодишни минимуми, не гаранция за прием.',
     };
   }
@@ -241,6 +237,8 @@ export default async function exploreRoutes(app: FastifyInstance, { db, bal }: C
           }))
           .sort((a, b) => (a.code ?? '99').localeCompare(b.code ?? '99', 'en', { numeric: true })),
         calendar: u.country === 'BG' ? admissionSteps(u.code) : [],
+        amenities: amenities(u.code),
+        contact: u.country === 'BG' ? admissionsContact(u.code) : null,
       };
     },
   );
@@ -435,13 +433,15 @@ export default async function exploreRoutes(app: FastifyInstance, { db, bal }: C
         code: d.code,
         name: directionByCode(d.code)?.name ?? d.code,
         why: d.why,
+        warning: d.warning,
+        summary: profileByCode(d.code)?.summary ?? null,
       }));
 
       const [profile] = req.user ? await db.select().from(profiles).where(eq(profiles.userId, req.user.id)) : [];
       let saved = false;
       if (req.user?.role === 'student') {
         const fit = {
-          directions,
+          directions: directions.map(({ code, name, why }) => ({ code, name, why })),
           summary: 'От бързия тест „Открий посока“.',
           engine: 'quiz' as const,
           at: new Date().toISOString(),
@@ -460,7 +460,21 @@ export default async function exploreRoutes(app: FastifyInstance, { db, bal }: C
         gender,
         prefs,
       );
-      return { ...rec, directions, saved };
+      // Под всяко направление: 2–3 специалности. Ред: в избраните градове → има описание (учебен план) → шанс.
+      const all = rec.universities.flatMap((u) =>
+        u.programmes.map((p) => ({ ...p, uni: u.code, uniName: u.name, city: u.city })),
+      );
+      const rank = (p: (typeof all)[number]) =>
+        (prefs.cities.length && prefs.cities.includes(p.city.id) ? 100 : 0) +
+        (curriculumFor(p.uni, p.name) ? 10 : 0) +
+        (p.column ? COLUMN_WEIGHT[p.column] : 1);
+      const withProgrammes = directions.map((d) => {
+        const list = all.filter((p) => p.directionCode === d.code).sort((x, y) => rank(y) - rank(x));
+        const seen = new Set<string>();
+        const top = list.filter((p) => !seen.has(`${p.uni}:${p.name}`) && seen.add(`${p.uni}:${p.name}`)).slice(0, 3);
+        return { ...d, programmes: top, more: Math.max(0, list.length - top.length) };
+      });
+      return { ...rec, directions: withProgrammes, saved };
     },
   );
 

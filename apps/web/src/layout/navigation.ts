@@ -1,6 +1,6 @@
 // Главното меню според ролята. Едно и също меню се показва горе (десктоп) и долу (телефон).
-// Редът следва пътя на ученика: открий посока → виж какво ти пасва → провери шансовете си → подготви се.
-import { BookOpen, Calculator, Chart, Compass, Target, Users } from '../components/icons';
+// Редът следва пътя на кандидат-студента: открий посока → сравни → запази и питай. Кандидатстването е в „Още“.
+import { BookOpen, Calculator, Chart, Compass, Inbox, Target, Users } from '../components/icons';
 import type { Flags, User } from '../lib/types';
 
 export interface NavItem {
@@ -11,44 +11,40 @@ export interface NavItem {
   match?: string[];
 }
 
-/** Страниците под „Подготовка“; показват се и като табове (PrepNav). */
+/** „Кандидатстване“: калкулатор и подготовка. Второстепенно спрямо избора; в „Още“, футъра и таблото. */
 export const PREP_PAGES = [
+  { to: '/calculator', label: 'Калкулатор на бала' },
   { to: '/dzi', label: 'ДЗИ и план за БЕЛ' },
   { to: '/second-dzi', label: 'Втори ДЗИ' },
   { to: '/calendar', label: 'Календар' },
 ];
-const prep: NavItem = { to: '/dzi', label: 'Подготовка', Icon: BookOpen, match: PREP_PAGES.map((p) => p.to) };
+
+const discover: NavItem = { to: '/directions', label: 'Открий посока', Icon: Compass };
+const compare: NavItem = { to: '/compare', label: 'Сравни', Icon: Chart };
 
 export function navFor(user: User | null, flags?: Flags): NavItem[] {
   if (user?.role === 'admin')
     return [
       { to: '/admin', label: 'Преглед', Icon: Chart },
-      { to: '/admin/teachers', label: 'Учители', Icon: Users },
+      { to: '/admin/consultants', label: 'Консултанти', Icon: Users },
       { to: '/admin/formulas', label: 'Формули', Icon: BookOpen },
       { to: '/calculator', label: 'Калкулатор', Icon: Calculator },
     ];
+  if (user?.role === 'consultant') return [{ to: '/consultant', label: 'Въпроси', Icon: Inbox }, discover, compare];
   if (user?.role === 'teacher')
     return [
       ...(flags?.teacher_dashboard ? [{ to: '/teacher', label: 'Моите класове', Icon: Users }] : []),
-      { to: '/directions', label: 'Направления', Icon: Compass },
-      { to: '/calculator', label: 'Калкулатор', Icon: Calculator },
-      prep,
+      discover,
+      compare,
     ];
   if (user)
     return [
-      ...(flags?.ai_interview
-        ? [{ to: '/interview', label: 'Моята посока', Icon: Compass, match: ['/directions'] }]
-        : [{ to: '/directions', label: 'Направления', Icon: Compass }]),
+      discover,
+      compare,
       { to: '/dashboard', label: 'Моите цели', Icon: Target },
-      { to: '/calculator', label: 'Калкулатор', Icon: Calculator },
-      prep,
+      ...(flags?.consultants !== false ? [{ to: '/questions', label: 'Моите въпроси', Icon: Inbox }] : []),
     ];
-  // Гостът няма цели и посока; започва от направленията (оттам може да пусне интервюто).
-  return [
-    { to: '/directions', label: 'Открий посока', Icon: Compass },
-    { to: '/calculator', label: 'Калкулатор', Icon: Calculator },
-    prep,
-  ];
+  return [discover, compare, { to: '/directions?catalogue=1', label: 'Каталог', Icon: BookOpen }];
 }
 
 export interface LinkGroup {
@@ -64,19 +60,15 @@ export function linkGroups(user: User | null): LinkGroup[] {
           {
             title: 'Моят профил',
             links: [
-              ...(user.role === 'student'
-                ? [
-                    { to: '/profile', label: 'Оценки и цели' },
-                    { to: '/classes', label: 'Моите класове' },
-                  ]
-                : []),
+              ...(user.role === 'student' ? [{ to: '/profile', label: 'Оценки и цели' }] : []),
               { to: '/settings', label: 'Настройки' },
             ],
           },
         ]
       : []),
+    { title: 'Кандидатстване', links: PREP_PAGES },
     {
-      title: 'За Курс',
+      title: 'За сайта',
       links: [
         { to: '/about', label: 'За проекта' },
         { to: '/how-it-works', label: 'Как работи прогнозата' },

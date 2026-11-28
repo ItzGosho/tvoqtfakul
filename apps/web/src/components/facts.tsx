@@ -1,0 +1,34 @@
+// Малки парчета за факти с източник: да/не/няма данни, такса, продължителност.
+import type { AmenitySummary, DirectionProfile } from '../lib/types';
+import { Source } from './ui';
+
+export function YesNo({ value }: { value: boolean | null | undefined }) {
+  if (value === true) return <span className="fact yes">Да</span>;
+  if (value === false) return <span className="fact no">Не</span>;
+  return <span className="fact unknown">Няма данни</span>;
+}
+
+const money = (v: number | null | undefined, cur?: string | null) =>
+  v == null ? null : `${v.toLocaleString('bg-BG')} ${cur === 'EUR' || !cur ? '€' : cur}`;
+
+export function Fee({ fee }: { fee: AmenitySummary['fee'] }) {
+  if (!fee) return <span className="fact unknown">Няма данни</span>;
+  const state = money(fee.stateFundedPerYear, fee.currency);
+  const paid = money(fee.paidPerYear, fee.currency);
+  return (
+    <span>
+      {state ? `${state} държавна поръчка` : 'държавна поръчка: няма данни'}
+      {paid && `, ${paid} платено`}
+      {fee.year && <small> ({fee.year})</small>}
+      {fee.note && <small className="muted"> {fee.note}</small>}
+      {fee.sourceUrl && <Source url={fee.sourceUrl}>Източник</Source>}
+    </span>
+  );
+}
+
+export function years(y: DirectionProfile['years'] | null | undefined): string {
+  if (!y) return 'Няма данни';
+  if (y.integratedMaster) return `${y.integratedMaster} години (магистър след средно)`;
+  if (y.bachelor) return `${y.bachelor} години бакалавър${y.master ? ` + ${y.master} магистър` : ''}`;
+  return 'Няма данни';
+}

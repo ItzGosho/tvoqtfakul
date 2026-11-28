@@ -1,3 +1,4 @@
+import { readableFormula } from '../../lib/formula';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '../../lib/api';
 import { useQuery } from '../../lib/query';
@@ -5,6 +6,8 @@ import { useSession } from '../../lib/session';
 import { MissingGrades } from '../../components/GradesForm';
 import { InlineGrades } from '../../components/journey';
 import { TargetButton, ColumnBadge } from '../../components/results';
+import { AskPanel } from '../../components/AskPanel';
+import { CompareButton } from '../../components/CompareButton';
 import { ErrorBox, Forecast, PageHeading, Skeleton, Source } from '../../components/ui';
 import { date, number } from '../../lib/format';
 import type { AdmissionStep, ProgrammeOverview } from '../../lib/types';
@@ -41,8 +44,8 @@ export function ProgrammePage() {
   const max = p.maxBal ?? 36;
   return (
     <>
-      <Link className="breadcrumb" to="/calculator">
-        Калкулатор / Специалности
+      <Link className="breadcrumb" to={direction ? `/directions/${direction.code}` : '/directions?catalogue=1'}>
+        Направления / {direction?.name ?? 'Специалности'}
       </Link>
       <PageHeading
         title={p.name}
@@ -50,6 +53,7 @@ export function ProgrammePage() {
         description={`${direction?.name ?? 'Без посочено направление'} · ${p.form ?? ''}`}
       >
         <TargetButton id={id} primary />
+        <CompareButton kind="programme" id={id} />
       </PageHeading>
       <ErrorBox error={detail.error} retry={() => void detail.refetch()} />
       {!you && p.computable && <InlineGrades />}
@@ -163,6 +167,7 @@ export function ProgrammePage() {
               {curriculum.subjectsYear1.map((s, i) => (
                 <li key={i}>
                   {s.name}
+                  {s.semester != null ? ` · ${s.semester}. семестър` : ' · Семестърът не е посочен'}
                   {s.ects != null ? ` · ${number(s.ects)} кредита` : ''}
                 </li>
               ))}
@@ -188,7 +193,16 @@ export function ProgrammePage() {
           ))}
         </ul>
         <h3>Формула за бала</h3>
-        <p>{admission.formula?.text || 'Няма публикувана формула.'}</p>
+        <p>
+          {readableFormula(admission.formula?.expr) ??
+            'Няма формула, която може да се представи автоматично. Виж правилата за прием.'}
+        </p>
+        {admission.formula?.text && (
+          <details>
+            <summary>Текстът от правилника</summary>
+            <p>{admission.formula.text}</p>
+          </details>
+        )}
         <AdmissionDates steps={admission.steps} />
         <Source url={admission.sourceUrl ?? undefined}>Правила за прием</Source>
       </section>
@@ -205,6 +219,7 @@ export function ProgrammePage() {
           )}
         </div>
       </section>
+      <AskPanel context={{ kind: 'programme', id }} label={`${p.name}, ${university.name}`} />
     </>
   );
 }

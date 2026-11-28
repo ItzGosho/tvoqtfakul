@@ -1,10 +1,10 @@
-# Задача: интерфейс за „Курс“ (apps/web)
+# Задача: интерфейс за „Твоят факултет“ (apps/web)
 
-Направи уеб интерфейса на „Курс“ в хранилището, което ти давам. Сървърната част е готова и тествана; ти пишеш
+Направи уеб интерфейса на „Твоят факултет“ в хранилището, което ти давам. Сървърната част е готова и тествана; ти пишеш
 само `apps/web`. **Не променяй нищо в `services/`, `infra/` и `data/`.** Ако ти липсва нещо от API-то, не го
 заобикаляй: запиши го в `apps/web/API-GAPS.md` и продължи с останалото.
 
-## Какво е „Курс“
+## Какво е „Твоят факултет“
 
 Помага на ученици от 11–12 клас да изберат специалност. Ученикът въвежда оценките си и вижда бала за
 специалностите в 8 университета (420 общо, за 413 балът се смята автоматично), разделени в три колони: **Влизаш**, **На косъм**, **Нереалистично**. Освен това:
@@ -25,11 +25,11 @@
 
 ## Техника
 
-- Vite + React + TypeScript (strict) в `apps/web`. `package.json`: `"name": "@kurs/web"`, скриптове `dev`, `build`
+- Vite + React + TypeScript (strict) в `apps/web`. `package.json`: `"name": "@tvoqtfakul/web"`, скриптове `dev`, `build`
   (пише в `apps/web/dist`), `typecheck`. След добавянето пусни `npm install` **в корена**, за да се обнови
   `package-lock.json` (Docker образът ползва `npm ci`).
 - React Router за страниците; TanStack Query (или подобно) за заявките и кеша. Fetch клиентът е даден в
-  `docs/API.md` §2: ползвай него (CSRF заглавката `X-Requested-With: kurs` е задължителна).
+  `docs/API.md` §2: ползвай него (CSRF заглавката `X-Requested-With: tvoqtfakul` е задължителна).
 - Прокси във `vite.config.ts` точно както е в `docs/API.md` §1.
 - **Content-Security-Policy в продукция:** `script-src 'self'`, `connect-src 'self'`, `font-src 'self' data:`,
   `img-src 'self' data:`. Значи: **без CDN, без външни шрифтове, без inline `<script>`, без аналитики.** Шрифтовете
@@ -105,7 +105,7 @@
 Най-лесно, с Docker:
 
 ```bash
-cp .env.example .env   # DOMAIN=localhost, попълни тайните, SEED_PASSWORD=Kurs-Demo-2026
+cp .env.example .env   # DOMAIN=localhost, попълни тайните, SEED_PASSWORD=Tvoqtfakul-Demo-2026
 docker compose up -d --build
 docker compose exec api node services/api/dist/seed.js
 ```
@@ -113,8 +113,8 @@ docker compose exec api node services/api/dist/seed.js
 За разработка с Vite (hot reload) пусни `services/bal` и `services/api` с `npm run dev` по `docs/DEPLOY.md`
 (раздел „Локално“), после `npm run dev -w apps/web` на `http://localhost:5173`.
 
-Тестови акаунти (парола `SEED_PASSWORD`): `admin@kurs.test`, `uchitel@kurs.test` (клас с код `DEMO12`),
-`chakasht@kurs.test` (чака одобрение), `uchenik@kurs.test` (има оценки и цели), `uchenik2…5@kurs.test`.
+Тестови акаунти (парола `SEED_PASSWORD`): `admin@tvoqtfakul.test`, `uchitel@tvoqtfakul.test` (клас с код `DEMO12`),
+`chakasht@tvoqtfakul.test` (чака одобрение), `uchenik@tvoqtfakul.test` (има оценки и цели), `uchenik2…5@tvoqtfakul.test`.
 
 ## Кога е готово
 

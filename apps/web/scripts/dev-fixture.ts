@@ -10,14 +10,14 @@ import { buildApp } from '../../../services/api/src/app.js';
 import { testConfig } from '../../../services/api/src/config.js';
 import { migrationsFolder, schema, type Db } from '../../../services/api/src/db/index.js';
 import { seed } from '../../../services/api/src/db/seed.js';
-const temporary = mkdtempSync(join(tmpdir(), 'kurs-web-qa-'));
+const temporary = mkdtempSync(join(tmpdir(), 'tvoqtfakul-web-qa-'));
 const pg = new PGlite();
 const db = drizzle(pg, { schema }) as unknown as Db;
 await migrate(drizzle(pg), { migrationsFolder });
-await seed(db, 'Kurs-Demo-2026');
+await seed(db, 'Tvoqtfakul-Demo-2026');
 const config = testConfig({
   aiInterviewsPerDay: 100,
-  webOrigin: process.env.KURS_WEB_ORIGIN ?? 'http://localhost:5173',
+  webOrigin: process.env.TVOQTFAKUL_WEB_ORIGIN ?? 'http://localhost:5173',
 });
 const balApp = await buildBal({
   internalToken: config.balInternalToken,
@@ -42,7 +42,7 @@ const app = await buildApp({
 });
 await balApp.listen({ port: 4001, host: '127.0.0.1' });
 await app.listen({ port: 4000, host: '127.0.0.1' });
-console.log('Ephemeral QA backend: API :4000, bal :4001. Seed accounts use Kurs-Demo-2026.');
+console.log('Ephemeral QA backend: API :4000, bal :4001. Seed accounts use Tvoqtfakul-Demo-2026.');
 let closing = false;
 async function close() {
   if (closing) return;

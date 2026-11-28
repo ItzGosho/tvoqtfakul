@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { Client, PASSWORD, setup } from './helpers.js';
 
 let env: Awaited<ReturnType<typeof setup>>;
-beforeAll(async () => (env = await setup()));
+beforeAll(async () => (env = await setup({ flags: { teacher_registration: true, teacher_dashboard: true } })));
 afterAll(async () => env.close());
 
 describe('регистрация и вход', () => {
@@ -12,7 +12,7 @@ describe('регистрация и вход', () => {
     expect(r.statusCode).toBe(201);
     expect(r.json().user).toMatchObject({ email: 'new@example.com', role: 'student', teacherStatus: 'none' });
     expect(r.body).not.toContain('argon2');
-    const cookie = r.cookies.find((x) => x.name === 'kurs_session')!;
+    const cookie = r.cookies.find((x) => x.name === 'tvoqtfakul_session')!;
     expect(cookie.httpOnly).toBe(true);
     expect(cookie.sameSite).toBe('Lax');
     expect((await c.get('/api/auth/me')).json().user.email).toBe('new@example.com');
@@ -50,22 +50,22 @@ describe('регистрация и вход', () => {
 
   it('грешна парола и несъществуващ имейл дават еднакъв отговор', async () => {
     const c = new Client(env.app);
-    const a = await c.post('/api/auth/login', { email: 'uchenik@kurs.test', password: 'greshna-parola' });
-    const b = await c.post('/api/auth/login', { email: 'nyama@kurs.test', password: 'greshna-parola' });
+    const a = await c.post('/api/auth/login', { email: 'uchenik@tvoqtfakul.test', password: 'greshna-parola' });
+    const b = await c.post('/api/auth/login', { email: 'nyama@tvoqtfakul.test', password: 'greshna-parola' });
     expect(a.statusCode).toBe(401);
     expect(b.statusCode).toBe(401);
     expect(a.json().message).toBe(b.json().message);
   });
 
   it('изход чисти сесията', async () => {
-    const c = await new Client(env.app).login('uchenik@kurs.test');
+    const c = await new Client(env.app).login('uchenik@tvoqtfakul.test');
     await c.post('/api/auth/logout');
     expect((await c.get('/api/auth/me')).statusCode).toBe(401);
   });
 
   it('смяна на парола обезсилва старите сесии', async () => {
-    const other = await new Client(env.app).login('uchenik5@kurs.test');
-    const c = await new Client(env.app).login('uchenik5@kurs.test');
+    const other = await new Client(env.app).login('uchenik5@tvoqtfakul.test');
+    const c = await new Client(env.app).login('uchenik5@tvoqtfakul.test');
     expect((await c.put('/api/auth/password', { current: PASSWORD, next: 'nova-parola-12345' })).statusCode).toBe(200);
     expect((await other.get('/api/auth/me')).statusCode).toBe(401);
     expect((await c.get('/api/auth/me')).statusCode).toBe(200);
@@ -73,10 +73,10 @@ describe('регистрация и вход', () => {
   });
 
   it('подправен токен не се приема', async () => {
-    const c = await new Client(env.app).login('uchenik@kurs.test');
-    const [h, , s] = c.cookie.replace('kurs_session=', '').split('.');
+    const c = await new Client(env.app).login('uchenik@tvoqtfakul.test');
+    const [h, , s] = c.cookie.replace('tvoqtfakul_session=', '').split('.');
     const fake = Buffer.from(JSON.stringify({ sub: 'x', tv: 0 })).toString('base64url');
-    c.cookie = `kurs_session=${h}.${fake}.${s}`;
+    c.cookie = `tvoqtfakul_session=${h}.${fake}.${s}`;
     expect((await c.get('/api/auth/me')).statusCode).toBe(401);
   });
 });
@@ -91,7 +91,7 @@ describe('CSRF защита', () => {
     const r = await c.req(
       'POST',
       '/api/auth/login',
-      { email: 'uchenik@kurs.test', password: PASSWORD },
+      { email: 'uchenik@tvoqtfakul.test', password: PASSWORD },
       { origin: 'https://evil.example' },
     );
     expect(r.statusCode).toBe(403);
@@ -101,7 +101,7 @@ describe('CSRF защита', () => {
     const r = await c.req(
       'POST',
       '/api/auth/login',
-      { email: 'uchenik@kurs.test', password: PASSWORD },
+      { email: 'uchenik@tvoqtfakul.test', password: PASSWORD },
       { origin: 'http://localhost:5173' },
     );
     expect(r.statusCode).toBe(200);
@@ -110,7 +110,7 @@ describe('CSRF защита', () => {
 
 describe('роли', () => {
   it('ученик няма достъп до админ и учителски маршрути', async () => {
-    const c = await new Client(env.app).login('uchenik@kurs.test');
+    const c = await new Client(env.app).login('uchenik@tvoqtfakul.test');
     expect((await c.get('/api/admin/stats')).statusCode).toBe(403);
     expect((await c.get('/api/classes')).statusCode).toBe(403);
   });
@@ -120,7 +120,7 @@ describe('роли', () => {
     expect((await c.get('/api/admin/stats')).statusCode).toBe(401);
   });
   it('учителят не може да вижда чужд клас', async () => {
-    const admin = await new Client(env.app).login('admin@kurs.test');
+    const admin = await new Client(env.app).login('admin@tvoqtfakul.test');
     const t2 = new Client(env.app);
     await t2.post('/api/auth/register', {
       email: 't2@example.com',
@@ -130,7 +130,7 @@ describe('роли', () => {
     });
     const id = (await t2.get('/api/auth/me')).json().user.id;
     expect((await admin.post(`/api/admin/teachers/${id}/decision`, { approve: true })).statusCode).toBe(200);
-    const teacher = await new Client(env.app).login('uchitel@kurs.test');
+    const teacher = await new Client(env.app).login('uchitel@tvoqtfakul.test');
     const demo = (await teacher.get('/api/classes')).json()[0];
     expect((await t2.get(`/api/classes/${demo.id}/dashboard`)).statusCode).toBe(404);
   });

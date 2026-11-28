@@ -5,7 +5,7 @@ export function AdminNav() {
     <nav className="subnav" aria-label="Администрация">
       {[
         ['/admin', 'Преглед'],
-        ['/admin/teachers', 'Учители'],
+        ['/admin/consultants', 'Консултанти'],
         ['/admin/formulas', 'Формули'],
         ['/admin/minimums', 'Минимуми'],
         ['/admin/flags', 'Флагове'],

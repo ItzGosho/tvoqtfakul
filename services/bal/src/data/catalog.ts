@@ -53,8 +53,8 @@ export const UNIVERSITIES: Record<string, string> = {
 };
 
 export function defaultDataDir(): string {
-  if (process.env.KURS_DATA_DIR) return resolve(process.env.KURS_DATA_DIR);
-  // src/data/catalog.ts и dist/data/catalog.js са на еднаква дълбочина → kurs/data
+  if (process.env.TVOQTFAKUL_DATA_DIR) return resolve(process.env.TVOQTFAKUL_DATA_DIR);
+  // src/data/catalog.ts и dist/data/catalog.js са на еднаква дълбочина → tvoqtfakul/data
   return resolve(dirname(fileURLToPath(import.meta.url)), '../../../../data');
 }
 

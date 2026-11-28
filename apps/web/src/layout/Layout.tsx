@@ -22,7 +22,7 @@ export function Layout() {
       {flags?.demo_mode && (
         <div className="demo-banner">
           <span>Демо режим</span>
-          <p>Разгледай възможностите на Курс.</p>
+          <p>Разгледай възможностите на „Твоят факултет“.</p>
         </div>
       )}
       <Header nav={nav} />

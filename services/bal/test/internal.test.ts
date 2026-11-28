@@ -11,7 +11,7 @@ let file: string;
 let app: FastifyInstance;
 
 beforeAll(async () => {
-  dir = mkdtempSync(join(tmpdir(), 'kurs-bal-'));
+  dir = mkdtempSync(join(tmpdir(), 'tvoqtfakul-bal-'));
   file = join(dir, 'overrides.json');
   app = await buildApp({ overridesFile: file, internalToken: TOKEN, rateLimitMax: 1000 });
 });

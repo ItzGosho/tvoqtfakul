@@ -1,12 +1,13 @@
 /**
- * „Открий посока“: кратък тест с бутони, без вход и без AI. За около минута дава професионални направления
- * с обяснение защо и предпочитанията (град, общежитие, работа), от които се подреждат университетите.
- * AI интервюто остава като по-подробен разговор за влезлите ученици.
+ * „Открий посока“: кратък тест с бутони (8 въпроса), без вход и без AI. За около минута дава професионални
+ * направления с обяснение защо и предпочитанията (град, общежитие, работа), от които се подреждат университетите.
+ * AI интервюто остава като по-подробен разговор по желание.
  *
  * Логиката е проста и обяснима: всеки отговор дава точки на няколко направления; взимаме най-силните.
  */
 import type { Preferences } from '../db/schema.js';
 import { subjectName } from './admission.js';
+import { profileByCode } from './profiles.js';
 
 interface Option {
   id: string;
@@ -16,7 +17,7 @@ interface Option {
 }
 
 export interface Question {
-  id: 'interests' | 'subjects' | 'workStyle' | 'cities' | 'needsDorm' | 'workWhileStudying';
+  id: 'interests' | 'subjects' | 'workStyle' | 'practice' | 'studyYears' | 'cities' | 'needsDorm' | 'workWhileStudying';
   title: string;
   hint?: string;
   /** multi = няколко отговора (до max); single = един. */
@@ -113,6 +114,31 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
+    id: 'practice',
+    title: 'Повече практика или повече теория?',
+    hint: 'Практика = лаборатории, проекти, стаж. Теория = четене, анализ, идеи.',
+    type: 'single',
+    optional: true,
+    options: [
+      style('practice', 'Повече практика', ['5.1', '5.2', '5.3', '5.5', '7.5', '6.1', '8.2']),
+      style('theory', 'Повече теория', ['4.1', '4.5', '2.3', '2.2', '3.1', '3.6']),
+      { id: 'both', label: 'И двете по равно' },
+    ],
+  },
+  {
+    id: 'studyYears',
+    title: 'Колко години си готов да учиш?',
+    hint: 'Бакалавърът обикновено е 4 години. Медицина, право и фармация са 5–6 години без бакалавър.',
+    type: 'single',
+    optional: true,
+    options: [
+      { id: '4', label: 'До 4 години' },
+      { id: '5', label: 'До 5 години' },
+      { id: '6', label: '6 и повече, ако си струва' },
+      { id: 'unknown', label: 'Още не знам' },
+    ],
+  },
+  {
     id: 'cities',
     title: 'Къде би учил?',
     hint: 'Може няколко. Ако не отбележиш нищо, значи „без значение“.',
@@ -147,6 +173,8 @@ export interface Answers {
   cities?: string[];
   needsDorm?: 'yes' | 'no' | 'unknown' | null;
   workWhileStudying?: 'yes' | 'no' | 'unknown' | null;
+  practice?: 'practice' | 'theory' | 'both' | null;
+  studyYears?: '4' | '5' | '6' | 'unknown' | null;
 }
 
 const question = (id: Question['id']) => QUESTIONS.find((q) => q.id === id)!;
@@ -164,6 +192,8 @@ export const answersSchema = {
     cities: { type: 'array', items: { enum: optionIds('cities') }, maxItems: 3, uniqueItems: true },
     needsDorm: { enum: ['yes', 'no', 'unknown', null] },
     workWhileStudying: { enum: ['yes', 'no', 'unknown', null] },
+    practice: { enum: [...optionIds('practice'), null] },
+    studyYears: { enum: [...optionIds('studyYears'), null] },
   },
 } as const;
 
@@ -182,11 +212,13 @@ export interface ScoredDirection {
   code: string;
   score: number;
   why: string;
+  /** Напр. „Учи се поне 6 години, а ти избра до 4.“ */
+  warning: string | null;
 }
 
 /**
  * Точки за всяко направление. `available` са направленията, в които има специалности в нашите университети:
- * те излизат първи, за да може след теста веднага да се покажат университети.
+ * препоръчваме само тях, за да може след теста веднага да се покажат специалности.
  */
 export function scoreDirections(a: Answers, available: Set<string>, limit = 4): ScoredDirection[] {
   const pts = new Map<string, { score: number; because: string[] }>();
@@ -206,13 +238,31 @@ export function scoreDirections(a: Answers, available: Set<string>, limit = 4): 
   add('interests', a.interests, (o) => `те интересува „${o.label.toLocaleLowerCase('bg')}“`);
   add('subjects', a.subjects ?? [], (o) => `силен си по ${o.label.toLocaleLowerCase('bg')}`);
   if (a.workStyle) add('workStyle', [a.workStyle], (o) => `искаш да работиш ${o.label.toLocaleLowerCase('bg')}`);
+  if (a.practice && a.practice !== 'both')
+    add('practice', [a.practice], (o) => `предпочиташ ${o.label.toLocaleLowerCase('bg').replace('повече ', '')}`);
 
+  // Продължителност от профила на направлението (Наредби за ЕДИ, учебни планове): по-дългите се свалят надолу.
+  const maxYears = a.studyYears && a.studyYears !== 'unknown' ? Number(a.studyYears) : null;
+  const warnings = new Map<string, string>();
+  if (maxYears)
+    for (const [code, cur] of pts) {
+      const y = profileByCode(code)?.years;
+      const min = y?.integratedMaster ?? y?.bachelor ?? null;
+      if (min && min > maxYears) {
+        cur.score -= 3;
+        warnings.set(code, `Учи се поне ${min} години, а ти избра до ${maxYears}.`);
+      }
+    }
+
+  // Препоръчваме само направления, в които имаме специалности (за другите има каталог).
   return [...pts.entries()]
-    .sort(([ca, a1], [cb, b1]) => Number(available.has(cb)) - Number(available.has(ca)) || b1.score - a1.score)
+    .filter(([code]) => available.has(code))
+    .sort(([, a1], [, b1]) => b1.score - a1.score)
     .slice(0, limit)
     .map(([code, { score, because }]) => ({
       code,
       score: Math.round(score * 10) / 10,
       why: `Защото ${because.slice(0, 2).join(' и ')}.`,
+      warning: warnings.get(code) ?? null,
     }));
 }

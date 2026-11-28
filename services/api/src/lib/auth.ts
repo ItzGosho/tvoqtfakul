@@ -2,7 +2,7 @@
  * Вход и права.
  *  - пароли: argon2id (@node-rs/argon2);
  *  - сесия: JWT в httpOnly бисквитка (JavaScript в браузъра не може да я прочете → XSS не краде сесията);
- *  - CSRF: SameSite=Lax + задължителна заглавка `X-Requested-With: kurs` + проверка на Origin
+ *  - CSRF: SameSite=Lax + задължителна заглавка `X-Requested-With: tvoqtfakul` + проверка на Origin
  *    за всяка заявка, която променя данни;
  *  - `tokenVersion`: смяна на парола/роля обезсилва всички стари сесии.
  */
@@ -12,15 +12,17 @@ import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import type { Db } from '../db/index.js';
 import { users } from '../db/schema.js';
 
-export const COOKIE = 'kurs_session';
+export const COOKIE = 'tvoqtfakul_session';
 export const SESSION_DAYS = 7;
 
 export interface SessionUser {
   id: string;
   email: string;
   name: string;
-  role: 'student' | 'teacher' | 'admin';
+  role: 'student' | 'teacher' | 'admin' | 'consultant';
+  /** Одобрение от администратор (учители и консултанти). */
   teacherStatus: 'none' | 'pending' | 'approved' | 'rejected';
+  consultantUni?: string | null;
 }
 
 declare module '@fastify/jwt' {
@@ -48,10 +50,10 @@ export function registerAuth(app: FastifyInstance, db: Db, opts: { webOrigin: st
     const origin = req.headers.origin;
     if (origin && origin !== opts.webOrigin)
       return reply.code(403).send({ statusCode: 403, error: 'Forbidden', message: 'Непозволен произход на заявката' });
-    if (req.headers['x-requested-with'] !== 'kurs')
+    if (req.headers['x-requested-with'] !== 'tvoqtfakul')
       return reply
         .code(403)
-        .send({ statusCode: 403, error: 'Forbidden', message: 'Липсва заглавка X-Requested-With: kurs' });
+        .send({ statusCode: 403, error: 'Forbidden', message: 'Липсва заглавка X-Requested-With: tvoqtfakul' });
   });
 
   // Незадължително разпознаване: ако има валидна бисквитка, req.user е попълнен.
@@ -71,12 +73,14 @@ export function registerAuth(app: FastifyInstance, db: Db, opts: { webOrigin: st
         name: users.name,
         role: users.role,
         teacherStatus: users.teacherStatus,
+        consultantUni: users.consultantUni,
+        blocked: users.blocked,
         tokenVersion: users.tokenVersion,
       })
       .from(users)
       .where(eq(users.id, payload.sub));
-    if (!u || u.tokenVersion !== payload.tv) return;
-    const { tokenVersion: _tv, ...user } = u;
+    if (!u || u.blocked || u.tokenVersion !== payload.tv) return;
+    const { tokenVersion: _tv, blocked: _b, ...user } = u;
     req.user = user;
   });
 
@@ -109,6 +113,12 @@ export function requireRole(...roles: SessionUser['role'][]) {
     if (!req.user) return deny(reply, 401, 'Нужен е вход');
     if (!roles.includes(req.user.role)) return deny(reply, 403, 'Нямаш права за това');
   };
+}
+
+export async function requireApprovedConsultant(req: FastifyRequest, reply: FastifyReply) {
+  if (!req.user) return deny(reply, 401, 'Нужен е вход');
+  if (req.user.role !== 'consultant') return deny(reply, 403, 'Само за кариерни консултанти');
+  if (req.user.teacherStatus !== 'approved') return deny(reply, 403, 'Профилът на консултант още не е одобрен');
 }
 
 export async function requireApprovedTeacher(req: FastifyRequest, reply: FastifyReply) {

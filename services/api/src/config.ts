@@ -3,7 +3,7 @@ export interface Config {
   port: number;
   databaseUrl: string;
   jwtSecret: string;
-  /** Публичният адрес на сайта, напр. https://kurs-bg.com. Ползва се за проверка на Origin. */
+  /** Публичният адрес на сайта, напр. https://tvoqtfakul.tech. Ползва се за проверка на Origin. */
   webOrigin: string;
   cookieSecure: boolean;
   balUrl: string;
@@ -38,7 +38,7 @@ export function loadConfig(): Config {
     aiMonthlyCapEur: Number(process.env.AI_MONTHLY_CAP_EUR ?? 10),
     usdToEur: Number(process.env.USD_TO_EUR ?? 0.92),
     aiInterviewsPerDay: Number(process.env.AI_INTERVIEWS_PER_DAY ?? 3),
-    dataDir: process.env.KURS_DATA_DIR,
+    dataDir: process.env.TVOQTFAKUL_DATA_DIR,
   };
 }
 

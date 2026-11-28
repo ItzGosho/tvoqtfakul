@@ -259,7 +259,7 @@ export default async function meRoutes(app: FastifyInstance, { db, bal }: Ctx) {
           .orderBy(desc(auditLog.at))
           .limit(500),
       };
-      reply.header('content-disposition', 'attachment; filename="kurs-moite-danni.json"');
+      reply.header('content-disposition', 'attachment; filename="tvoqtfakul-moite-danni.json"');
       return data;
     },
   );
@@ -289,7 +289,7 @@ export default async function meRoutes(app: FastifyInstance, { db, bal }: Ctx) {
           .send({ statusCode: 403, error: 'Forbidden', message: 'Администратор не може да се изтрие сам' });
       await audit(db, req, 'account_delete', 'user', u.id);
       await db.delete(users).where(eq(users.id, u.id)); // каскадно: профил, членства, класове, интервюта
-      reply.clearCookie('kurs_session', { path: '/' });
+      reply.clearCookie('tvoqtfakul_session', { path: '/' });
       return { ok: true };
     },
   );

@@ -8,7 +8,7 @@ beforeAll(async () => (env = await setup()));
 afterAll(async () => env.close());
 
 const post = (url: string, payload: unknown) =>
-  env.app.inject({ method: 'POST', url, payload: payload as object, headers: { 'x-requested-with': 'kurs' } });
+  env.app.inject({ method: 'POST', url, payload: payload as object, headers: { 'x-requested-with': 'tvoqtfakul' } });
 
 describe('изисквания за прием (общ формат за България и чужбина)', () => {
   it('имена на оценките на човешки език', () => {
@@ -118,7 +118,7 @@ describe('препоръки: интереси → университети', ()
   });
 
   it('влязъл ученик: ползва AI резултата и предпочитанията от профила', async () => {
-    const c = await as(env.app, 'uchenik@kurs.test');
+    const c = await as(env.app, 'uchenik@tvoqtfakul.test');
     const body = (await c.post('/api/recommendations', {})).json();
     expect(body.directions.map((d: { code: string }) => d.code)).toEqual(['4.6', '3.6']);
     expect(body.preferences.cities).toEqual(['sofia', 'plovdiv']);
@@ -126,7 +126,7 @@ describe('препоръки: интереси → университети', ()
   });
 
   it('предпочитанията се пазят в профила и се валидират', async () => {
-    const c = await as(env.app, 'uchenik2@kurs.test');
+    const c = await as(env.app, 'uchenik2@tvoqtfakul.test');
     const prefs = { cities: ['varna'], needsDorm: true, workWhileStudying: false, abroad: null };
     expect((await c.put('/api/me/profile', { preferences: prefs })).json().preferences).toEqual(prefs);
     expect((await c.put('/api/me/profile', { preferences: { cities: ['<script>'] } })).statusCode).toBe(400);
@@ -153,6 +153,8 @@ describe('бърз тест „Открий посока“', () => {
       'interests',
       'subjects',
       'workStyle',
+      'practice',
+      'studyYears',
       'cities',
       'needsDorm',
       'workWhileStudying',
@@ -174,6 +176,31 @@ describe('бърз тест „Открий посока“', () => {
     expect(b.preferences).toEqual({ cities: ['sofia'], needsDorm: true, workWhileStudying: null, abroad: null });
     expect(b.universities[0].city.id).toBe('sofia');
     expect(b.saved).toBe(false);
+    // Под всяко направление: до 3 специалности, първо от избрания град; чужбина – „ще бъде добавено“.
+    for (const d of b.directions) {
+      expect(d.programmes.length).toBeGreaterThan(0);
+      expect(d.programmes.length).toBeLessThanOrEqual(3);
+    }
+    expect(b.directions[0].programmes[0].city.id).toBe('sofia');
+    expect(b.abroad).toEqual([]);
+    expect(b.abroadNote).toContain('ще бъде добавено');
+  });
+
+  it('препоръчва само направления със специалности; дългото следване се сваля надолу с предупреждение', async () => {
+    const available = new Set<string>(
+      (await env.app.inject('/api/directions'))
+        .json()
+        .directions.filter((d: { hasProgrammes: boolean }) => d.hasProgrammes)
+        .map((d: { code: string }) => d.code),
+    );
+    expect(available.size).toBe(38);
+    const all = (await post('/api/discover', { interests: ['medicine', 'people', 'history'] })).json();
+    expect(all.directions.every((d: { code: string }) => available.has(d.code))).toBe(true);
+    expect(all.directions[0].code).toBe('7.1');
+    const short = (await post('/api/discover', { interests: ['medicine', 'people'], studyYears: '4' })).json();
+    expect(short.directions[0].code).not.toBe('7.1');
+    const med = short.directions.find((d: { code: string }) => d.code === '7.1');
+    if (med) expect(med.warning).toBe('Учи се поне 6 години, а ти избра до 4.');
   });
 
   it('непознат отговор → 400', async () => {
@@ -183,7 +210,11 @@ describe('бърз тест „Открий посока“', () => {
 
   it('влязъл ученик: резултатът се пази в профила', async () => {
     const c = new Client(env.app);
-    await c.post('/api/auth/register', { email: 'test-discover@kurs.test', password: 'dobra-parola-1', name: 'Т' });
+    await c.post('/api/auth/register', {
+      email: 'test-discover@tvoqtfakul.test',
+      password: 'dobra-parola-1',
+      name: 'Т',
+    });
     const b = (await c.post('/api/discover', { interests: ['law'], workWhileStudying: 'yes' })).json();
     expect(b.saved).toBe(true);
     const p = (await c.get('/api/me/profile')).json();

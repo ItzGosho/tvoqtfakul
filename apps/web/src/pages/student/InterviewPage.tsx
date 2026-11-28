@@ -147,7 +147,7 @@ export function InterviewPage() {
               ) : (
                 messages.map((m, i) => (
                   <div key={i} className={`message ${m.role}`}>
-                    <span>{m.role === 'user' ? 'Ти' : 'Курс'}</span>
+                    <span>{m.role === 'user' ? 'Ти' : 'Съветник'}</span>
                     <p>{m.content}</p>
                   </div>
                 ))

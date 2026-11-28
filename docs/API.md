@@ -6,7 +6,7 @@
 - основно API: `GET /api/docs/json` (UI: `/api/docs`)
 - услуга за бал: `GET /bal/docs/json` локално `http://localhost:4001/docs/json` (UI: `/docs`)
 
-Типове за TypeScript могат да се генерират: `npx openapi-typescript http://localhost:4000/api/docs/json -o src/api/kurs.d.ts`.
+Типове за TypeScript могат да се генерират: `npx openapi-typescript http://localhost:4000/api/docs/json -o src/api/tvoqtfakul.d.ts`.
 
 ---
 
@@ -31,7 +31,7 @@ server: {
 },
 ```
 
-`apps/web/package.json` трябва да се казва `"name": "@kurs/web"` и да има скрипт `build`, който пише в `apps/web/dist`;
+`apps/web/package.json` трябва да се казва `"name": "@tvoqtfakul/web"` и да има скрипт `build`, който пише в `apps/web/dist`;
 Docker образът на Caddy го сглобява автоматично (`infra/caddy/Dockerfile`).
 
 **Content-Security-Policy** в продукция: `script-src 'self'`, `connect-src 'self'`, без inline скриптове,
@@ -39,10 +39,10 @@ Docker образът на Caddy го сглобява автоматично (`
 
 ## 2. Вход, сесия, CSRF
 
-- Сесията е **httpOnly бисквитка** `kurs_session` (7 дни). JavaScript не я вижда и не трябва да я пипа.
+- Сесията е **httpOnly бисквитка** `tvoqtfakul_session` (7 дни). JavaScript не я вижда и не трябва да я пипа.
   Не пази токени в `localStorage`.
 - Понеже всичко е на един произход, `fetch` праща бисквитката сам (`credentials: 'same-origin'` е по подразбиране).
-- **Всяка** `POST`/`PUT`/`DELETE` към `/api/*` трябва да има заглавка `X-Requested-With: kurs`, иначе 403.
+- **Всяка** `POST`/`PUT`/`DELETE` към `/api/*` трябва да има заглавка `X-Requested-With: tvoqtfakul`, иначе 403.
 - Кой е влязъл: `GET /api/auth/me` → `200 { user }` или `401`. Извикай при старт на приложението.
 - При `401` от защитен маршрут → към екрана за вход.
 
@@ -60,7 +60,7 @@ export async function api<T>(method: 'GET' | 'POST' | 'PUT' | 'DELETE', path: st
     method,
     headers: {
       ...(body !== undefined && { 'content-type': 'application/json' }),
-      ...(method !== 'GET' && { 'x-requested-with': 'kurs' }),
+      ...(method !== 'GET' && { 'x-requested-with': 'tvoqtfakul' }),
     },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
@@ -213,7 +213,7 @@ export async function api<T>(method: 'GET' | 'POST' | 'PUT' | 'DELETE', path: st
 
 | `next` | Текст на картата | Бутон → |
 |---|---|---|
-| `direction` | „Още не знаеш какво да учиш? Отговори на 6 въпроса.“ | Открий посока → `/directions` |
+| `direction` | „Още не знаеш какво да учиш? Отговори на 8 въпроса.“ | Открий посока → `/directions` |
 | `grades` | „Въведи успеха си и очакваната оценка на ДЗИ по БЕЛ, за да видиш шансовете си.“ | Въведи оценки → `/profile` |
 | `targets` | „Запази специалностите, които те интересуват, и следи шансовете си тук.“ | Към препоръките → `/directions` |
 | `secondDzi` | „Виж кой втори ДЗИ ти помага най-много за целите ти.“ | Сравни → `/second-dzi` |
@@ -278,16 +278,15 @@ export async function api<T>(method: 'GET' | 'POST' | 'PUT' | 'DELETE', path: st
 
 | | Тяло | Връща |
 |---|---|---|
-| `GET /api/discover/questions` | – | `{ questions: [{ id, title, hint?, type: "multi"\|"single", max?, optional, options: [{ id, label }] }] }`: 6 въпроса на бързия тест |
-| `POST /api/discover` | `{ interests: ["tech"] (1–3), subjects?: ["MATH"] (≤3), workStyle?, cities?: ["sofia"], needsDorm?: "yes"\|"no"\|"unknown", workWhileStudying?: …, grades?, gender? }` | като `POST /api/recommendations`, но `directions[]` имат и `why` („Защото те интересува …“), плюс `saved` (true = записано в профила на влязъл ученик) |
-| `POST /api/recommendations` | `{ directions?: ["4.6"], grades?, gender?, preferences? }`; празно тяло за влязъл ученик = от профила (`fit`, оценки, предпочитания) | `{ directions, preferences, gradesUsed, universities: [UniversityMatch], abroad: [], note }`; `422`, ако няма направления |
+| `GET /api/discover/questions` | – | `{ questions: [{ id, title, hint?, type: "multi"\|"single", max?, optional, options: [{ id, label }] }] }`: 8 въпроса на бързия тест (`interests, subjects, workStyle, practice, studyYears, cities, needsDorm, workWhileStudying`) |
+| `POST /api/discover` | `{ interests: ["tech"] (1–3), subjects?: ["MATH"] (≤3), workStyle?, cities?: ["sofia"], needsDorm?: "yes"\|"no"\|"unknown", workWhileStudying?: …, grades?, gender? }` | като `POST /api/recommendations`, но `directions[]` имат и `why` („Защото те интересува …“), `warning` (напр. „Учи се поне 6 години, а ти избра до 4.“), `summary` и `programmes` (2–3 специалности: град → има описание → шанс) + `more`; само от 38-те направления със специалности; плюс `saved` (true = записано в профила на влязъл ученик) |
+| `POST /api/recommendations` | `{ directions?: ["4.6"], grades?, gender?, preferences? }`; празно тяло за влязъл ученик = от профила (`fit`, оценки, предпочитания) | `{ directions, preferences, gradesUsed, universities: [UniversityMatch], abroad: [], abroadNote, note }`; `422`, ако няма направления |
 | `GET /api/universities` | – | `[{ code, name, country, city: { id, name }, website, dorms: { available, priceEur }, workStudyForms, programmes }]` |
-| `GET /api/universities/:code` | – | профил: общежития (`dorms`), работа и учене (`workStudy`), `city` (целият град), `directions: [{ code, name, programmes[] }]`, `calendar` (срокове) |
+| `GET /api/universities/:code` | – | профил: общежития (`dorms`), работа и учене (`workStudy`), `amenities` (такси, общежития, Еразъм+, кариерен център; всяко със `sourceUrl`), `contact` (официален имейл/телефон за прием), `city` (целият град), `directions: [{ code, name, programmes[] }]`, `calendar` (срокове) |
 | `GET /api/cities` | – | `[{ id, name, universities[] }]` |
 | `GET /api/cities/:id` | – | град: `population`, `costs`, `jobs`, `life[]`, `transport` (всяко число със `sourceUrl`) + `universities[]` |
 | `GET /api/programmes/:id/overview` | – | `{ programme, direction, university, city, curriculum \| null, history[], admission, you: null }` |
 | `POST /api/programmes/:id/overview` | `{ grades?, gender? }`; празно тяло за влязъл ученик = оценките от профила | същото + `you` (виж по-долу) |
-| `GET /api/directions/:code` | – | вече връща и `universities: [{ code, name, programmes[] }]` |
 | `GET /bal/v1/programmes?direction=4.6,3.6` | – | специалностите в тези направления; всяка `ProgrammeSummary` има `directionCode` |
 
 `UniversityMatch` = картата на университета + `programmes: [{ id, name, form, directionCode, bal, column, gapToIn, missing }]`,
@@ -312,12 +311,46 @@ export async function api<T>(method: 'GET' | 'POST' | 'PUT' | 'DELETE', path: st
 `curriculum` = `{ years, subjectsYear1: [{ name, semester, ects, type }], sourceUrl, notes }` или `null`
 (показвай „Учебният план не е публикуван“ + линк към университета).
 
+### Сравнение (без вход)
+| | Тяло | Връща |
+|---|---|---|
+| `POST /api/compare` | `{ kind: "direction"\|"programme", ids: [1–3], grades? }` | `direction`: `{ kind, items: [{ code, name, summary, whatYouStudy, years, careers, employment, programmes, universities, sources }] }`; `programme`: `{ kind, items: [{ id, name, uni, uniName, city, years, formulaText, lastMinimum, chance, amenities, contact, source }], note }` |
+
+Списъкът за сравнение е в `sessionStorage` (`tvoqtfakul:compare`), само в този таб.
+
+### Помощник „Попитай“ (`/api/assistant`, гост или влязъл)
+| | Тяло | Връща |
+|---|---|---|
+| `POST /api/assistant/ask` | `{ question (2–500), context?: { kind: "direction"\|"programme"\|"university"\|"compare"\|"general", id?, ids? }, history? (само гост, ≤6) }` | `{ answered, answer, sources: [{ title, url }], escalate: { uni, uniName, target: "uni"\|"general"\|"none", consultants, online, needsLogin, contact } \| null, engine: "claude"\|"demo", remaining (гост) \| null, expiresInHours: 6 }`; `429 { code: "register_required" }` след 20 въпроса на ден за гост |
+| `GET /api/assistant/chat` | – | `{ messages, expiresAt }` (влязъл); `{ messages: [], guest: true, limit }` (гост) |
+| `DELETE /api/assistant/chat` | – | `{ ok: true }` |
+
+Отговаря само по откъси от нашите данни. Без откъс: `answered: false` и `escalate` (консултант от университета →
+общ консултант → официален контакт). Гост: разговорът е в `localStorage` (`tvoqtfakul:assistant`, 6 ч.).
+
+### Кариерни консултанти
+| | Кой | Тяло | Връща |
+|---|---|---|---|
+| `GET /api/consultants/route?uni=SU` | всеки | – | `{ enabled, target, consultants, online, contact }` |
+| `GET /api/consultants` | всеки | – | одобрените: `[{ id, name, title, uni, uniName, hours, hoursText, online }]` |
+| `POST /api/questions` | ученик | `{ uni?, text (10–2000), context?, shareDirections? }` | въпросът; `429` при 3 отворени; `409 + contact`, ако няма консултант |
+| `GET /api/questions/mine` | ученик | – | `{ unread, questions: [{ id, uni, uniName, text, status, answer, answeredBy, answeredAt, seenAt, createdAt }] }` |
+| `POST /api/questions/mine/seen` | ученик | – | `{ ok }` |
+| `GET /api/consultant/questions?status=open` | одобрен консултант | – | въпросите за неговия университет (общият: без университет + университети без консултант); от ученика само `askerFirstName` |
+| `POST /api/consultant/questions/:id/answer` | одобрен консултант | `{ answer }` | въпросът |
+| `POST /api/consultant/questions/:id/close` \| `/report` | одобрен консултант | – | въпросът |
+| `GET` / `PUT /api/consultant/me` | консултант | `{ hours?: [{ day (1–7), from, to }], title? }` | профилът; часовете са в Europe/Sofia |
+
+Регистрация на консултант: `POST /api/auth/register` с `role: "consultant"`, `consultantUni` (код или `null` за общ),
+`consultantTitle`, `consultantProofUrl` (https), `consultantHours`. Имейлът трябва да е от домейна на университета.
+Статусът е `pending` до одобрение.
+
 ### Насоки, ДЗИ, календар (без вход)
 | | Връща |
 |---|---|
-| `GET /api/flags` | `{ registration, teacher_registration, ai_interview, demo_mode, teacher_dashboard }` (bool) |
-| `GET /api/directions` | `{ source, directions: [{ code, name, areaCode, areaName, curricula }] }` (52) |
-| `GET /api/directions/:code` | направление + `curricula[]` (предмети в 1-ви курс) + `rsvu[]` (показатели) |
+| `GET /api/flags` | `{ registration, teacher_registration, consultants, assistant, ai_interview, demo_mode, teacher_dashboard }` (bool) |
+| `GET /api/directions` | `{ source, directions: [{ code, name, areaCode, areaName, curricula, hasProgrammes, summary, schoolSubjects, note }] }` (52; 38 с `hasProgrammes`) |
+| `GET /api/directions/:code` | направление + `profile` („Какво представлява“: `summary, years, whatYouStudy, careers, employment, goodFit, mayNotLike, fitLabel, sources, gaps, checkedAt`) + `note` + `whereToStudy: [{ uni, uniName, city, programmes, amenities, contact }]` + `abroad: { available: false, note }` + `curricula[]` + `rsvu[]` |
 | `GET /api/dzi` | дати 2027, формат на изпитите, скала, минали изпити |
 | `GET /api/bel/plan?hoursPerWeek=4` | `{ exam, weeksLeft, hoursPerWeek, taskTypes, sources, pastPapers, weeks: [{ week, start, focus[], tasks[], hours, kind: "learn"\|"mock"\|"final" }], note }` |
 | `GET /api/calendar?unis=SU,PU` | `{ dzi[], universities2027[], universities2026Reference[], note }` |
@@ -327,8 +360,11 @@ export async function api<T>(method: 'GET' | 'POST' | 'PUT' | 'DELETE', path: st
 | | Тяло | Връща |
 |---|---|---|
 | `GET /api/admin/stats` | – | `{ users: { student, teacher, admin }, classes, finishedInterviews, pendingTeachers }` |
-| `GET /api/admin/teachers?status=pending` | – | `[{ id, email, name, school, teacherStatus, createdAt }]` |
-| `POST /api/admin/teachers/:id/decision` | `{ approve: bool }` | `{ id, teacherStatus }` |
+| `GET /api/admin/consultants?status=pending` | – | консултантите с университет, длъжност, линк за доказателство и работно време |
+| `POST /api/admin/consultants/:id/decision` | `{ approve: bool }` | `{ id, teacherStatus }` |
+| `POST /api/admin/users/:id/block` | `{ blocked: bool }` | блокира/отблокира и обезсилва сесиите (админ не може да бъде блокиран) |
+| `GET /api/admin/questions/reported` | – | въпросите със сигнал |
+| `GET /api/admin/teachers?status=pending` / `POST …/:id/decision` | – | учители (екранът е скрит, флаг `teacher_dashboard`) |
 | `POST /api/admin/formulas/validate` | `{ expr, maxBal? }` | `{ ok, computedMax, variables[] }` или `{ ok: false, error, position }` |
 | `PUT /api/admin/programmes/:id` | `{ expr, maxBal, sourceUrl, year?, sourceNote?, notes? }` | новия детайл; `422` ако не минава проверката |
 | `POST /api/admin/minimums/import` | `{ csv }` (колони `programme_id,year,round,group,min_bal,source_url`) | `{ imported }` или `422 { errors[{row, error}] }` |
@@ -344,22 +380,23 @@ export async function api<T>(method: 'GET' | 'POST' | 'PUT' | 'DELETE', path: st
 ## 8. Флагове в интерфейса
 
 Прочети `GET /api/flags` при старт и скрий/изключи: регистрация (`registration`), опцията „Учител“ при
-регистрация (`teacher_registration`), AI интервюто (`ai_interview`), учителските екрани (`teacher_dashboard`).
+регистрация (`teacher_registration`, по подразбиране изкл.), консултантите (`consultants`), „Попитай“ (`assistant`),
+AI интервюто (`ai_interview`), учителските екрани (`teacher_dashboard`, по подразбиране изкл.).
 `demo_mode: true` → малък банер „Демо режим“.
 
 ## 9. Списък на екраните
 
-**Без вход:** начало · университет · град · калкулатор (оценки → трите колони) · специалност (формула, минимуми по години, източник,
-„Какво ми трябва?“, „Добави към целите“) · сравнение на втори ДЗИ · направления · ДЗИ и план за БЕЛ · календар ·
-„Как работи прогнозата“ (`/how-it-works`, данни от `/bal/v1/accuracy`) · вход / регистрация · поверителност.
+**Без вход:** начало (три входа) · „Открий посока“ (тест от 8 въпроса → направления с 2–3 специалности) · каталог
+на направленията (`/directions?catalogue=1`) · „Какво представлява“ (`/directions/:code`) · сравнение (`/compare`) ·
+„Попитай“ на страниците на направление, специалност, университет и сравнение · университет · град · специалност ·
+„Кандидатстване“: калкулатор (`?direction=` филтър), втори ДЗИ, ДЗИ и план за БЕЛ, календар · „Как работи
+прогнозата“ · вход / регистрация · поверителност.
 
-**Ученик:** табло (следваща стъпка, цели с колони, обратно броене до ДЗИ) · профил с оценки · AI интервю + предпочитания · препоръки (университети) · моите класове (вход с код) ·
-настройки (парола, изтегли данните, изтрий профила).
+**Кандидат-студент:** табло · профил с оценки · AI интервю · цели · „Моите въпроси“ (`/questions`) · настройки.
 
-**Учител:** чакащ одобрение · моите класове · табло на клас.
+**Консултант:** кутия с въпроси и работно време (`/consultant`); чакащ одобрение.
 
-**Администратор:** статистика · учители за одобрение · формули (търсене → редактор) · импорт на минимуми · флагове ·
-одит · разход за AI.
+**Администратор:** статистика · консултанти (одобрение, блокиране) · формули · минимуми · флагове · одит · разход за AI.
 
 Изисквания от регламента, които зависят от интерфейса: работи на телефон, достъпност (контраст, етикети на полетата,
 навигация с клавиатура), български език.
@@ -370,8 +407,11 @@ export async function api<T>(method: 'GET' | 'POST' | 'PUT' | 'DELETE', path: st
 
 | Имейл | Роля |
 |---|---|
-| `admin@kurs.test` | администратор |
-| `uchitel@kurs.test` | учител (одобрен), има клас „12 А (демо)“ с код `DEMO12` |
-| `chakasht@kurs.test` | учител, чака одобрение |
-| `uchenik@kurs.test` | ученик с оценки и 3 цели |
-| `uchenik2@kurs.test` … `uchenik5@kurs.test` | ученици в демо класа (единият е в риск заради втория ДЗИ) |
+| `admin@tvoqtfakul.test` | администратор |
+| `konsultant-su@tvoqtfakul.test` | консултант на СУ (одобрен, пон–пет 10–17, демо профил) |
+| `konsultant@tvoqtfakul.test` | общ консултант (одобрен, всеки ден 08–22, демо профил) |
+| `konsultant-chaka@tvoqtfakul.test` | консултант на ПУ, чака одобрение |
+| `uchitel@tvoqtfakul.test` | учител (одобрен; екранът е скрит по подразбиране), има клас „12 А (демо)“ с код `DEMO12` |
+| `chakasht@tvoqtfakul.test` | учител, чака одобрение |
+| `uchenik@tvoqtfakul.test` | ученик с оценки и 3 цели |
+| `uchenik2@tvoqtfakul.test` … `uchenik5@tvoqtfakul.test` | ученици в демо класа (единият е в риск заради втория ДЗИ) |

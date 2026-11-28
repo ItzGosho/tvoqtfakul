@@ -87,7 +87,7 @@ export async function buildApp(opts: AppOptions = {}): Promise<FastifyInstance> 
   await app.register(swagger, {
     openapi: {
       info: {
-        title: 'Курс – услуга за бал',
+        title: 'Твоят факултет – услуга за бал',
         description: 'Изчисляване на кандидатстудентски бал, класификация и обръщане за 8 български университета.',
         version: '0.2.0',
         license: { name: 'GPL-3.0', url: 'https://www.gnu.org/licenses/gpl-3.0.html' },

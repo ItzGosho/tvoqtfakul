@@ -20,7 +20,8 @@ import {
   uuid,
 } from 'drizzle-orm/pg-core';
 
-export const roleEnum = pgEnum('role', ['student', 'teacher', 'admin']);
+export const roleEnum = pgEnum('role', ['student', 'teacher', 'admin', 'consultant']);
+export const questionStatusEnum = pgEnum('question_status', ['open', 'answered', 'closed', 'reported']);
 export const teacherStatusEnum = pgEnum('teacher_status', ['none', 'pending', 'approved', 'rejected']);
 export const interviewStatusEnum = pgEnum('interview_status', ['active', 'done', 'aborted']);
 
@@ -34,12 +35,23 @@ export const users = pgTable('users', {
   role: roleEnum('role').notNull().default('student'),
   teacherStatus: teacherStatusEnum('teacher_status').notNull().default('none'),
   school: text('school'),
+  /** Блокиран от администратор: не може да влиза и да пише. */
+  blocked: boolean('blocked').notNull().default(false),
+  /** Кариерен консултант: университет (код) или null = общ консултант. */
+  consultantUni: text('consultant_uni'),
+  consultantTitle: text('consultant_title'),
+  /** Линк към официална страница, на която е посочен като служител (проверява се от администратора). */
+  consultantProofUrl: text('consultant_proof_url'),
+  consultantHours: jsonb('consultant_hours').$type<WorkingHours>(),
   /** Увеличава се при смяна на парола/роля → всички стари сесии стават невалидни. */
   tokenVersion: integer('token_version').notNull().default(0),
   createdAt: ts('created_at').notNull().defaultNow(),
 });
 
 export type Grades = Record<string, number>;
+
+/** Седмично работно време: ден 1 = понеделник … 7 = неделя, часове „ЧЧ:ММ“ (Европа/София). */
+export type WorkingHours = { day: number; from: string; to: string }[];
 export interface FitResult {
   directions: { code: string; name: string; why: string }[];
   summary: string;
@@ -163,4 +175,74 @@ export const aiUsage = pgTable(
     at: ts('at').notNull().defaultNow(),
   },
   (t) => [index('ai_usage_at_idx').on(t.at)],
+);
+
+/** Въпрос от кандидат към кариерен консултант (с изчакване). */
+export const consultantQuestions = pgTable(
+  'consultant_questions',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    askerId: uuid('asker_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    /** Университет, за който е въпросът; null = общ въпрос. */
+    uni: text('uni'),
+    /** Консултантът, към когото е насочен; null = първият свободен от университета или общ. */
+    consultantId: uuid('consultant_id').references(() => users.id, { onDelete: 'set null' }),
+    text: text('text').notNull(),
+    /** Къде е питал (напр. „Право, СУ“), за контекст. */
+    context: text('context'),
+    /** Направленията на кандидата, само ако е отметнал „Покажи моите посоки“. */
+    sharedDirections: jsonb('shared_directions').$type<{ code: string; name: string }[]>(),
+    status: questionStatusEnum('status').notNull().default('open'),
+    answer: text('answer'),
+    answeredBy: uuid('answered_by').references(() => users.id, { onDelete: 'set null' }),
+    answeredAt: ts('answered_at'),
+    seenAt: ts('seen_at'),
+    createdAt: ts('created_at').notNull().defaultNow(),
+  },
+  (t) => [index('questions_asker_idx').on(t.askerId), index('questions_uni_idx').on(t.uni, t.status)],
+);
+
+export interface AssistantMessage {
+  role: 'user' | 'assistant';
+  text: string;
+  sources?: { title: string; url: string }[];
+  escalate?: {
+    uni: string | null;
+    uniName: string | null;
+    /** uni = консултант на университета; general = общ консултант; none = само официалният контакт. */
+    target: 'uni' | 'general' | 'none';
+    consultants: number;
+    online: boolean;
+    needsLogin: boolean;
+    contact: { uni: string; name: string; email: string | null; phone: string | null; url: string | null } | null;
+  } | null;
+  at: string;
+}
+
+/** Разговор на влязъл потребител с AI помощника. Изтрива се 6 часа след последното съобщение (гостите го пазят само в браузъра). */
+export const assistantChats = pgTable(
+  'assistant_chats',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .unique()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    messages: jsonb('messages').$type<AssistantMessage[]>().notNull().default([]),
+    updatedAt: ts('updated_at').notNull().defaultNow(),
+  },
+  (t) => [index('assistant_updated_idx').on(t.updatedAt)],
+);
+
+/** Брой въпроси на гост към AI помощника за деня (лимит 20, после – регистрация). Ключ: бисквитка или IP. */
+export const assistantGuestUsage = pgTable(
+  'assistant_guest_usage',
+  {
+    guestKey: text('guest_key').notNull(),
+    day: text('day').notNull(),
+    count: integer('count').notNull().default(0),
+  },
+  (t) => [primaryKey({ columns: [t.guestKey, t.day] })],
 );

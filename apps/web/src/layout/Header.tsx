@@ -26,10 +26,10 @@ export function Header({ nav }: { nav: NavItem[] }) {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <Link to="/" className="brand" aria-label="Курс — начало">
+        <Link to="/" className="brand" aria-label="Твоят факултет — начало">
           <Compass size={29} />
           <span>
-            курс<span className="brand-period">.</span>
+            твоят факултет<span className="brand-period">.</span>
           </span>
         </Link>
         <nav className="desktop-nav" aria-label="Основна навигация">

@@ -36,7 +36,7 @@ describe('демо двигател (без мрежа)', () => {
   afterAll(async () => env.close());
 
   it('цяло интервю → 3–5 валидни направления, разговорът се изтрива', async () => {
-    const c = await as(env.app, 'uchenik@kurs.test');
+    const c = await as(env.app, 'uchenik@tvoqtfakul.test');
     expect((await c.get('/api/ai/status')).json()).toMatchObject({
       enabled: true,
       engine: 'demo',
@@ -71,8 +71,8 @@ describe('демо двигател (без мрежа)', () => {
   });
 
   it('чуждо интервю не се вижда', async () => {
-    const a = await as(env.app, 'uchenik@kurs.test');
-    const b = await as(env.app, 'uchenik2@kurs.test');
+    const a = await as(env.app, 'uchenik@tvoqtfakul.test');
+    const b = await as(env.app, 'uchenik2@tvoqtfakul.test');
     const { id } = (await a.post('/api/ai/interviews')).json();
     expect((await b.get(`/api/ai/interviews/${id}`)).statusCode).toBe(404);
     expect((await b.post(`/api/ai/interviews/${id}/messages`, { text: 'x' })).statusCode).toBe(404);
@@ -81,9 +81,9 @@ describe('демо двигател (без мрежа)', () => {
   });
 
   it('флагът ai_interview изключва интервюто', async () => {
-    const admin = await as(env.app, 'admin@kurs.test');
+    const admin = await as(env.app, 'admin@tvoqtfakul.test');
     await admin.put('/api/admin/flags/ai_interview', { enabled: false });
-    const c = await as(env.app, 'uchenik@kurs.test');
+    const c = await as(env.app, 'uchenik@tvoqtfakul.test');
     expect((await c.post('/api/ai/interviews')).statusCode).toBe(503);
     await admin.put('/api/admin/flags/ai_interview', { enabled: true });
   });
@@ -109,7 +109,7 @@ describe('двигател Claude: бюджет, лимити, резервен 
         : { reply: `Въпрос ${n + 1}?`, done: false, directions: [], summary: '', usage },
     );
     const env = await setup({ ai: engine });
-    const c = await as(env.app, 'uchenik@kurs.test');
+    const c = await as(env.app, 'uchenik@tvoqtfakul.test');
     const { id, engine: name } = (await c.post('/api/ai/interviews')).json();
     expect(name).toBe('claude');
     let r: any;
@@ -122,7 +122,7 @@ describe('двигател Claude: бюджет, лимити, резервен 
     const rows = await env.db.select().from(aiUsage);
     expect(rows).toHaveLength(MAX_TURNS);
     expect(rows[0]!.costUsd).toBeCloseTo(costUsd('claude-haiku-5-5', usage), 10);
-    const admin = await as(env.app, 'admin@kurs.test');
+    const admin = await as(env.app, 'admin@tvoqtfakul.test');
     expect((await admin.get('/api/admin/ai-usage')).json()).toMatchObject({ calls: MAX_TURNS, capEur: 10 });
     await env.close();
   });
@@ -130,7 +130,7 @@ describe('двигател Claude: бюджет, лимити, резервен 
   it('при грешка на AI продължава с демо двигателя', async () => {
     const { engine } = fakeClaude(() => new Error('API down'));
     const env = await setup({ ai: engine });
-    const c = await as(env.app, 'uchenik@kurs.test');
+    const c = await as(env.app, 'uchenik@tvoqtfakul.test');
     const { id } = (await c.post('/api/ai/interviews')).json();
     const r = (await c.post(`/api/ai/interviews/${id}/messages`, { text: 'обичам химия' })).json();
     expect(r).toMatchObject({ done: false, engine: 'demo', reply: DEMO_QUESTIONS[0] });
@@ -141,7 +141,7 @@ describe('двигател Claude: бюджет, лимити, резервен 
     const { engine, calls } = fakeClaude(() => ({ reply: '?', done: false, directions: [], summary: '', usage }));
     const env = await setup({ ai: engine, config: { aiMonthlyCapEur: 0.0001 } });
     await env.db.insert(aiUsage).values({ model: 'claude-haiku-5-5', inputTokens: 1, outputTokens: 1, costUsd: 1 });
-    const c = await as(env.app, 'uchenik@kurs.test');
+    const c = await as(env.app, 'uchenik@tvoqtfakul.test');
     expect((await c.get('/api/ai/status')).json()).toMatchObject({ engine: 'demo', reason: 'monthly_cap' });
     const { id } = (await c.post('/api/ai/interviews')).json();
     await c.post(`/api/ai/interviews/${id}/messages`, { text: 'x' });
@@ -152,7 +152,7 @@ describe('двигател Claude: бюджет, лимити, резервен 
   it('лимит интервюта на ден за истинския AI', async () => {
     const { engine } = fakeClaude(() => ({ reply: '?', done: false, directions: [], summary: '', usage }));
     const env = await setup({ ai: engine, config: { aiInterviewsPerDay: 2 } });
-    const c = await as(env.app, 'uchenik@kurs.test');
+    const c = await as(env.app, 'uchenik@tvoqtfakul.test');
     expect((await c.post('/api/ai/interviews')).statusCode).toBe(201);
     expect((await c.post('/api/ai/interviews')).statusCode).toBe(201);
     expect((await c.post('/api/ai/interviews')).statusCode).toBe(429);
@@ -162,9 +162,9 @@ describe('двигател Claude: бюджет, лимити, резервен 
   it('демо режимът (флаг) заобикаля Claude напълно', async () => {
     const { engine, calls } = fakeClaude(() => new Error('не трябва да се вика'));
     const env = await setup({ ai: engine });
-    const admin = await as(env.app, 'admin@kurs.test');
+    const admin = await as(env.app, 'admin@tvoqtfakul.test');
     await admin.put('/api/admin/flags/demo_mode', { enabled: true });
-    const c = await as(env.app, 'uchenik@kurs.test');
+    const c = await as(env.app, 'uchenik@tvoqtfakul.test');
     const { id, engine: name } = (await c.post('/api/ai/interviews')).json();
     expect(name).toBe('demo');
     await c.post(`/api/ai/interviews/${id}/messages`, { text: 'x' });

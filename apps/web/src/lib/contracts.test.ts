@@ -34,7 +34,7 @@ describe('API contract', () => {
         '/api/me/profile',
         expect.objectContaining({
           method,
-          headers: expect.objectContaining({ 'x-requested-with': 'kurs', 'content-type': 'application/json' }),
+          headers: expect.objectContaining({ 'x-requested-with': 'tvoqtfakul', 'content-type': 'application/json' }),
           body: JSON.stringify({ grades: { 'DZI:BEL': 5.5 } }),
         }),
       );
@@ -77,7 +77,7 @@ describe('Discovery and overview contracts against the real API', () => {
     const fixture = await setup();
     try {
       const questions = (await fixture.app.inject('/api/discover/questions')).json();
-      expect(questions.questions).toHaveLength(6);
+      expect(questions.questions).toHaveLength(8);
       expect(questions.questions[0]).toMatchObject({ id: 'interests', type: 'multi', max: 3, optional: false });
       const answers = { interests: ['tech'], cities: ['sofia'], needsDorm: 'yes' };
       const grades = { 'DIP:AVG': 5.8, 'DZI:BEL': 5.5 };
@@ -86,12 +86,13 @@ describe('Discovery and overview contracts against the real API', () => {
           method: 'POST',
           url,
           payload,
-          headers: { 'x-requested-with': 'kurs', ...(cookie && { cookie }) },
+          headers: { 'x-requested-with': 'tvoqtfakul', ...(cookie && { cookie }) },
         });
       const discovery = (await write('/api/discover', answers)).json();
       expect(discovery.saved).toBe(false);
       expect(discovery.gradesUsed).toBe(false);
       expect(discovery.directions[0].why).toEqual(expect.any(String));
+      expect(discovery.directions[0].programmes.length).toBeGreaterThan(0);
       expect(discovery.universities[0]).toMatchObject({
         code: expect.any(String),
         city: { id: expect.any(String) },
@@ -114,15 +115,15 @@ describe('Discovery and overview contracts against the real API', () => {
       expect(city.costs.rentRoomEur.sourceUrl).toMatch(/^https:/);
       const registration = await write('/api/auth/register', {
         name: 'Нов ученик',
-        email: 'new-journey@kurs.test',
+        email: 'new-journey@tvoqtfakul.test',
         password: PASSWORD,
       });
       expect(registration.statusCode).toBe(201);
-      const guestCookie = `kurs_session=${registration.cookies.find((c: { name: string; value: string }) => c.name === 'kurs_session')!.value}`;
+      const guestCookie = `tvoqtfakul_session=${registration.cookies.find((c: { name: string; value: string }) => c.name === 'tvoqtfakul_session')!.value}`;
       const profileSave = await fixture.app.inject({
         method: 'PUT',
         url: '/api/me/profile',
-        headers: { cookie: guestCookie, 'x-requested-with': 'kurs' },
+        headers: { cookie: guestCookie, 'x-requested-with': 'tvoqtfakul' },
         payload: { grades, targets: ['su-pravo-redovna'] },
       });
       expect(profileSave.statusCode).toBe(200);
@@ -133,8 +134,8 @@ describe('Discovery and overview contracts against the real API', () => {
       expect(newDashboard.profile.targets).toContain('su-pravo-redovna');
       expect(newDashboard.profile.grades).toEqual(grades);
       expect(newDashboard.next).toBe('secondDzi');
-      const auth = await write('/api/auth/login', { email: 'uchenik@kurs.test', password: PASSWORD });
-      const cookie = `kurs_session=${auth.cookies.find((c: { name: string; value: string }) => c.name === 'kurs_session')!.value}`;
+      const auth = await write('/api/auth/login', { email: 'uchenik@tvoqtfakul.test', password: PASSWORD });
+      const cookie = `tvoqtfakul_session=${auth.cookies.find((c: { name: string; value: string }) => c.name === 'tvoqtfakul_session')!.value}`;
       expect((await write('/api/discover', answers, cookie)).json().saved).toBe(true);
       const overview = (await fixture.app.inject({ url: '/api/me/overview', headers: { cookie } })).json();
       expect(overview.steps.map((s: { id: string }) => s.id)).toEqual(['direction', 'grades', 'targets', 'secondDzi']);

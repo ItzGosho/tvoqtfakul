@@ -88,7 +88,7 @@ describe('bal REST API', () => {
   });
 
   it('serves OpenAPI docs', async () => {
-    expect((await app.inject('/docs/json')).json().info.title).toContain('Курс');
+    expect((await app.inject('/docs/json')).json().info.title).toContain('Твоят факултет');
   });
 });
 
