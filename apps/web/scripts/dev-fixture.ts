@@ -40,9 +40,10 @@ const app = await buildApp({
     },
   },
 });
-await balApp.listen({ port: 4001, host: '127.0.0.1' });
-await app.listen({ port: 4000, host: '127.0.0.1' });
-console.log('Ephemeral QA backend: API :4000, bal :4001. Seed accounts use Tvoqtfakul-Demo-2026.');
+const balAddress = await balApp.listen({ port: Number(process.env.TVOQTFAKUL_BAL_PORT ?? 4001), host: '127.0.0.1' });
+const apiAddress = await app.listen({ port: Number(process.env.TVOQTFAKUL_API_PORT ?? 4000), host: '127.0.0.1' });
+console.log(`Ephemeral QA backend: API ${apiAddress}, bal ${balAddress}.`);
+process.send?.({ apiPort: Number(new URL(apiAddress).port), balPort: Number(new URL(balAddress).port) });
 let closing = false;
 async function close() {
   if (closing) return;

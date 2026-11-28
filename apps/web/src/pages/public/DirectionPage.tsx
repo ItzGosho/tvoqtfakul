@@ -1,5 +1,6 @@
 // „Какво представлява“: профил на направлението, „Къде се учи“ с удобствата на университетите,
 // учебни планове за 1-ви курс и показатели от РСВУ. Всичко с източник и дата на проверка.
+import { BookOpen, Calendar, CheckCircle, AlertCircle } from '../../components/icons';
 import { Link, useParams } from 'react-router-dom';
 import { useGet } from '../../lib/api';
 import { date, subjects, unis } from '../../lib/format';
@@ -34,29 +35,38 @@ function Profile({ p }: { p: DirectionProfile }) {
         <p className="lede">{p.summary}</p>
         <div className="facts-grid">
           <div>
-            <span className="eyebrow">Колко години</span>
+            <span className="eyebrow">
+              <Calendar size={18} /> Колко години
+            </span>
             <strong>{years(p.years)}</strong>
-            {p.years.note && <small>{p.years.note}</small>}
+            {p.years.note && (
+              <details className="reading-disclosure compact-disclosure">
+                <summary>За продължителността</summary>
+                <small>{p.years.note}</small>
+              </details>
+            )}
           </div>
           {!!p.schoolSubjects.length && (
             <div>
-              <span className="eyebrow">Близки училищни предмети</span>
+              <span className="eyebrow">
+                <BookOpen size={18} /> Близки училищни предмети
+              </span>
               <strong>{p.schoolSubjects.map((s) => subjects[s] ?? s).join(', ')}</strong>
             </div>
           )}
         </div>
       </section>
-      <section className="panel">
+      <section className="panel direction-section" id="study" tabIndex={-1}>
         <h2>Какво се учи</h2>
-        <ul>
+        <ul className="reading-list study-topics">
           {p.whatYouStudy.map((s) => (
             <li key={s}>{s}</li>
           ))}
         </ul>
       </section>
-      <section className="panel">
+      <section className="panel direction-section" id="work" tabIndex={-1}>
         <h2>Какво се работи после</h2>
-        <ul>
+        <ul className="reading-list career-topics">
           {p.careers.map((c) => (
             <li key={c.title}>
               {c.title}
@@ -65,8 +75,8 @@ function Profile({ p }: { p: DirectionProfile }) {
           ))}
         </ul>
         {p.employment.length ? (
-          <>
-            <h3>Реализация (Рейтингова система на висшите училища)</h3>
+          <details className="reading-disclosure employment-details">
+            <summary>Реализация (Рейтингова система на висшите училища)</summary>
             {p.employment.map((e, i) => (
               <div className="list-row" key={i}>
                 <div>
@@ -79,34 +89,45 @@ function Profile({ p }: { p: DirectionProfile }) {
                 </strong>
               </div>
             ))}
-          </>
+          </details>
         ) : (
           <p className="muted">Няма публикувани данни за безработица и доход за това направление.</p>
         )}
       </section>
-      <section className="panel fit-panel">
-        <h2>
-          Подходящо ли е за теб? <small className="muted">({p.fitLabel})</small>
-        </h2>
+      <section className="panel fit-panel direction-section" id="fit" tabIndex={-1}>
+        <h2>Подходящо ли е за теб?</h2>
+        <p className="muted fit-label">({p.fitLabel})</p>
         <div className="fit-columns">
           <div>
-            <h3>Може да ти хареса, ако…</h3>
+            <h3>
+              <CheckCircle size={20} />
+              Може да ти хареса, ако…
+            </h3>
             <ul>
               {p.goodFit.map((g) => (
                 <li key={g.text}>
                   {g.text}
-                  <small className="muted"> Основание: {g.basis}</small>
+                  <details className="reading-disclosure compact-disclosure">
+                    <summary>Основание:</summary>
+                    <small className="muted fit-basis">{g.basis}</small>
+                  </details>
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <h3>Може да не ти хареса, ако…</h3>
+            <h3>
+              <AlertCircle size={20} />
+              Може да не ти хареса, ако…
+            </h3>
             <ul>
               {p.mayNotLike.map((g) => (
                 <li key={g.text}>
                   {g.text}
-                  <small className="muted"> Основание: {g.basis}</small>
+                  <details className="reading-disclosure compact-disclosure">
+                    <summary>Основание:</summary>
+                    <small className="muted fit-basis">{g.basis}</small>
+                  </details>
                 </li>
               ))}
             </ul>
@@ -119,10 +140,15 @@ function Profile({ p }: { p: DirectionProfile }) {
 
 function WhereTable({ rows, code }: { rows: WhereToStudy[]; code: string }) {
   return (
-    <section className="panel">
+    <section className="panel where-section direction-section" id="where" tabIndex={-1}>
       <h2>Къде се учи</h2>
-      <div className="table-scroll" tabIndex={0} role="region" aria-label="Къде се учи (може да се скролва)">
-        <table className="where-table">
+      <div
+        className="table-scroll where-scroll"
+        tabIndex={0}
+        role="region"
+        aria-label="Къде се учи (може да се скролва)"
+      >
+        <table className="where-table" role="table">
           <thead>
             <tr>
               <th scope="col">Университет</th>
@@ -135,24 +161,45 @@ function WhereTable({ rows, code }: { rows: WhereToStudy[]; code: string }) {
           </thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.uni}>
-                <th scope="row">
+              <tr key={r.uni} role="row">
+                <th scope="row" role="rowheader">
                   <Link to={`/universities/${r.uni}`}>{r.uniName}</Link>
                   <small>{r.city}</small>
                 </th>
-                <td>
+                <td role="cell">
+                  <span className="where-label" aria-hidden="true">
+                    Специалности
+                  </span>
                   <ul className="plain">
-                    {r.programmes.map((p) => (
+                    {r.programmes.slice(0, 2).map((p) => (
                       <li key={p.id}>
                         <Link to={`/programmes/${p.id}`}>{p.name}</Link> <small>{p.form}</small>
                       </li>
                     ))}
                   </ul>
+                  {r.programmes.length > 2 && (
+                    <details className="reading-disclosure compact-disclosure">
+                      <summary>Още {r.programmes.length - 2} специалности</summary>
+                      <ul className="plain">
+                        {r.programmes.slice(2).map((p) => (
+                          <li key={p.id}>
+                            <Link to={`/programmes/${p.id}`}>{p.name}</Link> <small>{p.form}</small>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
                 </td>
-                <td>
+                <td role="cell">
+                  <span className="where-label" aria-hidden="true">
+                    Годишна такса
+                  </span>
                   <Fee fee={r.amenities.fee} />
                 </td>
-                <td>
+                <td role="cell">
+                  <span className="where-label" aria-hidden="true">
+                    Общежитие
+                  </span>
                   <YesNo value={r.amenities.dorms} />
                   {r.amenities.dormPrice && (
                     <small>
@@ -167,14 +214,20 @@ function WhereTable({ rows, code }: { rows: WhereToStudy[]; code: string }) {
                     </small>
                   )}
                 </td>
-                <td>
+                <td role="cell">
+                  <span className="where-label" aria-hidden="true">
+                    Учене и работа
+                  </span>
                   {r.amenities.forms.join(', ') || '—'}
                   <small>
                     {' '}
                     Индивидуален план: <YesNo value={r.amenities.individualPlan} />
                   </small>
                 </td>
-                <td>
+                <td role="cell">
+                  <span className="where-label" aria-hidden="true">
+                    Еразъм+
+                  </span>
                   <YesNo value={r.amenities.erasmus} />
                 </td>
               </tr>
@@ -202,6 +255,17 @@ export function DirectionPage() {
         Направления / {d.code}
       </Link>
       <PageHeading eyebrow={d.areaName} title={d.name} description="Какво представлява, какво се учи и къде." />
+      <nav className="direction-nav" aria-label="В това направление">
+        {d.profile && (
+          <>
+            <a href="#study">Какво се учи</a>
+            <a href="#work">Работа</a>
+            <a href="#fit">За кого</a>
+          </>
+        )}
+        {!!d.whereToStudy.length && <a href="#where">Къде се учи</a>}
+        <a href="#ask">Попитай</a>
+      </nav>
       <div className="actions">{!d.note && <CompareButton kind="direction" id={d.code} />}</div>
       {d.note && <p className="notice">{d.note}</p>}
       {d.profile ? <Profile p={d.profile} /> : <Empty title="Описанието на това направление още се подготвя" />}
@@ -210,11 +274,15 @@ export function DirectionPage() {
         <h2>В чужбина</h2>
         <p className="muted">{d.abroad.note}</p>
       </section>
-      <AskPanel context={{ kind: 'direction', id: d.code }} label={d.name} />
+      <div id="ask" className="direction-section" tabIndex={-1}>
+        <AskPanel context={{ kind: 'direction', id: d.code }} label={d.name} />
+      </div>
       {d.curricula.map((c, i) => (
-        <section className="panel" key={i}>
-          <span className="eyebrow">{unis[c.uni] ?? c.uni} · първа година</span>
-          <h2>{c.programme}</h2>
+        <details className="panel reading-disclosure curriculum-disclosure" key={i}>
+          <summary>
+            <span className="eyebrow">{unis[c.uni] ?? c.uni} · първа година</span>
+            <span>{c.programme}</span>
+          </summary>
           {c.subjects_year1?.length ? (
             <div className="table-scroll" tabIndex={0} role="region" aria-label="Таблица (може да се скролва)">
               <table>
@@ -240,11 +308,11 @@ export function DirectionPage() {
             <p>Предметите още не са добавени.</p>
           )}
           <Source url={c.url} />
-        </section>
+        </details>
       ))}
       {d.profile && (
-        <section className="panel">
-          <h2>Източници</h2>
+        <details className="panel reading-disclosure">
+          <summary>Източници</summary>
           <ul>
             {d.profile.sources.map((s) => (
               <li key={s.url}>
@@ -265,7 +333,7 @@ export function DirectionPage() {
               </ul>
             </details>
           )}
-        </section>
+        </details>
       )}
     </>
   );

@@ -38,7 +38,7 @@
 }
 .grade-input::placeholder {
   font-weight: 400;
-  color: #929d97;
+  color: var(--muted);
 }
 .grade-row small {
   font-size: 0.75rem;
@@ -65,7 +65,7 @@
   margin-top: 20px;
 }
 .guide-panel {
-  border: 1px solid #dce8df;
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 26px 28px;
   background: var(--soft);
@@ -98,7 +98,7 @@
   max-width: 232px;
 }
 .guide-stats {
-  border-top: 1px solid #d3e2d7;
+  border-top: 1px solid var(--border);
   margin-top: 22px;
   padding-top: 17px;
   display: flex;
@@ -239,11 +239,11 @@
   border-radius: 10px;
   padding: 17px 17px 12px;
   min-width: 0;
-  box-shadow: 0 2px 4px #142e1e03;
+  box-shadow: var(--shadow-small);
   transition: box-shadow 0.15s;
 }
 .programme-card:hover {
-  box-shadow: 0 4px 16px #142e1e0c;
+  box-shadow: var(--shadow-hover);
 }
 .card-top {
   display: flex;

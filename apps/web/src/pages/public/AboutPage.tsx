@@ -46,14 +46,10 @@ export function AboutPage() {
   const { user } = useSession();
   return (
     <div className="landing">
-      <section className="landing-hero">
+      <section className="landing-hero" id="start">
         <div>
           <p className="eyebrow">ЗА КАНДИДАТ-СТУДЕНТИ</p>
-          <h1>
-            Не знаеш какво
-            <br />
-            да учиш? Нормално е.
-          </h1>
+          <h1>Не знаеш какво да учиш? Нормално е.</h1>
           <p className="lede">
             „Твоят факултет“ ти помага да откриеш посока по интересите си, да разбереш какво представляват
             специалностите и къде се учат — с факти от 8 университета и консултанти, които отговарят на въпросите ти.
@@ -63,12 +59,11 @@ export function AboutPage() {
               Към моето табло
             </Link>
           )}
-          <Choices />
           <p className="landing-trust">
             <Shield size={17} /> Безплатно · Тестът е без регистрация · Всеки факт с източник
           </p>
         </div>
-        <Example />
+        <Choices />
       </section>
       <section className="landing-section">
         <p className="eyebrow">СТЪПКА ПО СТЪПКА</p>
@@ -108,8 +103,8 @@ export function AboutPage() {
           ))}
         </div>
       </section>
-      <section className="landing-section landing-band">
-        <h2>Как работи</h2>
+      <details className="panel reading-disclosure landing-how">
+        <summary>Как работи</summary>
         <ol className="landing-steps">
           <li>
             <h3>Отговори на 8 въпроса</h3>
@@ -124,7 +119,8 @@ export function AboutPage() {
             <p>Задай въпрос на консултант, провери шансовете си и следи сроковете.</p>
           </li>
         </ol>
-      </section>
+      </details>
+      <Example />
       <section className="landing-section">
         <p className="eyebrow">ДАННИ, КОИТО МОЖЕШ ДА ПРОВЕРИШ</p>
         <h2>Източници вместо обещания</h2>
@@ -141,36 +137,42 @@ export function AboutPage() {
             </div>
           ))}
         </div>
-        <ul className="landing-proof">
-          {[
-            'Всяка формула е с линк към официалния документ на университета.',
-            'Ако университетът не публикува минимум, показваме само бала.',
-            'AI помощникът отговаря само по нашите данни и казва, когато не знае.',
-          ].map((t) => (
-            <li key={t}>
-              <Check size={20} />
-              {t}
-            </li>
-          ))}
-        </ul>
-        <p>
-          Балът се изчислява автоматично за 413 специалности; останалите 7 имат практически изпит или неясни правила.
-        </p>
-        <Link to="/how-it-works">Как работи прогнозата</Link>
-      </section>
-      <section className="panel landing-teachers">
-        <Users size={32} />
-        <div>
-          <h2>За кариерни консултанти</h2>
+        <details className="reading-disclosure">
+          <summary>Как проверяваме данните</summary>
+          <ul className="landing-proof">
+            {[
+              'Всяка формула е с линк към официалния документ на университета.',
+              'Ако университетът не публикува минимум, показваме само бала.',
+              'AI помощникът отговаря само по нашите данни и казва, когато не знае.',
+            ].map((t) => (
+              <li key={t}>
+                <Check size={20} />
+                {t}
+              </li>
+            ))}
+          </ul>
           <p>
-            Работите в университет и помагате на кандидат-студенти? Регистрирайте се със служебния си имейл, задайте
-            работно време и отговаряйте на въпросите им.
+            Балът се изчислява автоматично за 413 специалности; останалите 7 имат практически изпит или неясни правила.
           </p>
-        </div>
-        <Link className="secondary" to="/register?role=consultant">
-          Регистрация за консултанти
-        </Link>
+          <Link to="/how-it-works">Как работи прогнозата</Link>
+        </details>
       </section>
+      <details className="panel reading-disclosure">
+        <summary>За кариерни консултанти</summary>
+        <div className="landing-teachers">
+          <Users size={32} />
+          <div>
+            <h2>За кариерни консултанти</h2>
+            <p>
+              Работите в университет и помагате на кандидат-студенти? Регистрирайте се със служебния си имейл, задайте
+              работно време и отговаряйте на въпросите им.
+            </p>
+          </div>
+          <Link className="secondary" to="/register?role=consultant">
+            Регистрация за консултанти
+          </Link>
+        </div>
+      </details>
       <section className="landing-section">
         <h2>Твоят избор. Твоите данни.</h2>
         <p>
@@ -182,7 +184,9 @@ export function AboutPage() {
       <section className="landing-section landing-band">
         <h2>Направи първата стъпка</h2>
         <p>Откъдето и да започнеш, отнема около минута.</p>
-        <Choices />
+        <a className="primary" href="#start">
+          Направи първата стъпка
+        </a>
       </section>
     </div>
   );

@@ -75,7 +75,7 @@ progress::-moz-progress-bar {
   background: var(--accent);
 }
 .contribution:nth-of-type(even) meter::-webkit-meter-optimum-value {
-  background: #86ae95;
+  background: var(--decorative);
 }
 .inverse-option {
   display: flex;
