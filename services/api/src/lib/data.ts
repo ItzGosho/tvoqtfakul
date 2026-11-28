@@ -7,6 +7,22 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseCsv } from './csv.js';
 
+/** Критерии за оценяване на задача 41 (есе / интерпретативно съчинение), data/dzi/essay_criteria.json. */
+export interface EssayCriteria {
+  _meta: {
+    task: string;
+    max_points: number;
+    format_source_url: string;
+    format_source_note: string;
+    parameters_source_url: string;
+    breakdown_note: string;
+  };
+  types: Record<
+    'interpretive' | 'essay',
+    { name: string; groups: { name: string; points: number; items: { text: string; max: number }[] }[] }
+  >;
+}
+
 export function dataDir(): string {
   if (process.env.TVOQTFAKUL_DATA_DIR) return resolve(process.env.TVOQTFAKUL_DATA_DIR);
   // src/lib/data.ts и dist/lib/data.js са на еднаква дълбочина → tvoqtfakul/data
@@ -67,6 +83,7 @@ function load() {
   const dziProgrammes = readJson<{ subjects: Record<string, unknown> }>('dzi/programmes.json').subjects;
   const pastPapers = readCsv('dzi/past_papers.csv');
   const pointsToGrade = readJson<Record<string, unknown>>('dzi/points_to_grade.json');
+  const essayCriteria = readJson<EssayCriteria>('dzi/essay_criteria.json');
   return {
     directions,
     directionsSource: { url: dir.source_url, note: dir.source_note, caveat: dir.caveat },
@@ -77,6 +94,7 @@ function load() {
     dziProgrammes,
     pastPapers,
     pointsToGrade,
+    essayCriteria,
   };
 }
 

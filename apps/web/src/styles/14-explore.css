@@ -1261,3 +1261,44 @@ ul.plain {
   padding: 0.25rem 0.875rem;
   border-radius: 999px;
 }
+/* ДЗИ: критерии за оценяване на съчинението (задача 41). */
+.essay-criteria .actions[role='group'] {
+  margin: 0.75rem 0 1rem;
+}
+.essay-criteria-groups {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  align-items: start;
+}
+.essay-criteria-group h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+.essay-criteria-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.essay-criteria-group li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--border);
+  line-height: 1.5;
+}
+.essay-points {
+  flex: none;
+  color: var(--muted);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.essay-total {
+  margin-top: 1rem;
+}

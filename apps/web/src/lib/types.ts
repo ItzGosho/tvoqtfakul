@@ -146,6 +146,17 @@ export interface Plan {
   pastPapers: { year: number; session: string; url: string; keyUrl: string | null }[];
   weeks: { week: number; start: string; focus: string[]; tasks: string[]; hours: number; kind: string }[];
   note: string | null;
+  essayCriteria: EssayCriteria;
+}
+
+/** Критерии за оценяване на задача 41 (есе или интерпретативно съчинение), общо 30 точки. */
+export interface EssayCriteria {
+  task: string;
+  maxPoints: number;
+  sourceUrl: string;
+  parametersUrl: string;
+  note: string;
+  types: { name: string; groups: { name: string; points: number; items: { text: string; max: number }[] }[] }[];
 }
 
 export type StepId = 'direction' | 'grades' | 'targets' | 'secondDzi' | 'prepare';

@@ -3,7 +3,7 @@ import { PrepNav } from '../../components/PrepNav';
 import { useGet } from '../../lib/api';
 import { ErrorBox, Field, PageHeading, Skeleton, Source, Stat } from '../../components/ui';
 import { date } from '../../lib/format';
-import type { Plan } from '../../lib/types';
+import type { EssayCriteria, Plan } from '../../lib/types';
 
 interface Dzi {
   dates: {
@@ -152,6 +152,7 @@ export function DziPage() {
                 );
               })}
             </div>
+            <EssayCriteriaPanel c={plan.data.essayCriteria} />
             <section className="panel">
               <h2>Минали изпити за подготовка</h2>
               {plan.data.pastPapers.map((p, i) => (
@@ -171,5 +172,57 @@ export function DziPage() {
         )
       )}
     </>
+  );
+}
+
+/** Как се оценява задача 41: ученикът проверява съчинението си точка по точка. */
+function EssayCriteriaPanel({ c }: { c: EssayCriteria }) {
+  const [i, setI] = useState(0);
+  const t = c.types[i]!;
+  return (
+    <section className="panel essay-criteria">
+      <h2>Как се оценява съчинението</h2>
+      <p className="muted">{c.task}</p>
+      <div className="actions" role="group" aria-label="Вид на текста">
+        {c.types.map((x, k) => (
+          <button
+            key={x.name}
+            className={k === i ? 'primary' : 'secondary'}
+            aria-pressed={k === i}
+            onClick={() => setI(k)}
+          >
+            {x.name}
+          </button>
+        ))}
+      </div>
+      <div className="essay-criteria-groups">
+        {t.groups.map((g) => (
+          <div className="essay-criteria-group" key={g.name}>
+            <h3>
+              {g.name} <span className="essay-points">{g.points} т.</span>
+            </h3>
+            <ul>
+              {g.items.map((it) => (
+                <li key={it.text}>
+                  <span>{it.text}</span>
+                  <span className="essay-points">0–{it.max}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p className="essay-total">
+        Общо: <strong>{c.maxPoints} точки</strong> от 100 на изпита. Като напишеш пробно съчинение, мини през всеки ред
+        и си дай точки честно.
+      </p>
+      <p>
+        <small className="muted">{c.note}</small>
+      </p>
+      <div className="actions">
+        <Source url={c.sourceUrl}>ДЗИ май 2026, задача 41</Source>
+        <Source url={c.parametersUrl}>Параметри на изпита (МОН)</Source>
+      </div>
+    </section>
   );
 }

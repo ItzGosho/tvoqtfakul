@@ -78,7 +78,9 @@ export function belPlan(opts: { from?: Date; hoursPerWeek?: number } = {}) {
       '20–25 тестови задачи с избираем и кратък отговор по езиковата тема',
     ];
     if (w % 2 === 1)
-      tasks.push('Аргументативен текст (есе или интерпретативно съчинение) за 90 минути, после проверка по критериите');
+      tasks.push(
+        'Аргументативен текст (есе или интерпретативно съчинение) за 120 минути, после самопроверка по критериите за 30 точки',
+      );
     plan.push({ week: w + 1, start: iso(new Date(start.getTime() + w * 7 * DAY)), focus, tasks, hours, kind: 'learn' });
   }
   for (let m = 0; m < mockWeeks; m++) {
@@ -112,6 +114,17 @@ export function belPlan(opts: { from?: Date; hoursPerWeek?: number } = {}) {
     taskTypes: v.task_types,
     sources: { programme: v.programme_doc_url, sampleTasks: v.sample_tasks_doc_url, dates: dziDates().sourceUrl },
     pastPapers: papers,
+    essayCriteria: (() => {
+      const c = data().essayCriteria;
+      return {
+        task: c._meta.task,
+        maxPoints: c._meta.max_points,
+        sourceUrl: c._meta.format_source_url,
+        parametersUrl: c._meta.parameters_source_url,
+        note: c._meta.breakdown_note,
+        types: [c.types.interpretive, c.types.essay],
+      };
+    })(),
     weeks: plan,
     note:
       weeks === 0

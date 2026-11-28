@@ -69,6 +69,14 @@ describe('публични данни', () => {
     expect(focus).toContain('Книжовноезикови норми');
     expect(p.weeks.find((w) => w.kind === 'mock')!.tasks[0]).toMatch(/ДЗИ .* 2026/);
   });
+  it('критериите за съчинението: два вида текст по 30 точки', () => {
+    const c = belPlan({ from: new Date('2026-11-23') }).essayCriteria;
+    expect(c.types.map((t) => t.name)).toEqual(['Интерпретативно съчинение', 'Есе']);
+    for (const t of c.types) {
+      expect(t.groups.reduce((n, g) => n + g.points, 0)).toBe(30);
+      for (const g of t.groups) expect(g.items.reduce((n, i) => n + i.max, 0)).toBe(g.points);
+    }
+  });
 
   it('план за БЕЛ: валидира часовете', async () => {
     expect((await env.app.inject('/api/bel/plan?hoursPerWeek=50')).statusCode).toBe(400);
