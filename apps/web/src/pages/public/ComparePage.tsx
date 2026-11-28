@@ -74,15 +74,17 @@ export function ComparePage() {
   const popular = useGet<{ directions: { code: string }[] }>('/api/directions/popular?limit=5');
   const [showAll, setShowAll] = useState(false);
   const eligible = (all.data?.directions ?? []).filter((d) => d.hasProgrammes !== false);
+  // Целият списък само при „Покажи всички“ или ако популярните не се заредят; докато се зареждат –
+  // само избраните (без да мига дългият списък).
+  const fullList = showAll || !!popular.error || (popular.data && !popular.data.directions.length);
   const top = popular.data?.directions.map((d) => d.code) ?? [];
   // Избраните остават видими, дори да не са сред популярните.
-  const shown =
-    showAll || !top.length
-      ? eligible
-      : [
-          ...top.map((c) => eligible.find((d) => d.code === c)),
-          ...eligible.filter((d) => list.ids.includes(d.code) && !top.includes(d.code)),
-        ].filter((d): d is Direction => !!d);
+  const shown = fullList
+    ? eligible
+    : [
+        ...top.map((c) => eligible.find((d) => d.code === c)),
+        ...eligible.filter((d) => list.ids.includes(d.code) && !top.includes(d.code)),
+      ].filter((d): d is Direction => !!d);
   const q = useQuery({
     queryKey: ['/api/compare', list, grades],
     queryFn: () =>
@@ -128,12 +130,12 @@ export function ComparePage() {
               options={shown.map((d) => ({ id: d.code, label: d.name }))}
               onChange={(ids) => writeCompare({ kind: 'direction', ids })}
             />
-            {top.length > 0 && eligible.length > shown.length && (
+            {!fullList && popular.data && eligible.length > shown.length && (
               <button type="button" className="text-button" onClick={() => setShowAll(true)}>
                 Покажи всички ({eligible.length})
               </button>
             )}
-            {top.length > 0 && showAll && (
+            {showAll && top.length > 0 && (
               <button type="button" className="text-button" onClick={() => setShowAll(false)}>
                 Покажи по-малко
               </button>

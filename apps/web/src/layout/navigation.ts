@@ -9,6 +9,8 @@ export interface NavItem {
   Icon: typeof Calculator;
   /** Други адреси, при които точката е активна (напр. подстраниците на „Подготовка“). */
   match?: string[];
+  /** Активна само на точния адрес, не и на подстраниците (те са на друга точка). */
+  exact?: boolean;
 }
 
 /** „Кандидатстване“: калкулатор и подготовка. Второстепенно спрямо избора; в „Още“, футъра и таблото. */
@@ -44,7 +46,12 @@ export function navFor(user: User | null, flags?: Flags): NavItem[] {
       { to: '/dashboard', label: 'Моите цели', Icon: Target },
       ...(flags?.consultants !== false ? [{ to: '/questions', label: 'Моите въпроси', Icon: Inbox }] : []),
     ];
-  return [discover, compare, { to: '/directions?catalogue=1', label: 'Каталог', Icon: BookOpen }];
+  // Гост: страниците на отделните направления (/directions/4.6) са част от „Каталог“, не от теста.
+  return [
+    { ...discover, exact: true },
+    compare,
+    { to: '/directions?catalogue=1', label: 'Каталог', Icon: BookOpen, match: ['/directions/'] },
+  ];
 }
 
 export interface LinkGroup {

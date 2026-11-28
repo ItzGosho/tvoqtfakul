@@ -12,9 +12,13 @@ describe('активна точка в менюто', () => {
   it('„Открий посока“ и „Каталог“ не светват заедно', () => {
     expect(activeAt('/directions')).toEqual(['Открий посока']);
     expect(activeAt('/directions?catalogue=1')).toEqual(['Каталог']);
-    expect(activeAt('/directions/4.6')).toEqual(['Открий посока']);
+    expect(activeAt('/directions/4.6')).toEqual(['Каталог']);
     expect(activeAt('/compare')).toEqual(['Сравни']);
     expect(activeAt('/')).toEqual([]);
+  });
+  it('за влязъл ученик (без „Каталог“) направлението е под „Открий посока“', () => {
+    const student = navFor({ role: 'student' } as Parameters<typeof navFor>[0]);
+    expect(student.filter((i) => isNavActive(i, '/directions/4.6', '')).map((i) => i.label)).toEqual(['Открий посока']);
   });
   it('„/admin“ не светва на подстраниците си', () => {
     const admin = navFor({ role: 'admin' } as Parameters<typeof navFor>[0]);

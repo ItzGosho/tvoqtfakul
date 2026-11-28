@@ -7,9 +7,10 @@ import type { NavItem } from './navigation';
  */
 export function isNavActive(item: NavItem, pathname: string, search: string): boolean {
   const [path = '', query = ''] = item.to.split('?');
-  const under = (p: string) => pathname === p || (p !== '/admin' && pathname.startsWith(`${p}/`));
+  const under = (p: string) =>
+    p.endsWith('/') ? pathname.startsWith(p) : pathname === p || (p !== '/admin' && pathname.startsWith(`${p}/`));
   if ((item.match ?? []).some(under)) return true;
-  if (!under(path)) return false;
+  if (item.exact ? pathname !== path : !under(path)) return false;
   const want = new URLSearchParams(query);
   const have = new URLSearchParams(search);
   if ([...want].length) return [...want].every(([k, v]) => have.get(k) === v);

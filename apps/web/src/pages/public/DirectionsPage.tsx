@@ -14,7 +14,10 @@ export function DirectionsPage() {
   const [params, setParams] = useSearchParams();
   const results = params.has('result');
   const [started, setStarted] = useState(false);
-  const [catalogue, setCatalogue] = useState(params.has('catalogue'));
+  // Каталогът е отделен изглед на адреса /directions?catalogue=1 (точката „Каталог“ в менюто). Чете се от
+  // адреса при всяко рендериране: при клик в менюто компонентът не се зарежда наново.
+  const catalogue = params.has('catalogue') && !results;
+  const [showAll, setShowAll] = useState(false);
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState(readDiscoverAnswers);
   const questions = useGet<{ questions: DiscoverQuestion[] }>('/api/discover/questions');
@@ -66,16 +69,29 @@ export function DirectionsPage() {
           <Link className="secondary" to="/compare">
             Сравни направления
           </Link>
-          <button className="text-button" onClick={() => setCatalogue(!catalogue)}>
+          <button className="text-button" aria-expanded={showAll} onClick={() => setShowAll(!showAll)}>
             Разгледай всички направления
           </button>
         </div>
-        {catalogue && <DirectionCatalogue />}
+        {showAll && <DirectionCatalogue />}
         {flags?.ai_interview && (
           <p>
             Искаш по-подробно? <Link to={user ? '/interview' : '/login?next=%2Finterview'}>Говори с AI</Link>
           </p>
         )}
+      </>
+    );
+  if (catalogue)
+    return (
+      <>
+        <PageHeading
+          title="Каталог на направленията"
+          description="Всички 52 професионални направления. Отвори едно, за да видиш какво се учи, какво се работи и къде се учи."
+        />
+        <p>
+          Не знаеш откъде да започнеш? <Link to="/directions">Направи теста (8 въпроса, около минута)</Link>
+        </p>
+        <DirectionCatalogue />
       </>
     );
   return (
@@ -155,10 +171,9 @@ export function DirectionsPage() {
           </button>
         </section>
       )}
-      <button className="text-button" onClick={() => setCatalogue(!catalogue)}>
-        {catalogue ? 'Скрий каталога' : 'Или разгледай всички 52 направления'}
-      </button>
-      {catalogue && <DirectionCatalogue />}
+      <p>
+        <Link to="/directions?catalogue=1">Или разгледай всички 52 направления</Link>
+      </p>
     </>
   );
 }
