@@ -11,7 +11,7 @@ flowchart LR
     C -->|/bal| L[bal<br/>формули, бал, колони,<br/>направления на специалностите]
     A -->|REST| L
     A --> D[(PostgreSQL<br/>потребители, профили,<br/>класове, одит)]
-    A -->|HTTPS, таван 10 €| X[Anthropic API]
+    A -->|HTTPS, таван 80 €| X[Anthropic API]
     L --> F[(data/formulas, minimums,<br/>fit/programme_directions.csv)]
     A --> P[(data/places<br/>университети, градове,<br/>чужбина)]
     A --> G[(data/fit, dzi, calendar<br/>направления, учебни планове,<br/>ДЗИ, срокове)]

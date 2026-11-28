@@ -35,7 +35,7 @@ export function loadConfig(): Config {
     balInternalToken: required('BAL_INTERNAL_TOKEN'),
     anthropicApiKey: process.env.ANTHROPIC_API_KEY || undefined,
     aiModel: process.env.AI_MODEL ?? 'claude-haiku-5-5',
-    aiMonthlyCapEur: Number(process.env.AI_MONTHLY_CAP_EUR ?? 10),
+    aiMonthlyCapEur: Number(process.env.AI_MONTHLY_CAP_EUR ?? 80),
     usdToEur: Number(process.env.USD_TO_EUR ?? 0.92),
     aiInterviewsPerDay: Number(process.env.AI_INTERVIEWS_PER_DAY ?? 3),
     dataDir: process.env.TVOQTFAKUL_DATA_DIR,
