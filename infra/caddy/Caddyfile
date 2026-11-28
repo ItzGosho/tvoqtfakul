@@ -34,3 +34,8 @@
 		format json
 	}
 }
+
+# www.tvoqtfakul.tech → tvoqtfakul.tech (локално е www.localhost и не пречи)
+www.{$DOMAIN:localhost} {
+	redir https://{$DOMAIN:localhost}{uri} permanent
+}
