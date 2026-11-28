@@ -192,7 +192,7 @@
   box-shadow: var(--shadow);
 }
 .landing .landing-choices .choice:first-child > svg {
-  color: var(--surface);
+  color: var(--on-accent);
   background: var(--accent);
 }
 .landing .landing-choices .choice strong {

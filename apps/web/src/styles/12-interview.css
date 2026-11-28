@@ -110,7 +110,7 @@
 }
 .message.user > p {
   background: var(--accent);
-  color: var(--surface);
+  color: var(--on-accent);
   border-radius: 13px 2px 13px 13px;
 }
 .chat-compose {

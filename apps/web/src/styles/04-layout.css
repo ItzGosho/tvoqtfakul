@@ -6,21 +6,21 @@
   gap: 12px;
   align-items: center;
   justify-content: center;
-  background: #edf2e9;
-  color: #52684b;
+  background: var(--soft);
+  color: var(--muted);
   font-size: 0.75rem;
 }
 .demo-banner span {
   font-weight: 650;
 }
 .demo-banner p {
-  border-left: 1px solid #aab9a2;
+  border-left: 1px solid var(--border);
   padding-left: 12px;
   font-size: 0.75rem;
 }
 :root[data-theme='dark'] .demo-banner {
-  background: #263728;
-  color: #c5dac0;
+  background: var(--soft);
+  color: var(--muted);
 }
 .site-header {
   background: var(--surface);
@@ -112,7 +112,7 @@
   top: 72px;
   background: var(--surface);
   border: 1px solid var(--border);
-  box-shadow: 0 12px 40px #0002;
+  box-shadow: var(--shadow-menu);
   display: flex;
   flex-direction: column;
   padding: 12px;

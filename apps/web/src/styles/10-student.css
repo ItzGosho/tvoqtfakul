@@ -34,7 +34,7 @@
 }
 .countdown-panel {
   background: var(--accent);
-  color: var(--surface);
+  color: var(--on-accent);
   padding: 30px;
   border-radius: 14px;
   display: flex;
