@@ -27,7 +27,9 @@ const FONT = 'Times New Roman';
 const SIZE = 24; // половин пунктове → 12 pt
 const LINE = 360; // 1.5 реда
 
-const md = readFileSync(input, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+const md = readFileSync(input, 'utf8')
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .replace(/\{\{(\w+)\}\}/g, '[$1]'); // личните данни са само в PDF-а (build-pdf.mjs)
 
 /** **удебелен**, `код` → TextRun-ове. */
 function runs(text, extra = {}) {
