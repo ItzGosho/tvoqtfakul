@@ -19,7 +19,9 @@ export function CalculatorPage() {
   const mine = params.get('direction')
     ? params.get('direction')!.split(',')
     : (profile.data?.fit?.directions.map((d) => d.code) ?? (user ? [] : readQuizDirections()));
-  const [onlyMine, setOnlyMine] = useState(true);
+  // По подразбиране всички специалности, твоите направления са най-горе (prefer). Само при връзка към
+  // конкретно направление (?direction=4.6) се показват само неговите.
+  const [onlyMine, setOnlyMine] = useState(!!params.get('direction'));
   const [query, setQuery] = useState(params.get('q') ?? '');
   const [uni, setUni] = useState('');
   const [city, setCity] = useState('');
