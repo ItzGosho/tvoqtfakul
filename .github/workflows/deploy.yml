@@ -1,42 +1,56 @@
-# Пускане в продукция при git таг v* (напр. v0.3.0). Нужни тайни в GitHub:
-#   тайни VPS_HOST, VPS_USER, VPS_SSH_KEY (частен ключ), VPS_KNOWN_HOSTS (ssh-keyscan -H <host>); променлива DOMAIN
+# Автоматично пускане: след всеки зелен CI на main кодът отива на сървъра и се пуска с infra/deploy.sh.
+# Той пуска smoke теста и при грешка връща предишната версия (а базата, ако е имало миграция).
+# Нужни тайни в GitHub → Settings → Secrets → Actions:
+#   VPS_HOST, VPS_USER (deploy), VPS_SSH_KEY (частният ключ за деплой), VPS_KNOWN_HOSTS (ssh-keyscan -H <host>)
+# Без тайните стъпката се пропуска. Ръчно пускане на дадена версия: Actions → Deploy → Run workflow.
 name: Deploy
 
 on:
-  push:
-    tags: ['v*']
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Версия (sha, таг или бранч)'
+        default: main
 
 permissions:
   contents: read
 
-concurrency: production
+concurrency:
+  group: production
+  cancel-in-progress: false
 
 jobs:
   deploy:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     environment: production
     steps:
+      - name: Има ли настроен сървър
+        id: cfg
+        env:
+          HOST: ${{ secrets.VPS_HOST }}
+        run: echo "ok=$([ -n "$HOST" ] && echo 1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.cfg.outputs.ok
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || inputs.ref }}
+          fetch-depth: 0
       - name: SSH ключ
+        if: steps.cfg.outputs.ok
         run: |
           mkdir -p ~/.ssh
           echo "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
           echo "${{ secrets.VPS_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
-      - name: Обновяване на сървъра
-        env:
-          REF: ${{ github.ref_name }}
-        run: |
-          ssh ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }} "set -e
-            cd /opt/tvoqtfakul
-            git fetch --tags --force
-            git checkout --force '$REF'
-            docker compose up -d --build --remove-orphans
-            docker image prune -f"
-      - name: Проверка след пускане
-        run: |
-          for i in $(seq 1 30); do
-            curl -fsS https://${{ vars.DOMAIN }}/api/health && exit 0
-            sleep 5
-          done
-          exit 1
+      - name: Код към сървъра
+        if: steps.cfg.outputs.ok
+        run: git push --force "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:tvoqtfakul.git" HEAD:refs/heads/main
+      - name: Пускане, проверка и връщане при грешка
+        if: steps.cfg.outputs.ok
+        run: ssh "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" "deploy $(git rev-parse HEAD)"

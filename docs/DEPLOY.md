@@ -20,9 +20,30 @@ SEED_PASSWORD=… infra/smoke.sh https://tvoqtfakul.tech   # проверка
 crontab -e   # 15 3 * * * /opt/tvoqtfakul/infra/backup.sh >> /var/log/tvoqtfakul-backup.log 2>&1
 ```
 
-Автоматично пускане: в GitHub → Settings → Secrets добави `VPS_HOST`, `VPS_USER` (deploy), `VPS_SSH_KEY`,
-`VPS_KNOWN_HOSTS` (`ssh-keyscan -H <host>`), а в Variables — `DOMAIN`. После всеки таг `git tag v0.2.0 && git push --tags`
-пуска нова версия и проверява `/api/health`.
+## Автоматично пускане
+
+Всеки merge в `main` с зелен CI се пуска сам (`.github/workflows/deploy.yml`):
+
+1. GitHub Actions качва кода на сървъра (репото е частно, затова сървърът не тегли от GitHub).
+2. `infra/deploy.sh <sha>` прави архив на базата, сглобява и пуска новата версия, после пуска `infra/smoke.sh`.
+3. Ако сглобяването, здравните проверки или smoke тестът паднат, връща предишната версия (и базата от архива,
+   ако новата е добавила миграция). Workflow-ът става червен и GitHub праща имейл.
+4. 4–6.12.2026 (защитата) не пуска нищо, освен с `FORCE=1`.
+
+Дневник: `/var/backups/tvoqtfakul/deploy.log`. Ръчно: `infra/deploy.sh <sha>` на сървъра или Actions → Deploy →
+Run workflow.
+
+Настройка (веднъж): отделен ключ само за деплой, ограничен с `infra/ssh-gate.sh`:
+
+```bash
+ssh-keygen -t ed25519 -N '' -C github-deploy -f deploy_key
+# на сървъра, в /home/deploy/.ssh/authorized_keys:
+#   command="/opt/tvoqtfakul/infra/ssh-gate.sh",no-pty,no-port-forwarding,no-agent-forwarding,no-X11-forwarding <deploy_key.pub>
+gh secret set VPS_HOST -b 68.210.151.195
+gh secret set VPS_USER -b deploy
+gh secret set VPS_SSH_KEY < deploy_key
+ssh-keyscan -H 68.210.151.195 | gh secret set VPS_KNOWN_HOSTS
+```
 
 ## Локално
 
@@ -53,13 +74,12 @@ cd services/api && DATABASE_URL=… SEED_PASSWORD=Tvoqtfakul-Demo-2026 npx tsx s
 | Логове | `docker compose logs -f api` |
 | Демо режим без интернет | Админ панел → Флагове → `demo_mode` |
 | Възстановяване от архив | `docker compose exec -T db pg_restore -U tvoqtfakul -d tvoqtfakul --clean < /var/backups/tvoqtfakul/db-ДАТА.dump` |
-| **Връщане към предишна версия** | `cd /opt/tvoqtfakul && git fetch --tags && git checkout v0.ПРЕДИШНА && docker compose up -d --build && SEED_PASSWORD=… infra/smoke.sh https://tvoqtfakul.tech` |
+| **Връщане към предишна версия** | `/opt/tvoqtfakul/infra/deploy.sh <sha на предишната>` (виж `deploy.log`) или Actions → Deploy → Run workflow с този sha |
 | Връщане, ако новата версия е сменила базата | първо `infra/backup.sh`, после горното, после „Възстановяване от архив“ с архива отпреди новата версия |
 | Нова миграция след промяна на схемата | `cd services/api && npm run db:generate` (прилага се сама при старт) |
 
 ## Правила за пускане
 
 - Пускай нова версия **само след** зелени `npm run typecheck`, `npm test` и `npm run check:browser -w apps/web`.
-- Преди всеки таг запиши текущата версия (`git describe --tags`), за да знаеш към коя да се върнеш.
-- **Не пускай нищо по време на защитата (4–6.12.2026).** Последният таг е поне ден преди нея.
-- Миграциите на базата вървят само напред. Ако новата версия добавя миграция, направи `infra/backup.sh` преди тага.
+- **Не пускай нищо по време на защитата (4–6.12.2026).** `deploy.sh` сам пропуска тези дни.
+- Миграциите на базата вървят само напред. `deploy.sh` прави архив преди всяко пускане и го връща при провал.
