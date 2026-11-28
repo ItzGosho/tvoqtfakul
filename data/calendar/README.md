@@ -29,7 +29,7 @@
 
 ## Блокирани URL-и
 - https://www.unwe.bg/ и https://www.unwe.bg — 403 при 2 заявки. Не е отворен; заобиколено чрез priem.unwe.bg (200), което е официален подсайт на УНСС за кандидатстване.
-- https://rsvu.mon.bg/ — 403 при 3 заявки (РСВУ, извън календара; отбелязано в data/stats/README.md).
+- https://rsvu.mon.bg/ — 403 при 3 заявки (РСВУ, извън календара).
 - https://www.medfac.bg, https://www.iuvarna.bg, https://www.tu-varna.bg — не се свързват (код 000); ИУ-Варна е открит като ue-varna.bg.
 - https://priem.uni-sofia.bg, https://priem.uni-plovdiv.bg — не се свързват (код 000).
 

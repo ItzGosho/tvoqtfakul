@@ -30,7 +30,7 @@ flowchart LR
 | `apps/web` | интерфейс (Vite + React); договорът е в [docs/API.md](docs/API.md) |
 | `data/` | събрани и проверени данни с източник за всеки запис ([DATA_STATUS.md](DATA_STATUS.md)) |
 | `infra/` | Caddy, резервни копия, системен тест |
-| `docs/` | [API](docs/API.md) · [ръководство](docs/RAKOVODSTVO.md) · [сигурност](docs/SECURITY.md) · [деплой](docs/DEPLOY.md) · [турнир](docs/turnir/) |
+| `docs/` | [API](docs/API.md) · [ръководство](docs/RAKOVODSTVO.md) · [сигурност](docs/SECURITY.md) · [деплой](docs/DEPLOY.md) · [дизайн](DESIGN.md) |
 
 ## Бърз старт
 
