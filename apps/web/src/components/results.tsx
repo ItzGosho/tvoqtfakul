@@ -215,7 +215,7 @@ export function Results({
     notEligible: filter(match.notEligible),
   };
   return (
-    <div aria-live="polite" aria-atomic="false">
+    <div className="results-live" aria-live="polite" aria-atomic="false">
       <div className="mobile-tabs" aria-label="Резултати">
         {kinds.map((k) => (
           <button

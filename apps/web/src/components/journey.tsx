@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../lib/api';
 import { queryClient, useMutation } from '../lib/query';
@@ -90,17 +90,42 @@ export function NextStepCard({ step, days, to }: { step: StepId; days?: number; 
     </section>
   );
 }
+/**
+ * След „Покажи шансовете“ формата се свива до един ред и страницата остава далеч надолу (на телефон
+ * бутонът е под формата). Връщаме изгледа горе: до резултата (`reveal`), ако го има, иначе до свитата форма.
+ */
+function revealAfterSave(anchor: HTMLElement | null, reveal?: string) {
+  const offset = (document.querySelector('.site-header')?.getBoundingClientRect().height ?? 64) + 16;
+  const anchorTop = anchor ? anchor.getBoundingClientRect().top + window.scrollY : null;
+  const smooth = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const go = (y: number) => window.scrollTo({ top: Math.max(0, y - offset), behavior: smooth ? 'smooth' : 'auto' });
+  let tries = 0;
+  const tick = () => {
+    const el = reveal ? document.querySelector<HTMLElement>(reveal) : null;
+    if (el) return go(el.getBoundingClientRect().top + window.scrollY);
+    if (reveal && ++tries < 40) return void setTimeout(tick, 100);
+    const top = anchor?.isConnected ? anchor.getBoundingClientRect().top + window.scrollY : anchorTop;
+    // Само ако формата е останала над екрана: иначе ученикът вече вижда, каквото трябва.
+    if (top != null && top < window.scrollY + offset) go(top);
+  };
+  requestAnimationFrame(tick);
+}
+
 export function InlineGrades({
   collapsible = false,
   profile = false,
   primary = false,
+  reveal,
 }: {
   collapsible?: boolean;
   profile?: boolean;
   primary?: boolean;
+  /** CSS селектор на резултата, който се показва след оценките (изгледът отива там). */
+  reveal?: string;
 }) {
   const { user, grades, gender, setGrades, setGender } = useSession();
   const [editing, setEditing] = useState(false);
+  const ref = useRef<HTMLElement>(null);
   const ready = grades['DIP:AVG'] !== undefined && grades['DZI:BEL'] !== undefined;
   const save = useMutation({
     mutationFn: async ({ grades: next, gender: sex }: { grades: Grades; gender?: Gender }) => {
@@ -110,9 +135,12 @@ export function InlineGrades({
       setEditing(false);
       if (user) await queryClient.invalidateQueries();
     },
+    onSuccess: () => {
+      if (!profile) revealAfterSave(ref.current, reveal);
+    },
   });
   return (
-    <section className="panel inline-grades">
+    <section className="panel inline-grades" ref={ref}>
       {collapsible && ready && !editing ? (
         <div className="section-line">
           <p>

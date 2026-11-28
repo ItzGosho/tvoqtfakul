@@ -54,7 +54,7 @@ export function CalculatorPage() {
         </div>
       </PageHeading>
       <div className="calculator-intro">
-        <InlineGrades collapsible primary />
+        <InlineGrades collapsible primary reveal=".results-live" />
         <aside className="guide-panel">
           <span className="eyebrow">ИЗБОРЪТ ЗАПОЧВА ОТ ТЕБ</span>
           <Compass size={40} />

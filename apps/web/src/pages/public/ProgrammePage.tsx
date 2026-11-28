@@ -56,7 +56,7 @@ export function ProgrammePage() {
         <CompareButton kind="programme" id={id} />
       </PageHeading>
       <ErrorBox error={detail.error} retry={() => void detail.refetch()} />
-      {!you && p.computable && <InlineGrades />}
+      {!you && p.computable && <InlineGrades reveal=".score-panel" />}
       {!p.computable && <p className="notice warning">Няма машинно изчислима формула. Виж изискванията за прием.</p>}
       {!!you?.missing.length && <MissingGrades groups={you.missing} grades={grades} onChange={setGrades} />}
       {you && (
