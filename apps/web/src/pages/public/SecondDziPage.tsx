@@ -18,6 +18,8 @@ export function SecondDziPage() {
   const [error, setError] = useState('');
   const [grade, setGrade] = useState('5,50');
   const [submitted, setSubmitted] = useState(5.5);
+  // Ниво на изпита: показваме едното, за да не се повтаря „Общообразователна подготовка“ на всяка карта.
+  const [level, setLevel] = useState<'DZI' | 'DZI2'>('DZI');
   const ready = !!grades['DIP:AVG'] && !!grades['DZI:BEL'];
   const q = useQuery({
     queryKey: ['second-dzi', grades, gender, submitted, profile.data?.targets],
@@ -43,7 +45,7 @@ export function SecondDziPage() {
       <PageHeading
         eyebrow="СЛЕДВАЩИЯТ ВАЖЕН ИЗБОР"
         title="Избери своя втори ДЗИ"
-        description="Сравни при една и съща очаквана оценка. Подреждаме по специалности, в които балът ти се повишава."
+        description="Виж с кой предмет имаш най-много възможности. Сравняваме всички предмети при една и съща очаквана оценка."
       />
       <PrepNav />
       <section className="panel">
@@ -130,37 +132,74 @@ export function SecondDziPage() {
         <Skeleton />
       ) : (
         q.data && (
-          <section aria-live="polite">
+          <section aria-live="polite" className="stack">
+            <div className="second-dzi-intro">
+              <h2>Как учиш предмета?</h2>
+              <div className="actions" role="group" aria-label="Ниво на втория ДЗИ">
+                <button
+                  className={level === 'DZI' ? 'primary' : 'secondary'}
+                  aria-pressed={level === 'DZI'}
+                  onClick={() => setLevel('DZI')}
+                >
+                  Общо ниво
+                </button>
+                <button
+                  className={level === 'DZI2' ? 'primary' : 'secondary'}
+                  aria-pressed={level === 'DZI2'}
+                  onClick={() => setLevel('DZI2')}
+                >
+                  Профилирано ниво
+                </button>
+              </div>
+              <p className="muted">
+                {level === 'DZI'
+                  ? 'Общо ниво (общообразователна подготовка): изпитът е върху материала, който учат всички.'
+                  : 'Профилирано ниво (профилирана подготовка): предметът е от профила ти и изпитът е върху разширения материал.'}{' '}
+                Не си сигурен? Питай класния или виж учебния си план.
+              </p>
+              <p>
+                Ако изкараш <strong>{number(submitted)}</strong> на втория ДЗИ, от нашите {q.data.total} специалности:
+              </p>
+            </div>
             <div className="cards-grid">
-              {q.data.rows.map((r) => (
-                <article className="panel second-dzi-card" key={`${r.subject}-${r.level}`}>
-                  <h2>{r.name}</h2>
-                  <p>{r.level === 'DZI2' ? 'Профилирана' : 'Общообразователна'} подготовка</p>
-                  <p>
-                    <strong className="city-number">{r.improves}</strong> специалности с по-висок бал
-                  </p>
-                  <p>
-                    Приемат го {r.eligible} · Влизаш {r.in} · На косъм {r.close}
-                  </p>
-                  {r.lostTargets.map((t) => (
-                    <p className="field-error" key={t}>
-                      Не се приема за{' '}
-                      <Link to={`/programmes/${t}`}>{catalogue.data?.find((p) => p.id === t)?.name ?? t}</Link>
+              {q.data.rows
+                .filter((r) => r.level === level)
+                .sort((a, b) => b.in - a.in || b.close - a.close || b.eligible - a.eligible)
+                .map((r, i) => (
+                  <article className="panel second-dzi-card" key={`${r.subject}-${r.level}`}>
+                    <h3>{r.name}</h3>
+                    {i === 0 && r.in > 0 && <p className="badge">Най-много възможности</p>}
+                    <p className="second-dzi-main">
+                      <strong className="city-number">{r.in}</strong>
+                      <span>специалности, в които влизаш</span>
                     </p>
-                  ))}
-                  <button
-                    className="secondary"
-                    onClick={() => {
-                      const next = Object.fromEntries(
-                        Object.entries(grades).filter(([k]) => !/^DZI2?:/.test(k) || k === 'DZI:BEL'),
-                      );
-                      choose.mutate({ ...next, [`${r.level}:${r.subject}`]: submitted });
-                    }}
-                  >
-                    Избери този ДЗИ
-                  </button>
-                </article>
-              ))}
+                    <ul className="second-dzi-facts">
+                      <li>
+                        <strong>{r.close}</strong> на косъм (близо до минимума)
+                      </li>
+                      <li>
+                        <strong>{r.eligible}</strong> го признават за прием
+                      </li>
+                    </ul>
+                    {r.lostTargets.map((t) => (
+                      <p className="field-error" key={t}>
+                        Не се приема за{' '}
+                        <Link to={`/programmes/${t}`}>{catalogue.data?.find((p) => p.id === t)?.name ?? t}</Link>
+                      </p>
+                    ))}
+                    <button
+                      className="secondary"
+                      onClick={() => {
+                        const next = Object.fromEntries(
+                          Object.entries(grades).filter(([k]) => !/^DZI2?:/.test(k) || k === 'DZI:BEL'),
+                        );
+                        choose.mutate({ ...next, [`${r.level}:${r.subject}`]: submitted });
+                      }}
+                    >
+                      Избери {r.name}
+                    </button>
+                  </article>
+                ))}
             </div>
             <Forecast />
           </section>

@@ -3,7 +3,7 @@ import { useAction, useGet } from '../../lib/api';
 import { useSession } from '../../lib/session';
 import { InlineGrades, ChoiceChips } from '../../components/journey';
 import { ErrorBox, Field, PageHeading, Skeleton, Success } from '../../components/ui';
-import type { Profile, Programme } from '../../lib/types';
+import { NO_PREFERENCES, type Profile, type Programme } from '../../lib/types';
 
 export function ProfilePage() {
   const { setGrades, setGender } = useSession();
@@ -13,6 +13,7 @@ export function ProfilePage() {
     setGrades(p.grades);
     setGender(p.gender ?? undefined);
   });
+  const prefs = q.data?.preferences ?? NO_PREFERENCES;
   return (
     <>
       <PageHeading
@@ -36,13 +37,13 @@ export function ProfilePage() {
               <ChoiceChips
                 label="Град"
                 multiple
-                value={q.data.preferences.cities}
+                value={prefs.cities}
                 options={[
                   { id: 'sofia', label: 'София' },
                   { id: 'plovdiv', label: 'Пловдив' },
                   { id: 'varna', label: 'Варна' },
                 ]}
-                onChange={(cities) => mutation.mutate({ preferences: { ...q.data!.preferences, cities } })}
+                onChange={(cities) => mutation.mutate({ preferences: { ...prefs, cities } })}
               />
               {(['needsDorm', 'workWhileStudying', 'abroad'] as const).map((key) => (
                 <ChoiceChips
@@ -52,7 +53,7 @@ export function ProfilePage() {
                       key
                     ]
                   }
-                  value={[q.data!.preferences[key] === null ? 'unknown' : q.data!.preferences[key] ? 'yes' : 'no']}
+                  value={[prefs[key] === null ? 'unknown' : prefs[key] ? 'yes' : 'no']}
                   options={[
                     { id: 'yes', label: 'Да' },
                     { id: 'no', label: 'Не' },
@@ -60,7 +61,7 @@ export function ProfilePage() {
                   ]}
                   onChange={(v) =>
                     mutation.mutate({
-                      preferences: { ...q.data!.preferences, [key]: v[0] === 'unknown' ? null : v[0] === 'yes' },
+                      preferences: { ...prefs, [key]: v[0] === 'unknown' ? null : v[0] === 'yes' },
                     })
                   }
                 />

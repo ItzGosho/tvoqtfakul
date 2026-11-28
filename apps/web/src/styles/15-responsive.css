@@ -491,6 +491,10 @@
     margin: 0;
     gap: 24px;
   }
+  .auth-story {
+    position: static;
+    padding-top: 0;
+  }
   .auth-story > svg {
     display: none;
   }

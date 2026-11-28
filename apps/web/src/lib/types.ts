@@ -70,7 +70,8 @@ export interface Fit {
   at: string;
 }
 export interface Profile {
-  preferences: Preferences;
+  /** null, докато ученикът не е попълнил предпочитания (нов профил). */
+  preferences: Preferences | null;
   grades: Grades;
   gender: Gender | null;
   targets: string[];
@@ -154,6 +155,7 @@ export interface Preferences {
   workWhileStudying: boolean | null;
   abroad: boolean | null;
 }
+export const NO_PREFERENCES: Preferences = { cities: [], needsDorm: null, workWhileStudying: null, abroad: null };
 export interface DiscoverQuestion {
   id: string;
   title: string;

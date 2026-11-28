@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { api, useGet } from '../../lib/api';
+import { api, ApiError, useGet } from '../../lib/api';
 import { useQuery, useMutation, queryClient } from '../../lib/query';
 import { useSession } from '../../lib/session';
 import { ChoiceChips, Stepper } from '../../components/journey';
@@ -45,6 +45,8 @@ export function DirectionsPage() {
       /* memory-only fallback */
     }
   }, [answers]);
+  // 422 = влязъл ученик, който още не е правил теста: няма какво да покажем, показваме теста (не грешка).
+  const noResultYet = stored.error instanceof ApiError && stored.error.status === 422;
   const result = submitted ?? stored.data;
   const question = questions.data?.questions[step];
   const raw = question ? answers[question.id] : undefined;
@@ -101,7 +103,11 @@ export function DirectionsPage() {
         description={`${questions.data?.questions.length ?? 8} въпроса · около минута · без регистрация`}
       />
       <ErrorBox error={questions.error} retry={() => void questions.refetch()} />
-      <ErrorBox error={stored.error} retry={() => void stored.refetch()} />
+      {noResultYet ? (
+        <p role="status">Още нямаш посока. Отговори на въпросите и ще ти покажем направленията и университетите.</p>
+      ) : (
+        <ErrorBox error={stored.error} retry={() => void stored.refetch()} />
+      )}
       {results && stored.isPending ? (
         <Skeleton />
       ) : started && question ? (

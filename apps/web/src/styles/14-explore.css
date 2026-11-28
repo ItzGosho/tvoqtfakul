@@ -636,3 +636,47 @@ ul.plain {
   padding-left: 1.25rem;
   margin-block: 1.5rem;
 }
+/* Втори ДЗИ: едно ясно число (в колко влизаш) + две кратки точки. */
+.second-dzi-intro h2 {
+  margin-bottom: 12px;
+}
+.second-dzi-intro .actions {
+  margin-bottom: 12px;
+}
+.second-dzi-intro p {
+  max-width: 68ch;
+  margin: 0 0 8px;
+}
+.second-dzi-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.second-dzi-card h3 {
+  margin: 0;
+}
+.second-dzi-card .badge {
+  align-self: flex-start;
+  margin: 0;
+}
+.second-dzi-main {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+}
+.second-dzi-main .city-number {
+  display: inline;
+}
+.second-dzi-facts {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+}
+.second-dzi-facts strong {
+  color: var(--text);
+}
+.second-dzi-card > button {
+  margin-top: auto;
+  align-self: flex-start;
+}

@@ -50,10 +50,16 @@
   max-width: 1000px;
   margin: 20px auto;
   gap: 65px;
-  align-items: center;
+  /* Текстът е горе, до заглавието на формата (регистрацията е дълга; центрирано оставаше празно отгоре). */
+  align-items: start;
+}
+.auth-story {
+  position: sticky;
+  top: 112px;
+  padding-top: 24px;
 }
 .auth-story > svg {
-  margin-bottom: 45px;
+  margin-bottom: 28px;
   color: var(--accent);
 }
 .auth-story h1 {
