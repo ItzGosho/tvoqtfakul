@@ -36,7 +36,7 @@ jobs:
         env:
           HOST: ${{ secrets.VPS_HOST }}
         run: echo "ok=$([ -n "$HOST" ] && echo 1)" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.cfg.outputs.ok
         with:
           ref: ${{ github.event.workflow_run.head_sha || inputs.ref }}
