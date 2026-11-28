@@ -1211,3 +1211,32 @@ ul.plain {
     overflow-wrap: anywhere;
   }
 }
+/* Препоръчителната стъпка „Кажи ни накъде се насочваш“ (калкулатор, профил). */
+.quiz-nudge {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin-block: 24px;
+  border-color: var(--decorative, var(--accent));
+}
+.quiz-nudge-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--accent);
+}
+.quiz-nudge h2 {
+  margin: 4px 0 8px;
+  font-size: 1.25rem;
+}
+.quiz-nudge p:not(.eyebrow) {
+  max-width: 68ch;
+  margin: 0 0 16px;
+}
+.quiz-nudge .actions {
+  align-items: center;
+}

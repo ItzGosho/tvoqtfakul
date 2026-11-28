@@ -5,6 +5,7 @@ import { useQuery, useMutation, queryClient } from '../../lib/query';
 import { useSession } from '../../lib/session';
 import { ChoiceChips, Stepper } from '../../components/journey';
 import { readDiscoverAnswers } from '../../components/SaveSheet';
+import { saveQuizDirections } from '../../components/QuizNudge';
 import { RecommendationResults } from '../../components/RecommendationResults';
 import { ErrorBox, PageHeading, Skeleton } from '../../components/ui';
 import { DirectionCatalogue } from './DirectionCatalogue';
@@ -34,6 +35,7 @@ export function DirectionsPage() {
     mutationFn: () => api<Recommendations>('POST', '/api/discover', { ...answers, grades, gender }),
     onSuccess: (data) => {
       setSubmitted(data);
+      saveQuizDirections(data.directions.map((d) => d.code));
       setParams({ result: '1' });
       void queryClient.invalidateQueries();
     },

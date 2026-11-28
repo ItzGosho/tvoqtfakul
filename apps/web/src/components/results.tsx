@@ -170,12 +170,22 @@ function ResultColumn({ kind, results, active }: { kind: Column; results: Assess
     </section>
   );
 }
+/** Специалностите от предпочитаните направления – първи; иначе редът не се сменя (стабилно сортиране). */
+export function preferFirst<T extends { programme: { directionCode?: string | null } | null }>(
+  rows: T[],
+  prefer?: string[],
+): T[] {
+  if (!prefer?.length) return rows;
+  const mine = (r: T) => Number(prefer.includes(r.programme?.directionCode ?? ''));
+  return [...rows].sort((a, b) => mine(b) - mine(a));
+}
 export function Results({
   match,
   query = '',
   uni = '',
   allowedUnis,
   directions,
+  prefer,
 }: {
   match: Match;
   query?: string;
@@ -183,10 +193,12 @@ export function Results({
   allowedUnis?: string[];
   /** Само специалности в тези направления; празно/undefined = всички. */
   directions?: string[];
+  /** Тези направления са най-горе във всяка колона (от теста „Открий посока“). */
+  prefer?: string[];
 }) {
   const [tab, setTab] = useState<Column>('in');
   const filter = (rows: Assessment[]) =>
-    rows.filter(
+    preferFirst(rows, prefer).filter(
       (r) =>
         r.programme &&
         (!uni || r.programme.uni === uni) &&

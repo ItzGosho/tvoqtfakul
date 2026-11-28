@@ -4,6 +4,7 @@ import { api, useGet } from '../../lib/api';
 import { useQuery } from '../../lib/query';
 import { useSession } from '../../lib/session';
 import { InlineGrades, ChoiceChips } from '../../components/journey';
+import { QuizNudge, readQuizDirections } from '../../components/QuizNudge';
 import { Results, columnInfo } from '../../components/results';
 import { ErrorBox, Field, PageHeading, Skeleton } from '../../components/ui';
 import { Compass, Search, Shield, Sparkles } from '../../components/icons';
@@ -17,7 +18,7 @@ export function CalculatorPage() {
   // „Твоите направления“: от линка (?direction=4.6) или от теста/интервюто в профила.
   const mine = params.get('direction')
     ? params.get('direction')!.split(',')
-    : (profile.data?.fit?.directions.map((d) => d.code) ?? []);
+    : (profile.data?.fit?.directions.map((d) => d.code) ?? (user ? [] : readQuizDirections()));
   const [onlyMine, setOnlyMine] = useState(true);
   const [query, setQuery] = useState(params.get('q') ?? '');
   const [uni, setUni] = useState('');
@@ -31,6 +32,9 @@ export function CalculatorPage() {
     enabled: ready,
   });
   const total = universities.data?.reduce((sum, u) => sum + u.programmes, 0);
+  // Избран град → само университетите в него (иначе можеш да избереш „София“ и ТУ-Пловдив едновременно).
+  const allowedUnis = city ? places.data?.filter((u) => u.city.id === city).map((u) => u.code) : undefined;
+  const uniOptions = (universities.data ?? []).filter((u) => !allowedUnis || allowedUnis.includes(u.code));
   return (
     <>
       <PageHeading
@@ -84,6 +88,8 @@ export function CalculatorPage() {
           е прогноза, не гаранция.
         </li>
       </ol>
+      {/* Без профил на влезлия да не мига подканата, докато профилът се зарежда. */}
+      {!mine.length && (!user || (user.role === 'student' && profile.data)) && <QuizNudge where="calculator" />}
       <section className="results-section">
         <div className="section-line results-toolbar">
           <div>
@@ -126,13 +132,18 @@ export function CalculatorPage() {
                 { id: 'plovdiv', label: 'Пловдив' },
                 { id: 'varna', label: 'Варна' },
               ]}
-              onChange={(v) => setCity(v[0] ?? '')}
+              onChange={(v) => {
+                const next = v[0] ?? '';
+                setCity(next);
+                // Университет от друг град вече не е избран.
+                if (next && uni && places.data?.find((u) => u.code === uni)?.city.id !== next) setUni('');
+              }}
             />
             <ChoiceChips
               label="Университет"
               options={[
                 { id: '', label: 'Всички' },
-                ...(universities.data ?? []).map((u) => ({ id: u.code, label: unis[u.code] ?? u.name })),
+                ...uniOptions.map((u) => ({ id: u.code, label: unis[u.code] ?? u.name })),
               ]}
               value={[uni]}
               onChange={(v) => setUni(v[0] ?? '')}
@@ -148,8 +159,9 @@ export function CalculatorPage() {
             match={match.data}
             query={query}
             uni={uni}
-            allowedUnis={city ? places.data?.filter((u) => u.city.id === city).map((u) => u.code) : undefined}
+            allowedUnis={allowedUnis}
             directions={onlyMine ? mine : undefined}
+            prefer={mine}
           />
         ) : (
           !match.error && (
