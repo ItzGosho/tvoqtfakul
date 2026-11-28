@@ -245,7 +245,7 @@ export function claudeAssistant(opts: { apiKey: string; model: string; client?: 
               // user_location не се задава: API-то не поддържа код BG (400); домейните и без това са българските.
             },
           ],
-          output_config: { effort: 'low' },
+          // Без effort: 'low' – с него моделът отговаря без цитати (проверено на 29.11.2026), а без цитат отговор няма.
         });
         usage.input_tokens += r.usage.input_tokens;
         usage.output_tokens += r.usage.output_tokens;
