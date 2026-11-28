@@ -40,13 +40,18 @@ export function Fee({ fee }: { fee: AmenitySummary['fee'] }) {
   const state = money(fee.stateFundedPerYear, fee.currency);
   const paid = money(fee.paidPerYear, fee.currency);
   return (
-    <span>
+    <div className="fee-summary">
       {state ? `${state} държавна поръчка` : 'държавна поръчка: няма данни'}
       {paid && `, ${paid} платено`}
       {fee.year && <small> ({fee.year})</small>}
-      {fee.note && <small className="muted"> {fee.note}</small>}
+      {fee.note && (
+        <details className="reading-disclosure compact-disclosure">
+          <summary>Условия за таксата</summary>
+          <small className="muted">{fee.note}</small>
+        </details>
+      )}
       {fee.sourceUrl && <Source url={fee.sourceUrl}>Източник</Source>}
-    </span>
+    </div>
   );
 }
 

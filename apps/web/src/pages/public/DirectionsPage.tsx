@@ -14,7 +14,14 @@ export function DirectionsPage() {
   const [params, setParams] = useSearchParams();
   const results = params.has('result');
   const [started, setStarted] = useState(false);
-  const [catalogue, setCatalogue] = useState(params.has('catalogue'));
+  const catalogue = params.has('catalogue');
+  const setCatalogue = (visible: boolean) =>
+    setParams((previous) => {
+      const next = new URLSearchParams(previous);
+      if (visible) next.set('catalogue', '1');
+      else next.delete('catalogue');
+      return next;
+    });
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState(readDiscoverAnswers);
   const questions = useGet<{ questions: DiscoverQuestion[] }>('/api/discover/questions');
@@ -46,6 +53,24 @@ export function DirectionsPage() {
   const question = questions.data?.questions[step];
   const raw = question ? answers[question.id] : undefined;
   const selected = Array.isArray(raw) ? raw : raw ? [raw] : [];
+  if (catalogue && !results)
+    return (
+      <>
+        <PageHeading title="Направления" description="Търси по име или разгледай областите." />
+        <DirectionCatalogue />
+        <div className="actions">
+          <button
+            className="secondary"
+            onClick={() => {
+              setCatalogue(false);
+              setStarted(false);
+            }}
+          >
+            Открий посока
+          </button>
+        </div>
+      </>
+    );
   if (results && result)
     return (
       <>

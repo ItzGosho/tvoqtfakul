@@ -13,8 +13,23 @@ const base = 'http://localhost:4173',
 const csp =
   "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'";
 const fixture = spawn(process.execPath, ['--import', 'tsx', 'scripts/dev-fixture.ts'], {
-  env: { ...process.env, TVOQTFAKUL_WEB_ORIGIN: base },
-  stdio: ['ignore', 'pipe', 'pipe'],
+  env: { ...process.env, TVOQTFAKUL_WEB_ORIGIN: base, TVOQTFAKUL_API_PORT: '0', TVOQTFAKUL_BAL_PORT: '0' },
+  stdio: ['ignore', 'pipe', 'pipe', 'ipc'],
+});
+const fixtureReady = new Promise((resolve, reject) => {
+  const timeout = setTimeout(() => reject(new Error('QA fixture did not start')), 30000);
+  fixture.once('message', (ports) => {
+    clearTimeout(timeout);
+    resolve(ports);
+  });
+  fixture.once('error', (error) => {
+    clearTimeout(timeout);
+    reject(error);
+  });
+  fixture.once('exit', (code) => {
+    clearTimeout(timeout);
+    reject(new Error(`QA fixture exited: ${code}\n${fixtureLog}`));
+  });
 });
 let fixtureLog = '';
 fixture.stdout.on('data', (d) => (fixtureLog += d));
@@ -39,10 +54,11 @@ const report = {
   cspViolations: [],
 };
 try {
-  await ready('http://127.0.0.1:4000/api/health');
+  const { apiPort, balPort } = await fixtureReady;
+  await ready(`http://127.0.0.1:${apiPort}/api/health`);
   for (const [name, url] of [
-    ['api', 'http://127.0.0.1:4000/api/docs/json'],
-    ['bal', 'http://127.0.0.1:4001/docs/json'],
+    ['api', `http://127.0.0.1:${apiPort}/api/docs/json`],
+    ['bal', `http://127.0.0.1:${balPort}/docs/json`],
   ]) {
     const schema = await (await fetch(url)).json();
     assert(schema.openapi);
@@ -60,7 +76,7 @@ try {
         delete headers.host;
         delete headers.connection;
         const response = await fetch(
-          `http://127.0.0.1:${isBal ? 4001 : 4000}${isBal ? url.pathname.slice(4) : url.pathname}${url.search}`,
+          `http://127.0.0.1:${isBal ? balPort : apiPort}${isBal ? url.pathname.slice(4) : url.pathname}${url.search}`,
           { method: req.method, headers, body: body.length ? body : undefined, redirect: 'manual' },
         );
         res.statusCode = response.status;
@@ -200,6 +216,27 @@ try {
     await page.getByRole('link', { name: 'Вход', exact: true }).waitFor();
   }
   await mkdir('screenshots', { recursive: true });
+  await go('/directions?catalogue=1');
+  await page.locator('.catalogue-group').first().waitFor();
+  assert.equal(await page.locator('.catalogue-group[open]').count(), 0);
+  assert.equal(await page.locator('.quiz-panel').count(), 0);
+  assert.equal(await page.locator('.bottom-nav a[aria-current="page"]').count(), 1);
+  const groupSummary = page.locator('.catalogue-group > summary').first();
+  await groupSummary.focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await page.locator('.catalogue-group[open]').count(), 1);
+  await page.getByLabel('Търси направление', { exact: true }).fill('Информатика');
+  await page.locator('.catalogue-group[open] .direction-card').first().waitFor();
+  assert((await page.locator('.catalogue-group[open] .direction-card').count()) > 0);
+  await captureState('reading-catalogue-search');
+  await page.getByLabel('Търси направление', { exact: true }).fill('НямаТаковаНаправление');
+  await page.getByRole('heading', { name: 'Няма намерени направления' }).waitFor();
+  await page.getByRole('button', { name: 'Изчисти търсенето', exact: true }).click();
+  assert.equal(await page.locator('.catalogue-group[open]').count(), 0);
+  await captureState('reading-catalogue');
+  report.checks.push(
+    'Catalogue: grouped by area, keyboard disclosure, search expands matches, clear restores overview',
+  );
   await go('/directions');
   await page.getByRole('button', { name: 'Започни', exact: true }).click();
   await page.locator('.choice-chips button').first().click();
@@ -242,6 +279,18 @@ try {
   await overflow('where-to-study cards at 360');
   await accessibility('where-to-study cards at 360');
   await captureState('polish-direction-profile');
+  const curriculum = page.locator('.curriculum-disclosure').first();
+  assert(!(await curriculum.evaluate((el) => el.open)));
+  await curriculum.locator('summary').focus();
+  await page.keyboard.press('Enter');
+  await curriculum.locator('table').waitFor();
+  const basis = page.locator('.fit-columns details').first();
+  await basis.locator('summary').click();
+  await basis.locator('.fit-basis').waitFor();
+  await captureState('reading-direction-expanded');
+  await curriculum.locator('summary').click();
+  await basis.locator('summary').click();
+  report.checks.push('Direction: curriculum and evidence remain available by keyboard and pointer');
   await page.getByRole('button', { name: /^Попитай за / }).click();
   await page.getByLabel('Твоят въпрос').fill('Колко години се учи?');
   await page.getByRole('button', { name: 'Питай', exact: true }).click();
@@ -539,6 +588,11 @@ try {
 } catch (error) {
   report.status = 'failed';
   report.failure = String(error);
+  const failedPage = browser?.contexts()[0]?.pages()[0];
+  if (failedPage) {
+    await failedPage.screenshot({ path: 'screenshots/failure.png', fullPage: true });
+    report.failurePage = await failedPage.locator('main').innerText();
+  }
   throw error;
 } finally {
   await mkdir('screenshots', { recursive: true });
