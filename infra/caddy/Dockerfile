@@ -1,5 +1,5 @@
 # Сглобява интерфейса (apps/web) и го сервира с Caddy. Докато apps/web го няма, сервира заместител.
-FROM node:22-slim AS web
+FROM node:26-slim AS web
 WORKDIR /app
 COPY . .
 RUN if [ -f apps/web/package.json ]; then \
