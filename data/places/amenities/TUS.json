@@ -1,6 +1,6 @@
 {
   "code": "TUS",
-  "checkedAt": "2026-11-27",
+  "checkedAt": "2026-11-29",
   "contacts": {
     "admissionsEmail": "ucheben@tu-sofia.bg",
     "admissionsPhone": "02 965-2638",
@@ -13,11 +13,11 @@
     "max": null,
     "currency": "EUR",
     "per": "месец",
-    "year": null,
-    "note": "Сумите не са публикувани на проверените страници. Наемът и консумативите се плащат всеки месец до 25-о число: на касите на отдел „Студентски общежития и столове“ (до зала 1152, Ректорат) или онлайн през „Е-Студент“. Правилникът за общежитията не съдържа суми, но предвижда намален наем за определени категории (напр. право да се плаща 30% от месечния наем).",
-    "sourceUrl": "https://tu-sofia.bg/bg/student-dormitories",
+    "year": "2026/2027",
+    "note": "Сумите не са публикувани. По „Общи условия за ползване на студентско общежитие“ (утв. 17.08.2026) наемът се изчислява по методика със заповед на ректора (според площ, брой живущи и състояние на стаята) и се вписва в индивидуалния договор; при настаняване се плащат наемите за текущия и следващия месец. Еднократно: гаранционен депозит 130 € в реновираните стаи (бл. 2, 3, 4, 12 и 16; страницата за общежитията изброява 2, 3, 12 и 16) и депозит 10,70 € в началото на всеки семестър. Сираци, майки с 3+ деца, студенти с 70%+ увреждане, отгледани в институция и военноинвалиди плащат 30% от наема. Електроенергията и таксата за битови отпадъци се плащат отделно.",
+    "sourceUrl": "https://d3v.cloud.tu-sofia.bg/storage/download/files/obshti-usloviya-2026-2027.pdf",
     "extraSourceUrls": [
-      "https://priem.tu-sofia.bg/media/traki_files/9204f22cae1545588657851283a29f08.pdf"
+      "https://tu-sofia.bg/bg/student-dormitories"
     ]
   },
   "workAndStudy": {
@@ -34,122 +34,139 @@
     "sourceUrl": "https://priem.tu-sofia.bg/bg/fees-bachelor/"
   },
   "fees": {
-    "summary": "Държавна поръчка: годишните такси за 2026/2027 се утвърждават от Министерския съвет. Приложение № 8 за ТУ – София е от проекта, публикуван на strategy.bg на 24.03.2026. МС утвърди таксите на 3.06.2026 със същата средна такса (545 €). На priem.tu-sofia.bg семестриалните такси са точно половината от годишните в приложението, напр. 307,50 € = 615/2 и 385 € = 770/2. Такса за кандидатстване: 30 € за всеки изпит, вкл. признаване на матура. В правилника за прием не е открит прием срещу заплащане за български граждани в ОКС „бакалавър“. Освободени от такси: кръгли сираци, с увреждания 70%+, военноинвалиди и военнопострадали, младежи с мярка за закрила. Вторият близнак плаща 50%.",
+    "summary": "Държавна поръчка: таксите за 2026/2027 са утвърдени с РМС № 438 от 03.06.2026 (Приложение № 8 за ТУ – София); сумите за български граждани съвпадат с проекта от strategy.bg. РМС № 724/17.09.2026 променя само таксите за чуждестранни докторанти. ТУ ги прилага със заповед на ректора № 1856/16.06.2026: семестриалната такса е половината от годишната (напр. 307,50 € и 385 €). По забележката към приложението приетите по държавна поръчка в ПН 4.5 „Математика“ и ПН 5.4 „Енергетика“ не плащат такса (ПМС № 283/2021). Платено обучение: семестриални такси по заповед № 2599/26.08.2026 (решение на АС, Протокол № 6/08.07.2026, чл. 95, ал. 4 ЗВО), от 536 € (педагогика) до 2 025 € (5.2) на семестър редовно; плаща се еднократно или на 2 вноски (при записване и до 30.11 / 30.04). Такса за кандидатстване: 30 € за изпит.",
     "byDirection": [
       {
         "directionCode": "1.2",
         "stateFundedPerYear": 252,
-        "paidPerYear": null,
+        "paidPerYear": 1072,
         "currency": "EUR",
         "year": "2026/2027",
-        "note": "Педагогика (ФиК – Сливен), редовна форма: 126 €/семестър. Задочна: няма данни.",
-        "sourceUrl": "https://www.strategy.bg/download/1319057",
-        "universityPageUrl": "https://priem.tu-sofia.bg/bg/fees-bachelor/"
+        "note": "Държавна поръчка: 126 €/семестър. Платено обучение (заповед № 2599/26.08.2026): 536,00 €/семестър редовно при еднократно плащане (или 2 вноски по 268,00 €); задочно 403,00 €/семестър. paidPerYear = 2 × семестриалната такса.",
+        "sourceUrl": "https://www.strategy.bg/download/1321999",
+        "universityPageUrl": "https://tu-sofia.bg/bg/semester-fees",
+        "paidSourceUrl": "https://d3v.cloud.tu-sofia.bg/storage/download/documents/others/semestrialni%20taksi%20plateno%20new%202599_26.08.2026.pdf"
       },
       {
         "directionCode": "1.3",
         "stateFundedPerYear": 252,
-        "paidPerYear": null,
+        "paidPerYear": 1072,
         "currency": "EUR",
         "year": "2026/2027",
-        "note": "Педагогика на обучението по математика, физика и информатика, редовна форма: 126 €/семестър.",
-        "sourceUrl": "https://www.strategy.bg/download/1319057",
-        "universityPageUrl": "https://priem.tu-sofia.bg/bg/fees-bachelor/"
+        "note": "Държавна поръчка: 126 €/семестър. В заповед 2599 няма задочна такса за 1.3. Платено обучение (заповед № 2599/26.08.2026): 536,00 €/семестър редовно при еднократно плащане (или 2 вноски по 268,00 €). paidPerYear = 2 × семестриалната такса.",
+        "sourceUrl": "https://www.strategy.bg/download/1321999",
+        "universityPageUrl": "https://tu-sofia.bg/bg/semester-fees",
+        "paidSourceUrl": "https://d3v.cloud.tu-sofia.bg/storage/download/documents/others/semestrialni%20taksi%20plateno%20new%202599_26.08.2026.pdf"
       },
       {
         "directionCode": "3.7",
         "stateFundedPerYear": 410,
-        "paidPerYear": null,
+        "paidPerYear": 1126,
         "currency": "EUR",
         "year": "2026/2027",
-        "note": "Бизнес управление, редовна форма: 205 €/семестър. Задочна форма: 285 €/год. (142,50 €/семестър).",
-        "sourceUrl": "https://www.strategy.bg/download/1319057",
-        "universityPageUrl": "https://priem.tu-sofia.bg/bg/fees-bachelor/"
+        "note": "Държавна поръчка: 205 €/семестър (редовно), 142,50 €/семестър (задочно). Отделна платена такса за специалност „Висш мениджмънт“ (807 €/семестър) – не е при нашите специалности. Платено обучение (заповед № 2599/26.08.2026): 563,00 €/семестър редовно при еднократно плащане (или 2 вноски по 281,50 €); задочно 232,00 €/семестър. paidPerYear = 2 × семестриалната такса.",
+        "sourceUrl": "https://www.strategy.bg/download/1321999",
+        "universityPageUrl": "https://tu-sofia.bg/bg/semester-fees",
+        "paidSourceUrl": "https://d3v.cloud.tu-sofia.bg/storage/download/documents/others/semestrialni%20taksi%20plateno%20new%202599_26.08.2026.pdf"
       },
       {
         "directionCode": "4.5",
-        "stateFundedPerYear": 615,
-        "paidPerYear": null,
+        "stateFundedPerYear": 0,
+        "paidPerYear": 2720,
         "currency": "EUR",
         "year": "2026/2027",
-        "note": "Приложна математика и информатика; Анализ на данни: 307,50 €/семестър. В приложението към РМС „Математика“ е със звездичка. Забележката в документа говори изрично само за 5.4, затова евентуално освобождаване за 4.5 не е потвърдено. Задочна форма: 445 €/год.",
-        "sourceUrl": "https://www.strategy.bg/download/1319057",
-        "universityPageUrl": "https://priem.tu-sofia.bg/bg/fees-bachelor/"
+        "note": "РМС № 438/03.06.2026, Приложение № 8, утвърждава 615 €/год. (бакалавър, редовно) за ПН „Математика“, но забележката под таблицата гласи, че приетите по държавна поръчка в ПН „Математика“ и ПН „Енергетика“ не заплащат такси (съгласно ПМС № 283/19.08.2021). Затова 0. Заповед № 1856/16.06.2026 на ректора и страницата „Семестриални такси“ показват 307,50 €/семестър („Приложна математика и информатика“, „Анализ на данни“) и не споменават освобождаването. Платено обучение (заповед № 2599/26.08.2026): 1360,00 €/семестър редовно при еднократно плащане (или 2 вноски по 680,00 €); задочно 526,00 €/семестър. paidPerYear = 2 × семестриалната такса.",
+        "sourceUrl": "https://www.strategy.bg/download/1321999",
+        "universityPageUrl": "https://tu-sofia.bg/bg/semester-fees",
+        "paidSourceUrl": "https://d3v.cloud.tu-sofia.bg/storage/download/documents/others/semestrialni%20taksi%20plateno%20new%202599_26.08.2026.pdf",
+        "universityOrderUrl": "https://d3v.cloud.tu-sofia.bg/storage/download/documents/others/ZAPOVED%20-%20DP-1856-16.06.2026.pdf"
       },
       {
         "directionCode": "4.6",
         "stateFundedPerYear": 770,
-        "paidPerYear": null,
+        "paidPerYear": 2764,
         "currency": "EUR",
         "year": "2026/2027",
-        "note": "Информатика и софтуерни науки: 385 €/семестър.",
-        "sourceUrl": "https://www.strategy.bg/download/1319057",
-        "universityPageUrl": "https://priem.tu-sofia.bg/bg/fees-bachelor/"
+        "note": "Държавна поръчка: 385 €/семестър. Платено обучение (заповед № 2599/26.08.2026): 1382,00 €/семестър редовно при еднократно плащане (или 2 вноски по 691,00 €); задочно 546,00 €/семестър. paidPerYear = 2 × семестриалната такса.",
+        "sourceUrl": "https://www.strategy.bg/download/1321999",
+        "universityPageUrl": "https://tu-sofia.bg/bg/semester-fees",
+        "paidSourceUrl": "https://d3v.cloud.tu-sofia.bg/storage/download/documents/others/semestrialni%20taksi%20plateno%20new%202599_26.08.2026.pdf"
       },
       {
         "directionCode": "5.1",
         "stateFundedPerYear": 615,
-        "paidPerYear": null,
+        "paidPerYear": 3290,
         "currency": "EUR",
         "year": "2026/2027",
-        "note": "Технически науки: 307,50 €/семестър. Задочна форма: 410 €/год.",
-        "sourceUrl": "https://www.strategy.bg/download/1319057",
-        "universityPageUrl": "https://priem.tu-sofia.bg/bg/fees-bachelor/"
+        "note": "Държавна поръчка: 307,50 €/семестър (редовно), 205 €/семестър (задочно). Платено обучение (заповед № 2599/26.08.2026): 1645,00 €/семестър редовно при еднократно плащане (или 2 вноски по 822,50 €); задочно 610,00 €/семестър. paidPerYear = 2 × семестриалната такса.",
+        "sourceUrl": "https://www.strategy.bg/download/1321999",
+        "universityPageUrl": "https://tu-sofia.bg/bg/semester-fees",
+        "paidSourceUrl": "https://d3v.cloud.tu-sofia.bg/storage/download/documents/others/semestrialni%20taksi%20plateno%20new%202599_26.08.2026.pdf"
       },
       {
         "directionCode": "5.2",
         "stateFundedPerYear": 615,
-        "paidPerYear": null,
+        "paidPerYear": 4050,
         "currency": "EUR",
         "year": "2026/2027",
-        "note": "Технически науки: 307,50 €/семестър. Задочна форма: 410 €/год.",
-        "sourceUrl": "https://www.strategy.bg/download/1319057",
-        "universityPageUrl": "https://priem.tu-sofia.bg/bg/fees-bachelor/"
+        "note": "Държавна поръчка: 307,50 €/семестър (редовно), 205 €/семестър (задочно). Платено обучение (заповед № 2599/26.08.2026): 2025,00 €/семестър редовно при еднократно плащане (или 2 вноски по 1012,50 €); задочно 737,00 €/семестър. paidPerYear = 2 × семестриалната такса.",
+        "sourceUrl": "https://www.strategy.bg/download/1321999",
+        "universityPageUrl": "https://tu-sofia.bg/bg/semester-fees",
+        "paidSourceUrl": "https://d3v.cloud.tu-sofia.bg/storage/download/documents/others/semestrialni%20taksi%20plateno%20new%202599_26.08.2026.pdf"
       },
       {
         "directionCode": "5.3",
         "stateFundedPerYear": 770,
-        "paidPerYear": null,
+        "paidPerYear": 3952,
         "currency": "EUR",
         "year": "2026/2027",
-        "note": "Комуникационна и компютърна техника: 385 €/семестър. Задочна форма: 540 €/год.",
-        "sourceUrl": "https://www.strategy.bg/download/1319057",
-        "universityPageUrl": "https://priem.tu-sofia.bg/bg/fees-bachelor/"
+        "note": "Държавна поръчка: 385 €/семестър (редовно), 270 €/семестър (задочно). Платено обучение (заповед № 2599/26.08.2026): 1976,00 €/семестър редовно при еднократно плащане (или 2 вноски по 988,00 €); задочно 743,00 €/семестър. paidPerYear = 2 × семестриалната такса.",
+        "sourceUrl": "https://www.strategy.bg/download/1321999",
+        "universityPageUrl": "https://tu-sofia.bg/bg/semester-fees",
+        "paidSourceUrl": "https://d3v.cloud.tu-sofia.bg/storage/download/documents/others/semestrialni%20taksi%20plateno%20new%202599_26.08.2026.pdf"
       },
       {
         "directionCode": "5.4",
-        "stateFundedPerYear": null,
-        "paidPerYear": null,
+        "stateFundedPerYear": 0,
+        "paidPerYear": 2778,
         "currency": "EUR",
         "year": "2026/2027",
-        "note": "Източниците си противоречат: в проекта на решението на МС студентите в „Енергетика“ са освободени от такса, а сайтът на ТУ-София показва 307,50 € на семестър. Провери при университета.",
-        "sourceUrl": "https://www.strategy.bg/download/1319057",
-        "universityPageUrl": "https://priem.tu-sofia.bg/bg/fees-bachelor/"
+        "note": "РАЗРЕШЕНО ПРОТИВОРЕЧИЕ: окончателното РМС № 438/03.06.2026 (Приложение № 8 за ТУ – София, ред „5.4. Енергетика*“ – 615 €/год.) има забележка: „В съответствие с ПМС № 283 от 19.08.2021 г. приетите студенти по държавна поръчка в следните професионални направления няма да заплащат такси за обучението си: а) ПН „Математика“ б) ПН „Енергетика““. РМС № 724/17.09.2026 изменя само таксите за чуждестранни докторанти и не засяга това. Сайтът на ТУ (заповед № 1856 и страницата „Семестриални такси“) показва 307,50 €/семестър за „Топлоенергетика и ядрена енергетика“ и „Топлинни и хладилни технологии и системи“, но заповедта не изброява 5.4 отделно (попада в „всички останали направления от област 5“). Приемаме акта на МС: 0 €. Платено обучение (заповед № 2599/26.08.2026): 1389,00 €/семестър редовно при еднократно плащане (или 2 вноски по 694,50 €); задочно 525,00 €/семестър. paidPerYear = 2 × семестриалната такса.",
+        "sourceUrl": "https://www.strategy.bg/download/1321999",
+        "universityPageUrl": "https://tu-sofia.bg/bg/semester-fees",
+        "paidSourceUrl": "https://d3v.cloud.tu-sofia.bg/storage/download/documents/others/semestrialni%20taksi%20plateno%20new%202599_26.08.2026.pdf",
+        "universityOrderUrl": "https://d3v.cloud.tu-sofia.bg/storage/download/documents/others/ZAPOVED%20-%20DP-1856-16.06.2026.pdf"
       },
       {
         "directionCode": "5.5",
         "stateFundedPerYear": 615,
-        "paidPerYear": null,
+        "paidPerYear": 2768,
         "currency": "EUR",
         "year": "2026/2027",
-        "note": "Технически науки: 307,50 €/семестър. Задочна форма: 410 €/год.",
-        "sourceUrl": "https://www.strategy.bg/download/1319057",
-        "universityPageUrl": "https://priem.tu-sofia.bg/bg/fees-bachelor/"
+        "note": "Държавна поръчка: 307,50 €/семестър (редовно), 205 €/семестър (задочно). Платено обучение (заповед № 2599/26.08.2026): 1384,00 €/семестър редовно при еднократно плащане (или 2 вноски по 692,00 €); задочно 523,00 €/семестър. paidPerYear = 2 × семестриалната такса.",
+        "sourceUrl": "https://www.strategy.bg/download/1321999",
+        "universityPageUrl": "https://tu-sofia.bg/bg/semester-fees",
+        "paidSourceUrl": "https://d3v.cloud.tu-sofia.bg/storage/download/documents/others/semestrialni%20taksi%20plateno%20new%202599_26.08.2026.pdf"
       },
       {
         "directionCode": "5.13",
         "stateFundedPerYear": 615,
-        "paidPerYear": null,
+        "paidPerYear": 3158,
         "currency": "EUR",
         "year": "2026/2027",
-        "note": "Общо инженерство – по реда „Технически науки“ в приложението: 307,50 €/семестър на страницата на ТУ (напр. „Инженерен дизайн“, „Инженерна логистика“).",
-        "sourceUrl": "https://www.strategy.bg/download/1319057",
-        "universityPageUrl": "https://priem.tu-sofia.bg/bg/fees-bachelor/"
+        "note": "Държавна поръчка: 307,50 €/семестър (по реда „Технически науки“). Платено обучение (заповед № 2599/26.08.2026): 1579,00 €/семестър редовно при еднократно плащане (или 2 вноски по 789,50 €); задочно 588,00 €/семестър. paidPerYear = 2 × семестриалната такса.",
+        "sourceUrl": "https://www.strategy.bg/download/1321999",
+        "universityPageUrl": "https://tu-sofia.bg/bg/semester-fees",
+        "paidSourceUrl": "https://d3v.cloud.tu-sofia.bg/storage/download/documents/others/semestrialni%20taksi%20plateno%20new%202599_26.08.2026.pdf"
       }
     ],
     "adoptionSourceUrl": "https://press.azbuki.bg/news/novini-2026/ministerskiyat-savet-utvardi-taksite-za-obuchenie-na-studenti-i-doktoranti-za-2026-2027-g/",
-    "universityPageUrl": "https://priem.tu-sofia.bg/bg/fees-bachelor/",
-    "sourceUrl": "https://www.strategy.bg/download/1319057"
+    "universityPageUrl": "https://tu-sofia.bg/bg/semester-fees",
+    "sourceUrl": "https://www.strategy.bg/download/1321999",
+    "decisionPageUrl": "https://www.strategy.bg/bg/pris/legal-information/reseniia/170178",
+    "amendmentSourceUrl": "https://www.strategy.bg/download/1326713",
+    "universityOrderUrl": "https://d3v.cloud.tu-sofia.bg/storage/download/documents/others/ZAPOVED%20-%20DP-1856-16.06.2026.pdf",
+    "paidSourceUrl": "https://d3v.cloud.tu-sofia.bg/storage/download/documents/others/semestrialni%20taksi%20plateno%20new%202599_26.08.2026.pdf"
   },
   "scholarships": {
     "summary": "Заповед № 3378/08.10.2026 за зимния семестър 2026/2027 определя следните месечни стипендии:\n- за успех: 127 € при 6,00 и 120 € при 5,50–5,99;\n- за успех и доход: 100 € (доход до 1 900 € на член от семейството);\n- 100 € без изискване за успех за сираци, студенти с увреждания и др.;\n- социални: доход до 2 500 € на член от семейството, изплащат се 12 месеца;\n- 1 300 стипендии по 120 € за приоритетните направления 1.2, 4.5, 4.6, 5.1–5.5 и 5.12;\n- 110 € за постижения;\n- 71,58 € за първокурсници с отлични резултати от матурите в някои направления.\nУсловия: успех поне 4,00 и не повече от един невзет изпит. Заявление-декларация се подава в „Е-Студент“.",
@@ -158,11 +175,11 @@
   },
   "erasmus": {
     "available": true,
-    "summary": "ТУ – София има Еразъм харта 2021–2027 и мобилност по „Еразъм+“ за обучение и практика. По време на мобилността студентът запазва стипендията, здравното осигуряване и общежитието (Правилник за обучение, чл. 61–64). Признаването на дисциплините се уговаря предварително.",
-    "sourceUrl": "https://priem.tu-sofia.bg/media/traki_files/931a3bd3989a4039be8391b2f14ea7c6.pdf",
+    "summary": "Таблицата с действащите двустранни споразумения по „Еразъм+“ (файл „Bilateral_Agreements_New_2023.xlsx“) изброява университети партньори в 28 държави – около 218 различни университета (по Еразъм кодовете им; броят е преброен автоматично и може да се различава с 1–2 заради дублирани кодове). Таблицата е от 2023 г. по името на файла. Мобилност за обучение и практика, като по време на нея студентът запазва стипендията и общежитието.",
+    "sourceUrl": "https://old.tu-sofia.bg/Erasmus/Erasmus/formulari/Bilateral_Agreements_New_2023.xlsx",
     "extraSourceUrls": [
-      "https://tu-sofia.bg/bg/student-mobility",
-      "https://old.tu-sofia.bg/Erasmus/index.html"
+      "https://old.tu-sofia.bg/Erasmus/dir/zaminavashtiST.html",
+      "https://priem.tu-sofia.bg/media/traki_files/931a3bd3989a4039be8391b2f14ea7c6.pdf"
     ]
   },
   "careerCenter": {
@@ -192,13 +209,11 @@
     ]
   },
   "gaps": [
-    "dormPrices: наемите в общежитията на ТУ – София не са публикувани на проверените страници.",
-    "fees.byDirection.paidPerYear: не е открита такса за платено обучение в ОКС „бакалавър“ за български граждани; правилникът за прием не споменава платен прием.",
-    "fees: окончателното приложение към РМС от 3.06.2026 не е отваряно. Таксите са от проекта (strategy.bg, 24.03.2026), но съвпадат със семестриалните такси на priem.tu-sofia.bg.",
-    "fees 5.4: противоречие – по РМС студентите в „Енергетика“ не плащат такса, а страницата на ТУ показва 307,50 €/семестър.",
-    "fees 4.5: звездичката при „Математика“ в приложението към РМС не е обяснена.",
-    "erasmus: броят на партньорите/държавите не е открит.",
     "accessibility: няма данни за достъпност на сградите или отделно звено за студенти с увреждания.",
-    "workAndStudy.individualPlan: няма правило за индивидуален план за работещи студенти."
+    "workAndStudy.individualPlan: няма правило за индивидуален план за работещи студенти.",
+    "fees 4.5 и 5.4: по РМС № 438 студентите по държавна поръчка в „Математика“ и „Енергетика“ не плащат такса, но заповед № 1856 и страницата „Семестриални такси“ на ТУ показват 307,50 €/семестър, без да споменават освобождаването. Да се потвърди в ТУ (напр. дали се записват с декларация).",
+    "fees.paidPerYear: таксите за платено обучение (заповед № 2599/26.08.2026) са за студенти в ОКС „бакалавър“, но не е ясно дали ТУ приема първокурсници срещу заплащане (правилникът за прием не го споменава). Етикетът на таблицата на сайта още пише „2025/2026“, а сумите съвпадат със заповедта за 2026/2027.",
+    "dormPrices: месечният наем не е публикуван; вижда се само в индивидуалния договор (Е-Студент) – методиката е със заповед на ректора, която не е публикувана.",
+    "erasmus: таблицата с партньорите е от 2023 г.; по-нова не е открита."
   ]
 }

@@ -52,7 +52,7 @@ function Amenities({ a }: { a: UniversityAmenities }) {
         />
         <Item title="Достъпност" text={a.accessibility?.summary} url={a.accessibility?.sourceUrl} />
       </div>
-      {a.checkedAt && <p className="muted">Проверено на {date(a.checkedAt)}. Само факти от официални източници.</p>}
+      {a.checkedAt && <p className="muted">Проверено на {date(a.checkedAt)} Само факти от официални източници.</p>}
     </section>
   );
 }

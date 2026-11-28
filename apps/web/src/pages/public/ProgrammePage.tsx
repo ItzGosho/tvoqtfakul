@@ -162,7 +162,9 @@ export function ProgrammePage() {
         <h2>Какво ще учиш</h2>
         {curriculum ? (
           <>
-            <p>{curriculum.years ? `${curriculum.years} години · ` : ''}Предмети в първи курс</p>
+            <p>
+              {curriculum.years ? `${String(curriculum.years).replace('.', ',')} години · ` : ''}Предмети в първи курс
+            </p>
             <ul>
               {curriculum.subjectsYear1.map((s, i) => (
                 <li key={i}>

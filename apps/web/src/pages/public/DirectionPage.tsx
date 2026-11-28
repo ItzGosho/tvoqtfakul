@@ -322,7 +322,7 @@ export function DirectionPage() {
               </li>
             ))}
           </ul>
-          {d.profile.checkedAt && <p className="muted">Проверено на {date(d.profile.checkedAt)}.</p>}
+          {d.profile.checkedAt && <p className="muted">Проверено на {date(d.profile.checkedAt)}</p>}
           {!!d.profile.gaps.length && (
             <details>
               <summary>Какво още не сме намерили</summary>
