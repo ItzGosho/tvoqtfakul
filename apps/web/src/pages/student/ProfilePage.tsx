@@ -3,8 +3,12 @@ import { useAction, useGet } from '../../lib/api';
 import { useSession } from '../../lib/session';
 import { InlineGrades, ChoiceChips } from '../../components/journey';
 import { QuizNudge } from '../../components/QuizNudge';
-import { ErrorBox, Field, PageHeading, Skeleton, Success } from '../../components/ui';
+import { ErrorBox, PageHeading, Skeleton, Success } from '../../components/ui';
 import { NO_PREFERENCES, type Profile, type Programme } from '../../lib/types';
+
+// Завършилите тази година и учениците от 8–12 клас (учебната година започва през септември).
+const thisYear = new Date().getMonth() >= 8 ? new Date().getFullYear() + 1 : new Date().getFullYear();
+const GRADUATION_YEARS = Array.from({ length: 5 }, (_, i) => thisYear - 1 + i);
 
 export function ProfilePage() {
   const { setGrades, setGender } = useSession();
@@ -71,31 +75,12 @@ export function ProfilePage() {
                     }
                   />
                 ))}
-                <h2>Година на завършване</h2>
-                <form
-                  className="stack"
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    mutation.mutate({ graduationYear: Number(new FormData(e.currentTarget).get('year')) });
-                  }}
-                >
-                  <Field label="Година">
-                    {(id) => (
-                      <input
-                        id={id}
-                        name="year"
-                        type="number"
-                        min="2025"
-                        max="2035"
-                        required
-                        defaultValue={q.data!.graduationYear ?? 2027}
-                      />
-                    )}
-                  </Field>
-                  <button className="secondary" disabled={mutation.isPending}>
-                    Запази годината
-                  </button>
-                </form>
+                <ChoiceChips
+                  label="Година на завършване (12 клас)"
+                  value={q.data.graduationYear ? [String(q.data.graduationYear)] : []}
+                  options={GRADUATION_YEARS.map((y) => ({ id: String(y), label: String(y) }))}
+                  onChange={(v) => v[0] && mutation.mutate({ graduationYear: Number(v[0]) })}
+                />
                 <hr />
                 <h2>Запазени специалности</h2>
                 {q.data.targets.length ? (

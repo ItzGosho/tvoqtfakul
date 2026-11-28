@@ -197,13 +197,16 @@ export function ComparePage() {
                     <th scope="col">Направление</th>
                     {r.items.map((d) => (
                       <th scope="col" key={d.code}>
-                        <Link to={`/directions/${d.code}`}>{d.name}</Link>
-                        <button
-                          className="text-button compare-remove"
-                          onClick={() => toggleCompare('direction', d.code)}
-                        >
-                          <X size={15} /> Махни
-                        </button>
+                        <div className="compare-head">
+                          <Link to={`/directions/${d.code}`}>{d.name}</Link>
+                          <button
+                            className="text-button compare-remove"
+                            aria-label={`Махни ${d.name}`}
+                            onClick={() => toggleCompare('direction', d.code)}
+                          >
+                            <X size={15} /> Махни
+                          </button>
+                        </div>
                       </th>
                     ))}
                   </tr>
@@ -256,14 +259,17 @@ export function ComparePage() {
                       <th scope="col">Специалност</th>
                       {r.items.map((p) => (
                         <th scope="col" key={p.id}>
-                          <Link to={`/programmes/${p.id}`}>{p.name}</Link>
-                          <small>{p.uniName}</small>
-                          <button
-                            className="text-button compare-remove"
-                            onClick={() => toggleCompare('programme', p.id)}
-                          >
-                            <X size={15} /> Махни
-                          </button>
+                          <div className="compare-head">
+                            <Link to={`/programmes/${p.id}`}>{p.name}</Link>
+                            <small>{p.uniName}</small>
+                            <button
+                              className="text-button compare-remove"
+                              aria-label={`Махни ${p.name}`}
+                              onClick={() => toggleCompare('programme', p.id)}
+                            >
+                              <X size={15} /> Махни
+                            </button>
+                          </div>
                         </th>
                       ))}
                     </tr>

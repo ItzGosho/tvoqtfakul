@@ -1240,3 +1240,24 @@ ul.plain {
 .quiz-nudge .actions {
   align-items: center;
 }
+/* Заглавие на колона в сравнението: името на един ред, „Махни“ отделно под него. */
+.compare-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.compare-head > a {
+  font-size: 1.0625rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.compare-head > small {
+  color: var(--muted);
+  font-weight: 400;
+}
+.compare-table th[scope='col'] .compare-head .compare-remove {
+  margin-top: 0.25rem;
+  padding: 0.25rem 0.875rem;
+  border-radius: 999px;
+}
