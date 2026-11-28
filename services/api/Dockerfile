@@ -1,15 +1,15 @@
 # Контекст: коренът на хранилището (docker compose го задава).
-FROM node:22-slim AS build
+FROM node:26-slim AS build
 WORKDIR /app
 COPY . .
 RUN npm ci --no-audit --no-fund && npm run build -w @tvoqtfakul/api
 
-FROM node:22-slim AS deps
+FROM node:26-slim AS deps
 WORKDIR /app
 COPY . .
 RUN npm ci --omit=dev --no-audit --no-fund -w @tvoqtfakul/api
 
-FROM node:22-slim
+FROM node:26-slim
 ENV NODE_ENV=production TVOQTFAKUL_DATA_DIR=/app/data PORT=4000
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
