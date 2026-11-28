@@ -1,5 +1,7 @@
+import { useState } from 'react';
 // „Чудя се между няколко неща“: до 3 направления или до 3 специалности една до друга.
 // Работи без вход (списъкът е само в този таб); запазване на специалности → „Моите цели“.
+import { X } from '../../components/icons';
 import { Link } from 'react-router-dom';
 import { api, useGet } from '../../lib/api';
 import { useQuery } from '../../lib/query';
@@ -68,6 +70,7 @@ function Row({ label, children }: { label: string; children: React.ReactNode[] }
 export function ComparePage() {
   const { grades } = useSession();
   const list = useCompare();
+  const [choosing, setChoosing] = useState(list.ids.length === 0);
   const all = useGet<{ directions: Direction[] }>('/api/directions');
   const q = useQuery({
     queryKey: ['/api/compare', list, grades],
@@ -91,7 +94,12 @@ export function ComparePage() {
           <button
             className={list.kind === 'direction' ? 'primary' : 'secondary'}
             aria-pressed={list.kind === 'direction'}
-            onClick={() => list.kind !== 'direction' && writeCompare({ kind: 'direction', ids: [] })}
+            onClick={() => {
+              if (list.kind !== 'direction') {
+                writeCompare({ kind: 'direction', ids: [] });
+                setChoosing(true);
+              }
+            }}
           >
             Направления
           </button>
@@ -106,16 +114,27 @@ export function ComparePage() {
         {list.kind === 'direction' ? (
           <>
             <ErrorBox error={all.error} retry={() => void all.refetch()} />
-            <ChoiceChips
-              label={`Избери до ${MAX_COMPARE} направления`}
-              multiple
-              max={MAX_COMPARE}
-              value={list.ids}
-              options={(all.data?.directions ?? [])
-                .filter((d) => d.hasProgrammes !== false)
-                .map((d) => ({ id: d.code, label: d.name }))}
-              onChange={(ids) => writeCompare({ kind: 'direction', ids })}
-            />
+            <button
+              className="secondary compare-picker-toggle"
+              aria-expanded={choosing}
+              onClick={() => setChoosing(!choosing)}
+            >
+              {choosing ? 'Покажи сравнението' : `Промени избора (${list.ids.length}/${MAX_COMPARE})`}
+            </button>
+            {choosing && (
+              <div className="compare-options" tabIndex={0} role="region" aria-label="Избор на направления">
+                <ChoiceChips
+                  label={`Избери до ${MAX_COMPARE} направления`}
+                  multiple
+                  max={MAX_COMPARE}
+                  value={list.ids}
+                  options={(all.data?.directions ?? [])
+                    .filter((d) => d.hasProgrammes !== false)
+                    .map((d) => ({ id: d.code, label: d.name }))}
+                  onChange={(ids) => writeCompare({ kind: 'direction', ids })}
+                />
+              </div>
+            )}
           </>
         ) : (
           <p>
@@ -126,17 +145,29 @@ export function ComparePage() {
       </section>
       {!list.ids.length ? (
         <Empty title="Още няма какво да сравниш">
-          <Link className="secondary" to="/directions">
-            Открий посока
-          </Link>
+          <button
+            className="secondary"
+            onClick={() => {
+              writeCompare({ kind: 'direction', ids: [] });
+              setChoosing(true);
+            }}
+          >
+            Избери направления
+          </button>
         </Empty>
       ) : q.isPending ? (
         <Skeleton />
       ) : (
         <>
           <ErrorBox error={q.error} retry={() => void q.refetch()} />
+          {r && <p className="compare-scroll-hint">Плъзни таблицата наляво и надясно, за да сравниш всички колони.</p>}
           {r?.kind === 'direction' && (
-            <div className="table-scroll" tabIndex={0} role="region" aria-label="Сравнение (може да се скролва)">
+            <div
+              className="table-scroll compare-scroll"
+              tabIndex={0}
+              role="region"
+              aria-label="Сравнение (може да се скролва)"
+            >
               <table className="compare-table">
                 <thead>
                   <tr>
@@ -144,8 +175,11 @@ export function ComparePage() {
                     {r.items.map((d) => (
                       <th scope="col" key={d.code}>
                         <Link to={`/directions/${d.code}`}>{d.name}</Link>
-                        <button className="text-button" onClick={() => toggleCompare('direction', d.code)}>
-                          Махни
+                        <button
+                          className="text-button compare-remove"
+                          onClick={() => toggleCompare('direction', d.code)}
+                        >
+                          <X size={15} /> Махни
                         </button>
                       </th>
                     ))}
@@ -187,7 +221,12 @@ export function ComparePage() {
           )}
           {r?.kind === 'programme' && (
             <>
-              <div className="table-scroll" tabIndex={0} role="region" aria-label="Сравнение (може да се скролва)">
+              <div
+                className="table-scroll compare-scroll"
+                tabIndex={0}
+                role="region"
+                aria-label="Сравнение (може да се скролва)"
+              >
                 <table className="compare-table">
                   <thead>
                     <tr>
@@ -196,8 +235,11 @@ export function ComparePage() {
                         <th scope="col" key={p.id}>
                           <Link to={`/programmes/${p.id}`}>{p.name}</Link>
                           <small>{p.uniName}</small>
-                          <button className="text-button" onClick={() => toggleCompare('programme', p.id)}>
-                            Махни
+                          <button
+                            className="text-button compare-remove"
+                            onClick={() => toggleCompare('programme', p.id)}
+                          >
+                            <X size={15} /> Махни
                           </button>
                         </th>
                       ))}

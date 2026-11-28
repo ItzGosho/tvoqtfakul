@@ -1,3 +1,4 @@
+import { AlertCircle, Check, X } from './icons';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api, useGet } from '../lib/api';
@@ -28,29 +29,39 @@ export function RecommendationResults({ initial }: { initial: Recommendations })
   });
   const data = query.data;
   return (
-    <div aria-live="polite">
-      <div className="cards-grid">
+    <div className="recommendation-results" aria-live="polite">
+      <div className="cards-grid direction-results-grid">
         {codes.map((code) => {
           const d =
             initial.directions.find((d) => d.code === code) ?? all.data?.directions.find((d) => d.code === code);
           return (
-            <article className="panel" key={code}>
+            <article className="panel direction-result" key={code}>
               <div className="section-line">
                 <h2>{d?.name ?? code}</h2>
                 <button
-                  className="secondary"
+                  className="icon-button direction-remove"
                   aria-label={`Премахни ${d?.name ?? code}`}
                   onClick={() => setCodes(codes.filter((c) => c !== code))}
                 >
-                  ×
+                  <X size={18} />
                 </button>
               </div>
-              {d && 'why' in d && <p>{d.why}</p>}
-              {d && 'warning' in d && d.warning && <p className="notice">{d.warning}</p>}
+              {d && 'why' in d && (
+                <p className="direction-why">
+                  <Check size={18} />
+                  <span>{d.why}</span>
+                </p>
+              )}
+              {d && 'warning' in d && d.warning && (
+                <p className="direction-warning">
+                  <AlertCircle size={18} />
+                  <span>{d.warning}</span>
+                </p>
+              )}
               {d && 'summary' in d && d.summary && <p className="muted">{d.summary}</p>}
               {d && 'programmes' in d && !!d.programmes?.length && (
                 <ul className="plain direction-picks">
-                  {d.programmes.map((p) => (
+                  {d.programmes.slice(0, 3).map((p) => (
                     <li key={p.id}>
                       <Link to={`/programmes/${p.id}`}>{p.name}</Link>
                       <small>
@@ -63,7 +74,9 @@ export function RecommendationResults({ initial }: { initial: Recommendations })
                   {!!d.more && <li className="muted">и още {d.more} в университетите по-долу</li>}
                 </ul>
               )}
-              <Link to={`/directions/${code}`}>Какво представлява →</Link>
+              <Link className="secondary direction-explore" to={`/directions/${code}`}>
+                Какво представлява
+              </Link>
             </article>
           );
         })}
@@ -84,10 +97,13 @@ export function RecommendationResults({ initial }: { initial: Recommendations })
           />
         </>
       )}
-      {(!data?.gradesUsed || !grades['DIP:AVG'] || !grades['DZI:BEL']) && (
-        <p>Добави оценките си, за да видиш шансовете.</p>
-      )}
-      <InlineGrades collapsible />
+      <details className="panel result-grades">
+        <summary>Виж шансовете си с оценки</summary>
+        {(!data?.gradesUsed || !grades['DIP:AVG'] || !grades['DZI:BEL']) && (
+          <p>Добави оценките си, за да видиш шансовете.</p>
+        )}
+        <InlineGrades collapsible />
+      </details>
       <ErrorBox error={query.error} retry={() => void query.refetch()} />
       {!codes.length ? (
         <Empty title="Избери поне едно направление">

@@ -133,6 +133,9 @@ try {
       await group.locator('summary').click();
       report.checks.push('University: collapsed directions, compact expandable rows and one missing-grades form');
     }
+    await captureState(name, path);
+  }
+  async function captureState(name, path = new URL(page.url()).pathname) {
     for (const theme of ['light', 'dark']) {
       await page.emulateMedia({ colorScheme: theme });
       await page.evaluate((t) => (document.documentElement.dataset.theme = t), theme);
@@ -211,17 +214,41 @@ try {
   await page.waitForURL('**/directions?result=1');
   await page.locator('.direction-picks li a').first().waitFor();
   await accessibility('guest discovery results');
+  assert.equal(await page.locator('.university-card').count(), 0);
+  for (const picks of await page.locator('.direction-picks').all()) {
+    const count = await picks.locator('li a').count();
+    assert(count > 0 && count <= 3);
+  }
+  await captureState('polish-test-results');
   report.checks.push('Guest discovery: eight questions, reload persistence, 2–3 programmes per direction');
   // „Какво представлява“ + „Попитай“ (гост, демо двигател) + сравнение.
   await go('/directions/4.6');
   await page.getByRole('heading', { name: 'Какво се учи' }).waitFor();
   await page.getByRole('heading', { name: 'Къде се учи' }).waitFor();
+  const sectionNav = page.getByRole('navigation', { name: 'В това направление' });
+  for (const anchor of await sectionNav.locator('a').all()) {
+    const href = await anchor.getAttribute('href');
+    assert.equal(await page.locator(href).count(), 1);
+  }
+  await page.setViewportSize({ width: 360, height: 800 });
+  await sectionNav.getByRole('link', { name: 'Къде се учи', exact: true }).click();
+  assert.equal(
+    await page
+      .locator('.where-table tbody tr')
+      .first()
+      .evaluate((e) => getComputedStyle(e).display),
+    'grid',
+  );
+  await overflow('where-to-study cards at 360');
+  await accessibility('where-to-study cards at 360');
+  await captureState('polish-direction-profile');
   await page.getByRole('button', { name: /^Попитай за / }).click();
   await page.getByLabel('Твоят въпрос').fill('Колко години се учи?');
   await page.getByRole('button', { name: 'Питай', exact: true }).click();
   await page.locator('.ask-message.assistant .ask-sources a').first().waitFor();
   await accessibility('direction profile with assistant');
   await shot('direction-profile');
+  await captureState('polish-assistant-answer');
   report.checks.push('Direction profile, where-to-study table, guest assistant answer with sources');
   await page.getByRole('button', { name: 'Добави за сравнение' }).click();
   await go('/directions/3.6');
@@ -231,6 +258,16 @@ try {
   await page.locator('.compare-table th[scope="col"]').nth(2).waitFor();
   await accessibility('compare');
   await shot('compare');
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.locator('.compare-scroll-hint').waitFor({ state: 'visible' });
+  const compareScroll = page.locator('.compare-scroll');
+  const firstCell = page.locator('.compare-table th').first();
+  const beforeX = (await firstCell.boundingBox()).x;
+  await compareScroll.evaluate((e) => (e.scrollLeft = 180));
+  assert(Math.abs((await firstCell.boundingBox()).x - beforeX) < 2, 'Comparison labels stay in place while scrolling');
+  await overflow('comparison at 360');
+  await compareScroll.evaluate((e) => (e.scrollLeft = 0));
+  await captureState('polish-comparison');
   report.checks.push('Compare two directions as guest');
   await go('/calculator');
   await page.getByLabel('Общ успех от дипломата', { exact: true }).fill('5,80');

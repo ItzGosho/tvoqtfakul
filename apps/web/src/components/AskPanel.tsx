@@ -1,7 +1,7 @@
 // „Попитай“: AI помощник, който отговаря само по данните на сайта, с източници.
 // Ако няма проверена информация, предлага въпрос към консултант или официалния контакт на университета.
 // Гост: разговорът е само в този браузър (6 часа). Влязъл: на сървъра, също 6 часа.
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { api, ApiError } from '../lib/api';
 import { useSession } from '../lib/session';
@@ -32,6 +32,7 @@ function writeGuest(messages: ChatMessage[]) {
 function AskConsultant({ escalate, context }: { escalate: Escalation; context: string | null }) {
   const { user } = useSession();
   const { pathname } = useLocation();
+  const questionId = useId();
   const [text, setText] = useState('');
   const [share, setShare] = useState(false);
   const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle');
@@ -71,6 +72,12 @@ function AskConsultant({ escalate, context }: { escalate: Escalation; context: s
   if (!user)
     return (
       <div className="escalate">
+        {escalate.online && (
+          <span className="consultant-online">
+            <span aria-hidden="true" />
+            На линия сега
+          </span>
+        )}
         <p>
           Можеш да зададеш въпроса на {who}
           {escalate.online ? ' (на линия сега)' : ''}. За това е нужен профил, за да видиш отговора.
@@ -109,12 +116,18 @@ function AskConsultant({ escalate, context }: { escalate: Escalation; context: s
           });
       }}
     >
-      <label htmlFor="consultant-question">
+      {escalate.online && (
+        <span className="consultant-online">
+          <span aria-hidden="true" />
+          На линия сега
+        </span>
+      )}
+      <label htmlFor={questionId}>
         Питай {who}
         {escalate.online ? ' · на линия сега' : ' · ще отговори в работното си време'}
       </label>
       <textarea
-        id="consultant-question"
+        id={questionId}
         required
         minLength={10}
         maxLength={2000}
@@ -136,6 +149,7 @@ function AskConsultant({ escalate, context }: { escalate: Escalation; context: s
 
 export function AskPanel({ context, label }: { context: AskContext; label?: string }) {
   const { user, flags } = useSession();
+  const inputId = useId();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [question, setQuestion] = useState('');
@@ -198,7 +212,7 @@ export function AskPanel({ context, label }: { context: AskContext; label?: stri
   return (
     <section className="ask" aria-label="Попитай">
       {!open ? (
-        <button className="secondary ask-open" onClick={() => setOpen(true)}>
+        <button className="secondary ask-open" aria-expanded={false} onClick={() => setOpen(true)}>
           <Sparkles size={18} /> Попитай{label ? ` за ${label}` : ''}
         </button>
       ) : (
@@ -215,7 +229,7 @@ export function AskPanel({ context, label }: { context: AskContext; label?: stri
             Отговарям само по проверените данни на сайта и посочвам източника. Ако нямам информация, ще те насоча към
             консултант или към университета. Разговорът се пази 6 часа{user ? '' : ' само в този браузър'}.
           </p>
-          <div className="ask-messages" aria-live="polite">
+          <div className="ask-messages" aria-live="polite" tabIndex={0} role="region" aria-label="Разговор с помощника">
             {messages.map((m, i) => (
               <div key={i} className={`ask-message ${m.role}`}>
                 <span className="eyebrow">{m.role === 'user' ? 'Ти' : 'Помощник'}</span>
@@ -253,11 +267,11 @@ export function AskPanel({ context, label }: { context: AskContext; label?: stri
                 void send();
               }}
             >
-              <label htmlFor="ask-input" className="sr-only">
+              <label htmlFor={inputId} className="sr-only">
                 Твоят въпрос
               </label>
               <input
-                id="ask-input"
+                id={inputId}
                 value={question}
                 maxLength={500}
                 onChange={(e) => setQuestion(e.target.value)}
