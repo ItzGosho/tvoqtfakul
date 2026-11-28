@@ -63,7 +63,7 @@ function admissionSteps(uni: string): AdmissionStep[] {
   }));
 }
 
-export default async function exploreRoutes(app: FastifyInstance, { db, bal }: Ctx) {
+export default async function exploreRoutes(app: FastifyInstance, { db, bal, popularity }: Ctx) {
   const tag = { tags: ['откриване'] };
 
   async function programmes(query: string) {
@@ -474,6 +474,10 @@ export default async function exploreRoutes(app: FastifyInstance, { db, bal }: C
         const top = list.filter((p) => !seen.has(`${p.uni}:${p.name}`) && seen.add(`${p.uni}:${p.name}`)).slice(0, 3);
         return { ...d, programmes: top, more: Math.max(0, list.length - top.length) };
       });
+      void popularity.bump(
+        withProgrammes.slice(0, 3).map((d) => d.code),
+        req.ip,
+      );
       return { ...rec, directions: withProgrammes, saved };
     },
   );

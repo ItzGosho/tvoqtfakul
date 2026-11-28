@@ -246,3 +246,17 @@ export const assistantGuestUsage = pgTable(
   },
   (t) => [primaryKey({ columns: [t.guestKey, t.day] })],
 );
+
+/**
+ * Интерес към направленията (за „най-популярните“ в менюто за сравнение): само брой на ден, без кой.
+ * Отваряне на „Какво представлява“, добавяне за сравнение и резултат от теста; един човек – един глас на ден.
+ */
+export const directionInterest = pgTable(
+  'direction_interest',
+  {
+    directionCode: text('direction_code').notNull(),
+    day: text('day').notNull(),
+    count: integer('count').notNull().default(0),
+  },
+  (t) => [primaryKey({ columns: [t.directionCode, t.day] })],
+);

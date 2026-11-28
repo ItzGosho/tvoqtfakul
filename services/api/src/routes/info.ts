@@ -48,7 +48,7 @@ function dziEvents(): IcsEvent[] {
   return ev;
 }
 
-export default async function infoRoutes(app: FastifyInstance, { db, bal }: Ctx) {
+export default async function infoRoutes(app: FastifyInstance, { db, bal, popularity }: Ctx) {
   app.get('/api/health', { schema: { hide: true } }, async (_req, reply) => {
     const dbOk = await db.execute(sql`select 1`).then(
       () => true,
@@ -105,6 +105,30 @@ export default async function infoRoutes(app: FastifyInstance, { db, bal }: Ctx)
     },
   );
 
+  app.get<{ Querystring: { limit: number } }>(
+    '/api/directions/popular',
+    {
+      schema: {
+        tags: ['насоки'],
+        description:
+          'Най-популярните направления в момента (интерес в сайта за 14 дни: „Какво представлява“, сравнение, резултат от теста; един човек – един глас на ден). Без интерес – по броя специалности. Само направления със специалности.',
+        querystring: {
+          type: 'object',
+          additionalProperties: false,
+          properties: { limit: { type: 'integer', minimum: 1, maximum: 52, default: 5 } },
+        },
+      },
+    },
+    async (req) => {
+      const all = (await bal.call<{ directionCode: string | null }[]>('GET', '/v1/programmes')).body;
+      const eligible = new Map<string, number>();
+      for (const p of all) if (p.directionCode) eligible.set(p.directionCode, (eligible.get(p.directionCode) ?? 0) + 1);
+      await popularity.cleanup();
+      const codes = await popularity.top(eligible, req.query.limit);
+      return { directions: codes.map((code) => ({ code, name: directionByCode(code)?.name ?? code })) };
+    },
+  );
+
   app.get<{ Params: { code: string } }>(
     '/api/directions/:code',
     {
@@ -117,6 +141,7 @@ export default async function infoRoutes(app: FastifyInstance, { db, bal }: Ctx)
     async (req, reply) => {
       const d = directionByCode(req.params.code);
       if (!d) return reply.code(404).send({ statusCode: 404, error: 'Not Found', message: 'Няма такова направление' });
+      void popularity.bump([d.code], req.ip);
       // Кои университети имат специалности в това направление (от услугата за бал).
       const list = (
         await bal.call<{ id: string; uni: string; name: string; form: string }[]>(

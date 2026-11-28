@@ -22,7 +22,7 @@ interface Detail {
   minimums: { year: number; round: string; group: string; minBal: number; sourceUrl: string }[];
 }
 
-export default async function compareRoutes(app: FastifyInstance, { bal }: Ctx) {
+export default async function compareRoutes(app: FastifyInstance, { bal, popularity }: Ctx) {
   app.post<{ Body: { kind: 'direction' | 'programme'; ids: string[]; grades?: Record<string, number> } }>(
     '/api/compare',
     {
@@ -55,6 +55,7 @@ export default async function compareRoutes(app: FastifyInstance, { bal }: Ctx) 
           return reply
             .code(404)
             .send({ statusCode: 404, error: 'Not Found', message: `Няма направление ${unknown.join(', ')}` });
+        void popularity.bump(ids, req.ip);
         const items = await Promise.all(
           ids.map(async (code) => {
             const d = directionByCode(code)!;

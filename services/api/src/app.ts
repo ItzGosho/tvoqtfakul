@@ -27,6 +27,7 @@ import exploreRoutes from './routes/explore.js';
 import consultantRoutes from './routes/consultants.js';
 import assistantRoutes from './routes/assistant.js';
 import compareRoutes from './routes/compare.js';
+import { popularity } from './lib/popularity.js';
 
 export interface Ctx {
   db: Db;
@@ -37,6 +38,8 @@ export interface Ctx {
   /** AI помощник „Попитай“ с Claude; null → демо (отговаря директно от откъсите). */
   assistant: AssistantEngine | null;
   session: ReturnType<typeof registerAuth>;
+  /** Интерес към направленията (за най-популярните в „Сравни“). */
+  popularity: ReturnType<typeof popularity>;
 }
 
 export interface BuildOptions {
@@ -125,6 +128,7 @@ export async function buildApp(opts: BuildOptions): Promise<FastifyInstance> {
     ai: opts.ai ?? null,
     assistant: opts.assistant ?? null,
     session,
+    popularity: popularity(opts.db),
   };
   await app.register(authRoutes, ctx);
   await app.register(meRoutes, ctx);
