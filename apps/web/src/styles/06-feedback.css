@@ -35,22 +35,25 @@
 }
 .empty {
   text-align: center;
-  padding: 32px 16px;
+  padding: 24px 16px;
   color: var(--muted);
-}
-.empty > svg {
-  margin-bottom: 12px;
 }
 .empty h3 {
   color: var(--text);
-  font-size: 0.9375rem;
+  font-size: 1rem;
+  font-weight: 600;
 }
 .empty p {
-  font-size: 0.8125rem;
-  margin: 8px 0 16px;
+  max-width: 48ch;
+  margin: 8px auto 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
 }
-.empty .primary {
-  margin-top: 16px;
+.empty > :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
 }
 /* Несъществуващ адрес и грешка при показване: като заглавието на обикновена страница, не празна кутия. */
 .status-page {

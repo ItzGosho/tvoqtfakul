@@ -19,12 +19,6 @@
   .desktop-nav svg {
     display: none;
   }
-  .countdown-panel {
-    flex-wrap: wrap;
-  }
-  .countdown-panel > .secondary {
-    margin-left: 50px;
-  }
   .stats-grid {
     gap: 14px;
   }
@@ -106,22 +100,13 @@
     margin-bottom: 24px;
   }
   .auth-layout {
-    gap: 30px;
-  }
-  .auth-story h1 {
-    font-size: 2rem;
-  }
-  .auth-quote {
-    font-size: 0.9375rem;
+    gap: 32px;
   }
   .auth-form {
-    padding: 25px;
+    padding: 24px;
   }
   .stats-grid {
     grid-template-columns: 1fr 1fr;
-  }
-  .dashboard-top {
-    grid-template-columns: 1fr;
   }
   .teacher-top {
     grid-template-columns: 1fr;
@@ -216,21 +201,11 @@
     position: static;
     padding-top: 0;
   }
-  .auth-story > svg {
-    display: none;
-  }
-  .auth-story h1 {
-    font-size: 1.9rem;
-    margin: 10px 0;
-  }
-  .auth-story > p:not(.eyebrow) {
-    font-size: 0.875rem;
-  }
-  .auth-quote {
+  .auth-benefits {
     display: none;
   }
   .auth-form {
-    padding: 25px 20px;
+    padding: 24px 20px;
   }
   .stats-grid {
     gap: 12px;
@@ -247,32 +222,8 @@
   .stat small {
     font-size: 0.6875rem;
   }
-  .countdown-panel {
-    padding: 25px 20px;
-    gap: 13px;
-    align-items: flex-start;
-  }
-  .countdown-panel > svg {
-    width: 22px;
-  }
-  .countdown-panel strong {
-    font-size: 3.25rem;
-    gap: 13px;
-  }
-  .countdown-panel strong span {
-    font-size: 0.75rem;
-  }
-  .countdown-panel > .secondary {
-    margin: 0 0 0 35px;
-  }
-  .dashboard-top {
-    margin-bottom: 28px;
-  }
   .feature {
     padding: 24px;
-  }
-  .feature-grid {
-    gap: 0;
   }
   .home-hero {
     padding: 25px 0 45px;
@@ -350,37 +301,25 @@
     padding: 0;
   }
   .chat-heading {
-    padding: 18px 15px;
-    gap: 9px;
+    padding: 16px;
     flex-wrap: wrap;
   }
-  .chat-heading h2 {
-    font-size: 0.875rem;
-  }
-  .chat-heading .badge {
-    font-size: 0.625rem;
-    padding: 3px 6px;
-    margin-left: 51px;
+  .chat-panel > .stepper {
+    padding: 12px 16px 0;
   }
   .messages {
-    padding: 20px 15px;
+    padding: 20px 16px;
     min-height: 300px;
     max-height: 440px;
   }
   .message {
     max-width: 94%;
   }
-  .message p {
-    font-size: 0.8125rem;
-    padding: 14px;
-  }
   .chat-compose {
-    padding: 18px 15px;
+    padding: 16px;
   }
   .chat-privacy {
-    font-size: 0.6875rem;
-    line-height: 1.7;
-    padding: 0 15px 18px;
+    padding: 0 16px 16px;
   }
   .editor-grid aside {
     grid-template-columns: 1fr;

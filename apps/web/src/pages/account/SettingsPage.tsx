@@ -44,7 +44,7 @@ export function SettingsPage() {
             <Field label="Текуща парола">
               {(id) => <input id={id} name="current" type="password" autoComplete="current-password" required />}
             </Field>
-            <Field label="Нова парола (поне 10 символа)">
+            <Field label="Нова парола" hint="Поне 10 символа.">
               {(id) => (
                 <input id={id} name="next" type="password" autoComplete="new-password" minLength={10} required />
               )}
@@ -62,9 +62,9 @@ export function SettingsPage() {
         </section>
         <section className="panel stack">
           <h2>Твоите данни</h2>
-          <p>Изтегли копие на информацията от профила си.</p>
+          <p>Изтегли копие на информацията от профила си като файл JSON.</p>
           <button className="secondary" disabled={exportData.isPending} onClick={() => exportData.mutate(undefined)}>
-            Изтегли моите данни
+            {exportData.isPending ? 'Подготвям файла…' : 'Изтегли моите данни'}
           </button>
           <ErrorBox error={exportData.error} />
           <hr />
@@ -85,7 +85,7 @@ export function SettingsPage() {
               <span>Разбирам, че профилът ми ще бъде изтрит завинаги.</span>
             </label>
             <button className="danger" disabled={remove.isPending}>
-              Изтрий профила завинаги
+              {remove.isPending ? 'Изтриване…' : 'Изтрий профила завинаги'}
             </button>
           </form>
           <ErrorBox error={remove.error} />

@@ -22,7 +22,6 @@ export function ProfilePage() {
   return (
     <>
       <PageHeading
-        eyebrow="Личен профил"
         title="Твоите оценки и цели"
         description="Можеш да използваш очаквани оценки и да ги променяш по всяко време."
       />
@@ -34,13 +33,41 @@ export function ProfilePage() {
           <>
             {!q.data.fit && <QuizNudge where="profile" />}
             <div className="detail-grid">
-              <section className="panel">
+              {/* InlineGrades е панел сам по себе си: без втора рамка около него. */}
+              <div className="profile-main">
                 <InlineGrades profile />
-                <ErrorBox error={mutation.error} />
-                {mutation.isSuccess && <Success>Оценките са запазени.</Success>}
-              </section>
-              <section className="panel stack">
+                <p className="muted">
+                  Оценките по отделни предмети се добавят в страницата на специалността, когато са нужни. Запази ги тук,
+                  за да се използват за целите ти.
+                </p>
+                <section className="panel">
+                  <h2>Запазени специалности</h2>
+                  {q.data.targets.length ? (
+                    q.data.targets.map((id) => (
+                      <div className="list-row" key={id}>
+                        <Link to={`/programmes/${id}`}>
+                          {catalogue.data?.find((p) => p.id === id)?.name ?? 'Специалност'}
+                        </Link>
+                        <button
+                          className="text-button"
+                          onClick={() => mutation.mutate({ targets: q.data!.targets.filter((x) => x !== id) })}
+                          disabled={mutation.isPending}
+                        >
+                          Премахни
+                        </button>
+                      </div>
+                    ))
+                  ) : (
+                    <p className="muted">
+                      Още нямаш запазени специалности. <Link to="/calculator">Добави от калкулатора</Link>
+                    </p>
+                  )}
+                </section>
+              </div>
+              <section className="panel profile-prefs">
                 <h2>Предпочитания</h2>
+                <p className="muted">Запазват се веднага при избор.</p>
+                <ErrorBox error={mutation.error} />
                 <ChoiceChips
                   label="Град"
                   multiple
@@ -81,32 +108,7 @@ export function ProfilePage() {
                   options={GRADUATION_YEARS.map((y) => ({ id: String(y), label: String(y) }))}
                   onChange={(v) => v[0] && mutation.mutate({ graduationYear: Number(v[0]) })}
                 />
-                <hr />
-                <h2>Запазени специалности</h2>
-                {q.data.targets.length ? (
-                  q.data.targets.map((id) => (
-                    <div className="list-row" key={id}>
-                      <Link to={`/programmes/${id}`}>
-                        {catalogue.data?.find((p) => p.id === id)?.name ?? 'Специалност'}
-                      </Link>
-                      <button
-                        className="text-button"
-                        onClick={() => mutation.mutate({ targets: q.data!.targets.filter((x) => x !== id) })}
-                        disabled={mutation.isPending}
-                      >
-                        Премахни
-                      </button>
-                    </div>
-                  ))
-                ) : (
-                  <p>
-                    Още нямаш цели. <Link to="/calculator">Добави от калкулатора</Link>.
-                  </p>
-                )}
-                <p className="muted">
-                  Оценките по отделни предмети се добавят в страницата на специалността, когато са нужни. Запази ги тук,
-                  за да се използват за целите ти.
-                </p>
+                {mutation.isSuccess && <Success>Промените са запазени</Success>}
               </section>
             </div>
           </>

@@ -3,21 +3,19 @@ import { Link } from 'react-router-dom';
 import { useGet } from '../../lib/api';
 import { useSession } from '../../lib/session';
 import { asMatch, Results } from '../../components/results';
-import { Empty, ErrorBox, PageHeading, Skeleton, Stat } from '../../components/ui';
-import { Calendar, Compass, Sparkles } from '../../components/icons';
+import { Empty, ErrorBox, PageHeading, Skeleton } from '../../components/ui';
+import { Check } from '../../components/icons';
 import { date } from '../../lib/format';
 import type { Overview } from '../../lib/types';
 
+const days = (n: number) => `${n.toLocaleString('bg-BG')} ${n === 1 ? 'ден' : 'дни'}`;
+
 export function DashboardPage() {
-  const { user, flags } = useSession();
+  const { flags } = useSession();
   const q = useGet<Overview>('/api/me/overview');
   return (
     <>
-      <PageHeading
-        eyebrow="Твоята посока"
-        title={`Здравей, ${user?.name.split(' ')[0] ?? ''}.`}
-        description="Всяка малка стъпка те приближава до твоя избор."
-      >
+      <PageHeading title="Моите цели" description="Шансовете ти по запазените оценки и какво да направиш след това.">
         <Link className="secondary" to="/profile">
           Редактирай оценките
         </Link>
@@ -28,94 +26,92 @@ export function DashboardPage() {
       ) : (
         q.data && (
           <>
-            <NextStepCard step={q.data.next} days={q.data.countdown.daysToBelDzi} />
-            <ol className="journey-steps">
-              {q.data.steps.map((s) => (
-                <li key={s.id}>
-                  <Link to={nextSteps[s.id].to}>
-                    {s.done ? '✓' : '○'} {s.title}
-                  </Link>
-                </li>
-              ))}
-            </ol>
-            <div className="dashboard-top">
-              <section className="countdown-panel">
-                <Calendar size={28} />
-                <div>
-                  <p>ДЗИ по български език и литература</p>
-                  <strong>
-                    {q.data.countdown.daysToBelDzi}
-                    <span>дни до изпита</span>
-                  </strong>
-                  <small>{date(q.data.countdown.belDzi)}</small>
-                </div>
-                <Link className="secondary" to="/dzi">
-                  Моят план за БЕЛ
-                </Link>
-              </section>
-              <Stat
-                label="Запазени цели"
-                value={q.data.profile.targets.length}
-                note="До 20 специалности, които те вълнуват"
-              />
-            </div>
-            <div className="section-line">
-              <div>
-                <h2>Твоите цели</h2>
-                <p>Актуални според запазените ти оценки.</p>
+            <NextStepCard step={q.data.next}>
+              <ol className="journey-steps" aria-label="Твоят път">
+                {q.data.steps.map((s) => (
+                  <li key={s.id} className={s.done ? 'done' : undefined}>
+                    <span className="journey-mark" aria-hidden="true">
+                      {s.done && <Check size={14} />}
+                    </span>
+                    <Link to={nextSteps[s.id].to}>{s.title}</Link>
+                    <span className="sr-only">{s.done ? ' (готово)' : ' (предстои)'}</span>
+                  </li>
+                ))}
+              </ol>
+            </NextStepCard>
+            <dl className="fact-blocks cols-3 dashboard-facts">
+              <div className="fact-block">
+                <dt>ДЗИ по български език и литература</dt>
+                <dd className="fact-value">{days(q.data.countdown.daysToBelDzi)}</dd>
+                <dd className="fact-lead">{date(q.data.countdown.belDzi)}</dd>
+                <dd>
+                  <Link to="/dzi">Моят план за БЕЛ</Link>
+                </dd>
               </div>
-              <Link className="secondary" to="/calculator">
-                Добави специалност
-              </Link>
-            </div>
-            {q.data.profile.targets.length ? (
-              <>
-                <Results match={asMatch(q.data.targets.results, q.data.targets.margin)} />
-                {q.data.targets.results.some((r) => r.error) && (
-                  <div className="notice warning">
-                    Някои цели вече не могат да се изчислят. Прегледай ги в профила си.
-                  </div>
-                )}
-              </>
-            ) : (
-              <Empty title="Още нямаш цели. Добави от калкулатора.">
-                <Link className="secondary" to="/calculator">
-                  Разгледай възможностите
-                </Link>
-              </Empty>
-            )}
-            <section className="panel">
-              <h2>Моята посока</h2>
-              {q.data.profile.fit?.directions.map((d) => (
-                <Link className="badge" key={d.code} to={`/directions/${d.code}`}>
-                  {d.name}
-                </Link>
-              ))}
-              <p>
-                <Link className="secondary" to="/directions?result=1">
-                  Виж университетите
-                </Link>
-              </p>
-            </section>
-            <div className="cards-grid feature-grid">
-              {flags?.ai_interview && (
-                <Link to="/interview" className="panel feature">
-                  <Sparkles />
-                  <h3>Коя посока е твоята?</h3>
-                  <p>Кратък разговор за интересите ти.</p>
-                </Link>
+              <div className="fact-block">
+                <dt>Втори ДЗИ</dt>
+                <dd className="fact-value">{days(q.data.countdown.daysToSecondDzi)}</dd>
+                <dd className="fact-lead">{date(q.data.countdown.secondDzi)}</dd>
+                <dd className="fact-foot">
+                  <Link to="/second-dzi">Избери предмет</Link>
+                  <Link to="/calendar">Всички дати</Link>
+                </dd>
+              </div>
+              <div className="fact-block">
+                <dt>Запазени цели</dt>
+                <dd className="fact-value">
+                  {q.data.profile.targets.length} <small>от 20</small>
+                </dd>
+                <dd className="fact-lead">Специалностите, които следиш</dd>
+                <dd>
+                  <Link to="/calculator">Добави специалност</Link>
+                </dd>
+              </div>
+            </dl>
+            <section className="dashboard-section">
+              <h2>Твоите цели</h2>
+              {q.data.profile.targets.length ? (
+                <>
+                  <p className="lede">Шансовете са по оценките, запазени в профила ти.</p>
+                  <Results match={asMatch(q.data.targets.results, q.data.targets.margin)} />
+                  {q.data.targets.results.some((r) => r.error) && (
+                    <div className="notice warning">
+                      Някои цели вече не могат да се изчислят. Прегледай ги в профила си.
+                    </div>
+                  )}
+                </>
+              ) : (
+                <Empty title="Още нямаш цели">
+                  <p>Запази специалност от калкулатора или от страницата ѝ и шансовете ти ще се появят тук.</p>
+                  <Link className="secondary" to="/calculator">
+                    Към калкулатора
+                  </Link>
+                </Empty>
               )}
-              <Link to="/second-dzi" className="panel feature">
-                <Compass />
-                <h3>Избери втори ДЗИ</h3>
-                <p>Виж кой предмет отваря повече възможности.</p>
-              </Link>
-              <Link to="/calendar" className="panel feature">
-                <Calendar />
-                <h3>Важните дати</h3>
-                <p>Следващият ДЗИ е на {date(q.data.countdown.secondDzi)}.</p>
-              </Link>
-            </div>
+            </section>
+            {!!q.data.profile.fit?.directions.length && (
+              <section className="dashboard-section">
+                <h2>Моята посока</h2>
+                <ul className="fit-list">
+                  {q.data.profile.fit.directions.map((d) => (
+                    <li key={d.code}>
+                      <Link to={`/directions/${d.code}`}>{d.name}</Link>
+                      {d.why && <p>{d.why}</p>}
+                    </li>
+                  ))}
+                </ul>
+                <div className="actions">
+                  <Link className="secondary" to="/directions?result=1">
+                    Виж университетите
+                  </Link>
+                  {flags?.ai_interview && (
+                    <Link className="text-button" to="/interview">
+                      Нов разговор с ИИ
+                    </Link>
+                  )}
+                </div>
+              </section>
+            )}
           </>
         )
       )}

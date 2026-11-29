@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../lib/api';
 import { queryClient, useMutation } from '../lib/query';
@@ -71,22 +71,32 @@ export const nextSteps: Record<StepId, { text: string; label: string; to: string
     to: '/directions?result=1',
   },
   secondDzi: { text: 'Виж кой втори ДЗИ ти помага най-много за целите ти.', label: 'Сравни', to: '/second-dzi' },
-  prepare: { text: 'Всичко е готово.', label: 'План за БЕЛ', to: '/dzi' },
+  prepare: { text: 'Всичко е готово. Остава подготовката за ДЗИ по БЕЛ.', label: 'План за БЕЛ', to: '/dzi' },
 };
-export function NextStepCard({ step, days, to }: { step: StepId; days?: number; to?: string }) {
+export function NextStepCard({
+  step,
+  days,
+  to,
+  children,
+}: {
+  step: StepId;
+  days?: number;
+  to?: string;
+  children?: ReactNode;
+}) {
   const next = nextSteps[step];
   return (
-    <section className="panel next-step">
-      <div>
-        <p className="eyebrow">Следваща стъпка</p>
+    <section className="panel next-step" aria-label="Следваща стъпка">
+      <div className="next-step-main">
         <h2>
           {next.text}
           {step === 'prepare' && days !== undefined ? ` Остават ${days} дни до ДЗИ по БЕЛ.` : ''}
         </h2>
+        <Link className="primary" to={to ?? next.to}>
+          {next.label}
+        </Link>
       </div>
-      <Link className="primary" to={to ?? next.to}>
-        {next.label}
-      </Link>
+      {children}
     </section>
   );
 }

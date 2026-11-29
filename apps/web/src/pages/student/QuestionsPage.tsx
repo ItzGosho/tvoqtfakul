@@ -29,38 +29,44 @@ export function QuestionsPage() {
       {q.isPending ? (
         <Skeleton />
       ) : q.data?.questions.length ? (
-        <div className="stack">
-          {q.data.questions.map((x) => (
-            <article className={`panel question ${x.answer && !x.seenAt ? 'unread' : ''}`} key={x.id}>
-              <div className="section-line">
-                <span className="eyebrow">
-                  {x.uniName ?? 'Общ въпрос'}
-                  {x.context ? ` · ${x.context}` : ''}
-                </span>
-                <span className={`status ${x.status}`}>{STATUS[x.status]}</span>
-              </div>
-              <p>
-                <strong>{x.text}</strong>
-              </p>
-              <small className="muted">Попита на {date(x.createdAt)}</small>
-              {x.answer && (
-                <div className="answer">
-                  <p>{x.answer}</p>
-                  <small className="muted">
-                    {x.answeredByName}
-                    {x.answeredByTitle ? `, ${x.answeredByTitle}` : ''} · {date(x.answeredAt)}
-                  </small>
+        <div className="question-list">
+          {q.data.questions.map((x) => {
+            const unreadAnswer = !!x.answer && !x.seenAt;
+            return (
+              <article className={`panel question${unreadAnswer ? ' unread' : ''}`} key={x.id}>
+                <div className="question-meta">
+                  <span>
+                    {x.uniName ?? 'Общ въпрос'}
+                    {x.context ? ` · ${x.context}` : ''}
+                  </span>
+                  <span className={`status ${unreadAnswer ? 'new' : x.status}`}>
+                    {unreadAnswer ? 'Нов отговор' : STATUS[x.status]}
+                  </span>
                 </div>
-              )}
-            </article>
-          ))}
+                <p className="question-text">{x.text}</p>
+                <small className="muted">Попита на {date(x.createdAt)}</small>
+                {x.answer && (
+                  <div className="answer">
+                    <p>{x.answer}</p>
+                    <small className="muted">
+                      {x.answeredByName}
+                      {x.answeredByTitle ? `, ${x.answeredByTitle}` : ''} · {date(x.answeredAt)}
+                    </small>
+                  </div>
+                )}
+              </article>
+            );
+          })}
         </div>
       ) : (
         <Empty title="Още нямаш въпроси">
           <p>
-            Бутонът „Попитай“ е на страницата на всяко <Link to="/directions">направление</Link>, специалност и
-            университет. Ако AI помощникът не знае отговора, ще ти предложи да питаш консултант.
+            Бутонът „Попитай“ е на страницата на всяко направление, специалност и университет. Ако ИИ помощникът не знае
+            отговора, ще ти предложи да питаш консултант.
           </p>
+          <Link className="secondary" to="/directions">
+            Към направленията
+          </Link>
         </Empty>
       )}
     </>

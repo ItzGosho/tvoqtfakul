@@ -46,10 +46,10 @@
 }
 .auth-layout {
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   max-width: 1000px;
   margin: 20px auto;
-  gap: 65px;
+  gap: 64px;
   /* Текстът е горе, до заглавието на формата (регистрацията е дълга; центрирано оставаше празно отгоре). */
   align-items: start;
 }
@@ -58,38 +58,53 @@
   top: 112px;
   padding-top: 24px;
 }
-.auth-story > svg {
-  margin-bottom: 28px;
+.auth-story h1 {
+  margin: 0;
+}
+.auth-story .lede {
+  margin-top: 12px;
+}
+/* Какво пази профилът: тих списък с отметки, не карти. */
+.auth-benefits {
+  display: grid;
+  gap: 12px;
+  margin: 32px 0 0;
+  padding: 24px 0 0;
+  border-top: 1px solid var(--border);
+  list-style: none;
+}
+.auth-benefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  line-height: 1.5;
+}
+.auth-benefits svg {
+  flex-shrink: 0;
+  margin-top: 2px;
   color: var(--accent);
 }
-.auth-story h1 {
-  font-size: 2.8rem;
-  line-height: 1.2;
-  margin: 20px 0;
-}
-.auth-story > p:not(.eyebrow) {
-  color: var(--muted);
-  line-height: 1.8;
-}
-.auth-quote {
-  margin-top: 50px;
-  border-left: 3px solid var(--accent);
-  padding-left: 23px;
-  font-size: 1.1rem;
-  line-height: 1.8;
-}
 .auth-form {
-  padding: 36px;
-}
-.auth-form > p {
-  margin-bottom: 24px;
-  font-size: 0.875rem;
+  padding: 32px;
 }
 .auth-form > form + p {
   margin-top: 24px;
 }
 .auth-form > small {
-  display: block;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 16px;
   border-top: 1px solid var(--border);
-  padding-top: 18px;
+  padding-top: 16px;
+}
+.auth-form .text-button {
+  align-self: flex-start;
+  margin-top: -8px;
+}
+.auth-note {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
 }

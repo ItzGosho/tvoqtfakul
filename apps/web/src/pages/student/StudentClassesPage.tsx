@@ -14,11 +14,7 @@ export function StudentClassesPage() {
   const [leaving, setLeaving] = useState('');
   return (
     <>
-      <PageHeading
-        eyebrow="Заедно в следващата стъпка"
-        title="Моите класове"
-        description="Учителят ти може да помогне с избора."
-      />
+      <PageHeading title="Моите класове" description="Учителят ти може да помогне с избора." />
       <div className="detail-grid">
         <section className="panel stack">
           <h2>Влез с код от учителя</h2>

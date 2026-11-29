@@ -8,7 +8,6 @@ import { api, useGet } from '../../lib/api';
 import { useMutation, queryClient } from '../../lib/query';
 import { useSession } from '../../lib/session';
 import { Confirm, ErrorBox, Field, PageHeading, Skeleton } from '../../components/ui';
-import { Compass, Sparkles } from '../../components/icons';
 import type { Interview } from '../../lib/types';
 
 export function InterviewPage() {
@@ -74,47 +73,37 @@ export function InterviewPage() {
       }),
     enabled: !!done && !!interview?.result,
   });
-  if (flags && !flags.ai_interview) return <div className="notice warning">AI интервюто е временно недостъпно.</div>;
+  if (flags && !flags.ai_interview) return <div className="notice warning">ИИ интервюто е временно недостъпно.</div>;
   return (
     <>
       <PageHeading
-        eyebrow="Открий своята посока"
         title="Какво те вълнува?"
         description="Кратък разговор за интересите ти. Без верни и грешни отговори."
       />
       <div className="interview-layout">
         <aside className="panel interview-sidebar">
-          <span className="icon-tile">
-            <Compass size={30} />
-          </span>
-          <h2>Малко повече за теб</h2>
+          <h2>Как протича</h2>
           <p>Разкажи какво обичаш да правиш, какви задачи ти се отдават и как си представяш бъдещето.</p>
           <ol>
             <li>Сподели интересите си</li>
             <li>Помисли за силните си страни</li>
             <li>Разгледай предложените посоки</li>
           </ol>
-          <div className="notice">Предложенията са отправна точка. Изборът остава твой.</div>
+          <p className="interview-note">Предложенията са отправна точка. Изборът остава твой.</p>
           <Link to="/directions">Разгледай всички направления</Link>
         </aside>
         <section className="panel chat-panel">
           <div className="chat-heading">
-            <span className="icon-tile">
-              <Sparkles />
-            </span>
             <div>
-              <h2>Твоят помощник за избор</h2>
-              <p>
-                {id
-                  ? done
-                    ? 'Твоите предложения са готови'
-                    : `Въпрос ${Math.min((interview?.turn ?? 0) + 1, status.data?.maxTurns ?? 10)} от ${status.data?.maxTurns ?? 10}`
-                  : 'Около 10 кратки въпроса'}
-              </p>
+              <h2>Разговор с ИИ</h2>
+              {/* По време на разговора напредъкът е в лентата отдолу, не и тук. */}
+              {(!id || done) && (
+                <p>{done ? 'Твоите предложения са готови' : `Около ${status.data?.maxTurns ?? 10} кратки въпроса`}</p>
+              )}
             </div>
             {(interview?.engine ?? status.data?.engine) === 'demo' && <span className="badge">Демо режим</span>}
           </div>
-          {id && (
+          {id && !done && (
             <Stepper
               label="Въпрос"
               current={Math.min((interview?.turn ?? 0) + 1, status.data?.maxTurns ?? 10)}
@@ -132,8 +121,6 @@ export function InterviewPage() {
             <div className="messages" aria-live="polite" tabIndex={0} aria-label="Разговор">
               {!id ? (
                 <div className="chat-welcome">
-                  <Sparkles size={40} />
-                  <h3>Тук започва твоята посока.</h3>
                   <p>Ще ти задам няколко въпроса, за да намерим направления, близки до интересите ти.</p>
                   <button
                     className="primary"
@@ -147,7 +134,7 @@ export function InterviewPage() {
               ) : (
                 messages.map((m, i) => (
                   <div key={i} className={`message ${m.role}`}>
-                    <span>{m.role === 'user' ? 'Ти' : 'Съветник'}</span>
+                    <span>{m.role === 'user' ? 'Ти' : 'ИИ'}</span>
                     <p>{m.content}</p>
                   </div>
                 ))
@@ -165,8 +152,7 @@ export function InterviewPage() {
               <h2>Посоки, които си струва да разгледаш</h2>
               <p>{interview.result.summary}</p>
               {interview.result.directions.map((d) => (
-                <Link className="panel" key={d.code} to={`/directions/${d.code}`}>
-                  <span className="eyebrow">{d.code}</span>
+                <Link className="fit-result" key={d.code} to={`/directions/${d.code}`}>
                   <h3>{d.name}</h3>
                   <p>{d.why}</p>
                 </Link>

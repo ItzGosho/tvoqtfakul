@@ -1,6 +1,6 @@
 import { useId, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { AlertCircle, Check, ExternalLink, Inbox } from './icons';
+import { AlertCircle, Check, ExternalLink } from './icons';
 import { ApiError, useGet } from '../lib/api';
 import type { ProgrammeDetail } from '../lib/types';
 import { safeUrl } from '../lib/format';
@@ -89,10 +89,10 @@ export function Skeleton() {
     </div>
   );
 }
+/** Празно място в списък или колона: заглавие и по желание изречение и едно действие. Без икона. */
 export function Empty({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <div className="empty">
-      <Inbox size={28} />
       <h3>{title}</h3>
       {children}
     </div>

@@ -3,8 +3,8 @@ import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../../lib/api';
 import { queryClient, useMutation } from '../../lib/query';
 import { useSession } from '../../lib/session';
-import { Empty, ErrorBox, Field, authFieldError } from '../../components/ui';
-import { Compass, Shield } from '../../components/icons';
+import { ErrorBox, Field, StatusPage, authFieldError } from '../../components/ui';
+import { Check, Shield } from '../../components/icons';
 import type { User } from '../../lib/types';
 import { homeFor } from '../../lib/routes';
 import { unis } from '../../lib/format';
@@ -30,25 +30,52 @@ export function AuthPage({ register = false }: { register?: boolean }) {
       navigate(safeNext ?? homeFor(user), { replace: true });
     },
   });
+  // Грешка, показана под поле (грешна парола, зает имейл), не се повтаря в общото каре.
+  const shownOnField = ['name', 'email', 'password', 'consultantTitle', 'consultantProofUrl'].some((field) =>
+    authFieldError(mutation.error, field),
+  );
   if (user) return <Navigate to={homeFor(user)} replace />;
   if (register && flags && !flags.registration)
     return (
-      <Empty title="Регистрацията временно е спряна">
-        <Link to="/login">Към вход</Link>
-      </Empty>
+      <StatusPage title="Регистрацията временно е спряна" description="Ако вече имаш профил, можеш да влезеш.">
+        <Link className="secondary" to="/login">
+          Към вход
+        </Link>
+      </StatusPage>
     );
   return (
     <div className="auth-layout">
       <section className="auth-story">
-        <Compass size={48} />
-        <p className="eyebrow">Твоята посока на едно място</p>
-        <h1>{register ? 'Направи първата стъпка.' : 'Добре дошъл отново.'}</h1>
-        <p>Запази направленията и специалностите си, питай консултант и следи сроковете.</p>
-        <div className="auth-quote">„Не е нужно да знаеш всички отговори, за да намериш своята посока.“</div>
+        <h1>{register ? 'Създай профил' : 'Вход'}</h1>
+        {register && role === 'consultant' ? (
+          <p className="lede">
+            Консултантите отговарят на въпросите на кандидат-студенти. Администратор проверява профила преди одобрение.
+          </p>
+        ) : (
+          <>
+            <p className="lede">
+              {register
+                ? 'Профилът пази избора ти, за да продължиш оттам, докъдето стигна.'
+                : 'Продължи оттам, докъдето стигна.'}
+            </p>
+            <ul className="auth-benefits">
+              <li>
+                <Check size={18} />
+                Оценките ти и балът по специалностите
+              </li>
+              <li>
+                <Check size={18} />
+                До 20 цели с шансовете ти за прием
+              </li>
+              <li>
+                <Check size={18} />
+                Въпроси към кариерен консултант
+              </li>
+            </ul>
+          </>
+        )}
       </section>
-      <section className="panel auth-form">
-        <h2>{register ? 'Създай профил' : 'Вход'}</h2>
-        <p className="muted">{register ? 'Няколко данни и започваме.' : 'Продължи оттам, докъдето стигна.'}</p>
+      <section className="panel auth-form" aria-label={register ? 'Регистрация' : 'Вход'}>
         <form
           className="stack"
           onSubmit={(e) => {
@@ -139,7 +166,7 @@ export function AuthPage({ register = false }: { register?: boolean }) {
               >
                 {(id) => <input id={id} name="proof" type="url" required pattern="https://.*" maxLength={500} />}
               </Field>
-              <p className="muted">
+              <p className="auth-note">
                 {uni ? 'Използвай служебния си имейл на университета. ' : ''}Работното време по подразбиране е пон–пет
                 10:00–16:00; ще можеш да го смениш след вход.
               </p>
@@ -148,7 +175,7 @@ export function AuthPage({ register = false }: { register?: boolean }) {
           {register && role === 'teacher' && (
             <Field label="Училище">{(id) => <input id={id} name="school" required maxLength={200} />}</Field>
           )}
-          <ErrorBox error={mutation.error} />
+          {!shownOnField && <ErrorBox error={mutation.error} />}
           <button className="primary" disabled={mutation.isPending}>
             {mutation.isPending ? 'Момент…' : register ? 'Създай профил' : 'Влез'}
           </button>
