@@ -1,7 +1,16 @@
 import { useGet } from '../../lib/api';
-import { Empty, ErrorBox, PageHeading, Skeleton, Stat } from '../../components/ui';
+import { Empty, ErrorBox, PageHeading, Skeleton } from '../../components/ui';
+import { Figures } from '../../components/facts';
 import { date, number } from '../../lib/format';
+import { upperFirst } from '../../lib/text';
 import { AdminNav } from './AdminNav';
+
+const monthName = (month: string) => {
+  const d = new Date(`${month}-01T00:00:00`);
+  return Number.isNaN(d.getTime())
+    ? month
+    : upperFirst(d.toLocaleDateString('bg-BG', { month: 'long', year: 'numeric' }));
+};
 
 export function UsagePage() {
   const q = useGet<{
@@ -16,7 +25,7 @@ export function UsagePage() {
   }>('/api/admin/ai-usage');
   return (
     <>
-      <PageHeading title="Разход за AI" description="Текущ месечен бюджет и използване." />
+      <PageHeading title="Разход за ИИ" description="Текущ месечен бюджет и използване." />
       <AdminNav />
       <ErrorBox error={q.error} />
       {q.isPending ? (
@@ -24,26 +33,43 @@ export function UsagePage() {
       ) : (
         q.data && (
           <>
-            <div className="stats-grid">
-              <Stat label="Разход" value={`${number(q.data.costEur)} €`} />
-              <Stat label="Месечен таван" value={`${number(q.data.capEur)} €`} />
-              <Stat label="Заявки" value={q.data.calls} />
-              <Stat
-                label="Входни / изходни токени"
-                value={`${number(q.data.inputTokens, 0)} / ${number(q.data.outputTokens, 0)}`}
-              />
-            </div>
+            <Figures
+              label="Този месец"
+              items={[
+                ['Разход', `${number(q.data.costEur)} €`],
+                ['Месечен таван', `${number(q.data.capEur)} €`],
+                ['Заявки', number(q.data.calls, 0)],
+                ['Входни / изходни токени', `${number(q.data.inputTokens, 0)} / ${number(q.data.outputTokens, 0)}`],
+              ]}
+            />
             <section className="panel">
               <h2>
-                {q.data.month} · {q.data.model}
+                {monthName(q.data.month)} · {q.data.model}
               </h2>
-              {q.data.daily.map((d) => (
-                <div className="list-row" key={d.day}>
-                  <span>{date(d.day)}</span>
-                  <strong>{d.calls} заявки</strong>
+              {q.data.daily.length ? (
+                <div className="table-scroll">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Ден</th>
+                        <th className="num">Заявки</th>
+                        <th className="num">Разход</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {q.data.daily.map((d) => (
+                        <tr key={d.day}>
+                          <td>{date(d.day)}</td>
+                          <td className="num">{number(d.calls, 0)}</td>
+                          <td className="num">{d.costEur == null ? '—' : `${number(d.costEur)} €`}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
-              ))}
-              {!q.data.daily.length && <Empty title="Няма платени заявки за месеца" />}
+              ) : (
+                <Empty title="Няма платени заявки за месеца" />
+              )}
             </section>
           </>
         )

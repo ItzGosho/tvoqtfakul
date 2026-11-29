@@ -152,3 +152,17 @@ export function FactBlock({
     </div>
   );
 }
+
+/** Числа на работните екрани (админ, учител): етикет → число, в един ред без карти. */
+export function Figures({ items, label }: { items: [string, ReactNode][]; label?: string }) {
+  return (
+    <dl className="fact-blocks figures" aria-label={label}>
+      {items.map(([name, value]) => (
+        <div className="fact-block" key={name}>
+          <dt>{name}</dt>
+          <dd className="fact-value">{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}

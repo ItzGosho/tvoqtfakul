@@ -59,3 +59,5 @@ export const upperFirst = (s: string) => s.charAt(0).toLocaleUpperCase('bg-BG') 
 
 /** „27 ноември 2026 г.“ + „.“ → без двойна точка. */
 export const endSentence = (s: string) => (/[.!?…]$/.test(s.trim()) ? s.trim() : `${s.trim()}.`);
+/** Брой с дума: „1 ученик“, „5 ученици“. */
+export const count = (n: number, one: string, many: string) => `${n.toLocaleString('bg-BG')} ${n === 1 ? one : many}`;

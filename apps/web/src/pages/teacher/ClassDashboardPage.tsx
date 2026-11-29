@@ -2,10 +2,19 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api, useAction, useGet } from '../../lib/api';
 import { queryClient, useMutation } from '../../lib/query';
-import { Confirm, Empty, ErrorBox, PageHeading, Skeleton, Stat } from '../../components/ui';
-import { Users } from '../../components/icons';
+import { Confirm, Empty, ErrorBox, PageHeading, Skeleton } from '../../components/ui';
+import { Figures } from '../../components/facts';
+import { count } from '../../lib/text';
 import { subjects } from '../../lib/format';
 import type { ClassDashboard } from '../../lib/types';
+
+const COLUMNS: Record<string, string> = {
+  in: 'Влизаш',
+  close: 'На косъм',
+  out: 'Нереалистично',
+  unknown: 'Няма данни',
+  notEligible: 'Нужни оценки',
+};
 
 export function ClassDashboardPage() {
   const { id = '' } = useParams();
@@ -25,19 +34,12 @@ export function ClassDashboardPage() {
       <Link to="/teacher" className="breadcrumb">
         Моите класове / Табло
       </Link>
-      <PageHeading
-        eyebrow="Поглед към класа"
-        title={d.class.name}
-        description="Малко подкрепа днес. По-уверен избор утре."
-      />
+      <PageHeading title={d.class.name} description="Обобщение на оценките и целите на учениците в класа." />
       <div className="teacher-top">
-        <section className="join-code-panel">
-          <div>
-            <p className="eyebrow">Код за присъединяване</p>
-            <strong className="join-code">{d.class.joinCode}</strong>
-            <p>tvoqtfakul.tech · Моите класове · Влез с код</p>
-          </div>
-          <Users size={52} />
+        <section className="panel join-code-panel">
+          <h2>Код за присъединяване</h2>
+          <strong className="join-code">{d.class.joinCode}</strong>
+          <p>tvoqtfakul.tech · Моите класове · Влез с код</p>
         </section>
         <section className="panel stack">
           <h2>Споделете с класа</h2>
@@ -60,40 +62,36 @@ export function ClassDashboardPage() {
           <ErrorBox error={rotate.error} />
         </section>
       </div>
-      <div className="stats-grid">
-        <Stat label="Ученици в класа" value={d.members} />
-        <Stat label="Въвели оценки" value={d.withGrades} />
-        <Stat label="Избрали цели" value={d.withTargets} />
-        <Stat label="Още не са започнали" value={d.notStarted} />
-      </div>
+      <Figures
+        label="Класът накратко"
+        items={[
+          ['Ученици в класа', d.members],
+          ['Въвели оценки', d.withGrades],
+          ['Избрали цели', d.withTargets],
+          ['Още не са започнали', d.notStarted],
+        ]}
+      />
       <div className="detail-grid">
         <section className="panel">
           <h2>Как изглеждат целите?</h2>
           <p className="muted">Брой цели, а не брой ученици.</p>
-          {Object.entries(d.targetColumns).map(([key, value]) => (
-            <div className="distribution-row" key={key}>
-              <span>
-                {(
-                  {
-                    in: 'Влизаш',
-                    close: 'На косъм',
-                    out: 'Нереалистично',
-                    unknown: 'Няма данни',
-                    notEligible: 'Нужни оценки',
-                  } as Record<string, string>
-                )[key] ?? key}
-              </span>
-              <meter min={0} max={Math.max(1, ...Object.values(d.targetColumns))} value={value} aria-label={key} />
-              <strong>{value}</strong>
-            </div>
-          ))}
+          {Object.entries(d.targetColumns).map(([key, value]) => {
+            const name = COLUMNS[key] ?? key;
+            return (
+              <div className="distribution-row" key={key}>
+                <span>{name}</span>
+                <meter min={0} max={Math.max(1, ...Object.values(d.targetColumns))} value={value} aria-label={name} />
+                <strong>{value}</strong>
+              </div>
+            );
+          })}
         </section>
         <section className="panel">
           <h2>Избор на втори ДЗИ</h2>
           {Object.entries(d.secondDzi).map(([key, value]) => (
             <div className="list-row" key={key}>
               <span>{subjects[key] ?? key}</span>
-              <strong>{value} ученици</strong>
+              <strong>{count(value, 'ученик', 'ученици')}</strong>
             </div>
           ))}
           {!Object.keys(d.secondDzi).length && <Empty title="Все още няма избран втори ДЗИ" />}

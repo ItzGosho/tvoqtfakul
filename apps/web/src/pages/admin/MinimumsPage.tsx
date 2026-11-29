@@ -41,6 +41,8 @@ export function MinimumsPage() {
             <textarea
               id={id}
               rows={12}
+              className="csv-input"
+              spellCheck={false}
               value={csv}
               maxLength={2_000_000}
               onChange={(e) => {
@@ -52,7 +54,7 @@ export function MinimumsPage() {
         </Field>
         <ErrorBox error={fileError ?? m.error} />
         {m.isSuccess && <Success>Импортирани редове: {m.data?.imported}</Success>}
-        <button className="primary" disabled={!csv.trim() || m.isPending} onClick={() => setConfirm(true)}>
+        <button className="primary align-start" disabled={!csv.trim() || m.isPending} onClick={() => setConfirm(true)}>
           Преглед и импорт
         </button>
         {confirm && (

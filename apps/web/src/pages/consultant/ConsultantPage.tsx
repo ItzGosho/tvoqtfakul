@@ -1,12 +1,19 @@
 // Табло на кариерния консултант: входящи въпроси, отговор, затваряне/доклад, работно време.
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { api, useGet } from '../../lib/api';
 import { queryClient, useMutation } from '../../lib/query';
 import { date } from '../../lib/format';
 import { Empty, ErrorBox, PageHeading, Skeleton, Success } from '../../components/ui';
+import { count } from '../../lib/text';
 import type { ConsultantCard, InboxQuestion } from '../../lib/types';
 
 const DAYS = ['', 'Пон', 'Вт', 'Ср', 'Чет', 'Пет', 'Съб', 'Нед'];
+const STATUS: Record<InboxQuestion['status'], string> = {
+  open: 'Чака отговор',
+  answered: 'Отговорен',
+  closed: 'Затворен',
+  reported: 'Докладван',
+};
 type Me = ConsultantCard & { status: string; proofUrl: string | null; open: number };
 
 function Hours({ me }: { me: Me }) {
@@ -14,6 +21,7 @@ function Hours({ me }: { me: Me }) {
   const [days, setDays] = useState(() => new Set(me.hours.map((h) => h.day)));
   const [from, setFrom] = useState(first?.from ?? '10:00');
   const [to, setTo] = useState(first?.to ?? '16:00');
+  const id = useId();
   const save = useMutation({
     mutationFn: () => api('PUT', '/api/consultant/me', { hours: [...days].sort().map((day) => ({ day, from, to })) }),
     onSuccess: () => queryClient.invalidateQueries(),
@@ -21,7 +29,7 @@ function Hours({ me }: { me: Me }) {
   return (
     <section className="panel">
       <h2>Работно време</h2>
-      <p>
+      <p className="hours-now">
         Сега: <strong>{me.hoursText}</strong> {me.online && <span className="status answered">На линия сега</span>}
       </p>
       <fieldset className="day-picker">
@@ -42,17 +50,20 @@ function Hours({ me }: { me: Me }) {
           </label>
         ))}
       </fieldset>
-      <div className="actions">
-        <label>
-          От <input type="time" value={from} onChange={(e) => setFrom(e.target.value)} />
-        </label>
-        <label>
-          До <input type="time" value={to} onChange={(e) => setTo(e.target.value)} />
-        </label>
-        <button className="primary" disabled={save.isPending || from >= to} onClick={() => save.mutate(undefined)}>
+      <div className="hours-row">
+        <div className="field">
+          <label htmlFor={`${id}-from`}>От</label>
+          <input id={`${id}-from`} type="time" value={from} onChange={(e) => setFrom(e.target.value)} />
+        </div>
+        <div className="field">
+          <label htmlFor={`${id}-to`}>До</label>
+          <input id={`${id}-to`} type="time" value={to} onChange={(e) => setTo(e.target.value)} />
+        </div>
+        <button className="secondary" disabled={save.isPending || from >= to} onClick={() => save.mutate(undefined)}>
           Запази
         </button>
       </div>
+      {from >= to && <p className="field-error">Краят трябва да е след началото.</p>}
       <ErrorBox error={save.error} />
       {save.isSuccess && <Success>Работното време е запазено.</Success>}
     </section>
@@ -68,16 +79,14 @@ function Question({ q }: { q: InboxQuestion }) {
   });
   return (
     <article className="panel question">
-      <div className="section-line">
-        <span className="eyebrow">
+      <div className="question-meta">
+        <span>
           {q.askerFirstName} · {date(q.createdAt)}
           {q.context ? ` · ${q.context}` : ''}
         </span>
-        <span className={`status ${q.status}`}>{q.status === 'open' ? 'Чака отговор' : q.status}</span>
+        <span className={`status ${q.status}`}>{STATUS[q.status] ?? q.status}</span>
       </div>
-      <p>
-        <strong>{q.text}</strong>
-      </p>
+      <p className="question-text">{q.text}</p>
       {q.sharedDirections?.length ? (
         <small className="muted">Посоки от теста: {q.sharedDirections.map((d) => d.name).join(', ')}</small>
       ) : null}
@@ -88,7 +97,7 @@ function Question({ q }: { q: InboxQuestion }) {
       ) : (
         q.status === 'open' && (
           <form
-            className="stack"
+            className="stack question-reply"
             onSubmit={(e) => {
               e.preventDefault();
               act.mutate('answer');
@@ -150,9 +159,9 @@ export function ConsultantPage() {
     <>
       <PageHeading
         title="Въпроси от кандидат-студенти"
-        description={`${me.data.title ?? 'Кариерен консултант'} · ${me.data.uniName ?? 'общ консултант'} · ${me.data.open} отворени`}
+        description={`${me.data.title ?? 'Кариерен консултант'} · ${me.data.uniName ?? 'общ консултант'} · ${count(me.data.open, 'отворен въпрос', 'отворени въпроса')}`}
       />
-      <div className="actions" role="group" aria-label="Филтър">
+      <div className="segmented inbox-filter" role="group" aria-label="Филтър">
         {(
           [
             ['open', 'Отворени'],
@@ -160,12 +169,7 @@ export function ConsultantPage() {
             ['', 'Всички'],
           ] as const
         ).map(([v, label]) => (
-          <button
-            key={v}
-            className={status === v ? 'primary' : 'secondary'}
-            aria-pressed={status === v}
-            onClick={() => setStatus(v)}
-          >
+          <button key={v} className="secondary" aria-pressed={status === v} onClick={() => setStatus(v)}>
             {label}
           </button>
         ))}

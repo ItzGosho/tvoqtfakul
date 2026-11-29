@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { api, useGet } from '../../lib/api';
 import { queryClient, useMutation } from '../../lib/query';
-import { Empty, ErrorBox, Field, PageHeading, Skeleton } from '../../components/ui';
+import { Empty, ErrorBox, PageHeading, Skeleton } from '../../components/ui';
 import { date } from '../../lib/format';
 import type { User } from '../../lib/types';
-import { AdminNav } from './AdminNav';
+import { AdminNav, StatusFilter } from './AdminNav';
 
 export function TeachersAdminPage() {
   const [status, setStatus] = useState('pending');
@@ -21,15 +21,7 @@ export function TeachersAdminPage() {
         description="Проверете училището и самоличността преди да предоставите достъп."
       />
       <AdminNav />
-      <Field label="Статус">
-        {(id) => (
-          <select id={id} value={status} onChange={(e) => setStatus(e.target.value)}>
-            <option value="pending">Чакащи</option>
-            <option value="approved">Одобрени</option>
-            <option value="rejected">Отхвърлени</option>
-          </select>
-        )}
-      </Field>
+      <StatusFilter value={status} onChange={setStatus} />
       <ErrorBox error={q.error} />
       <ErrorBox error={decision.error} />
       {q.isPending ? (
@@ -40,10 +32,11 @@ export function TeachersAdminPage() {
             <article className="panel list-row" key={t.id}>
               <div>
                 <h2>{t.name}</h2>
-                <p>
-                  {t.school} · {t.email}
+                <p>{t.school}</p>
+                <p className="request-meta">
+                  <span>{t.email}</span>
+                  <span>Заявка от {date(t.createdAt)}</span>
                 </p>
-                <small>{date(t.createdAt)}</small>
               </div>
               <div className="actions">
                 {status !== 'approved' && (

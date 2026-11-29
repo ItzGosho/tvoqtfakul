@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useAction, useGet } from '../../lib/api';
 import { useSession } from '../../lib/session';
-import { Empty, ErrorBox, Field, PageHeading, Skeleton, Success } from '../../components/ui';
-import { Clock, Users } from '../../components/icons';
+import { Empty, ErrorBox, Field, PageHeading, Skeleton, StatusPage, Success } from '../../components/ui';
+import { count } from '../../lib/text';
 import type { SchoolClass } from '../../lib/types';
 
 export function TeacherPage() {
@@ -12,31 +12,22 @@ export function TeacherPage() {
   const create = useAction('POST', '/api/classes');
   if (!approved)
     return (
-      <div className="pending-screen panel">
-        <span className="icon-tile">
-          <Clock size={36} />
-        </span>
-        <h1>
-          {user?.teacherStatus === 'rejected' ? 'Заявката Ви не е одобрена' : 'Очаквате одобрение от администратор'}
-        </h1>
-        <p>
-          Здравейте, {user?.name}.{' '}
-          {user?.teacherStatus === 'rejected'
+      <StatusPage
+        title={user?.teacherStatus === 'rejected' ? 'Заявката Ви не е одобрена' : 'Очаквате одобрение от администратор'}
+        description={
+          user?.teacherStatus === 'rejected'
             ? 'Свържете се с администратора на училището за повече информация.'
-            : 'Заявката Ви за учителски профил е изпратена. След одобрение тук ще можете да създавате класове и да следите напредъка им.'}
-        </p>
+            : 'Заявката Ви за учителски профил е изпратена. След одобрение тук ще можете да създавате класове и да следите напредъка им.'
+        }
+      >
         <Link to="/calculator" className="secondary">
           Разгледайте калкулатора
         </Link>
-      </div>
+      </StatusPage>
     );
   return (
     <>
-      <PageHeading
-        eyebrow="Учителско пространство"
-        title="Моите класове"
-        description={`Здравейте, ${user?.name}. Вижте от каква подкрепа се нуждае класът Ви.`}
-      />
+      <PageHeading title="Моите класове" description="Вижте от каква подкрепа се нуждае класът Ви." />
       <ErrorBox error={q.error} />
       <div className="detail-grid">
         <section className="stack">
@@ -46,12 +37,9 @@ export function TeacherPage() {
             q.data.map((c) => (
               <Link className="panel class-card" to={`/teacher/classes/${c.id}`} key={c.id}>
                 <div className="section-line">
-                  <span className="icon-tile">
-                    <Users />
-                  </span>
-                  <span className="badge">{c.members} ученици</span>
+                  <h2>{c.name}</h2>
+                  <span className="badge">{count(c.members, 'ученик', 'ученици')}</span>
                 </div>
-                <h2>{c.name}</h2>
                 <p>Код за присъединяване</p>
                 <strong className="class-code-small">{c.joinCode}</strong>
                 <span className="text-button">Отворете таблото</span>

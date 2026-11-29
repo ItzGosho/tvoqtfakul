@@ -3,9 +3,9 @@ import { useState } from 'react';
 import { api, useGet } from '../../lib/api';
 import { queryClient, useMutation } from '../../lib/query';
 import { date } from '../../lib/format';
-import { Empty, ErrorBox, Field, PageHeading, Skeleton } from '../../components/ui';
+import { Empty, ErrorBox, PageHeading, Skeleton, Source } from '../../components/ui';
 import type { ConsultantCard } from '../../lib/types';
-import { AdminNav } from './AdminNav';
+import { AdminNav, StatusFilter } from './AdminNav';
 
 type Row = ConsultantCard & {
   email: string;
@@ -38,15 +38,7 @@ export function ConsultantsAdminPage() {
         description="Проверете служебния имейл и официалната страница, на която човекът е посочен, преди да одобрите."
       />
       <AdminNav />
-      <Field label="Статус">
-        {(id) => (
-          <select id={id} value={status} onChange={(e) => setStatus(e.target.value)}>
-            <option value="pending">Чакащи</option>
-            <option value="approved">Одобрени</option>
-            <option value="rejected">Отхвърлени</option>
-          </select>
-        )}
-      </Field>
+      <StatusFilter value={status} onChange={setStatus} />
       <ErrorBox error={q.error} />
       <ErrorBox error={act.error} />
       {q.isPending ? (
@@ -60,17 +52,14 @@ export function ConsultantsAdminPage() {
                   {c.name} {c.blocked && <span className="status reported">Блокиран</span>}
                 </h2>
                 <p>
-                  {c.title} · {c.uniName ?? 'Общ консултант'} · {c.email}
+                  {c.title} · {c.uniName ?? 'Общ консултант'}
                 </p>
-                {c.proofUrl && (
-                  <a href={c.proofUrl} target="_blank" rel="noreferrer">
-                    Официална страница
-                  </a>
-                )}
-                <small>
-                  {' '}
-                  · {c.hoursText} · {date(c.createdAt)}
-                </small>
+                <p className="request-meta">
+                  <span>{c.email}</span>
+                  <span>{c.hoursText}</span>
+                  <span>Заявка от {date(c.createdAt)}</span>
+                </p>
+                {c.proofUrl && <Source url={c.proofUrl}>Официална страница</Source>}
               </div>
               <div className="actions">
                 {status !== 'approved' && (
@@ -109,29 +98,35 @@ export function ConsultantsAdminPage() {
       ) : (
         <Empty title="Няма консултанти с този статус" />
       )}
-      <h2>Докладвани въпроси</h2>
-      <ErrorBox error={reported.error} />
-      {reported.data?.length ? (
-        reported.data.map((r) => (
-          <article className="panel list-row" key={r.id}>
-            <div>
-              <p>{r.text}</p>
-              <small>
-                {r.askerEmail} · {r.uni ?? 'общ'} · {date(r.createdAt)}
-              </small>
-            </div>
-            <button
-              className="secondary"
-              disabled={act.isPending}
-              onClick={() => act.mutate({ path: `/api/admin/users/${r.askerId}/block`, body: { blocked: true } })}
-            >
-              Блокирай подателя
-            </button>
-          </article>
-        ))
-      ) : (
-        <p className="muted">Няма докладвани въпроси.</p>
-      )}
+      <section className="admin-section">
+        <h2>Докладвани въпроси</h2>
+        <ErrorBox error={reported.error} />
+        {reported.data?.length ? (
+          <div className="stack">
+            {reported.data.map((r) => (
+              <article className="panel list-row" key={r.id}>
+                <div>
+                  <p className="question-text">{r.text}</p>
+                  <p className="request-meta">
+                    <span>{r.askerEmail}</span>
+                    <span>{r.uni ?? 'общ'}</span>
+                    <span>{date(r.createdAt)}</span>
+                  </p>
+                </div>
+                <button
+                  className="secondary"
+                  disabled={act.isPending}
+                  onClick={() => act.mutate({ path: `/api/admin/users/${r.askerId}/block`, body: { blocked: true } })}
+                >
+                  Блокирай подателя
+                </button>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p className="muted">Няма докладвани въпроси.</p>
+        )}
+      </section>
     </>
   );
 }

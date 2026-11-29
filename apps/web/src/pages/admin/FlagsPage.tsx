@@ -13,7 +13,9 @@ export function FlagsPage() {
   const names: Record<string, string> = {
     registration: 'Регистрация',
     teacher_registration: 'Регистрация на учители',
-    ai_interview: 'AI интервю',
+    assistant: 'Помощник „Попитай“',
+    consultants: 'Кариерни консултанти',
+    ai_interview: 'ИИ интервю',
     demo_mode: 'Демо режим',
     teacher_dashboard: 'Учителско табло',
   };
@@ -30,8 +32,8 @@ export function FlagsPage() {
             <label className="flag-row" key={f.key}>
               <div>
                 <strong>{names[f.key] ?? f.key}</strong>
-                <p>{f.description}</p>
-                <small>{f.key}</small>
+                {f.description && <p>{f.description}</p>}
+                <code>{f.key}</code>
               </div>
               <input
                 type="checkbox"

@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { api, useAction, useGet } from '../../lib/api';
 import { useQuery } from '../../lib/query';
 import { ErrorBox, Field, PageHeading, Skeleton, Source, Success } from '../../components/ui';
-import { CheckCircle, Code } from '../../components/icons';
+import { CheckCircle } from '../../components/icons';
 import { gradeName, number, unis } from '../../lib/format';
 import type { ProgrammeDetail } from '../../lib/types';
 import { AdminNav } from './AdminNav';
@@ -21,11 +21,10 @@ export function FormulaEditorPage() {
   const q = useGet<ProgrammeDetail>(`/bal/v1/programmes/${id}`);
   return (
     <>
-      <PageHeading
-        eyebrow="Администрация / Формули"
-        title="Редактор на формула"
-        description="Проверете изчислението и посочете официалния източник."
-      />
+      <Link to="/admin/formulas" className="breadcrumb">
+        Формули
+      </Link>
+      <PageHeading title="Редактор на формула" description="Проверете изчислението и посочете официалния източник." />
       <AdminNav />
       <ErrorBox error={q.error} />
       {q.isPending ? <Skeleton /> : q.data && <FormulaEditor key={id} programme={q.data} />}
@@ -74,16 +73,11 @@ export function FormulaEditor({ programme: p }: { programme: ProgrammeDetail }) 
             });
         }}
       >
-        <div className="section-line">
-          <div>
-            <span className="eyebrow">
-              {unis[p.uni]} · {p.form}
-            </span>
-            <h2>{p.name}</h2>
-          </div>
-          <span className="icon-tile">
-            <Code />
-          </span>
+        <div className="editor-title">
+          <h2>{p.name}</h2>
+          <p className="muted">
+            {unis[p.uni]} · {p.form}
+          </p>
         </div>
         <Field label="Формула">
           {(fieldId) => (
@@ -107,7 +101,7 @@ export function FormulaEditor({ programme: p }: { programme: ProgrammeDetail }) 
           {!current || check.isFetching ? (
             <p>Проверка на формулата…</p>
           ) : check.data?.ok ? (
-            <Success>Формулата е валидна. При всички 6,00 = {number(check.data.computedMax)} ✓</Success>
+            <Success>Формулата е валидна. При всички 6,00 = {number(check.data.computedMax)}</Success>
           ) : (
             check.data && (
               <div className="notice error">

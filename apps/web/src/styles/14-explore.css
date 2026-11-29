@@ -772,9 +772,54 @@ ul.plain {
 .day-picker {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 4px 8px;
+  margin: 16px 0;
   border: 0;
   padding: 0;
+}
+.day-picker legend {
+  margin-bottom: 4px;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+/* Ден = цел 44 px; кутийката и името са на една линия. */
+.day-picker .checkbox {
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-right: 8px;
+  cursor: pointer;
+}
+.hours-now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+.hours-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+}
+.hours-row > .field {
+  flex: 0 1 160px;
+}
+@media (max-width: 640px) {
+  .hours-row > .field {
+    flex: 1 1 120px;
+  }
+}
+.hours-row + .field-error {
+  margin-top: 8px;
+}
+.question-reply {
+  margin-top: 16px;
+}
+.question-reply > label {
+  font-size: 0.875rem;
+  font-weight: 550;
 }
 .calc-steps {
   display: grid;

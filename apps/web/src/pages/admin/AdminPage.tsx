@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useGet } from '../../lib/api';
-import { ErrorBox, PageHeading, Skeleton, Stat } from '../../components/ui';
-import { Code, Shield } from '../../components/icons';
+import { ErrorBox, PageHeading, Skeleton } from '../../components/ui';
+import { Figures } from '../../components/facts';
 import { AdminNav } from './AdminNav';
 
 export function AdminPage() {
@@ -13,11 +13,7 @@ export function AdminPage() {
   }>('/api/admin/stats');
   return (
     <>
-      <PageHeading
-        eyebrow="Администрация"
-        title="Общ преглед"
-        description="Данни, достъп и състояние на платформата."
-      />
+      <PageHeading title="Общ преглед" description="Данни, достъп и състояние на платформата." />
       <AdminNav />
       <ErrorBox error={q.error} />
       {q.isPending ? (
@@ -25,26 +21,45 @@ export function AdminPage() {
       ) : (
         q.data && (
           <>
-            <div className="stats-grid">
-              <Stat label="Ученици" value={q.data.users.student ?? 0} />
-              <Stat label="Учители" value={q.data.users.teacher ?? 0} />
-              <Stat label="Класове" value={q.data.classes} />
-              <Stat label="Завършени интервюта" value={q.data.finishedInterviews} />
-            </div>
-            <div className="cards-grid">
-              <Link className="panel feature" to="/admin/teachers">
-                <Shield />
-                <h2>
-                  {q.data.pendingTeachers} {q.data.pendingTeachers === 1 ? 'чакащ учител' : 'чакащи учители'}
-                </h2>
-                <p>Прегледайте заявките за достъп.</p>
-              </Link>
-              <Link className="panel feature" to="/admin/formulas">
-                <Code />
-                <h2>Формулите зад баловете</h2>
-                <p>Редактирайте с проверка преди запис.</p>
-              </Link>
-            </div>
+            <Figures
+              label="Потребители и активност"
+              items={[
+                ['Ученици', q.data.users.student ?? 0],
+                ['Консултанти', q.data.users.consultant ?? 0],
+                ['Учители', q.data.users.teacher ?? 0],
+                ['Класове', q.data.classes],
+                ['Завършени интервюта', q.data.finishedInterviews],
+              ]}
+            />
+            <section className="panel admin-tasks">
+              <h2>За преглед</h2>
+              <div className="list-row">
+                <div>
+                  <h3>Заявки за достъп</h3>
+                  <p>Консултанти и учители, които чакат одобрение.</p>
+                </div>
+                <strong className="admin-count">{q.data.pendingTeachers}</strong>
+                <div className="actions">
+                  <Link className="secondary" to="/admin/consultants">
+                    Консултанти
+                  </Link>
+                  <Link className="secondary" to="/admin/teachers">
+                    Учители
+                  </Link>
+                </div>
+              </div>
+              <div className="list-row">
+                <div>
+                  <h3>Формулите зад баловете</h3>
+                  <p>Редакция с проверка на живо и официален източник.</p>
+                </div>
+                <div className="actions">
+                  <Link className="secondary" to="/admin/formulas">
+                    Отворете формулите
+                  </Link>
+                </div>
+              </div>
+            </section>
           </>
         )
       )}

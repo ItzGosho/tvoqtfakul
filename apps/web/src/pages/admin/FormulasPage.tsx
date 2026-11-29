@@ -19,7 +19,6 @@ export function FormulasPage() {
   return (
     <>
       <PageHeading
-        eyebrow="Проверими данни"
         title="Редактор на формули"
         description="Изберете специалност. Всяка промяна изисква източник и проверка."
       />
@@ -46,13 +45,13 @@ export function FormulasPage() {
       {q.isPending ? (
         <Skeleton />
       ) : (
-        <div className="panel table-scroll">
+        <div className="panel table-scroll formulas-table">
           <table>
             <thead>
               <tr>
                 <th>Специалност</th>
                 <th>Университет</th>
-                <th>Максимален бал</th>
+                <th className="num">Максимален бал</th>
                 <th>Формула</th>
               </tr>
             </thead>
@@ -64,9 +63,9 @@ export function FormulasPage() {
                     <small className="block">{p.form}</small>
                   </td>
                   <td>{unis[p.uni]}</td>
-                  <td>{number(p.maxBal)}</td>
+                  <td className="num">{number(p.maxBal)}</td>
                   <td>
-                    {p.computable ? 'Налична' : 'Нужна е формула'}
+                    {p.computable ? 'Налична' : <span className="formula-missing">Нужна е формула</span>}
                     {p.edited ? ' · редактирана' : ''}
                   </td>
                 </tr>
@@ -75,9 +74,14 @@ export function FormulasPage() {
           </table>
           {!q.data?.length && <Empty title="Няма съвпадения" />}
           {(q.data?.length ?? 0) > limit && (
-            <button className="secondary" onClick={() => setLimit(limit + 40)}>
-              Покажете още
-            </button>
+            <div className="actions table-more">
+              <span className="muted">
+                Показани {limit} от {q.data?.length}
+              </span>
+              <button className="secondary" onClick={() => setLimit(limit + 40)}>
+                Покажете още
+              </button>
+            </div>
           )}
         </div>
       )}

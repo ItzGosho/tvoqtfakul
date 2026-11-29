@@ -15,6 +15,28 @@ interface Audit {
   after: unknown;
 }
 
+const actions: Record<string, string> = {
+  formula_update: 'Промяна на формула',
+  teacher_decision: 'Решение за учител',
+  consultant_decision: 'Решение за консултант',
+  minimums_import: 'Импорт на минимуми',
+  flag_update: 'Промяна на флаг',
+  user_block: 'Блокиране на потребител',
+  register: 'Регистрация',
+  password_change: 'Смяна на парола',
+  account_delete: 'Изтриване на профил',
+  question_create: 'Нов въпрос',
+  question_answer: 'Отговор на въпрос',
+  question_close: 'Затворен въпрос',
+  question_report: 'Докладван въпрос',
+  class_create: 'Нов клас',
+  class_delete: 'Изтрит клас',
+  class_join: 'Влизане в клас',
+  class_leave: 'Излизане от клас',
+  class_remove_member: 'Премахнат ученик от клас',
+  class_rotate_code: 'Нов код на клас',
+};
+
 export function AuditPage() {
   const [before, setBefore] = useState<number>();
   const q = useGet<Audit[]>(`/api/admin/audit?limit=30${before ? `&beforeId=${before}` : ''}`);
@@ -30,19 +52,13 @@ export function AuditPage() {
           {q.data?.map((a) => (
             <details className="audit-row" key={a.id}>
               <summary>
-                <strong>
-                  {(
-                    {
-                      formula_update: 'Промяна на формула',
-                      teacher_decision: 'Решение за учител',
-                      minimums_import: 'Импорт на минимуми',
-                      flag_update: 'Промяна на флаг',
-                    } as Record<string, string>
-                  )[a.action] ?? a.action}
-                </strong>{' '}
-                · {a.actor} · {date(a.at)}
+                <span className="audit-line">
+                  <strong>{actions[a.action] ?? a.action}</strong>
+                  <span>{a.actor}</span>
+                  <time dateTime={a.at}>{date(a.at)}</time>
+                </span>
               </summary>
-              <p>{a.entityId}</p>
+              {a.entityId && <p className="audit-entity">{a.entityId}</p>}
               <div className="form-grid">
                 <div>
                   <h3>Преди</h3>
