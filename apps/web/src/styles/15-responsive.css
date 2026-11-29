@@ -779,3 +779,37 @@
     font-size: 0.6875rem;
   }
 }
+/* Логото остава на един ред до бутоните в лентата на тесен телефон. */
+@media (max-width: 420px) {
+  .brand {
+    gap: 6px;
+    font-size: 1.375rem;
+    letter-spacing: -0.04em;
+  }
+  .brand svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+/* В началото на началната страница трите входа са на екрана, затова долната лента се показва чак след тях. */
+@media (max-width: 900px) {
+  .bottom-nav {
+    transition:
+      transform 0.2s ease-out,
+      visibility 0.2s;
+  }
+  .bottom-nav[data-hidden] {
+    transform: translateY(100%);
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bottom-nav {
+    transition: none;
+  }
+}
+@media (max-width: 380px) {
+  .brand svg {
+    display: none;
+  }
+}

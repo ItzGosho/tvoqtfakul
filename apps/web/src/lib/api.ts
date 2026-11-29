@@ -25,7 +25,15 @@ export async function api<T>(method: 'GET' | 'POST' | 'PUT' | 'DELETE', path: st
   if (!res.ok) {
     if (res.status === 401 && !path.startsWith('/api/auth/'))
       window.dispatchEvent(new Event('tvoqtfakul:unauthorized'));
-    throw new ApiError(res.status, data ?? { message: res.statusText || 'Връзката със сървъра е прекъсната.' });
+    throw new ApiError(
+      res.status,
+      data ?? {
+        message:
+          res.status >= 500
+            ? 'Сървърът не отговаря в момента. Опитай отново след малко.'
+            : 'Връзката със сървъра е прекъсната.',
+      },
+    );
   }
   return data as T;
 }

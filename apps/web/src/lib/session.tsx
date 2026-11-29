@@ -6,6 +6,7 @@ interface SessionState {
   user: User | null;
   loading: boolean;
   error: Error | null;
+  retry: () => void;
   flags?: Flags;
   grades: Grades;
   setGrades: (v: Grades) => void;
@@ -67,6 +68,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         user: auth.data?.user ?? null,
         loading: auth.isPending,
         error: auth.error ?? flags.error,
+        retry: () => {
+          void auth.refetch();
+          void flags.refetch();
+        },
         flags: flags.data,
         grades,
         setGrades,

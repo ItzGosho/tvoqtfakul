@@ -1,7 +1,13 @@
 import { Link } from 'react-router-dom';
-import { BookOpen, Compass, Target, GraduationCap, Check, Shield, Users } from '../../components/icons';
-import { useSession } from '../../lib/session';
+import { BookOpen, Chart, Check, Compass, Shield, Users } from '../../components/icons';
+import { Source } from '../../components/ui';
+import { useGet } from '../../lib/api';
+import { number, unis } from '../../lib/format';
 import { homeFor } from '../../lib/routes';
+import { useSession } from '../../lib/session';
+import type { DirectionProfile, WhereToStudy } from '../../lib/types';
+
+// Трите входа са и в навигацията, затова иконите са същите като там.
 function Choices() {
   return (
     <div className="landing-choices">
@@ -11,48 +17,152 @@ function Choices() {
         <span>Кратък тест по интересите ти · 8 въпроса</span>
       </Link>
       <Link className="panel choice" to="/compare">
-        <Target size={26} />
+        <Chart size={26} />
         <strong>Чудя се между няколко неща</strong>
-        <span>Сравни направления или специалности</span>
+        <span>Сравни до 3 направления или специалности</span>
       </Link>
       <Link className="panel choice" to="/directions?catalogue=1">
         <BookOpen size={26} />
         <strong>Търся конкретна специалност</strong>
-        <span>Каталог на всички 52 направления</span>
+        <span>Търси по име в каталога на 52-те направления</span>
       </Link>
     </div>
   );
 }
+
+const STEPS = [
+  {
+    title: 'Открий посока',
+    text: '8 въпроса с бутони дават до 4 направления, всяко с причина и 2–3 специалности.',
+    link: 'Започни теста',
+    to: '/directions',
+  },
+  {
+    title: 'Разбери и сравни',
+    text: 'Какво се учи, какво се работи после и къде: такси, общежития, учене и работа. Ако нещо не е ясно, попитай.',
+    link: 'Сравни направления',
+    to: '/compare',
+  },
+  {
+    title: 'Провери шансовете си',
+    text: 'Балът по официалната формула на университета, датите на ДЗИ, втори изпит и план за БЕЛ.',
+    link: 'Сметни бала си',
+    to: '/calculator',
+  },
+];
+
+interface ExampleDirection {
+  name: string;
+  profile: DirectionProfile | null;
+  whereToStudy: WhereToStudy[];
+}
+const EXAMPLE = '4.6';
+const euro = (v: number) => `${number(v, Number.isInteger(v) ? 0 : 2)} €`;
+const uniShort = (w: WhereToStudy) => unis[w.uni] ?? w.uniName;
+
+// Пример с живите данни на едно направление: всяко число е с линк към източника си.
 function Example() {
+  const q = useGet<ExampleDirection>(`/api/directions/${EXAMPLE}`);
+  const d = q.data;
+  const p = d?.profile;
+  if (!d || !p) return null;
+  const fees = d.whereToStudy.filter((w) => w.amenities.fee?.stateFundedPerYear != null);
+  const fee = fees.sort((a, b) => a.amenities.fee!.stateFundedPerYear! - b.amenities.fee!.stateFundedPerYear!)[0];
+  const dorms = d.whereToStudy.filter((w) => w.amenities.dormPrice?.min != null);
+  const dorm = dorms.sort((a, b) => a.amenities.dormPrice!.min! - b.amenities.dormPrice!.min!)[0];
+  const income = p.employment[0];
+  const fit = p.goodFit[0];
   return (
     <article className="panel landing-example">
-      <span className="eyebrow">Пример · какво представлява</span>
-      <h2>Информатика и компютърни науки</h2>
-      <p>4 години бакалавър · математика, програмиране, алгоритми, бази данни</p>
-      <hr />
-      <p>
-        <strong>Може да ти хареса, ако</strong> обичаш да решаваш логически задачи.
-      </p>
-      <p>
-        <strong>Къде се учи:</strong> 4 университета в София, Пловдив и Варна, с такси, общежития и възможности за
-        работа и учене.
-      </p>
-      <p className="muted">Всеки факт е с линк към официален източник.</p>
-      <Link to="/directions/4.6">Виж цялото описание</Link>
+      <header>
+        <h3>{d.name}</h3>
+        <p>{p.summary}</p>
+      </header>
+      <dl className="landing-facts">
+        {p.years.bachelor != null && (
+          <div>
+            <dt>Колко се учи</dt>
+            <dd className="landing-fact-number">{p.years.bachelor} години</dd>
+            <dd>
+              бакалавър, в {d.whereToStudy.length} университета (
+              {[...new Set(d.whereToStudy.map((w) => w.city))].join(', ')})
+            </dd>
+            <dd>
+              <Source url={p.sources[0]?.url}>Източник</Source>
+            </dd>
+          </div>
+        )}
+        {fee && (
+          <div>
+            <dt>Такса, държавна поръчка</dt>
+            <dd className="landing-fact-number">от {euro(fee.amenities.fee!.stateFundedPerYear!)} на година</dd>
+            <dd>
+              {uniShort(fee)}, {fee.amenities.fee!.year}
+            </dd>
+            <dd>
+              <Source url={fee.amenities.fee!.sourceUrl ?? undefined}>Източник</Source>
+            </dd>
+          </div>
+        )}
+        {dorm && (
+          <div>
+            <dt>Общежитие</dt>
+            <dd className="landing-fact-number">от {euro(dorm.amenities.dormPrice!.min!)} на месец</dd>
+            <dd>
+              {uniShort(dorm)}, {dorm.amenities.dormPrice!.year}
+            </dd>
+            <dd>
+              <Source url={dorm.amenities.dormPrice!.sourceUrl ?? undefined}>Източник</Source>
+            </dd>
+          </div>
+        )}
+        {income && (
+          <div>
+            <dt>Доход на завършилите</dt>
+            <dd className="landing-fact-number">
+              {number(Number(income.value), 0)} {income.unit === 'евро' ? '€' : income.unit}
+            </dd>
+            <dd>
+              {income.indicator}
+              {income.year ? `, ${income.year}` : ''}
+            </dd>
+            <dd>
+              <Source url={income.sourceUrl ?? undefined}>Източник</Source>
+            </dd>
+          </div>
+        )}
+      </dl>
+      {fit && (
+        <p className="landing-fit">
+          <strong>{fit.text}</strong> <span>Защо: {fit.basis}.</span>
+        </p>
+      )}
+      <footer>
+        <Link className="secondary" to={`/directions/${EXAMPLE}`}>
+          Виж цялото описание
+        </Link>
+      </footer>
     </article>
   );
 }
+
+const NUMBERS = [
+  ['413', 'специалности с бал по официалната формула (от 420)'],
+  ['38', 'направления с описание какво представляват (от 52)'],
+  ['84', 'учебни плана с предметите в 1-ви курс'],
+  ['8', 'университета с такси, общежития и Еразъм+'],
+];
+
 export function AboutPage() {
   const { user } = useSession();
   return (
     <div className="landing">
       <section className="landing-hero" id="start">
         <div>
-          <p className="eyebrow">ЗА КАНДИДАТ-СТУДЕНТИ</p>
           <h1>Не знаеш какво да учиш? Нормално е.</h1>
           <p className="lede">
-            „Твоят факултет“ ти помага да откриеш посока по интересите си, да разбереш какво представляват
-            специалностите и къде се учат — с факти от 8 университета и консултанти, които отговарят на въпросите ти.
+            Отговори на 8 въпроса и виж кои направления ти подхождат и защо. После разбери какво се учи, къде, срещу
+            каква такса и какъв ще е балът ти.
           </p>
           {user && (
             <Link className="primary" to={homeFor(user)}>
@@ -65,128 +175,87 @@ export function AboutPage() {
         </div>
         <Choices />
       </section>
+
       <section className="landing-section">
-        <p className="eyebrow">СТЪПКА ПО СТЪПКА</p>
         <h2>От „не знам“ до план</h2>
-        <div className="landing-features">
-          {[
-            {
-              icon: Compass,
-              title: 'Открий посока',
-              text: '8 въпроса с бутони дават до 4 направления и обясняват защо, с 2–3 специалности за всяко.',
-              to: '/directions',
-            },
-            {
-              icon: GraduationCap,
-              title: 'Разбери какво представлява',
-              text: 'Какво се учи, колко години, какво се работи после и къде: такси, общежития, учене и работа.',
-              to: '/directions/4.6',
-            },
-            {
-              icon: Target,
-              title: 'Попитай',
-              text: 'AI помощник отговаря по нашите данни с източник; ако не знае, те насочва към кариерен консултант.',
-              to: '/directions/4.6',
-            },
-            {
-              icon: BookOpen,
-              title: 'Кандидатствай',
-              text: 'Шансове по официалната формула, дати на ДЗИ, втори изпит и план за БЕЛ.',
-              to: '/calculator',
-            },
-          ].map((f) => (
-            <Link className="panel feature" to={f.to} key={f.title}>
-              <f.icon size={28} />
-              <h3>{f.title}</h3>
-              <p>{f.text}</p>
-            </Link>
+        <ol className="landing-path">
+          {STEPS.map((s) => (
+            <li key={s.title}>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+              <Link to={s.to}>{s.link}</Link>
+            </li>
           ))}
-        </div>
-      </section>
-      <details className="panel reading-disclosure landing-how">
-        <summary>Как работи</summary>
-        <ol className="landing-steps">
-          <li>
-            <h3>Отговори на 8 въпроса</h3>
-            <p>Интереси, силни предмети, практика или теория, колко години си готов да учиш, град.</p>
-          </li>
-          <li>
-            <h3>Разгледай и сравни</h3>
-            <p>Прочети какво представлява всяко направление и сложи 2–3 едно до друго.</p>
-          </li>
-          <li>
-            <h3>Питай и кандидатствай</h3>
-            <p>Задай въпрос на консултант, провери шансовете си и следи сроковете.</p>
-          </li>
         </ol>
-      </details>
-      <Example />
+      </section>
+
       <section className="landing-section">
-        <p className="eyebrow">ДАННИ, КОИТО МОЖЕШ ДА ПРОВЕРИШ</p>
+        <h2>Как изглежда едно направление</h2>
+        <p className="landing-intro">
+          Така е описано всяко от 38-те направления. Числата са от данните на сайта, всяко с линк към официалния
+          източник.
+        </p>
+        <Example />
+      </section>
+
+      <section className="landing-section">
         <h2>Източници вместо обещания</h2>
-        <div className="landing-stats">
-          {[
-            ['420', 'специалности'],
-            ['8', 'университета'],
-            ['52', 'направления'],
-            ['3', 'града с данни за живота'],
-          ].map(([n, label]) => (
+        <dl className="landing-stats">
+          {NUMBERS.map(([n, label]) => (
             <div key={n}>
-              <strong>{n}</strong>
-              <span>{label}</span>
+              <dt>{label}</dt>
+              <dd>{n}</dd>
             </div>
           ))}
-        </div>
-        <details className="reading-disclosure">
-          <summary>Как проверяваме данните</summary>
-          <ul className="landing-proof">
-            {[
-              'Всяка формула е с линк към официалния документ на университета.',
-              'Ако университетът не публикува минимум, показваме само бала.',
-              'AI помощникът отговаря само по нашите данни и казва, когато не знае.',
-            ].map((t) => (
-              <li key={t}>
-                <Check size={20} />
-                {t}
-              </li>
-            ))}
-          </ul>
-          <p>
-            Балът се изчислява автоматично за 413 специалности; останалите 7 имат практически изпит или неясни правила.
-          </p>
-          <Link to="/how-it-works">Как работи прогнозата</Link>
-        </details>
+        </dl>
+        <ul className="landing-proof">
+          {[
+            'Всяка формула е с линк към официалния документ на университета.',
+            'Ако университетът не публикува минимум, показваме само бала, без да гадаем.',
+            'ИИ помощникът отговаря по нашите данни и казва, когато не знае.',
+          ].map((t) => (
+            <li key={t}>
+              <Check size={18} />
+              {t}
+            </li>
+          ))}
+        </ul>
+        <Link to="/how-it-works">Как работи прогнозата</Link>
       </section>
-      <details className="panel reading-disclosure">
+
+      <section className="landing-section">
+        <h2>Твоят избор. Твоите данни.</h2>
+        <p>
+          Без реклами и проследяване. Разговорът с ИИ помощника се изтрива 6 часа след последното съобщение. Можеш да
+          изтеглиш или изтриеш данните си по всяко време.
+        </p>
+        <Link to="/privacy">Поверителност</Link>
+      </section>
+
+      <details className="panel reading-disclosure landing-consultants">
         <summary>За кариерни консултанти</summary>
         <div className="landing-teachers">
-          <Users size={32} />
-          <div>
-            <h2>За кариерни консултанти</h2>
-            <p>
-              Работите в университет и помагате на кандидат-студенти? Регистрирайте се със служебния си имейл, задайте
-              работно време и отговаряйте на въпросите им.
-            </p>
-          </div>
+          <Users size={28} />
+          <p>
+            Работите в университет и помагате на кандидат-студенти? Регистрирайте се със служебния си имейл, задайте
+            работно време и отговаряйте на въпросите им.
+          </p>
           <Link className="secondary" to="/register?role=consultant">
             Регистрация за консултанти
           </Link>
         </div>
       </details>
-      <section className="landing-section">
-        <h2>Твоят избор. Твоите данни.</h2>
-        <p>
-          Без реклами и проследяване. Разговорът с AI помощника се изтрива 6 часа след последното съобщение. Можеш да
-          изтеглиш или изтриеш данните си по всяко време.
-        </p>
-        <Link to="/privacy">Поверителност</Link>
-      </section>
-      <section className="landing-section landing-band">
-        <h2>Направи първата стъпка</h2>
-        <p>Откъдето и да започнеш, отнема около минута.</p>
-        <a className="primary" href="#start">
-          Направи първата стъпка
-        </a>
+
+      <section className="landing-band">
+        <h2>Около минута до първите направления</h2>
+        <p>Тестът е без регистрация. Ако вече знаеш какво те интересува, започни от другаде.</p>
+        <div className="landing-band-actions">
+          <Link className="primary" to="/directions">
+            Започни теста · 8 въпроса
+          </Link>
+          <Link to="/compare">Сравни</Link>
+          <Link to="/directions?catalogue=1">Каталог</Link>
+        </div>
       </section>
     </div>
   );

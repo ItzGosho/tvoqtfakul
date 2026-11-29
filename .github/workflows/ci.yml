@@ -3,6 +3,11 @@ name: CI
 on:
   push:
     branches: [main]
+    # Push само с документи не стига до приложението: без CI няма и автоматично пускане (deploy.yml),
+    # така сайтът не се рестартира напразно. Форматът на .md се проверява при следващия push с код.
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
   pull_request:
 
 permissions:
