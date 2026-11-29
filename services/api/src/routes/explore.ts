@@ -287,7 +287,8 @@ export default async function exploreRoutes(app: FastifyInstance, { db, bal, pop
       ...(gender && { gender }),
     });
     if (e.status !== 200) return null;
-    const { bal: score, column, gapToIn, paidIn, thresholds, breakdown, missing = [] } = e.body;
+    // Без нужна оценка (напр. изпит) bal връща само bal: null и missing, без разбивка и прагове.
+    const { bal: score, column, gapToIn = null, paidIn, thresholds = null, breakdown = [], missing = [] } = e.body;
     let need: { key: string; name: string; current: number | null; grade: number }[] = [];
     if (score !== null && (column === 'close' || column === 'out')) {
       const inv = await bal.call<{
