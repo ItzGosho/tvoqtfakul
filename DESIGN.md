@@ -16,7 +16,7 @@ Mintlify DESIGN.md в [awesome-design-md](https://github.com/VoltAgent/awesome-d
 
 ## 2. Цветове (токени в `apps/web/src/styles/01-tokens.css`)
 
-Само токени в CSS; никакъв hex в компонентите. Избраната палитра е на Astra (клон `astra/palette`, слят в main).
+Само токени в CSS; никакъв hex в компонентите. Избраната палитра е на Astra (слята в main).
 Текстът е с контраст ≥ 4.5:1 (проверява се с axe в `npm run check:browser`).
 
 | Токен            | Светъл    | Тъмен     | Употреба                                                |
@@ -68,7 +68,7 @@ Mintlify DESIGN.md в [awesome-design-md](https://github.com/VoltAgent/awesome-d
 - **Карта:** `--surface`, 1 px `--border`, радиус 12, padding 24. Без вложени карти с рамки (вътре: разделител 1 px).
 - **Блок с факт** (основният градивен елемент за профили и университети):
   `label` → `number` (ако има число) → водещо изречение (body, 600) → до 5 точки (body, маркер `--decorative`)
-  → „Източник ↗“ (small, `--accent`). Дълъг текст: `toPoints()` от `src/lib/text.ts`; над 5 точки → „Покажи още (N)“.
+  → „Източник ↗“ (small, `--accent`). Дълъг текст: `toPoints()` от `apps/web/src/lib/text.ts`; над 5 точки → „Покажи още (N)“.
 - **Табове/котви:** хапчета 36 px; активното е `--soft` + текст `--accent` + 600. Лентата с котви е лепкава
   под хедъра (`top: 64px`), `--surface`, хоризонтален скрол на телефон с маска (fade) отдясно.
 - **Значка (статус):** хапче 24 px, 12/600; `Влизаш` = `--soft`/`--accent`, `На косъм` = `--amber-bg`/`--amber`,
