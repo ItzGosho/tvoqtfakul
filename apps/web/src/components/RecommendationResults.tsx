@@ -1,4 +1,4 @@
-import { AlertCircle, Check, X } from './icons';
+import { AlertCircle, Check, Plus, X } from './icons';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api, useGet } from '../lib/api';
@@ -58,7 +58,7 @@ export function RecommendationResults({ initial }: { initial: Recommendations })
                   <span>{d.warning}</span>
                 </p>
               )}
-              {d && 'summary' in d && d.summary && <p className="muted">{d.summary}</p>}
+              {d && 'summary' in d && d.summary && <p className="muted direction-summary">{d.summary}</p>}
               {d && 'programmes' in d && !!d.programmes?.length && (
                 <ul className="plain direction-picks">
                   {d.programmes.slice(0, 3).map((p) => (
@@ -81,8 +81,8 @@ export function RecommendationResults({ initial }: { initial: Recommendations })
           );
         })}
       </div>
-      <button className="secondary" onClick={() => setAdding(!adding)}>
-        + Добави направление
+      <button className="secondary result-add" aria-expanded={adding} onClick={() => setAdding(!adding)}>
+        <Plus size={18} /> Добави направление
       </button>
       {adding && (
         <>

@@ -56,33 +56,39 @@ export function DirectionsPage() {
   if (results && result)
     return (
       <>
-        <PageHeading title="Твоята посока" description="Започни от интересите си и сравни възможностите." />
+        <PageHeading
+          title="Твоята посока"
+          description="Направленията, които пасват на отговорите ти, защо и къде се учат."
+        />
         <RecommendationResults initial={result} />
-        <p>Това е насока, не присъда. Разгледай и другите направления или сравни няколко.</p>
-        <div className="actions">
-          <button
-            className="secondary"
-            onClick={() => {
-              setParams({});
-              setStarted(true);
-              setStep(0);
-            }}
-          >
-            Промени отговорите
-          </button>
-          <Link className="secondary" to="/compare">
-            Сравни направления
-          </Link>
-          <button className="text-button" aria-expanded={showAll} onClick={() => setShowAll(!showAll)}>
-            Разгледай всички направления
-          </button>
-        </div>
+        <section className="result-next" aria-labelledby="result-next-title">
+          <h2 id="result-next-title">Какво следва</h2>
+          <p>Това е насока, не присъда. Разгледай и другите направления или сравни няколко.</p>
+          <div className="actions">
+            <Link className="secondary" to="/compare">
+              Сравни направления
+            </Link>
+            <button
+              className="secondary"
+              onClick={() => {
+                setParams({});
+                setStarted(true);
+                setStep(0);
+              }}
+            >
+              Промени отговорите
+            </button>
+            <button className="text-button" aria-expanded={showAll} onClick={() => setShowAll(!showAll)}>
+              Разгледай всички направления
+            </button>
+          </div>
+          {flags?.ai_interview && (
+            <p>
+              Искаш по-подробно? <Link to={user ? '/interview' : '/login?next=%2Finterview'}>Говори с ИИ</Link>
+            </p>
+          )}
+        </section>
         {showAll && <DirectionCatalogue />}
-        {flags?.ai_interview && (
-          <p>
-            Искаш по-подробно? <Link to={user ? '/interview' : '/login?next=%2Finterview'}>Говори с AI</Link>
-          </p>
-        )}
       </>
     );
   if (catalogue)
@@ -92,7 +98,7 @@ export function DirectionsPage() {
           title="Каталог на направленията"
           description="Всички 52 професионални направления. Отвори едно, за да видиш какво се учи, какво се работи и къде се учи."
         />
-        <p>
+        <p className="catalogue-intro">
           Не знаеш откъде да започнеш? <Link to="/directions">Направи теста (8 въпроса, около минута)</Link>
         </p>
         <DirectionCatalogue />
@@ -116,7 +122,7 @@ export function DirectionsPage() {
         <section className="panel quiz-panel">
           <Stepper current={step + 1} total={questions.data!.questions.length} />
           <h2>{question.title}</h2>
-          {question.hint && <p>{question.hint}</p>}
+          {question.hint && <p className="quiz-hint">{question.hint}</p>}
           <ChoiceChips
             label="Избери отговор"
             options={question.options}
@@ -164,7 +170,7 @@ export function DirectionsPage() {
           </div>
         </section>
       ) : (
-        <section className="panel quiz-panel">
+        <section className="panel quiz-panel quiz-start">
           <h2>Започни от това, което обичаш</h2>
           <p>Избираш с бутони. Можеш да се върнеш и да промениш всеки отговор.</p>
           <button
@@ -179,7 +185,7 @@ export function DirectionsPage() {
           </button>
         </section>
       )}
-      <p>
+      <p className="quiz-alt">
         <Link to="/directions?catalogue=1">Или разгледай всички 52 направления</Link>
       </p>
     </>

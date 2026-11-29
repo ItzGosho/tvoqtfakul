@@ -37,30 +37,41 @@
   line-height: 1.65;
   max-width: 65ch;
 }
+/* Списък в две колони с тънки разделители, не плочки: чете се като списък, сканира се по редове. */
 .reading-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
+  column-gap: 32px;
   padding: 0;
+  margin: 0;
   list-style: none;
 }
 .reading-list > li {
-  background: var(--bg);
-  border-radius: 0.625rem;
-  padding: 1rem 1.125rem;
+  position: relative;
+  padding: 12px 0 12px 20px;
+  border-top: 1px solid var(--border);
   line-height: 1.6;
   margin: 0;
 }
-.career-topics > li {
-  border-left: 2px solid var(--border);
+.reading-list > li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 21px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--decorative);
 }
 .career-topics small {
   display: block;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
 }
 .employment-details {
   border-top: 1px solid var(--border);
-  margin-top: 1.5rem;
-  padding-top: 0.5rem;
+  margin-top: 0;
+  padding-top: 4px;
 }
 .employment-details .list-row {
   gap: 1.5rem;
@@ -77,19 +88,40 @@
 .fit-columns .fit-basis {
   margin-top: 0;
 }
+/* Учебните планове: един раздел, по един ред на специалност (име, после университетът). */
+.curricula > h2 {
+  margin-bottom: 8px;
+}
+.curriculum-disclosure {
+  border-top: 1px solid var(--border);
+}
+.curriculum-disclosure > summary {
+  font-weight: 600;
+}
 .curriculum-disclosure > summary > span {
   display: inline;
 }
-.curriculum-disclosure > summary > .eyebrow {
+.curriculum-disclosure > summary > small {
   display: block;
-  margin-bottom: 0.375rem;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+.curriculum-disclosure[open] {
+  padding-bottom: 16px;
+}
+.curriculum-disclosure td:not(:first-child),
+.curriculum-disclosure th:not(:first-child) {
+  font-variant-numeric: tabular-nums;
+}
+.direction-pending h2 {
+  margin-bottom: 8px;
+}
+.breadcrumb {
   color: var(--muted);
 }
-.direction-nav {
-  background: var(--surface);
-  border-radius: 0.75rem;
-  box-shadow: none;
-}
+
 .direction-section > p,
 .direction-section > ul:not(.reading-list) {
   max-width: 70ch;
@@ -97,42 +129,89 @@
 .catalogue-count {
   font-size: 0.875rem;
   color: var(--muted);
-  margin-block: 0.75rem 1.25rem;
+  font-variant-numeric: tabular-nums;
+  margin-block: 12px 16px;
 }
 .catalogue-group {
-  margin-bottom: 0.75rem;
+  margin-bottom: 12px;
+}
+.catalogue-group > summary {
+  color: var(--text);
+  font-weight: 600;
+}
+.catalogue-group > summary:hover {
+  color: var(--accent);
 }
 .catalogue-total {
-  display: inline-block;
-  min-width: 2rem;
-  margin-left: 0.75rem;
-  padding: 0.125rem 0.5rem;
-  border-radius: 1rem;
-  background: var(--soft);
-  color: var(--accent);
+  margin-left: 8px;
+  color: var(--muted);
   font-size: 0.875rem;
-  text-align: center;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+/* Направленията в една област: редове с разделител, не карти в карта. */
+.direction-rows > li + li {
+  border-top: 1px solid var(--border);
 }
 .catalogue-group .direction-card {
+  display: block;
   margin: 0;
-  box-shadow: none;
-  padding: 1.25rem;
+  padding: 16px 8px;
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+  transition: background-color 0.15s ease-out;
 }
-.catalogue-group .directions-grid {
-  gap: 0.75rem;
-  margin-bottom: 0.25rem;
+.catalogue-group .direction-card:hover {
+  background: var(--soft);
+}
+.direction-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
 }
 .catalogue-group .direction-card h2 {
+  margin: 0;
   font-size: 1rem;
   line-height: 1.5;
+  color: var(--accent);
+}
+.catalogue-group .direction-card:hover h2 {
+  color: var(--accent-hover);
+}
+.catalogue-group .direction-code {
+  position: static;
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 .catalogue-group .direction-card p {
+  max-width: 72ch;
+  margin-top: 4px;
   font-size: 0.875rem;
-  line-height: 1.65;
+  line-height: 1.6;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.catalogue-group .direction-card small {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.8125rem;
 }
 @media (max-width: 600px) {
   .reading-list {
     grid-template-columns: 1fr;
+  }
+  .catalogue-group .direction-card p {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
   }
   .catalogue-group {
     padding-inline: 1rem;

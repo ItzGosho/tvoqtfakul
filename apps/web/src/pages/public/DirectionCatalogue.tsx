@@ -44,22 +44,25 @@ export function DirectionCatalogue() {
                   <span>{area}</span>
                   <span className="catalogue-total">{directions.length}</span>
                 </summary>
-                <div className="cards-grid directions-grid">
+                <ul className="plain direction-rows">
                   {directions.map((d) => (
-                    <Link
-                      className={`panel direction-card ${d.hasProgrammes === false ? 'no-programmes' : ''}`}
-                      key={d.code}
-                      to={`/directions/${d.code}`}
-                    >
-                      <span className="direction-code">{d.code}</span>
-                      <h2>{d.name}</h2>
-                      {d.summary && <p>{d.summary}</p>}
-                      {d.hasProgrammes === false && (
-                        <small className="muted">Още нямаме специалности в нашите 8 университета.</small>
-                      )}
-                    </Link>
+                    <li key={d.code}>
+                      <Link
+                        className={`direction-card ${d.hasProgrammes === false ? 'no-programmes' : ''}`}
+                        to={`/directions/${d.code}`}
+                      >
+                        <div className="direction-card-head">
+                          <h2>{d.name}</h2>
+                          <span className="direction-code">{d.code}</span>
+                        </div>
+                        {d.summary && <p>{d.summary}</p>}
+                        {d.hasProgrammes === false && (
+                          <small className="muted">Още нямаме специалности в нашите 8 университета.</small>
+                        )}
+                      </Link>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </details>
             ))}
           </div>

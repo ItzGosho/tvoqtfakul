@@ -35,6 +35,7 @@ export const Target = icon([
 ]);
 export const Calendar = icon(['M3 5h18v16H3z', 'M16 3v4M8 3v4M3 11h18']);
 export const BookOpen = icon(['M12 5v16M12 5C8 2 4 3 2 4v16c4-2 7-1 10 1 3-2 6-3 10-1V4c-4-2-7-1-10 1']);
+export const MessageCircle = icon(['M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.5-5.4A8.5 8.5 0 1 1 21 12']);
 export const Sparkles = icon(['m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3']);
 export const Users = icon([
   'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2',

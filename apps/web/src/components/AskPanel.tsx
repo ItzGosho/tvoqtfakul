@@ -1,11 +1,11 @@
-// „Попитай“: AI помощник, който отговаря само по данните на сайта, с източници.
+// „Попитай“: ИИ помощник, който отговаря само по данните на сайта, с източници.
 // Ако няма проверена информация, предлага въпрос към консултант или официалния контакт на университета.
 // Гост: разговорът е само в този браузър (6 часа). Влязъл: на сървъра, също 6 часа.
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { api, ApiError } from '../lib/api';
 import { useSession } from '../lib/session';
-import { ExternalLink, Globe, Sparkles, X } from './icons';
+import { ExternalLink, Globe, MessageCircle, X } from './icons';
 import { ErrorBox } from './ui';
 import type { AskContext, AssistantAnswer, ChatMessage, Escalation } from '../lib/types';
 
@@ -27,6 +27,36 @@ function writeGuest(messages: ChatMessage[]) {
   } catch {
     /* без локално хранилище разговорът е само в паметта */
   }
+}
+
+/** Отговорът: редовете, които започват с „•“, стават списък; останалите са абзаци. */
+function AnswerText({ text }: { text: string }) {
+  const blocks: (string | string[])[] = [];
+  for (const raw of text.split('\n')) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (line.startsWith('•')) {
+      const item = line.replace(/^•\s*/, '');
+      const last = blocks[blocks.length - 1];
+      if (Array.isArray(last)) last.push(item);
+      else blocks.push([item]);
+    } else blocks.push(line);
+  }
+  return (
+    <>
+      {blocks.map((b, i) =>
+        Array.isArray(b) ? (
+          <ul key={i}>
+            {b.map((item, j) => (
+              <li key={j}>{item}</li>
+            ))}
+          </ul>
+        ) : (
+          <p key={i}>{b}</p>
+        ),
+      )}
+    </>
+  );
 }
 
 function AskConsultant({ escalate, context }: { escalate: Escalation; context: string | null }) {
@@ -220,13 +250,13 @@ export function AskPanel({ context, label }: { context: AskContext; label?: stri
     <section className="ask" aria-label="Попитай">
       {!open ? (
         <button className="secondary ask-open" aria-expanded={false} onClick={() => setOpen(true)}>
-          <Sparkles size={18} /> Попитай{label ? ` за ${label}` : ''}
+          <MessageCircle size={18} /> Попитай{label ? ` за ${label}` : ''}
         </button>
       ) : (
         <div className="panel ask-panel">
           <div className="section-line">
             <h2>
-              <Sparkles size={20} /> Попитай
+              <MessageCircle size={20} /> Попитай
             </h2>
             <button className="text-button" aria-label="Затвори" onClick={() => setOpen(false)}>
               <X size={18} />
@@ -240,8 +270,8 @@ export function AskPanel({ context, label }: { context: AskContext; label?: stri
           <div className="ask-messages" aria-live="polite" tabIndex={0} role="region" aria-label="Разговор с помощника">
             {messages.map((m, i) => (
               <div key={i} className={`ask-message ${m.role}`}>
-                <span className="eyebrow">{m.role === 'user' ? 'Ти' : 'Помощник'}</span>
-                <p>{m.text}</p>
+                <span className="ask-author">{m.role === 'user' ? 'Ти' : 'Помощник'}</span>
+                {m.role === 'assistant' ? <AnswerText text={m.text} /> : <p>{m.text}</p>}
                 {m.web && (
                   <p className="ask-web-note">
                     <Globe size={14} /> Намерих го онлайн, в официален сайт. Не е проверено от нас: отвори източника.

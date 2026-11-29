@@ -105,9 +105,9 @@ export function ComparePage() {
         description={`Сложи до ${MAX_COMPARE} направления или до ${MAX_COMPARE} специалности една до друга. Само факти с източник.`}
       />
       <section className="panel">
-        <div className="actions">
+        <div className="segmented" role="group" aria-label="Какво сравняваш">
           <button
-            className={list.kind === 'direction' ? 'primary' : 'secondary'}
+            className="secondary"
             aria-pressed={list.kind === 'direction'}
             onClick={() => {
               if (list.kind !== 'direction') {
@@ -119,7 +119,7 @@ export function ComparePage() {
             Направления
           </button>
           <button
-            className={list.kind === 'programme' ? 'primary' : 'secondary'}
+            className="secondary"
             aria-pressed={list.kind === 'programme'}
             onClick={() => list.kind !== 'programme' && writeCompare({ kind: 'programme', ids: [] })}
           >
@@ -129,13 +129,15 @@ export function ComparePage() {
         {list.kind === 'direction' ? (
           <>
             <ErrorBox error={all.error} retry={() => void all.refetch()} />
-            <button
-              className="secondary compare-picker-toggle"
-              aria-expanded={choosing}
-              onClick={() => setChoosing(!choosing)}
-            >
-              {choosing ? 'Покажи сравнението' : `Промени избора (${list.ids.length}/${MAX_COMPARE})`}
-            </button>
+            {list.ids.length > 0 && (
+              <button
+                className="secondary compare-picker-toggle"
+                aria-expanded={choosing}
+                onClick={() => setChoosing(!choosing)}
+              >
+                {choosing ? 'Покажи сравнението' : `Промени избора (${list.ids.length}/${MAX_COMPARE})`}
+              </button>
+            )}
             {choosing && (
               <div className="compare-options" tabIndex={0} role="region" aria-label="Избор на направления">
                 <ChoiceChips
@@ -167,23 +169,27 @@ export function ComparePage() {
         )}
       </section>
       {!list.ids.length ? (
-        <Empty title="Още няма какво да сравниш">
-          <button
-            className="secondary"
-            onClick={() => {
-              writeCompare({ kind: 'direction', ids: [] });
-              setChoosing(true);
-            }}
-          >
-            Избери направления
-          </button>
-        </Empty>
+        list.kind === 'direction' && choosing ? null : (
+          <Empty title="Още няма какво да сравниш">
+            <button
+              className="secondary"
+              onClick={() => {
+                writeCompare({ kind: 'direction', ids: [] });
+                setChoosing(true);
+              }}
+            >
+              Избери направления
+            </button>
+          </Empty>
+        )
       ) : q.isPending ? (
         <Skeleton />
       ) : (
         <>
           <ErrorBox error={q.error} retry={() => void q.refetch()} />
-          {r && <p className="compare-scroll-hint">Плъзни таблицата наляво и надясно, за да сравниш всички колони.</p>}
+          {r && r.items.length > 1 && (
+            <p className="compare-scroll-hint">Плъзни таблицата наляво и надясно, за да сравниш всички колони.</p>
+          )}
           {r?.kind === 'direction' && (
             <div
               className="table-scroll compare-scroll"
@@ -191,7 +197,7 @@ export function ComparePage() {
               role="region"
               aria-label="Сравнение (може да се скролва)"
             >
-              <table className="compare-table">
+              <table className="compare-table" style={{ '--compare-cols': r.items.length } as React.CSSProperties}>
                 <thead>
                   <tr>
                     <th scope="col">Направление</th>
@@ -253,7 +259,7 @@ export function ComparePage() {
                 role="region"
                 aria-label="Сравнение (може да се скролва)"
               >
-                <table className="compare-table">
+                <table className="compare-table" style={{ '--compare-cols': r.items.length } as React.CSSProperties}>
                   <thead>
                     <tr>
                       <th scope="col">Специалност</th>
