@@ -287,7 +287,8 @@ export default async function exploreRoutes(app: FastifyInstance, { db, bal, pop
       ...(gender && { gender }),
     });
     if (e.status !== 200) return null;
-    const { bal: score, column, gapToIn, paidIn, thresholds, breakdown, missing = [] } = e.body;
+    // Без нужна оценка (напр. изпит) bal връща само bal: null и missing, без разбивка и прагове.
+    const { bal: score, column, gapToIn = null, paidIn, thresholds = null, breakdown = [], missing = [] } = e.body;
     let need: { key: string; name: string; current: number | null; grade: number }[] = [];
     if (score !== null && (column === 'close' || column === 'out')) {
       const inv = await bal.call<{
@@ -298,14 +299,13 @@ export default async function exploreRoutes(app: FastifyInstance, { db, bal, pop
           .filter((o) => o.status === 'needed' && o.grade !== undefined)
           .map((o) => ({ key: o.key, name: gradeKeyName(o.key), current: o.current, grade: o.grade! }));
     }
-    // Без всички нужни оценки бал-услугата връща само `missing` (без разбивка и минимум).
     return {
       bal: score,
       column,
-      gapToIn: gapToIn ?? null,
+      gapToIn,
       paidIn: paidIn ?? null,
-      thresholds: thresholds ?? null,
-      breakdown: (breakdown ?? []).map((x) => ({ ...x, name: gradeKeyName(x.key) })),
+      thresholds,
+      breakdown: breakdown.map((x) => ({ ...x, name: gradeKeyName(x.key) })),
       missing: missing.map((g) => ({ anyOf: g.anyOf, names: g.anyOf.map(gradeKeyName) })),
       need,
     };

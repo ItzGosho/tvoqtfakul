@@ -250,6 +250,18 @@ describe('специалност с твоите оценки', () => {
     expect(you.missing.length).toBeGreaterThan(0);
   });
 
+  it('без нужен изпит: бал няма, казва какво липсва, не гърми', async () => {
+    const grades = { 'DIP:AVG': 5.5, 'DIP:BEL': 5.5, 'DZI:BEL': 5.5, 'DIP:MATH': 5.5, 'DZI:MATH': 5.5 };
+    for (const id of ['mup-meditsina-redovna', 'mus-meditsina-redovna']) {
+      const r = await post(`/api/programmes/${id}/overview`, { grades });
+      expect(r.statusCode).toBe(200);
+      const you = r.json().you;
+      expect(you).toMatchObject({ bal: null, breakdown: [], gapToIn: null, thresholds: null });
+      expect(you.missing.length).toBeGreaterThan(0);
+      expect(you.missing[0].names.length).toBe(you.missing[0].anyOf.length);
+    }
+  });
+
   it('без оценки you е null', async () => {
     expect((await post('/api/programmes/su-pravo-redovna/overview', {})).json().you).toBeNull();
   });
