@@ -57,6 +57,7 @@ export const Globe = icon([
 ]);
 export const Search = icon(['M19 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0', 'm15 15 6 6']);
 export const Plus = icon(['M12 5v14M5 12h14']);
+export const ArrowRight = icon(['M5 12h14', 'm13 6 6 6-6 6']);
 export const Bookmark = icon(['M6 3h12v19l-6-4-6 4V3']);
 export const Clock = icon(['M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0', 'M12 6v6l4 2']);
 export const Shield = icon(['m12 2 9 4v6c0 6-9 10-9 10S3 18 3 12V6l9-4']);

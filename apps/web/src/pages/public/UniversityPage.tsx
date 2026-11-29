@@ -4,55 +4,103 @@ import { useQuery } from '../../lib/query';
 import { useSession } from '../../lib/session';
 import { ProgrammeRow, UniversityMissingGrades } from '../../components/UniversityProgrammes';
 import { ErrorBox, Forecast, PageHeading, Skeleton, Source } from '../../components/ui';
+import { FactBlock, YesNo } from '../../components/facts';
+import { upperFirst } from '../../lib/text';
 import { InlineGrades } from '../../components/journey';
 import { AdmissionDates } from './ProgrammePage';
-import type { Assessment, UniversityAmenities, UniversityDetail } from '../../lib/types';
+import type { Assessment, UniversityDetail } from '../../lib/types';
 import { AskPanel } from '../../components/AskPanel';
 import { date } from '../../lib/format';
-function Item({ title, text, url }: { title: string; text?: string | null; url?: string | null }) {
-  if (!text) return null;
-  return (
-    <details className="panel university-info">
-      <summary>{title}</summary>
-      <p>{text}</p>
-      {url && <Source url={url} />}
-    </details>
-  );
-}
+const euro = (v: number) => v.toLocaleString('bg-BG', { maximumFractionDigits: 2 });
 
-function Amenities({ a }: { a: UniversityAmenities }) {
-  const dp = a.dormPrices;
-  const life = a.studentLife;
+// Пропуските в данните са записани за нас („fees 4.5 и 5.4: …“); на ученика показваме само текста.
+const gapText = (g: string) => upperFirst(g.replace(/^[a-zA-Z][\w.]*(?: [\d.]+(?: и [\d.]+)?)?:\s+/u, ''));
+
+/** Основните факти са видими (етикет → число → изречение → източник), подробностите са сгънати. */
+function Facts({ u }: { u: UniversityDetail }) {
+  const a = u.amenities;
+  const dp = a?.dormPrices;
+  const life = a?.studentLife;
+  const plan = a?.workAndStudy?.individualPlan;
+  const dormValue =
+    dp && dp.min != null ? (
+      <>
+        {euro(dp.min)}
+        {dp.max != null && dp.max !== dp.min ? `–${euro(dp.max)}` : ''}{' '}
+        {dp.currency === 'EUR' ? '€' : (dp.currency ?? '')}
+        <small>
+          {' '}
+          на {dp.per ?? 'месец'}
+          {dp.year ? `, ${dp.year}` : ''}
+        </small>
+      </>
+    ) : u.dorms?.available === true ? (
+      'Има общежития'
+    ) : u.dorms?.available === false ? (
+      'Няма собствени общежития'
+    ) : (
+      'Няма данни за общежития'
+    );
   return (
-    <section>
+    <section className="panel place-facts">
       <h2>Удобства и условия</h2>
-      <div className="detail-grid">
-        <Item
-          title="Цена на общежитие"
-          text={
-            dp && dp.min != null
-              ? `${dp.min}${dp.max && dp.max !== dp.min ? `–${dp.max}` : ''} ${dp.currency === 'EUR' ? '€' : (dp.currency ?? '')} на ${dp.per ?? 'месец'}${dp.year ? ` (${dp.year})` : ''}. ${dp.note ?? ''}`
-              : null
-          }
-          url={dp?.sourceUrl}
+      {a?.checkedAt && (
+        <p className="place-checked">Проверено на {date(a.checkedAt)} Само факти от официални източници.</p>
+      )}
+      <div className="fact-blocks">
+        <FactBlock
+          label="Общежития"
+          value={dormValue}
+          text={u.dorms?.summary}
+          more={[
+            { title: 'Цена', text: dp?.note },
+            { title: 'Кой може да кандидатства', text: u.dorms?.eligibility },
+            { title: 'Как се кандидатства', text: u.dorms?.howToApply },
+          ]}
+          sources={[...(u.dorms?.sourceUrls ?? []), dp?.sourceUrl]}
         />
-        <Item
-          title="Индивидуален план"
-          text={a.workAndStudy?.individualPlan?.summary}
-          url={a.workAndStudy?.individualPlan?.sourceUrl}
+        <FactBlock label="Такси" text={a?.fees?.summary} sources={[a?.fees?.sourceUrl]} />
+        <FactBlock label="Стипендии" text={a?.scholarships?.summary} sources={[a?.scholarships?.sourceUrl]} />
+        <FactBlock
+          label="Работа и учене"
+          value={u.workStudy?.forms.length ? upperFirst(u.workStudy.forms.join(' · ')) : undefined}
+          text={u.workStudy?.summary || (u.workStudy ? null : 'Няма публикувани данни.')}
+          more={[{ title: 'Индивидуален план', text: plan?.summary }]}
+          sources={[...(u.workStudy?.sourceUrls ?? []), plan?.sourceUrl]}
         />
-        <Item title="Такси" text={a.fees?.summary} url={a.fees?.sourceUrl} />
-        <Item title="Стипендии" text={a.scholarships?.summary} url={a.scholarships?.sourceUrl} />
-        <Item title="Еразъм+" text={a.erasmus?.summary} url={a.erasmus?.sourceUrl} />
-        <Item title="Кариерен център" text={a.careerCenter?.summary} url={a.careerCenter?.sourceUrl} />
-        <Item
-          title="Студентски живот"
+        {a?.erasmus?.summary && (
+          <FactBlock
+            label="Еразъм+"
+            value={a.erasmus.available != null && <YesNo value={a.erasmus.available} />}
+            text={a.erasmus.summary}
+            sources={[a.erasmus.sourceUrl]}
+          />
+        )}
+        {a?.careerCenter?.summary && (
+          <FactBlock
+            label="Кариерен център"
+            value={a.careerCenter.available != null && <YesNo value={a.careerCenter.available} />}
+            text={a.careerCenter.summary}
+            sources={[a.careerCenter.sourceUrl]}
+          />
+        )}
+        <FactBlock
+          label="Студентски живот"
           text={life ? [life.sport, life.clubs, life.canteen].filter(Boolean).join(' ') : null}
-          url={life?.sourceUrl}
+          sources={[life?.sourceUrl]}
         />
-        <Item title="Достъпност" text={a.accessibility?.summary} url={a.accessibility?.sourceUrl} />
+        <FactBlock label="Достъпност" text={a?.accessibility?.summary} sources={[a?.accessibility?.sourceUrl]} />
       </div>
-      {a.checkedAt && <p className="muted">Проверено на {date(a.checkedAt)} Само факти от официални източници.</p>}
+      {!!a?.gaps.length && (
+        <details className="reading-disclosure compact-disclosure place-gaps">
+          <summary>Какво още не сме намерили ({a.gaps.length})</summary>
+          <ul className="fact-points">
+            {a.gaps.map((g) => (
+              <li key={g}>{gapText(g)}</li>
+            ))}
+          </ul>
+        </details>
+      )}
     </section>
   );
 }
@@ -90,37 +138,12 @@ export function UniversityPage() {
         </Link>
         <Source url={u.website ?? undefined}>Сайт на университета</Source>
       </div>
-      <div className="detail-grid">
-        <details className="panel university-info">
-          <summary>Общежития</summary>
+      <Facts u={u} />
+      <section className="panel place-admission">
+        <h2>Прием</h2>
+        {u.contact && (
           <p>
-            {u.dorms?.available === true
-              ? 'Има общежития'
-              : u.dorms?.available === false
-                ? 'Няма собствени общежития'
-                : 'Няма данни за общежития'}
-          </p>
-          <p>{u.dorms?.summary}</p>
-          <p>{u.dorms?.eligibility}</p>
-          <p>{u.dorms?.howToApply}</p>
-          {u.dorms?.sourceUrls.map((url) => (
-            <Source key={url} url={url} />
-          ))}
-        </details>
-        <details className="panel university-info">
-          <summary>Работа и учене</summary>
-          <p>{u.workStudy?.forms.join(' · ') || 'Няма данни за формите'}</p>
-          <p>{u.workStudy?.summary || 'Няма публикувани данни.'}</p>
-          {u.workStudy?.sourceUrls.map((url) => (
-            <Source key={url} url={url} />
-          ))}
-        </details>
-      </div>
-      {u.amenities && <Amenities a={u.amenities} />}
-      {u.contact && (
-        <section className="panel">
-          <h2>Официален контакт за прием</h2>
-          <p>
+            <span className="muted">Официален контакт: </span>
             {u.contact.email && (
               <>
                 <a href={`mailto:${u.contact.email}`}>{u.contact.email}</a>
@@ -130,42 +153,44 @@ export function UniversityPage() {
             {u.contact.phone && <>{u.contact.phone} · </>}
             {u.contact.url && <Source url={u.contact.url}>Страница за прием</Source>}
           </p>
-        </section>
-      )}
+        )}
+        <details className="reading-disclosure compact-disclosure">
+          <summary>Срокове{u.calendar.length ? ` (${u.calendar.length})` : ''}</summary>
+          <AdmissionDates steps={u.calendar} />
+        </details>
+      </section>
       <AskPanel context={{ kind: 'university', id: u.code }} label={u.name} />
-      <details className="panel university-info">
-        <summary>Срокове</summary>
-        <AdmissionDates steps={u.calendar} />
-      </details>
-      <h2>Специалности</h2>
+      <h2 className="university-programmes-title">Специалности</h2>
       <InlineGrades collapsible />
       <ErrorBox error={scores.error} retry={() => void scores.refetch()} />
       {scores.isFetching && <p role="status">Изчисляваме баловете…</p>}
       <UniversityMissingGrades name={u.name} rows={scores.data ?? []} />
-      <p>{ids.length} специалности · Разгъни направление, за да ги видиш.</p>
-      {u.directions.map((d) => (
-        <details className="programme-group panel" key={d.code ?? 'other'}>
-          <summary>
-            {d.name} <span className="badge">{d.programmes.length}</span>
-          </summary>
-          {d.code && (
-            <p>
-              <Link to={`/directions/${d.code}`}>За направлението</Link>
-            </p>
-          )}
-          <ul className="programme-list">
-            {d.programmes.map((p) => (
-              <ProgrammeRow
-                key={p.id}
-                id={p.id}
-                name={p.name}
-                form={p.form}
-                result={scores.data?.find((r) => r.id === p.id)}
-              />
-            ))}
-          </ul>
-        </details>
-      ))}
+      <p className="catalogue-count">{ids.length} специалности · Разгъни направление, за да ги видиш.</p>
+      <div className="programme-groups">
+        {u.directions.map((d) => (
+          <details className="programme-group" key={d.code ?? 'other'}>
+            <summary>
+              {d.name} <span className="catalogue-total">{d.programmes.length}</span>
+            </summary>
+            {d.code && (
+              <p>
+                <Link to={`/directions/${d.code}`}>За направлението</Link>
+              </p>
+            )}
+            <ul className="programme-list">
+              {d.programmes.map((p) => (
+                <ProgrammeRow
+                  key={p.id}
+                  id={p.id}
+                  name={p.name}
+                  form={p.form}
+                  result={scores.data?.find((r) => r.id === p.id)}
+                />
+              ))}
+            </ul>
+          </details>
+        ))}
+      </div>
       {!u.directions.length && (
         <p>
           Няма добавени специалности. <Link to="/directions">Избери друго направление</Link>

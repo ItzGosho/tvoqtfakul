@@ -243,25 +243,6 @@
 .sheet-close {
   float: right;
 }
-.history-chart {
-  width: 100%;
-  max-width: 36rem;
-  max-height: 14rem;
-}
-.history-chart rect {
-  fill: var(--accent);
-}
-.history-chart text {
-  fill: var(--text);
-  font-size: 14px;
-}
-.admission-timeline {
-  padding-left: 1.5rem;
-}
-.admission-timeline li {
-  padding: 0.75rem;
-  border-left: 2px solid var(--border);
-}
 .journey-steps {
   display: flex;
   gap: 1rem;
@@ -416,16 +397,6 @@ summary {
   }
 }
 
-.programme-group {
-  margin-block: 0.75rem;
-}
-.programme-group > summary {
-  display: list-item;
-  padding: 0.5rem;
-}
-.programme-group > summary .badge {
-  margin-left: 0.5rem;
-}
 .programme-list {
   list-style: none;
   margin: 0;
@@ -497,17 +468,6 @@ summary {
   .university-grade-form {
     grid-template-columns: 1fr;
   }
-}
-.programme-group.panel {
-  padding: 0.25rem 1rem;
-  margin-block: 0.35rem;
-}
-.university-info.panel {
-  padding: 0.5rem 1rem;
-}
-.university-info > summary {
-  display: list-item;
-  padding: 0.75rem 0;
 }
 
 /* ---------- Новите екрани: сравнение, „Попитай“, въпроси, консултант ---------- */

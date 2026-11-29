@@ -18,10 +18,31 @@ export function sentences(text: string): string[] {
   return out.filter(Boolean);
 }
 
-/** Водещо изречение + останалите като точки. Изречения с „;“ се разделят на подточки. */
+/** Първата „;“ извън скоби (иначе водещото изречение остава с незатворена скоба). */
+function firstTopLevelSemicolon(s: string): number {
+  let depth = 0;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (c === '(') depth++;
+    else if (c === ')') depth = Math.max(0, depth - 1);
+    else if (c === ';' && depth === 0) return i;
+  }
+  return -1;
+}
+
+/**
+ * Водещо изречение + останалите като точки. Изречения с „;“ се разделят на подточки; редове „- …“
+ * в източника са точки; твърде дълго водещо изречение с „;“ остава само до първата „;“.
+ */
 export function toPoints(text: string | null | undefined): { lead: string; points: string[] } {
-  const all = sentences((text ?? '').trim());
-  const [lead = '', ...rest] = all;
+  const [body = '', ...listed] = (text ?? '').trim().split(/\n\s*-\s+/u);
+  const all = sentences(body.trim());
+  let [lead = '', ...rest] = all;
+  const cut = lead.length > 200 ? firstTopLevelSemicolon(lead) : -1;
+  if (cut > 0) {
+    rest = [lead.slice(cut + 1).trim(), ...rest];
+    lead = lead.slice(0, cut).trim();
+  }
   const points = rest.flatMap((s) =>
     s.length > 160 && s.includes(';')
       ? s
@@ -30,8 +51,11 @@ export function toPoints(text: string | null | undefined): { lead: string; point
           .filter(Boolean)
       : [s],
   );
-  return { lead, points };
+  return { lead, points: [...points, ...listed.map((p) => p.trim()).filter(Boolean)] };
 }
+
+/** „култура“ → „Култура“ (етикетите в данните понякога са с малка буква). */
+export const upperFirst = (s: string) => s.charAt(0).toLocaleUpperCase('bg-BG') + s.slice(1);
 
 /** „27 ноември 2026 г.“ + „.“ → без двойна точка. */
 export const endSentence = (s: string) => (/[.!?…]$/.test(s.trim()) ? s.trim() : `${s.trim()}.`);

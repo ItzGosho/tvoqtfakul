@@ -14,7 +14,8 @@
 }
 .hero-score {
   font-size: 4rem;
-  letter-spacing: -3px;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
   font-weight: 600;
   line-height: 1.2;
   margin: 15px 0;
@@ -129,4 +130,278 @@ td .source {
 .panel,
 .detail-grid > * {
   min-width: 0;
+}
+
+/* ---------- Специалност, университет, град: факти без вложени карти ---------- */
+.heading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Блок с факт: етикет → число → изречение → източник. Блоковете се делят с линия отгоре, не с рамка. */
+.fact-blocks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
+  margin: 0;
+}
+.fact-blocks.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.place-facts .fact-blocks > .fact-block:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.fact-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding-block: 16px 20px;
+  border-top: 1px solid var(--border);
+}
+.fact-block > h3,
+.fact-block > dt {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.fact-block > dd {
+  margin: 0;
+}
+.fact-value {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.fact-value small {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.fact-value .fact {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.fact-lead {
+  max-width: 68ch;
+  margin: 0;
+  line-height: 1.6;
+}
+/* „Подробности“ и източникът на един ред; отворените подробности са на цял ред, източникът е под тях. */
+.fact-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+}
+.fact-foot > .source {
+  min-height: 44px;
+}
+.fact-more {
+  margin-top: 0;
+}
+.fact-more[open] {
+  flex-basis: 100%;
+}
+.fact-more h4 {
+  margin: 12px 0 4px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.fact-points {
+  margin: 0;
+  padding-left: 20px;
+}
+.fact-points > li {
+  max-width: 68ch;
+  margin-block: 4px;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.fact-points > li::marker {
+  color: var(--decorative);
+}
+.fact-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 4px 0 0;
+}
+.place-checked {
+  margin: -8px 0 8px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.place-gaps {
+  border-top: 1px solid var(--border);
+}
+
+/* „Как е било“ и продължителността: числото е водещо, без графика с една колона. */
+.history-facts {
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+.curriculum-facts {
+  grid-template-columns: minmax(0, 1fr);
+  margin-bottom: 8px;
+}
+.curriculum-list {
+  margin: 8px 0 16px;
+}
+.curriculum-list small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.programme-section > h3 {
+  margin: 16px 0 4px;
+}
+
+/* Прием: изискванията като списък, формулата като текст до 68 знака, сроковете като редове. */
+.admission-requirements {
+  margin: 12px 0 0;
+  padding-left: 20px;
+}
+.admission-requirements > li {
+  margin-block: 8px;
+  max-width: 68ch;
+}
+.admission-requirements > li::marker {
+  color: var(--decorative);
+}
+.admission-requirements p {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.admission-formula {
+  max-width: 68ch;
+}
+.admission-note {
+  margin: 4px 0 8px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.admission-note .badge {
+  margin-right: 8px;
+}
+.admission-timeline {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.admission-timeline > li {
+  display: grid;
+  grid-template-columns: minmax(10rem, 15rem) minmax(0, 1fr);
+  gap: 2px 24px;
+  padding-block: 10px;
+  border-top: 1px solid var(--border);
+}
+.admission-date {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+.admission-step {
+  font-weight: 500;
+  line-height: 1.5;
+}
+.admission-step-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 4px;
+  font-weight: 400;
+}
+.admission-rules {
+  margin-top: 8px;
+}
+
+/* Специалностите в университета: една кутия, направленията са редове с линия, не кутия на ред. */
+.university-programmes-title {
+  margin: 8px 0 12px;
+}
+.programme-groups {
+  margin-block: 8px 24px;
+  padding: 0 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.programme-group + .programme-group {
+  border-top: 1px solid var(--border);
+}
+.programme-group > summary {
+  display: list-item;
+  padding-block: 10px;
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.5;
+}
+.programme-group > summary:hover {
+  color: var(--accent);
+}
+.programme-group[open] {
+  padding-bottom: 8px;
+}
+
+/* Град */
+.place-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.place-list > li + li {
+  border-top: 1px solid var(--border);
+}
+.place-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  padding-block: 8px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.place-list a:hover {
+  color: var(--accent-hover);
+}
+.place-list svg {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+.city-text {
+  max-width: 68ch;
+}
+.city-text + .fact-sources {
+  margin-bottom: 16px;
+}
+
+@media (max-width: 900px) {
+  .fact-blocks.cols-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .fact-blocks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admission-timeline > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .programme-groups {
+    padding: 0 12px;
+  }
+  .page-heading .heading-actions {
+    margin-top: 16px;
+  }
 }

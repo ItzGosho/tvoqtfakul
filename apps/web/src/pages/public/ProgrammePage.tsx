@@ -10,27 +10,49 @@ import { AskPanel } from '../../components/AskPanel';
 import { CompareButton } from '../../components/CompareButton';
 import { ErrorBox, Forecast, PageHeading, Skeleton, Source } from '../../components/ui';
 import { date, number } from '../../lib/format';
+import { upperFirst } from '../../lib/text';
+import { ArrowRight } from '../../components/icons';
 import type { AdmissionStep, ProgrammeOverview } from '../../lib/types';
 
+/** Сроковете: ред на стъпка (дата отляво, какво отдясно). Общите бележки и източникът са веднъж, не на всеки ред. */
 export function AdmissionDates({ steps }: { steps: AdmissionStep[] }) {
-  return steps.length ? (
-    <ol className="admission-timeline">
-      {steps.map((s, i) => (
-        <li key={i}>
-          <strong>{s.title}</strong>
-          <p>
-            {s.start ? date(s.start) : 'Няма публикувана дата'}
-            {s.end && s.end !== s.start ? ` – ${date(s.end)}` : ''}
-          </p>
-          {s.reference && <span className="badge">По миналогодишни дати</span>}
-          <Source url={s.url ?? undefined} />
-        </li>
-      ))}
-    </ol>
-  ) : (
-    <p>Няма публикувани срокове. Провери официалния сайт.</p>
+  if (!steps.length) return <p>Няма публикувани срокове. Провери официалния сайт.</p>;
+  const allReference = steps.every((s) => s.reference);
+  const urls = [...new Set(steps.map((s) => s.url).filter(Boolean))];
+  const oneSource = urls.length <= 1;
+  return (
+    <>
+      {allReference && (
+        <p className="admission-note">
+          <span className="badge">По миналогодишни дати</span> Само за ориентир, провери новите на официалния сайт.
+        </p>
+      )}
+      <ol className="admission-timeline">
+        {steps.map((s, i) => (
+          <li key={i}>
+            <span className="admission-date">
+              {s.start ? date(s.start) : 'Няма публикувана дата'}
+              {s.end && s.end !== s.start ? ` – ${date(s.end)}` : ''}
+            </span>
+            <span className="admission-step">
+              {s.title}
+              {(!allReference && s.reference) || !oneSource ? (
+                <span className="admission-step-meta">
+                  {!allReference && s.reference && <span className="badge">По миналогодишни дати</span>}
+                  {!oneSource && <Source url={s.url ?? undefined} />}
+                </span>
+              ) : null}
+            </span>
+          </li>
+        ))}
+      </ol>
+      {oneSource && urls[0] && <Source url={urls[0]} />}
+    </>
   );
 }
+
+const credits = (v: number) => v.toLocaleString('bg-BG', { maximumFractionDigits: 2 });
+
 export function ProgrammePage() {
   const { id = '' } = useParams();
   const { grades, setGrades, gender } = useSession();
@@ -44,16 +66,23 @@ export function ProgrammePage() {
   const max = p.maxBal ?? 36;
   return (
     <>
-      <Link className="breadcrumb" to={direction ? `/directions/${direction.code}` : '/directions?catalogue=1'}>
-        Направления / {direction?.name ?? 'Специалности'}
-      </Link>
+      <nav className="breadcrumb" aria-label="Път">
+        <Link to="/directions?catalogue=1">Направления</Link>
+        <span aria-hidden="true"> / </span>
+        {direction ? (
+          <Link to={`/directions/${direction.code}`}>{direction.name}</Link>
+        ) : (
+          <span>Без посочено направление</span>
+        )}
+      </nav>
       <PageHeading
         title={p.name}
-        eyebrow={`${university.name} · ${city?.name ?? 'Няма данни за град'}`}
-        description={`${direction?.name ?? 'Без посочено направление'} · ${p.form ?? ''}`}
+        description={[university.name, city?.name ?? 'Няма данни за град', p.form].filter(Boolean).join(' · ')}
       >
-        <TargetButton id={id} primary />
-        <CompareButton kind="programme" id={id} />
+        <div className="heading-actions">
+          <TargetButton id={id} primary />
+          <CompareButton kind="programme" id={id} />
+        </div>
       </PageHeading>
       <ErrorBox error={detail.error} retry={() => void detail.refetch()} />
       {!you && p.computable && <InlineGrades reveal=".score-panel" />}
@@ -77,7 +106,7 @@ export function ProgrammePage() {
           {you.breakdown.map((b, i) => (
             <div className="contribution" key={i}>
               <div>
-                <span>{b.name}</span>
+                <span>{upperFirst(b.name)}</span>
                 <strong>
                   {number(b.grade)} × {number(b.coef)} = {number(b.points)}
                 </strong>
@@ -98,79 +127,52 @@ export function ProgrammePage() {
           <Forecast url={p.source?.url} />
         </section>
       )}
-      <section className="panel">
+      <section className="panel programme-section">
         <h2>Как е било</h2>
         {history.length ? (
-          <>
-            <svg
-              className="history-chart"
-              viewBox={`0 0 ${Math.max(history.length * 100, 200)} 160`}
-              role="img"
-              aria-label="Минимални балове по години, подробности в таблицата"
-            >
-              {history.map((h, i) => (
-                <g key={h.year}>
-                  <rect
-                    x={i * 100 + 20}
-                    y={120 - ((h.firstRoundMin ?? 0) / max) * 90}
-                    width="50"
-                    height={((h.firstRoundMin ?? 0) / max) * 90}
-                  />
-                  <text x={i * 100 + 45} y="145" textAnchor="middle">
-                    {h.year}
-                  </text>
-                  <text x={i * 100 + 45} y="20" textAnchor="middle">
-                    {number(h.firstRoundMin)}
-                  </text>
-                </g>
-              ))}
-            </svg>
-            <details>
-              <summary>Покажи таблицата</summary>
-              <div className="table-scroll" tabIndex={0} role="region" aria-label="Таблица (може да се скролва)">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Година</th>
-                      <th>Първо класиране</th>
-                      <th>Платено</th>
-                      <th>Източник</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {history.map((h) => (
-                      <tr key={h.year}>
-                        <td>{h.year}</td>
-                        <td>{h.firstRoundMin == null ? 'Няма данни' : number(h.firstRoundMin)}</td>
-                        <td>{h.paidMin == null ? 'Няма данни' : number(h.paidMin)}</td>
-                        <td>
-                          <Source url={h.sourceUrl ?? undefined} />
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+          <dl className="fact-blocks history-facts">
+            {history.map((h) => (
+              <div className="fact-block" key={h.year}>
+                <dt>Минимален бал {h.year}, първо класиране</dt>
+                <dd className="fact-value">
+                  {h.firstRoundMin == null ? 'Няма данни' : number(h.firstRoundMin)}
+                  {h.firstRoundMin != null && <small> / {number(max)}</small>}
+                </dd>
+                {h.paidMin != null && <dd className="fact-lead">Платено обучение: {number(h.paidMin)}</dd>}
+                {h.sourceUrl && (
+                  <dd className="fact-sources">
+                    <Source url={h.sourceUrl} />
+                  </dd>
+                )}
               </div>
-            </details>
-          </>
+            ))}
+          </dl>
         ) : (
           <p>Университетът не публикува минимуми.</p>
         )}
-        <Forecast url={p.source?.url} />
+        {!you && <Forecast url={p.source?.url} />}
       </section>
-      <section className="panel">
+      <section className="panel programme-section">
         <h2>Какво ще учиш</h2>
         {curriculum ? (
           <>
-            <p>
-              {curriculum.years ? `${String(curriculum.years).replace('.', ',')} години · ` : ''}Предмети в първи курс
-            </p>
-            <ul>
+            {curriculum.years != null && (
+              <dl className="fact-blocks curriculum-facts">
+                <div className="fact-block">
+                  <dt>Продължителност</dt>
+                  <dd className="fact-value">{String(curriculum.years).replace('.', ',')} години</dd>
+                </div>
+              </dl>
+            )}
+            <h3>Предмети в първи курс</h3>
+            <ul className="reading-list curriculum-list">
               {curriculum.subjectsYear1.map((s, i) => (
                 <li key={i}>
                   {s.name}
-                  {s.semester != null ? ` · ${s.semester}. семестър` : ' · Семестърът не е посочен'}
-                  {s.ects != null ? ` · ${number(s.ects)} кредита` : ''}
+                  <small>
+                    {s.semester != null ? `${s.semester}. семестър` : 'Семестърът не е посочен'}
+                    {s.ects != null ? ` · ${credits(s.ects)} ${s.ects === 1 ? 'кредит' : 'кредита'}` : ''}
+                  </small>
                 </li>
               ))}
             </ul>
@@ -183,10 +185,10 @@ export function ProgrammePage() {
           </>
         )}
       </section>
-      <section className="panel">
+      <section className="panel programme-section">
         <h2>Прием</h2>
         <p>{admission.summary}</p>
-        <ul>
+        <ul className="admission-requirements">
           {admission.requirements.map((r, i) => (
             <li key={i}>
               <strong>{r.title}</strong>
@@ -195,7 +197,7 @@ export function ProgrammePage() {
           ))}
         </ul>
         <h3>Формула за бала</h3>
-        <p>
+        <p className="admission-formula">
           {readableFormula(admission.formula?.expr) ??
             'Няма формула, която може да се представи автоматично. Виж правилата за прием.'}
         </p>
@@ -205,21 +207,30 @@ export function ProgrammePage() {
             <p>{admission.formula.text}</p>
           </details>
         )}
+        <h3>Срокове</h3>
         <AdmissionDates steps={admission.steps} />
-        <Source url={admission.sourceUrl ?? undefined}>Правила за прием</Source>
+        <p className="admission-rules">
+          <Source url={admission.sourceUrl ?? undefined}>Правила за прием</Source>
+        </p>
       </section>
       <section className="panel">
         <h2>Животът там</h2>
-        <div className="actions">
-          <Link className="secondary" to={`/universities/${university.code}`}>
-            {university.name}
-          </Link>
-          {city && (
-            <Link className="secondary" to={`/cities/${city.id}`}>
-              Живот в {city.name}
+        <ul className="place-list">
+          <li>
+            <Link to={`/universities/${university.code}`}>
+              {university.name}
+              <ArrowRight size={18} />
             </Link>
+          </li>
+          {city && (
+            <li>
+              <Link to={`/cities/${city.id}`}>
+                Живот в {city.name}
+                <ArrowRight size={18} />
+              </Link>
+            </li>
           )}
-        </div>
+        </ul>
       </section>
       <AskPanel context={{ kind: 'programme', id }} label={`${p.name}, ${university.name}`} />
     </>
