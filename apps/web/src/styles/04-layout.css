@@ -186,20 +186,6 @@
   max-width: 68ch;
   text-wrap: pretty;
 }
-.heading-stamp {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--muted);
-  font-size: 0.75rem;
-  line-height: 1.7;
-  border-left: 1px solid var(--border);
-  padding-left: 24px;
-}
-.heading-stamp strong {
-  font-weight: 500;
-  color: var(--text);
-}
 .panel {
   background: var(--surface);
   border: 1px solid var(--border);

@@ -24,9 +24,9 @@ export function HowItWorksPage() {
         title="Как работи прогнозата"
         description="Откъде идват колоните „Влизаш“, „На косъм“ и „Нереалистично“ и докъде може да им се вярва."
       />
-      <section className="panel stack">
+      <section className="how-section">
         <h2>Как се смята</h2>
-        <ol className="stack">
+        <ol className="how-steps">
           <li>
             <strong>Балът</strong> се смята точно по официалната формула на университета за съответната година. Всяка
             формула има източник и е проверена: при всички оценки 6,00 трябва да дава максимума, който университетът
@@ -51,7 +51,7 @@ export function HowItWorksPage() {
         <Skeleton />
       ) : (
         q.data && (
-          <section className="panel stack">
+          <section className="how-section">
             <h2>Колко се разминава прогнозата</h2>
             <p>
               Проверихме модела върху минали години: прогнозата за дадена година е минимумът от предходната, а после я

@@ -88,7 +88,8 @@ export function ProgrammePage() {
       {!you && p.computable && <InlineGrades reveal=".score-panel" />}
       {!p.computable && <p className="notice warning">Няма машинно изчислима формула. Виж изискванията за прием.</p>}
       {!!you?.missing.length && <MissingGrades groups={you.missing} grades={grades} onChange={setGrades} />}
-      {you && (
+      {/* Без всички нужни оценки балът не е изчислен: остава само формата за липсващите. */}
+      {you && you.bal != null && (
         <section className="panel score-panel" aria-live="polite">
           <h2>Твоят бал</h2>
           <div className="hero-score">

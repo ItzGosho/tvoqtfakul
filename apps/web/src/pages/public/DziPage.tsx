@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { PrepNav } from '../../components/PrepNav';
 import { useGet } from '../../lib/api';
-import { ErrorBox, Field, PageHeading, Skeleton, Source, Stat } from '../../components/ui';
+import { ErrorBox, Field, PageHeading, Skeleton, Source } from '../../components/ui';
+import { FactBlock } from '../../components/facts';
 import { date } from '../../lib/format';
 import type { EssayCriteria, Plan } from '../../lib/types';
 
@@ -41,8 +42,7 @@ export function DziPage() {
   return (
     <>
       <PageHeading
-        eyebrow="Стъпка по стъпка"
-        title="Подготви се за ДЗИ."
+        title="Подготви се за ДЗИ"
         description="Важните дати, официалните програми и седмичен план за БЕЛ."
       />
       <PrepNav />
@@ -52,16 +52,23 @@ export function DziPage() {
       ) : (
         q.data && (
           <>
-            <div className="stats-grid">
-              <Stat label="ДЗИ по БЕЛ" value={q.data.dates.daysToBelDzi} note={`дни · ${date(q.data.dates.belDzi)}`} />
-              <Stat
-                label="Втори ДЗИ"
-                value={q.data.dates.daysToSecondDzi}
-                note={`дни · ${date(q.data.dates.secondDzi)}`}
-              />
-            </div>
-            <Source url={q.data.dates.sourceUrl}>Заповед за датите</Source>
-            <details className="panel">
+            <section className="dzi-dates" aria-labelledby="dzi-dates-title">
+              <h2 id="dzi-dates-title">Колко остава</h2>
+              <div className="fact-blocks">
+                <FactBlock
+                  label="ДЗИ по БЕЛ"
+                  value={`${q.data.dates.daysToBelDzi} дни`}
+                  text={date(q.data.dates.belDzi)}
+                />
+                <FactBlock
+                  label="Втори ДЗИ"
+                  value={`${q.data.dates.daysToSecondDzi} дни`}
+                  text={date(q.data.dates.secondDzi)}
+                />
+              </div>
+              <Source url={q.data.dates.sourceUrl}>Заповед за датите</Source>
+            </section>
+            <details className="panel dzi-subjects">
               <summary>Формат и програми по предмети</summary>
               {Object.entries(q.data.subjects).map(([key, s]) => (
                 <details className="subject-row" key={key}>
@@ -88,7 +95,7 @@ export function DziPage() {
           </>
         )
       )}
-      <div className="section-line">
+      <div className="section-line plan-head">
         <div>
           <h2>Твоят седмичен план по БЕЛ</h2>
           <p>Редовната подготовка прави разликата.</p>
@@ -183,14 +190,9 @@ function EssayCriteriaPanel({ c }: { c: EssayCriteria }) {
     <section className="panel essay-criteria">
       <h2>Как се оценява съчинението</h2>
       <p className="muted">{c.task}</p>
-      <div className="actions" role="group" aria-label="Вид на текста">
+      <div className="segmented" role="group" aria-label="Вид на текста">
         {c.types.map((x, k) => (
-          <button
-            key={x.name}
-            className={k === i ? 'primary' : 'secondary'}
-            aria-pressed={k === i}
-            onClick={() => setI(k)}
-          >
+          <button key={x.name} className="secondary" aria-pressed={k === i} onClick={() => setI(k)}>
             {x.name}
           </button>
         ))}

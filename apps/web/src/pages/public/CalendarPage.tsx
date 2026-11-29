@@ -1,9 +1,8 @@
-import { ChoiceChips } from '../../components/journey';
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { useGet } from '../../lib/api';
 import { PrepNav } from '../../components/PrepNav';
-import { Empty, ErrorBox, PageHeading, Skeleton, Source } from '../../components/ui';
+import { Empty, ErrorBox, Field, PageHeading, Skeleton, Source } from '../../components/ui';
 import { date, unis } from '../../lib/format';
 import type { University } from '../../lib/types';
 
@@ -23,6 +22,9 @@ interface UniversityEvent {
   source_url: string;
 }
 
+/** Кратко име на месеца под деня (Intl дава „05“ за bg-BG, а не „май“). */
+const MONTHS = ['яну', 'фев', 'мар', 'апр', 'май', 'юни', 'юли', 'авг', 'сеп', 'окт', 'ное', 'дек'];
+
 export function CalendarPage() {
   const [uni, setUni] = useState('');
   const universities = useGet<University[]>('/bal/v1/universities');
@@ -30,25 +32,12 @@ export function CalendarPage() {
   const q = useGet<CalendarData>(`/api/calendar${suffix}`);
   return (
     <>
-      <PageHeading
-        eyebrow="Нищо важно да не те изненада"
-        title="Календар на следващите стъпки"
-        description="ДЗИ, кандидатстване и университетски срокове."
-      >
+      <PageHeading title="Календар на следващите стъпки" description="ДЗИ, кандидатстване и университетски срокове.">
         <a className="primary" href={`/api/calendar.ics${suffix}`}>
           Добави в календара
         </a>
       </PageHeading>
       <PrepNav />
-      <ChoiceChips
-        label="Университет"
-        value={[uni]}
-        options={[
-          { id: '', label: 'Всички' },
-          ...(universities.data ?? []).map((u) => ({ id: u.code, label: unis[u.code] ?? u.name })),
-        ]}
-        onChange={(v) => setUni(v[0] ?? '')}
-      />
       <ErrorBox error={q.error} retry={() => void q.refetch()} />
       {q.isPending ? (
         <Skeleton />
@@ -59,9 +48,9 @@ export function CalendarPage() {
               <h2>ДЗИ 2027</h2>
               {q.data.dzi.map((e) => (
                 <div className="calendar-event" key={e.uid}>
-                  <span className="date-tile">
+                  <span className="date-tile" aria-hidden="true">
                     {new Date(e.start).getDate()}
-                    <small>{new Intl.DateTimeFormat('bg-BG', { month: 'short' }).format(new Date(e.start))}</small>
+                    <small>{MONTHS[new Date(e.start).getMonth()]}</small>
                   </span>
                   <div>
                     <h3>{e.title}</h3>
@@ -76,7 +65,21 @@ export function CalendarPage() {
             </section>
             <p className="notice">{q.data.note}</p>
             <section className="panel">
-              <h2>Университетски срокове 2027</h2>
+              <div className="section-line calendar-unis-head">
+                <h2>Университетски срокове 2027</h2>
+                <Field label="Университет">
+                  {(id) => (
+                    <select id={id} value={uni} onChange={(e) => setUni(e.target.value)}>
+                      <option value="">Всички университети</option>
+                      {(universities.data ?? []).map((u) => (
+                        <option key={u.code} value={u.code}>
+                          {unis[u.code] ?? u.name}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                </Field>
+              </div>
               {q.data.universities2027.length ? (
                 <UniversityEvents events={q.data.universities2027} />
               ) : (
@@ -86,7 +89,7 @@ export function CalendarPage() {
               )}
             </section>
             <details className="panel">
-              <summary>Миналогодишни срокове · 2026 · само ориентир</summary>
+              <summary>Миналогодишни срокове (2026), само за ориентир</summary>
               <UniversityEvents events={q.data.universities2026Reference} />
             </details>
           </>

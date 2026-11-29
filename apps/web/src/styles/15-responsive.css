@@ -19,27 +19,6 @@
   .desktop-nav svg {
     display: none;
   }
-  .calculator-intro {
-    grid-template-columns: minmax(0, 1fr) 285px;
-  }
-  .grade-panel {
-    padding: 25px;
-  }
-  .filters input {
-    max-width: 185px;
-  }
-  .filters select {
-    width: 185px;
-  }
-  .heading-stamp {
-    display: none;
-  }
-  .column-description {
-    min-height: 32px;
-  }
-  .university {
-    font-size: 0.625rem;
-  }
   .countdown-panel {
     flex-wrap: wrap;
   }
@@ -54,9 +33,6 @@
   }
   .stat > strong {
     font-size: 2rem;
-  }
-  .guide-panel {
-    padding: 24px;
   }
   .join-code {
     font-size: 3.8rem;
@@ -119,65 +95,6 @@
     flex-direction: column;
     gap: 20px;
   }
-  .calculator-intro {
-    grid-template-columns: 1fr;
-  }
-  .guide-panel {
-    display: none;
-  }
-  .results-toolbar {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  .filters {
-    width: 100%;
-  }
-  .filters .field {
-    flex: 1;
-  }
-  .filters input,
-  .filters select {
-    max-width: 100%;
-    width: 100%;
-  }
-  .results-grid {
-    gap: 12px;
-  }
-  .result-column {
-    padding: 15px 9px;
-  }
-  .programme-card {
-    padding: 14px 12px 10px;
-  }
-  .university {
-    font-size: 0.5625rem;
-  }
-  .uni-mark {
-    width: 22px;
-    height: 25px;
-    font-size: 0.4375rem;
-  }
-  .programme-title {
-    font-size: 0.875rem;
-  }
-  .score-row strong {
-    font-size: 1.6rem;
-  }
-  .score-row .minimum {
-    font-size: 0.75rem;
-  }
-  .column-heading {
-    gap: 5px;
-  }
-  .column-heading h3 {
-    font-size: 0.8125rem;
-  }
-  .column-heading svg {
-    width: 16px;
-  }
-  .column-description {
-    font-size: 0.625rem;
-  }
   .detail-grid,
   .editor-grid {
     grid-template-columns: 1fr;
@@ -187,9 +104,6 @@
   }
   .detail-grid {
     margin-bottom: 24px;
-  }
-  .cards-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .auth-layout {
     gap: 30px;
@@ -228,9 +142,6 @@
   }
   .page-heading .primary {
     font-size: 0.8125rem;
-  }
-  .help-strip {
-    flex-wrap: wrap;
   }
 }
 @media (max-width: 640px) {
@@ -278,199 +189,11 @@
     font-size: 0.875rem;
     margin-top: 12px;
   }
-  .grade-panel {
-    padding: 21px 18px;
-  }
-  .form-title {
-    gap: 10px;
-    margin-bottom: 22px;
-  }
-  .form-title .icon-tile {
-    width: 37px;
-    height: 37px;
-  }
-  .form-title h2 {
-    font-size: 1rem;
-  }
-  .form-title p {
-    font-size: 0.75rem;
-  }
-  .grade-row {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-  .grade-input {
-    height: 56px;
-    font-size: 1.5rem;
-  }
-  .grade-row small {
-    font-size: 0.75rem;
-  }
   .field label {
     font-size: 0.8125rem;
   }
-  .add-exam {
-    margin-top: 15px;
-    font-size: 0.8125rem;
-  }
-  .grade-form > .primary {
-    margin-top: 15px;
-  }
-  .results-section {
-    margin-top: 32px;
-  }
-  .results-toolbar h2 {
-    font-size: 1.2rem;
-  }
-  .filters {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-  }
-  .filters input,
-  .filters select {
-    min-height: 44px;
-  }
-  .mobile-tabs {
-    display: flex;
-    gap: 5px;
-    margin: 10px 0 16px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 5px;
-    border-radius: 10px;
-  }
-  .mobile-tabs button {
-    background: transparent;
-    flex: 1;
-    border: 0;
-    color: var(--muted);
-    min-height: 57px;
-    border-radius: 7px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.6875rem;
-    font-weight: 600;
-    padding: 7px 4px;
-  }
-  .mobile-tabs button span {
-    font-size: 0.75rem;
-  }
-  .mobile-tabs .in.selected {
-    background: var(--green-bg);
-    color: var(--green);
-  }
-  .mobile-tabs .close.selected {
-    background: var(--amber-bg);
-    color: var(--amber);
-  }
-  .mobile-tabs .out.selected {
-    background: var(--red-bg);
-    color: var(--red);
-  }
-  .results-grid {
-    grid-template-columns: 1fr;
-  }
-  .result-column {
-    display: none;
-    padding: 18px 13px;
-  }
-  .result-column.mobile-active {
-    display: block;
-  }
-  .column-heading h3 {
-    font-size: 1rem;
-  }
-  .column-heading svg {
-    width: 20px;
-  }
-  .column-heading > span {
-    font-size: 0.8125rem;
-  }
-  .column-description {
-    font-size: 0.75rem;
-    min-height: 0;
-    margin-top: 9px;
-  }
-  .programme-card {
-    padding: 20px 18px 15px;
-  }
-  .university {
-    font-size: 0.6875rem;
-  }
-  .uni-mark {
-    width: 30px;
-    height: 30px;
-    font-size: 0.5625rem;
-  }
-  .programme-title {
-    font-size: 1.0625rem;
-  }
-  .card-meta {
-    font-size: 0.75rem;
-  }
-  .score-row small {
-    font-size: 0.6875rem;
-  }
-  .score-row strong {
-    font-size: 2rem;
-  }
-  .score-note {
-    font-size: 0.75rem;
-  }
-  .programme-card > .source {
-    font-size: 0.6875rem;
-  }
-  .forecast {
-    text-align: left;
-    font-size: 0.75rem;
-  }
-  .cards-grid {
-    grid-template-columns: 1fr;
-  }
-  .preview-column {
-    padding: 20px;
-  }
-  .results-empty .results-grid {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-  .preview-column h3 {
-    display: inline;
-    margin-left: 10px;
-    font-size: 0.8755rem;
-  }
-  .preview-column p {
-    margin-top: 7px;
-  }
-  .help-strip {
-    gap: 13px;
-  }
-  .help-strip > div {
-    flex-basis: 80%;
-  }
-  .help-strip .secondary {
-    margin-left: 33px;
-    font-size: 0.75rem;
-  }
   .panel {
     padding: 20px 16px;
-  }
-  .more-results > summary {
-    font-size: 0.75rem;
-  }
-  .more-results .badge {
-    margin-left: 7px;
-    font-size: 0.6875rem;
-    padding: 3px 6px;
-  }
-  .section-line {
-    align-items: flex-start;
-    gap: 12px;
-    flex-wrap: wrap;
   }
   .page-heading .secondary {
     font-size: 0.8125rem;
@@ -683,10 +406,13 @@
     flex-wrap: wrap;
   }
   .calendar-event > div {
-    flex-basis: calc(100% - 80px);
+    flex-basis: calc(100% - 76px);
   }
   .calendar-event > .source {
-    margin-left: 77px;
+    margin-left: 76px;
+  }
+  .calendar-unis-head .field {
+    flex-basis: 100%;
   }
   .calendar-event h3 {
     font-size: 0.9375rem;
@@ -703,7 +429,8 @@
   .notice {
     font-size: 0.8125rem;
   }
-  .prose p {
+  .prose p,
+  .prose li {
     font-size: 0.9375rem;
   }
   .inline-form {
@@ -726,43 +453,13 @@
     scroll-behavior: auto !important;
   }
 }
-/* Keep secondary copy readable on phones and projected displays. */
-.university,
-.card-meta,
-.score-row small,
-.score-note,
-.programme-card > .source,
-.column-description {
-  font-size: 0.75rem;
-}
 .desktop-nav a,
-.field label,
-.filters input,
-.filters select {
+.field label {
   font-size: 0.875rem;
-}
-.uni-mark {
-  font-size: 0.625rem;
 }
 @media (max-width: 640px) {
   .bottom-nav a {
     font-size: 0.6875rem;
-  }
-  .form-title p {
-    font-size: 0.8125rem;
-  }
-  .mobile-tabs button {
-    font-size: 0.75rem;
-  }
-  .column-description,
-  .score-row small,
-  .card-meta,
-  .score-note,
-  .university {
-    font-size: 0.75rem;
-  }
-  .column-heading h3 {
-    font-size: 1rem;
   }
 }
 /* Логото остава на един ред до бутоните в лентата на тесен телефон. */

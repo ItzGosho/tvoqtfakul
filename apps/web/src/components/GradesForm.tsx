@@ -92,13 +92,8 @@ export function GradesForm({
       }}
     >
       <div className="form-title">
-        <span className="icon-tile">
-          <Calculator />
-        </span>
-        <div>
-          <h2>Твоите оценки</h2>
-          <p>Започни с две числа. Останалото е по желание.</p>
-        </div>
+        <h2>Твоите оценки</h2>
+        <p>Започни с две числа. Останалото е по желание.</p>
       </div>
       <div className="grade-row">
         {keys.map((key) => (
@@ -112,7 +107,7 @@ export function GradesForm({
                 className="grade-input"
                 id={id}
                 inputMode="decimal"
-                placeholder="5,50"
+                placeholder="напр. 5,50"
                 value={values[key] ?? ''}
                 required={key === 'DIP:AVG' || key === 'DZI:BEL'}
                 aria-invalid={!!error}
@@ -173,7 +168,7 @@ export function GradesForm({
                   value={secondGrade}
                   onChange={(e) => setSecondGrade(e.target.value)}
                   required
-                  placeholder="5,50"
+                  placeholder="напр. 5,50"
                 />
               )}
             </Field>
@@ -208,10 +203,13 @@ export function MissingGrades({
   groups,
   grades,
   onChange,
+  bare = false,
 }: {
   groups: { anyOf: string[] }[];
   grades: Grades;
   onChange: (g: Grades) => void;
+  /** Вътре в карта (под „Добави липсващите оценки“): без собствена рамка и заглавие. */
+  bare?: boolean;
 }) {
   const { saveGrades } = useSession();
   const save = useMutation({
@@ -225,7 +223,7 @@ export function MissingGrades({
   const [error, setError] = useState('');
   return (
     <form
-      className="panel stack"
+      className={bare ? 'missing-grades stack' : 'panel missing-grades stack'}
       onSubmit={(e) => {
         e.preventDefault();
         const next = { ...grades };
@@ -242,11 +240,11 @@ export function MissingGrades({
         save.mutate(next);
       }}
     >
-      <h2>Още една стъпка към твоя бал</h2>
+      {!bare && <h2>Още една стъпка към твоя бал</h2>}
       <p>За тази специалност ни трябва още една оценка от всяка група:</p>
       {groups.map((group, i) => (
         <div className="form-grid" key={i}>
-          <Field label={`Оценка ${i + 1}`}>
+          <Field label={groups.length > 1 ? `Предмет ${i + 1}` : 'Предмет'}>
             {(id) => (
               <select
                 id={id}
@@ -261,11 +259,12 @@ export function MissingGrades({
               </select>
             )}
           </Field>
-          <Field label="Стойност">
+          <Field label="Оценка">
             {(id) => (
               <input
                 id={id}
                 inputMode="decimal"
+                placeholder="напр. 5,50"
                 required
                 value={values[i] ?? ''}
                 onChange={(e) => setValues({ ...values, [i]: e.target.value })}

@@ -143,8 +143,14 @@ export function InlineGrades({
     <section className="panel inline-grades" ref={ref}>
       {collapsible && ready && !editing ? (
         <div className="section-line">
-          <p>
-            Успех <strong>{number(grades['DIP:AVG'])}</strong> · ДЗИ по БЕЛ <strong>{number(grades['DZI:BEL'])}</strong>
+          <p className="grades-summary">
+            <span>
+              Успех <strong>{number(grades['DIP:AVG'])}</strong>
+            </span>{' '}
+            ·{' '}
+            <span>
+              ДЗИ по БЕЛ <strong>{number(grades['DZI:BEL'])}</strong>
+            </span>
           </p>
           <button className="secondary" onClick={() => setEditing(true)}>
             Промени

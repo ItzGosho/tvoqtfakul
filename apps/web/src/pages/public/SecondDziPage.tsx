@@ -43,7 +43,6 @@ export function SecondDziPage() {
   return (
     <>
       <PageHeading
-        eyebrow="Следващият важен избор"
         title="Избери своя втори ДЗИ"
         description="Виж с кой предмет имаш най-много възможности. Сравняваме всички предмети при една и съща очаквана оценка."
       />
@@ -51,11 +50,12 @@ export function SecondDziPage() {
       <section className="panel">
         {ready ? (
           <>
-            <p>
-              Успех {number(grades['DIP:AVG'])} · ДЗИ по БЕЛ {number(grades['DZI:BEL'])}
+            <p className="second-dzi-grades">
+              Успех <strong>{number(grades['DIP:AVG'])}</strong> · ДЗИ по БЕЛ{' '}
+              <strong>{number(grades['DZI:BEL'])}</strong>
             </p>
             <form
-              className="stack"
+              className="second-dzi-form"
               onSubmit={(e) => {
                 e.preventDefault();
                 const n = Number(grade.replace(',', '.'));
@@ -69,6 +69,7 @@ export function SecondDziPage() {
                 {(id) => (
                   <input
                     id={id}
+                    className="grade-input"
                     inputMode="decimal"
                     value={grade}
                     onChange={(e) => setGrade(e.target.value)}
@@ -83,7 +84,7 @@ export function SecondDziPage() {
               )}
               <button className="primary">Сравни предметите</button>
             </form>
-            <details>
+            <details className="second-dzi-change">
               <summary>Промени основните оценки</summary>
               <InlineGrades />
             </details>
@@ -132,22 +133,14 @@ export function SecondDziPage() {
         <Skeleton />
       ) : (
         q.data && (
-          <section aria-live="polite" className="stack">
+          <section aria-live="polite" className="second-dzi-results">
             <div className="second-dzi-intro">
               <h2>Как учиш предмета?</h2>
-              <div className="actions" role="group" aria-label="Ниво на втория ДЗИ">
-                <button
-                  className={level === 'DZI' ? 'primary' : 'secondary'}
-                  aria-pressed={level === 'DZI'}
-                  onClick={() => setLevel('DZI')}
-                >
+              <div className="segmented" role="group" aria-label="Ниво на втория ДЗИ">
+                <button className="secondary" aria-pressed={level === 'DZI'} onClick={() => setLevel('DZI')}>
                   Общо ниво
                 </button>
-                <button
-                  className={level === 'DZI2' ? 'primary' : 'secondary'}
-                  aria-pressed={level === 'DZI2'}
-                  onClick={() => setLevel('DZI2')}
-                >
+                <button className="secondary" aria-pressed={level === 'DZI2'} onClick={() => setLevel('DZI2')}>
                   Профилирано ниво
                 </button>
               </div>
@@ -161,26 +154,25 @@ export function SecondDziPage() {
                 Ако изкараш <strong>{number(submitted)}</strong> на втория ДЗИ, от нашите {q.data.total} специалности:
               </p>
             </div>
-            <div className="cards-grid">
+            {/* Подредени по „влизаш“: един списък с числа един под друг, не 15 еднакви карти. */}
+            <ol className="second-dzi-list">
               {q.data.rows
                 .filter((r) => r.level === level)
                 .sort((a, b) => b.in - a.in || b.close - a.close || b.eligible - a.eligible)
                 .map((r, i) => (
-                  <article className="panel second-dzi-card" key={`${r.subject}-${r.level}`}>
-                    <h3>{r.name}</h3>
-                    {i === 0 && r.in > 0 && <p className="badge">Най-много възможности</p>}
+                  <li className="second-dzi-card" key={`${r.subject}-${r.level}`}>
+                    <div className="second-dzi-name">
+                      <h3>{r.name}</h3>
+                      {i === 0 && r.in > 0 && <p className="badge">Най-много възможности</p>}
+                    </div>
                     <p className="second-dzi-main">
-                      <strong className="city-number">{r.in}</strong>
+                      <strong>{r.in}</strong>
                       <span>специалности, в които влизаш</span>
                     </p>
-                    <ul className="second-dzi-facts">
-                      <li>
-                        <strong>{r.close}</strong> на косъм (близо до минимума)
-                      </li>
-                      <li>
-                        <strong>{r.eligible}</strong> го признават за прием
-                      </li>
-                    </ul>
+                    <p className="second-dzi-facts">
+                      <strong>{r.close}</strong> на косъм (близо до минимума) · <strong>{r.eligible}</strong> го
+                      признават за прием
+                    </p>
                     {r.lostTargets.map((t) => (
                       <p className="field-error" key={t}>
                         Не се приема за{' '}
@@ -189,6 +181,8 @@ export function SecondDziPage() {
                     ))}
                     <button
                       className="secondary"
+                      aria-label={`Избери ${r.name}`}
+                      aria-pressed={grades[`${r.level}:${r.subject}`] !== undefined}
                       onClick={() => {
                         const next = Object.fromEntries(
                           Object.entries(grades).filter(([k]) => !/^DZI2?:/.test(k) || k === 'DZI:BEL'),
@@ -196,11 +190,11 @@ export function SecondDziPage() {
                         choose.mutate({ ...next, [`${r.level}:${r.subject}`]: submitted });
                       }}
                     >
-                      Избери {r.name}
+                      {grades[`${r.level}:${r.subject}`] !== undefined ? 'Избран' : 'Избери'}
                     </button>
-                  </article>
+                  </li>
                 ))}
-            </div>
+            </ol>
             <Forecast />
           </section>
         )

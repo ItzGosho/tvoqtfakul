@@ -12,6 +12,22 @@
   border-top: 1px solid var(--border);
   padding: 10px 0;
 }
+/* ДЗИ: колко остава (два факта), програмите, после планът. */
+.dzi-dates {
+  margin-bottom: 24px;
+}
+.dzi-dates h2 {
+  margin-bottom: 12px;
+}
+.dzi-dates .fact-block {
+  padding-bottom: 12px;
+}
+.dzi-subjects {
+  margin-top: 24px;
+}
+.plan-head {
+  margin-top: 48px;
+}
 .plan-phases {
   display: grid;
   gap: 15px;
@@ -69,6 +85,17 @@
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
 }
+@media (max-width: 640px) {
+  /* Темата на седмицата на цял ред, датата под нея. */
+  .plan-row summary {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .plan-row summary > small {
+    flex-basis: 100%;
+    padding-left: 46px;
+  }
+}
 .week-content {
   font-size: 0.875rem;
   margin: 0 0 10px 46px;
@@ -82,10 +109,21 @@
 }
 .calendar-event {
   display: flex;
-  gap: 22px;
+  gap: 20px;
   align-items: center;
-  padding: 25px 0;
-  border-bottom: 1px solid var(--border);
+  padding: 20px 0;
+}
+.calendar-event + .calendar-event {
+  border-top: 1px solid var(--border);
+}
+.calendar-event:last-child {
+  padding-bottom: 0;
+}
+.calendar-unis-head {
+  align-items: flex-end;
+}
+.calendar-unis-head .field {
+  flex: 0 1 260px;
 }
 .calendar-event > div {
   flex: 1;
@@ -100,20 +138,22 @@
   flex-direction: column;
   align-items: center;
   background: var(--soft);
-  border-radius: 10px;
-  min-width: 65px;
-  padding: 11px;
+  border-radius: 8px;
+  min-width: 64px;
+  padding: 8px 12px;
   font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--accent);
+  font-weight: 650;
+  line-height: 1.2;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
 }
 .date-tile small {
-  font-size: 0.6875rem;
-  color: var(--accent);
+  font-size: 0.8125rem;
+  color: var(--muted);
   font-weight: 500;
 }
 .prose {
-  max-width: 850px;
+  max-width: 760px;
 }
 .prose h2 {
   margin: 30px 0 14px;
@@ -124,6 +164,49 @@
 .prose p {
   color: var(--muted);
   margin: 10px 0;
+}
+.prose ul {
+  margin: 10px 0;
+  padding-left: 20px;
+  color: var(--muted);
+}
+.prose li {
+  margin: 6px 0;
+  line-height: 1.6;
+}
+.prose li::marker {
+  color: var(--decorative);
+}
+/* „Как работи прогнозата“: раздели без кутия, числата са единствените карти. */
+.how-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 68rem;
+}
+.how-section + .how-section,
+.how-section + .notice,
+* + .how-section {
+  margin-top: 40px;
+}
+.how-section > p {
+  max-width: 68ch;
+}
+.how-section .stats-grid {
+  margin: 0;
+}
+.how-section .table-scroll {
+  max-width: 760px;
+}
+.how-steps {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding-left: 20px;
+  max-width: 68ch;
+}
+.how-steps li {
+  line-height: 1.6;
 }
 .choice-grid {
   display: grid;
@@ -332,22 +415,7 @@
 .inline-grades {
   min-width: 0;
 }
-.programme-card {
-  min-width: 0;
-}
 .programme-card .score-row {
-  flex-wrap: wrap;
-}
-.programme-card .score-row strong {
-  font-size: 1.75rem;
-}
-.programme-card .status-pill {
-  margin-bottom: 0.5rem;
-}
-.filters .choice-chips {
-  max-width: 36rem;
-}
-.filters {
   flex-wrap: wrap;
 }
 .summary,
@@ -635,49 +703,136 @@ ul.plain {
   padding-left: 1.25rem;
   margin-block: 1.5rem;
 }
-/* Втори ДЗИ: едно ясно число (в колко влизаш) + две кратки точки. */
+/* Втори ДЗИ: формата на един ред, после подреден списък „предмет → в колко влизаш → бутон“. */
+.second-dzi-grades {
+  margin-bottom: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.second-dzi-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+}
+.second-dzi-form > .field {
+  flex: 0 1 280px;
+}
+.second-dzi-form > .field-error {
+  flex-basis: 100%;
+  order: 3;
+}
+.second-dzi-form > .primary {
+  min-height: 56px;
+}
+.second-dzi-change {
+  margin-top: 16px;
+  border-top: 1px solid var(--border);
+  padding-top: 4px;
+}
+.second-dzi-change .inline-grades {
+  margin: 8px 0 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+.second-dzi-results {
+  margin-top: 40px;
+}
 .second-dzi-intro h2 {
   margin-bottom: 12px;
 }
-.second-dzi-intro .actions {
+.second-dzi-intro .segmented {
   margin-bottom: 12px;
 }
 .second-dzi-intro p {
   max-width: 68ch;
   margin: 0 0 8px;
 }
+.second-dzi-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
 .second-dzi-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.6fr) auto;
+  grid-template-areas:
+    'name main button'
+    'name facts button';
+  align-items: center;
+  gap: 0 24px;
+  padding: 16px 20px;
+}
+.second-dzi-card + .second-dzi-card {
+  border-top: 1px solid var(--border);
+}
+.second-dzi-name {
+  grid-area: name;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  align-items: flex-start;
+  gap: 8px;
 }
-.second-dzi-card h3 {
+.second-dzi-name h3 {
   margin: 0;
+  font-size: 1rem;
 }
-.second-dzi-card .badge {
-  align-self: flex-start;
+.second-dzi-name .badge {
   margin: 0;
 }
 .second-dzi-main {
+  grid-area: main;
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 8px;
   margin: 0;
 }
-.second-dzi-main .city-number {
-  display: inline;
+.second-dzi-main strong {
+  font-size: 1.75rem;
+  font-weight: 650;
+  line-height: 1.2;
+  min-width: 2.5ch;
+  font-variant-numeric: tabular-nums;
 }
 .second-dzi-facts {
+  grid-area: facts;
   margin: 0;
-  padding-left: 18px;
   color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
 }
 .second-dzi-facts strong {
   color: var(--text);
 }
+.second-dzi-card > .field-error {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+}
 .second-dzi-card > button {
-  margin-top: auto;
-  align-self: flex-start;
+  grid-area: button;
+}
+.second-dzi-card > button[aria-pressed='true'] {
+  background: var(--soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+@media (max-width: 640px) {
+  .second-dzi-form > .field,
+  .second-dzi-form > .primary {
+    flex: 1 1 100%;
+  }
+  .second-dzi-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'name button'
+      'main main'
+      'facts facts';
+    gap: 8px 16px;
+    padding: 16px;
+  }
 }
 
 /* Полиране на пътя: посока → описание → сравнение → въпрос. */
@@ -1283,7 +1438,6 @@ ul.plain {
   gap: 16px;
   align-items: flex-start;
   margin-block: 24px;
-  border-color: var(--decorative, var(--accent));
 }
 .quiz-nudge-icon {
   display: grid;
@@ -1296,10 +1450,10 @@ ul.plain {
   color: var(--accent);
 }
 .quiz-nudge h2 {
-  margin: 4px 0 8px;
+  margin: 8px 0;
   font-size: 1.25rem;
 }
-.quiz-nudge p:not(.eyebrow) {
+.quiz-nudge p {
   max-width: 68ch;
   margin: 0 0 16px;
 }
@@ -1328,7 +1482,7 @@ ul.plain {
   border-radius: 8px;
 }
 /* ДЗИ: критерии за оценяване на съчинението (задача 41). */
-.essay-criteria .actions[role='group'] {
+.essay-criteria .segmented {
   margin: 0.75rem 0 1rem;
 }
 .essay-criteria-groups {

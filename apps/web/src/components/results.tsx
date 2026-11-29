@@ -72,21 +72,21 @@ export function ColumnBadge({ column }: { column: Column | null }) {
 export function ProgrammeCard({
   result,
   city,
+  badge = true,
 }: {
   result: Omit<Assessment, 'programme'> & {
     programme: Pick<Assessment['programme'], 'id' | 'name' | 'uni' | 'form' | 'maxBal'>;
   };
   city?: string;
+  /** В колона „Влизаш“/„На косъм“ заглавието вече казва статуса: без повторение в картата. */
+  badge?: boolean;
 }) {
   const { grades, setGrades } = useSession();
   const p = result.programme;
   return (
     <article className="programme-card">
       <div className="card-top">
-        <span className="university">
-          <span className="uni-mark">{p.uni}</span>
-          {unis[p.uni] ?? p.uni}
-        </span>
+        <span className="university">{unis[p.uni] ?? p.uni}</span>
         <TargetButton id={p.id} compact />
       </div>
       <Link className="programme-title" to={`/programmes/${p.id}`}>
@@ -97,20 +97,23 @@ export function ProgrammeCard({
         {p.form}
       </p>
       <div className="score-row">
-        <div>
-          <small>Твоят бал</small>
-          <strong>
-            {number(result.bal)}
-            {p.maxBal != null && <small> / {number(p.maxBal)}</small>}
-          </strong>
-        </div>
+        {/* Без всички оценки балът е „—“: тогава само минимумът и „Нужни са още оценки“. */}
+        {result.bal != null && (
+          <div>
+            <small>Твоят бал</small>
+            <strong>
+              {number(result.bal)}
+              {p.maxBal != null && <small> / {number(p.maxBal)}</small>}
+            </strong>
+          </div>
+        )}
         <div className="minimum">
           <small>Минимум {result.thresholds?.year ?? ''}</small>
           <span>{result.thresholds?.round1 == null ? 'Няма данни' : number(result.thresholds.round1)}</span>
         </div>
       </div>
-      <ColumnBadge column={result.column} />
-      <div className={`score-note ${result.column ?? 'unknown'}`}>
+      {badge && result.bal != null && <ColumnBadge column={result.column} />}
+      <p className={`score-note ${result.column ?? 'unknown'}`}>
         {result.bal == null
           ? 'Нужни са още оценки'
           : result.gapToIn == null
@@ -118,14 +121,14 @@ export function ProgrammeCard({
             : result.gapToIn > 0
               ? `Не ти достигат ${number(result.gapToIn)} т.`
               : `${number(-result.gapToIn)} т. над минимума`}
-      </div>
+      </p>
       <Link className="source" to={`/programmes/${p.id}`}>
         Данни и източник
       </Link>
       {!!result.missing?.length && (
-        <details>
+        <details className="card-missing">
           <summary>Добави липсващите оценки</summary>
-          <MissingGrades groups={result.missing} grades={grades} onChange={setGrades} />
+          <MissingGrades bare groups={result.missing} grades={grades} onChange={setGrades} />
         </details>
       )}
     </article>
@@ -143,14 +146,14 @@ function ResultColumn({ kind, results, active }: { kind: Column; results: Assess
       aria-label={info.label}
     >
       <div className="column-heading">
-        <Icon size={20} />
+        <Icon size={18} aria-hidden="true" />
         <h3>{info.label}</h3>
-        <span>{results.length}</span>
+        <span className="column-count">{results.length}</span>
       </div>
       <p className="column-description">{info.description}</p>
       <div className="column-cards">
         {results.slice(0, limit).map((r) => (
-          <ProgrammeCard key={r.programme.id} result={r} />
+          <ProgrammeCard key={r.programme.id} result={r} badge={false} />
         ))}
         {!results.length && (
           <Empty title="Няма специалности тук">
