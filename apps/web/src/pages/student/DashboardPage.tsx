@@ -14,7 +14,7 @@ export function DashboardPage() {
   return (
     <>
       <PageHeading
-        eyebrow="ТВОЯТА ПОСОКА"
+        eyebrow="Твоята посока"
         title={`Здравей, ${user?.name.split(' ')[0] ?? ''}.`}
         description="Всяка малка стъпка те приближава до твоя избор."
       >

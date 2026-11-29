@@ -6,24 +6,17 @@
   }
 }
 @media (max-width: 1190px) {
-  .header-inner {
-    padding: 0 30px;
+  :root {
+    --gutter: 32px;
   }
   .main-container {
-    padding: 38px 30px 60px;
+    padding: 40px var(--gutter) 64px;
   }
   .desktop-nav a {
-    padding: 10px 9px;
-    font-size: 0.75rem;
-    gap: 5px;
+    padding: 8px;
+    gap: 4px;
   }
   .desktop-nav svg {
-    display: none;
-  }
-  .site-footer {
-    margin: 0 30px;
-  }
-  .site-footer > small {
     display: none;
   }
   .calculator-intro {
@@ -85,21 +78,21 @@
     gap: 0;
     background: var(--surface);
     border-top: 1px solid var(--border);
-    padding: 9px 8px calc(9px + env(safe-area-inset-bottom));
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
     box-shadow: var(--shadow-nav);
   }
   .bottom-nav a {
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
     align-items: center;
     justify-content: center;
     font-size: 0.625rem;
     line-height: 1.5;
     text-decoration: none;
     color: var(--muted);
-    min-height: 46px;
+    min-height: 48px;
     white-space: nowrap;
   }
   .bottom-nav a.active {
@@ -117,14 +110,9 @@
   .brand {
     font-size: 1.65rem;
   }
-  .site-footer {
-    padding-bottom: 110px;
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 20px;
-  }
-  .site-footer nav {
-    gap: 15px 25px;
+  /* Долната лента е фиксирана: футърът оставя място под себе си, за да не се скрие последният ред. */
+  .footer-inner {
+    padding-bottom: calc(48px + 64px + env(safe-area-inset-bottom));
   }
   .page-heading {
     align-items: flex-start;
@@ -246,21 +234,33 @@
   }
 }
 @media (max-width: 640px) {
+  :root {
+    --gutter: 16px;
+  }
   .main-container {
-    padding: 30px 18px 45px;
+    padding: 32px var(--gutter) 48px;
   }
   .header-inner {
-    padding: 0 18px;
+    gap: 8px;
   }
+  /* Цели за докосване поне 44 px в лентата. */
   .header-actions {
-    gap: 3px;
+    gap: 0;
   }
-  .theme-button {
-    width: 34px;
+  .header-actions .icon-button {
+    width: 44px;
+    height: 44px;
+  }
+  /* С вход в лентата има четири бутона: по-тесни, но пак 44 px високи. */
+  .header-actions:has(.avatar) .icon-button {
+    width: 40px;
+  }
+  .login-link {
+    min-height: 44px;
+    padding: 8px 12px;
   }
   .demo-banner {
     font-size: 0.6875rem;
-    height: 30px;
     gap: 8px;
   }
   .demo-banner p {
@@ -268,15 +268,11 @@
     padding-left: 8px;
   }
   .page-heading {
-    margin-bottom: 25px;
+    margin-bottom: 24px;
   }
   h1 {
     font-size: 1.85rem;
     letter-spacing: -0.8px;
-  }
-  .eyebrow {
-    font-size: 0.625rem;
-    letter-spacing: 1.3px;
   }
   .lede {
     font-size: 0.875rem;
@@ -461,8 +457,7 @@
     font-size: 0.75rem;
   }
   .panel {
-    padding: 23px 20px;
-    border-radius: 12px;
+    padding: 20px 16px;
   }
   .more-results > summary {
     font-size: 0.75rem;
@@ -480,11 +475,14 @@
   .page-heading .secondary {
     font-size: 0.8125rem;
   }
-  .site-footer {
-    margin: 0 18px;
+  .footer-group {
+    flex: 1 1 140px;
   }
-  .site-footer nav a {
-    font-size: 0.75rem;
+  .footer-group a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
   }
   .auth-layout {
     grid-template-columns: 1fr;
@@ -501,9 +499,6 @@
   .auth-story h1 {
     font-size: 1.9rem;
     margin: 10px 0;
-  }
-  .auth-story .eyebrow {
-    font-size: 0.6rem;
   }
   .auth-story > p:not(.eyebrow) {
     font-size: 0.875rem;
@@ -672,9 +667,9 @@
     padding: 16px;
   }
   .subnav {
-    margin-left: -18px;
-    margin-right: -18px;
-    padding: 0 18px 14px;
+    margin-left: calc(-1 * var(--gutter));
+    margin-right: calc(-1 * var(--gutter));
+    padding: 0 var(--gutter) 14px;
   }
   .subnav a {
     font-size: 0.8125rem;
@@ -730,9 +725,6 @@
     transition: none !important;
     scroll-behavior: auto !important;
   }
-  .skeletons > div {
-    background: var(--border);
-  }
 }
 /* Keep secondary copy readable on phones and projected displays. */
 .university,
@@ -740,9 +732,7 @@
 .score-row small,
 .score-note,
 .programme-card > .source,
-.column-description,
-.guide-panel > .eyebrow,
-.eyebrow {
+.column-description {
   font-size: 0.75rem;
 }
 .desktop-nav a,
@@ -773,10 +763,6 @@
   }
   .column-heading h3 {
     font-size: 1rem;
-  }
-  .guide-panel > .eyebrow,
-  .eyebrow {
-    font-size: 0.6875rem;
   }
 }
 /* Логото остава на един ред до бутоните в лентата на тесен телефон. */

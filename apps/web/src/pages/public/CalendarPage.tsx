@@ -31,7 +31,7 @@ export function CalendarPage() {
   return (
     <>
       <PageHeading
-        eyebrow="НИЩО ВАЖНО ДА НЕ ТЕ ИЗНЕНАДА"
+        eyebrow="Нищо важно да не те изненада"
         title="Календар на следващите стъпки"
         description="ДЗИ, кандидатстване и университетски срокове."
       >

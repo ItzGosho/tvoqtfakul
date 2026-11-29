@@ -94,12 +94,26 @@ export function Empty({ title, children }: { title: string; children?: ReactNode
     <div className="empty">
       <Inbox size={28} />
       <h3>{title}</h3>
-      {children ?? (
-        <Link className="secondary" to="/calculator">
-          Разгледай възможностите
-        </Link>
-      )}
+      {children}
     </div>
+  );
+}
+/** Цяла страница за състояние (несъществуващ адрес, грешка): заглавие, едно изречение, действия. */
+export function StatusPage({
+  title,
+  description,
+  children,
+}: {
+  title: string;
+  description: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className="status-page">
+      <h1>{title}</h1>
+      <p className="lede">{description}</p>
+      <div className="actions">{children}</div>
+    </section>
   );
 }
 export function Success({ children }: { children: ReactNode }) {

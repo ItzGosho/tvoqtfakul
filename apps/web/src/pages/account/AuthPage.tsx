@@ -41,7 +41,7 @@ export function AuthPage({ register = false }: { register?: boolean }) {
     <div className="auth-layout">
       <section className="auth-story">
         <Compass size={48} />
-        <p className="eyebrow">ТВОЯТА ПОСОКА. НА ЕДНО МЯСТО.</p>
+        <p className="eyebrow">Твоята посока на едно място</p>
         <h1>{register ? 'Направи първата стъпка.' : 'Добре дошъл отново.'}</h1>
         <p>Запази направленията и специалностите си, питай консултант и следи сроковете.</p>
         <div className="auth-quote">„Не е нужно да знаеш всички отговори, за да намериш своята посока.“</div>

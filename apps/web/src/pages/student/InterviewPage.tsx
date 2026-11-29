@@ -78,7 +78,7 @@ export function InterviewPage() {
   return (
     <>
       <PageHeading
-        eyebrow="ОТКРИЙ СВОЯТА ПОСОКА"
+        eyebrow="Открий своята посока"
         title="Какво те вълнува?"
         description="Кратък разговор за интересите ти. Без верни и грешни отговори."
       />

@@ -15,7 +15,7 @@ export function StudentClassesPage() {
   return (
     <>
       <PageHeading
-        eyebrow="ЗАЕДНО В СЛЕДВАЩАТА СТЪПКА"
+        eyebrow="Заедно в следващата стъпка"
         title="Моите класове"
         description="Учителят ти може да помогне с избора."
       />

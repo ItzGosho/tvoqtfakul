@@ -1,7 +1,12 @@
 /* Рамка: банер, заглавна лента, меню, заглавия на страници, панели */
 
+/* Страничният отстъп на рамката: лентата, менюто „Още“, съдържанието и футърът са на една линия. */
+:root {
+  --gutter: 48px;
+}
+
 .demo-banner {
-  height: 33px;
+  height: 32px;
   display: flex;
   gap: 12px;
   align-items: center;
@@ -32,16 +37,16 @@
   max-width: 1344px;
   margin: auto;
   height: 80px;
-  padding: 0 48px;
+  padding: 0 var(--gutter);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 22px;
+  gap: 24px;
 }
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   text-decoration: none;
   color: var(--text);
   font-weight: 750;
@@ -58,19 +63,23 @@
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
 }
 .desktop-nav a {
   display: flex;
   gap: 8px;
   align-items: center;
+  min-height: 40px;
   text-decoration: none;
   color: var(--muted);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 550;
-  padding: 11px 13px;
+  padding: 8px 12px;
   border-radius: 8px;
   white-space: nowrap;
+  transition:
+    background 0.15s,
+    color 0.15s;
 }
 .desktop-nav a.active,
 .desktop-nav a:hover {
@@ -83,17 +92,24 @@
   gap: 8px;
 }
 .login-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
   font-size: 0.875rem;
   text-decoration: none;
   font-weight: 600;
-  padding: 10px 15px;
+  padding: 8px 16px;
   border: 1px solid var(--border);
   border-radius: 8px;
+  transition: background 0.15s;
+}
+.login-link:hover {
+  background: var(--soft);
 }
 .avatar {
   border-radius: 50%;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   background: var(--soft);
   color: var(--accent);
   font-size: 0.875rem;
@@ -104,30 +120,37 @@
   justify-content: center;
   flex-shrink: 0;
 }
-.menu-button {
-  width: 34px;
-}
 .more-menu {
   position: absolute;
-  right: max(24px, calc((100vw - 1248px) / 2));
-  top: 72px;
+  right: max(var(--gutter), calc((100vw - 1344px) / 2 + var(--gutter)));
+  top: calc(100% + 4px);
   background: var(--surface);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-menu);
   display: flex;
   flex-direction: column;
-  padding: 12px;
+  padding: 8px;
   border-radius: 12px;
   min-width: 240px;
 }
 .more-menu a {
-  padding: 12px;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
   text-decoration: none;
+  color: var(--text);
   font-size: 0.875rem;
-  border-radius: 7px;
+  border-radius: 8px;
 }
 .more-menu a:hover {
   background: var(--soft);
+  color: var(--text);
+}
+.more-menu a[aria-current='page'] {
+  background: var(--soft);
+  color: var(--accent);
+  font-weight: 600;
 }
 .bottom-nav {
   display: none;
@@ -135,40 +158,43 @@
 .main-container {
   max-width: 1344px;
   margin: 0 auto;
-  padding: 48px 48px 72px;
+  padding: 48px var(--gutter) 72px;
   min-height: calc(100vh - 260px);
 }
 .page-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 30px;
+  gap: 32px;
   margin-bottom: 32px;
 }
+/* Тих етикет в изречение (не ГЛАВНИ букви с разредка): контекст, не второ заглавие. */
 .eyebrow {
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 1.65px;
-  color: var(--accent);
-  line-height: 1.6;
-  margin-bottom: 12px;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 8px;
 }
 .lede {
   color: var(--muted);
   font-size: 0.9375rem;
-  margin-top: 14px;
+  margin-top: 12px;
   line-height: 1.7;
+  max-width: 68ch;
+  text-wrap: pretty;
 }
 .heading-stamp {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   color: var(--muted);
   font-size: 0.75rem;
   line-height: 1.7;
   border-left: 1px solid var(--border);
-  padding-left: 25px;
+  padding-left: 24px;
 }
 .heading-stamp strong {
   font-weight: 500;
@@ -177,8 +203,8 @@
 .panel {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 28px;
+  border-radius: 12px;
+  padding: 24px;
   box-shadow: var(--shadow);
   min-width: 0;
   margin-bottom: 24px;
@@ -201,7 +227,7 @@
   height: 44px;
   background: var(--soft);
   color: var(--accent);
-  border-radius: 11px;
+  border-radius: 12px;
 }
 .menu-group {
   display: flex;
@@ -209,15 +235,15 @@
 }
 .menu-group + .menu-group {
   border-top: 1px solid var(--border);
-  margin-top: 6px;
-  padding-top: 6px;
+  margin-top: 8px;
+  padding-top: 8px;
 }
-.menu-group h2,
-.footer-group h2 {
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+/* Заглавията на групите са в изречение, тихи: подреждат, не крещят. */
+.menu-group h2 {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
   color: var(--muted);
   margin: 0;
   padding: 8px 12px 4px;

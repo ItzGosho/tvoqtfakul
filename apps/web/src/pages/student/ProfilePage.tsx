@@ -22,7 +22,7 @@ export function ProfilePage() {
   return (
     <>
       <PageHeading
-        eyebrow="ЛИЧЕН ПРОФИЛ"
+        eyebrow="Личен профил"
         title="Твоите оценки и цели"
         description="Можеш да използваш очаквани оценки и да ги променяш по всяко време."
       />

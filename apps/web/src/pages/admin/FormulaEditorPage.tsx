@@ -22,7 +22,7 @@ export function FormulaEditorPage() {
   return (
     <>
       <PageHeading
-        eyebrow="АДМИНИСТРАЦИЯ / ФОРМУЛИ"
+        eyebrow="Администрация / Формули"
         title="Редактор на формула"
         description="Проверете изчислението и посочете официалния източник."
       />

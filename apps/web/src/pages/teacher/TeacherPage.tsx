@@ -33,7 +33,7 @@ export function TeacherPage() {
   return (
     <>
       <PageHeading
-        eyebrow="УЧИТЕЛСКО ПРОСТРАНСТВО"
+        eyebrow="Учителско пространство"
         title="Моите класове"
         description={`Здравейте, ${user?.name}. Вижте от каква подкрепа се нуждае класът Ви.`}
       />

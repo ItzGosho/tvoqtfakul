@@ -26,14 +26,14 @@ export function ClassDashboardPage() {
         Моите класове / Табло
       </Link>
       <PageHeading
-        eyebrow="ПОГЛЕД КЪМ КЛАСА"
+        eyebrow="Поглед към класа"
         title={d.class.name}
         description="Малко подкрепа днес. По-уверен избор утре."
       />
       <div className="teacher-top">
         <section className="join-code-panel">
           <div>
-            <p className="eyebrow">КОД ЗА ПРИСЪЕДИНЯВАНЕ</p>
+            <p className="eyebrow">Код за присъединяване</p>
             <strong className="join-code">{d.class.joinCode}</strong>
             <p>tvoqtfakul.tech · Моите класове · Влез с код</p>
           </div>

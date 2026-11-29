@@ -40,7 +40,7 @@ export function CalculatorPage() {
   return (
     <>
       <PageHeading
-        eyebrow="КАНДИДАТСТВАНЕ"
+        eyebrow="Кандидатстване"
         title="Калкулатор на бала"
         description="Сметни бала си по официалната формула и го сравни с минималния бал от миналата година."
       >
@@ -56,7 +56,7 @@ export function CalculatorPage() {
       <div className="calculator-intro">
         <InlineGrades collapsible primary reveal=".results-live" />
         <aside className="guide-panel">
-          <span className="eyebrow">ИЗБОРЪТ ЗАПОЧВА ОТ ТЕБ</span>
+          <span className="eyebrow">Изборът започва от теб</span>
           <Compass size={40} />
           <h2>
             Повече яснота.

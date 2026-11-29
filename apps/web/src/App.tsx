@@ -1,7 +1,7 @@
 import { CityPage } from './pages/public/CityPage';
 import { UniversityPage } from './pages/public/UniversityPage';
 import { Link, Navigate, Route, Routes } from 'react-router-dom';
-import { Empty } from './components/ui';
+import { StatusPage } from './components/ui';
 import { CalculatorPage } from './pages/public/CalculatorPage';
 import { AboutPage } from './pages/public/AboutPage';
 import { ProgrammePage } from './pages/public/ProgrammePage';
@@ -87,11 +87,14 @@ export default function App() {
         <Route
           path="*"
           element={
-            <Empty title="Тази страница не съществува">
+            <StatusPage title="Тази страница не съществува" description="Адресът може да е стар или написан с грешка.">
               <Link className="primary" to="/directions">
                 Открий посока
               </Link>
-            </Empty>
+              <Link className="secondary" to="/">
+                Към началото
+              </Link>
+            </StatusPage>
           }
         />
       </Route>

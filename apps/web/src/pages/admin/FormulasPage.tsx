@@ -19,7 +19,7 @@ export function FormulasPage() {
   return (
     <>
       <PageHeading
-        eyebrow="ПРОВЕРИМИ ДАННИ"
+        eyebrow="Проверими данни"
         title="Редактор на формули"
         description="Изберете специалност. Всяка промяна изисква източник и проверка."
       />

@@ -14,7 +14,7 @@ export function AdminPage() {
   return (
     <>
       <PageHeading
-        eyebrow="АДМИНИСТРАЦИЯ"
+        eyebrow="Администрация"
         title="Общ преглед"
         description="Данни, достъп и състояние на платформата."
       />

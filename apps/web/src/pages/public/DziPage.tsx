@@ -41,7 +41,7 @@ export function DziPage() {
   return (
     <>
       <PageHeading
-        eyebrow="СТЪПКА ПО СТЪПКА"
+        eyebrow="Стъпка по стъпка"
         title="Подготви се за ДЗИ."
         description="Важните дати, официалните програми и седмичен план за БЕЛ."
       />

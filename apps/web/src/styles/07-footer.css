@@ -1,47 +1,67 @@
-/* Футър */
+/* Футър: марката и групите от менюто „Още“, на същата линия като лентата и съдържанието. */
 
 .site-footer {
-  max-width: 1248px;
-  margin: 0 auto;
-  padding: 30px 0 36px;
   border-top: 1px solid var(--border);
+}
+.footer-inner {
+  max-width: 1344px;
+  margin: 0 auto;
+  padding: 40px var(--gutter) 48px;
   display: flex;
-  gap: 25px;
-  align-items: center;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 32px 48px;
+}
+.footer-brand {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
 }
 .site-footer .brand {
-  font-size: 1.35rem;
+  font-size: 1.375rem;
   letter-spacing: -0.8px;
+  margin-bottom: 4px;
 }
-.site-footer p {
-  font-size: 0.75rem;
+.footer-brand p {
+  font-size: 0.875rem;
+  line-height: 1.5;
   color: var(--muted);
-  margin-top: 6px;
 }
-.site-footer nav {
+.footer-brand small {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.footer-group {
+  flex: 0 1 200px;
   display: flex;
-  gap: 18px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 4px;
 }
-.site-footer nav a {
-  font-size: 0.75rem;
+.footer-group h2 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.footer-group a {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  padding: 4px 0;
   text-decoration: none;
   color: var(--muted);
+  transition: color 0.15s;
 }
-.site-footer > small {
-  font-size: 0.6875rem;
+.footer-group a:hover {
+  color: var(--accent);
 }
+
 .breadcrumb {
   display: inline-block;
   margin-bottom: 20px;
   font-size: 0.8125rem;
   text-decoration: none;
-}
-.site-footer nav.footer-group {
-  flex-direction: column;
-  gap: 8px;
-}
-.site-footer nav.footer-group h2 {
-  padding: 0;
 }

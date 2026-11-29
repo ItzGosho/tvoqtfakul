@@ -1,5 +1,5 @@
 import { Component, type ReactNode } from 'react';
-import { Empty } from '../components/ui';
+import { StatusPage } from '../components/ui';
 
 export class ErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
@@ -9,12 +9,11 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { failed: 
   render() {
     return this.state.failed ? (
       <main className="main-container">
-        <Empty title="Не успяхме да покажем страницата">
-          <p>Презареди, за да опиташ отново.</p>
+        <StatusPage title="Не успяхме да покажем страницата" description="Презареди, за да опиташ отново.">
           <button className="primary" onClick={() => window.location.reload()}>
             Презареди
           </button>
-        </Empty>
+        </StatusPage>
       </main>
     ) : (
       this.props.children
