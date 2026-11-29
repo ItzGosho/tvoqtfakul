@@ -240,6 +240,16 @@ describe('специалност с твоите оценки', () => {
     ]);
   });
 
+  it('без нужната оценка: няма бал, а какво липсва (не 500)', async () => {
+    const r = await post('/api/programmes/su-informatika-redovna/overview', {
+      grades: { 'DIP:AVG': 5.8, 'DZI:BEL': 5.5 },
+    });
+    expect(r.statusCode).toBe(200);
+    const you = r.json().you;
+    expect(you).toMatchObject({ bal: null, breakdown: [], need: [] });
+    expect(you.missing.length).toBeGreaterThan(0);
+  });
+
   it('без оценки you е null', async () => {
     expect((await post('/api/programmes/su-pravo-redovna/overview', {})).json().you).toBeNull();
   });

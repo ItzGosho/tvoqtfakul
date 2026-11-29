@@ -273,10 +273,10 @@ export default async function exploreRoutes(app: FastifyInstance, { db, bal, pop
   interface Evaluation {
     bal: number | null;
     column: 'in' | 'close' | 'out' | 'unknown' | null;
-    gapToIn: number | null;
+    gapToIn?: number | null;
     paidIn?: boolean;
-    thresholds: { year: number; round1: number; floor?: number } | null;
-    breakdown: { key: string; grade: number; coef: number; points: number }[];
+    thresholds?: { year: number; round1: number; floor?: number } | null;
+    breakdown?: { key: string; grade: number; coef: number; points: number }[];
     missing?: { anyOf: string[] }[];
   }
 
@@ -298,13 +298,14 @@ export default async function exploreRoutes(app: FastifyInstance, { db, bal, pop
           .filter((o) => o.status === 'needed' && o.grade !== undefined)
           .map((o) => ({ key: o.key, name: gradeKeyName(o.key), current: o.current, grade: o.grade! }));
     }
+    // Без всички нужни оценки бал-услугата връща само `missing` (без разбивка и минимум).
     return {
       bal: score,
       column,
-      gapToIn,
+      gapToIn: gapToIn ?? null,
       paidIn: paidIn ?? null,
-      thresholds,
-      breakdown: breakdown.map((x) => ({ ...x, name: gradeKeyName(x.key) })),
+      thresholds: thresholds ?? null,
+      breakdown: (breakdown ?? []).map((x) => ({ ...x, name: gradeKeyName(x.key) })),
       missing: missing.map((g) => ({ anyOf: g.anyOf, names: g.anyOf.map(gradeKeyName) })),
       need,
     };
