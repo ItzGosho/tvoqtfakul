@@ -1080,29 +1080,50 @@ ul.plain {
   margin-bottom: 0;
   padding-inline: 0;
 }
+/* Навигацията в направлението остава горе при скрол: табове върху лента на цялата ширина. */
 .direction-nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-wrap: nowrap;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
   margin: 0 0 24px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 0 0 100vmax var(--bg);
+  clip-path: inset(0 -100vmax);
 }
 .direction-nav a {
+  flex-shrink: 0;
   display: inline-flex;
-  min-height: 44px;
   align-items: center;
-  padding: 8px 16px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--text);
+  min-height: 48px;
+  padding: 0 12px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
   text-decoration: none;
-  font-weight: 600;
-  font-size: 0.875rem;
+  transition:
+    color 0.15s ease-out,
+    border-color 0.15s ease-out;
 }
 .direction-nav a:hover,
 .direction-nav a:focus-visible {
-  background: var(--soft);
-  color: var(--accent);
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+.direction-nav a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .direction-nav a {
+    transition: none;
+  }
 }
 .direction-section {
   scroll-margin-top: 6rem;
@@ -1406,9 +1427,6 @@ ul.plain {
   .direction-profile .facts-grid,
   .fit-columns {
     grid-template-columns: 1fr;
-  }
-  .direction-nav a {
-    padding-inline: 12px;
   }
   .where-section.panel {
     padding: 1rem;
