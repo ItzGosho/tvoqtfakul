@@ -203,6 +203,19 @@ describe('бърз тест „Открий посока“', () => {
     if (med) expect(med.warning).toBe('Учи се поне 6 години, а ти избра до 4.');
   });
 
+  it('„С какво би искал да работиш“: до 3 отговора, старият единичен също се приема', async () => {
+    const q = (await env.app.inject('/api/discover/questions')).json().questions;
+    expect(q.find((x: { id: string }) => x.id === 'workStyle')).toMatchObject({ type: 'multi', max: 3 });
+    const one = (await post('/api/discover', { interests: ['tech'], workStyle: 'people' })).json();
+    const many = (await post('/api/discover', { interests: ['tech'], workStyle: ['people', 'data', 'words'] })).json();
+    expect(one.directions.length).toBeGreaterThan(0);
+    expect(many.directions.map((d: { why: string }) => d.why).join(' ')).toMatch(/искаш да работиш/);
+    expect(
+      (await post('/api/discover', { interests: ['tech'], workStyle: ['people', 'data', 'words', 'tech'] })).statusCode,
+    ).toBe(400);
+    expect((await post('/api/discover', { interests: ['tech'], workStyle: ['magic'] })).statusCode).toBe(400);
+  });
+
   it('непознат отговор → 400', async () => {
     expect((await post('/api/discover', { interests: ['magic'] })).statusCode).toBe(400);
     expect((await post('/api/discover', { interests: [] })).statusCode).toBe(400);
