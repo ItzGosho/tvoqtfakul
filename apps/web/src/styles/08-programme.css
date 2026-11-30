@@ -243,9 +243,64 @@ td .source {
   border-top: 1px solid var(--border);
 }
 
-/* „Как е било“ и продължителността: числото е водещо, без графика с една колона. */
+/* „Как е било“: последната година е водещото число, по-старите са в тясна таблица под него. */
 .history-facts {
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  grid-template-columns: minmax(0, 1fr);
+}
+.history-table {
+  width: auto;
+  min-width: min(100%, 20rem);
+  max-width: 100%;
+  margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.table-scroll.history-scroll {
+  padding: 0;
+}
+.history-table th,
+.history-table td {
+  min-width: 0;
+  padding: 12px 24px 12px 0;
+  font-size: 0.875rem;
+  vertical-align: baseline;
+}
+.history-table th {
+  background: none;
+  white-space: normal;
+}
+.history-table th:first-child,
+.history-table td:first-child {
+  min-width: 0;
+  padding-left: 0;
+}
+.history-table thead th {
+  padding-top: 0;
+}
+.history-table tbody th {
+  font-size: 0.875rem;
+  color: var(--text);
+  font-weight: 600;
+}
+.history-table td strong {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.history-change {
+  color: var(--muted);
+}
+.history-table td .source {
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .history-table th,
+  .history-table td {
+    padding-right: 12px;
+  }
+  .history-table th:last-child,
+  .history-table td:last-child {
+    padding-right: 0;
+  }
 }
 .curriculum-facts {
   grid-template-columns: minmax(0, 1fr);
