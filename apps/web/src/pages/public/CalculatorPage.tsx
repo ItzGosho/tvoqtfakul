@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { api, useGet } from '../../lib/api';
 import { useQuery } from '../../lib/query';
@@ -33,6 +33,13 @@ export function CalculatorPage() {
     queryFn: () => api<Match>('POST', '/bal/v1/match', { grades, gender }),
     enabled: ready,
   });
+  // Докато се смята с новата оценка, остават предишните резултати (без скелет): списъкът и отворените
+  // групи не се затварят, а изгледът не скача.
+  const [lastMatch, setLastMatch] = useState<Match>();
+  useEffect(() => {
+    if (match.data) setLastMatch(match.data);
+  }, [match.data]);
+  const shownMatch = match.data ?? (ready && !match.error ? lastMatch : undefined);
   const total = universities.data?.reduce((sum, u) => sum + u.programmes, 0);
   // Избран град → само университетите в него (иначе можеш да избереш „София“ и ТУ-Пловдив едновременно).
   const allowedUnis = city ? places.data?.filter((u) => u.city.id === city).map((u) => u.code) : undefined;
@@ -133,17 +140,17 @@ export function CalculatorPage() {
         </div>
         <ErrorBox error={universities.error} retry={() => void universities.refetch()} />
         <ErrorBox error={match.error} retry={() => void match.refetch()} />
-        {match.isPending && ready ? (
-          <Skeleton />
-        ) : match.data ? (
+        {shownMatch ? (
           <Results
-            match={match.data}
+            match={shownMatch}
             query={query}
             uni={uni}
             allowedUnis={allowedUnis}
             directions={onlyMine ? mine : undefined}
             prefer={mine}
           />
+        ) : match.isPending && ready ? (
+          <Skeleton />
         ) : (
           !match.error && (
             <div className="results-empty">

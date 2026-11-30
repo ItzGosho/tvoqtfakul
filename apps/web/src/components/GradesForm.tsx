@@ -1,7 +1,7 @@
 import { useSession } from '../lib/session';
 import { useMutation } from '../lib/query';
 import { ErrorBox } from './ui';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Gender, Grades } from '../lib/types';
 import { Field } from './ui';
 import { gradeName, number, parseGrade, subjects } from '../lib/format';
@@ -37,9 +37,12 @@ export function GradesForm({
   const [showSecond, setShowSecond] = useState(false);
   const [selectedGender, setSelectedGender] = useState(gender ?? '');
   const [error, setError] = useState('');
+  // Вторият ДЗИ, показан във формата. Другите ДЗИ (добавени от „Трябват още оценки“) остават непокътнати.
+  const [shownSecond, setShownSecond] = useState<string>();
   useEffect(() => {
     setValues(Object.fromEntries(Object.entries(initial).map(([k, v]) => [k, number(v)])));
     const key = Object.keys(initial).find((k) => /^DZI2?:/.test(k) && k !== 'DZI:BEL');
+    setShownSecond(key);
     if (key) {
       const [l, s] = key.split(':');
       setLevel(l!);
@@ -76,10 +79,7 @@ export function GradesForm({
           }
           result[key] = value;
         }
-        if (secondExam)
-          Object.keys(result)
-            .filter((k) => /^DZI2?:/.test(k) && k !== 'DZI:BEL')
-            .forEach((k) => delete result[k]);
+        if (secondExam && shownSecond) delete result[shownSecond];
         if (secondExam && showSecond && second) {
           const value = parseGrade(secondGrade);
           if (value === null) {
@@ -204,12 +204,17 @@ export function MissingGrades({
   grades,
   onChange,
   bare = false,
+  intro = 'За тази специалност ни трябва още една оценка от всяка група:',
+  autoFocus = false,
 }: {
   groups: { anyOf: string[] }[];
   grades: Grades;
   onChange: (g: Grades) => void;
   /** Вътре в карта (под „Добави липсващите оценки“): без собствена рамка и заглавие. */
   bare?: boolean;
+  intro?: string;
+  /** Отворена с бутон („Въведи“): курсорът е в първото поле. */
+  autoFocus?: boolean;
 }) {
   const { saveGrades } = useSession();
   const save = useMutation({
@@ -221,8 +226,13 @@ export function MissingGrades({
   const [chosen, setChosen] = useState<Record<number, string>>({});
   const [values, setValues] = useState<Record<number, string>>({});
   const [error, setError] = useState('');
+  const form = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (autoFocus) form.current?.querySelector('input')?.focus();
+  }, [autoFocus]);
   return (
     <form
+      ref={form}
       className={bare ? 'missing-grades stack' : 'panel missing-grades stack'}
       onSubmit={(e) => {
         e.preventDefault();
@@ -241,38 +251,56 @@ export function MissingGrades({
       }}
     >
       {!bare && <h2>Още една стъпка към твоя бал</h2>}
-      <p>За тази специалност ни трябва още една оценка от всяка група:</p>
-      {groups.map((group, i) => (
-        <div className="form-grid" key={i}>
-          <Field label={groups.length > 1 ? `Предмет ${i + 1}` : 'Предмет'}>
-            {(id) => (
-              <select
-                id={id}
-                value={chosen[i] ?? group.anyOf[0]}
-                onChange={(e) => setChosen({ ...chosen, [i]: e.target.value })}
-              >
-                {group.anyOf.map((k) => (
-                  <option key={k} value={k}>
-                    {gradeName(k)}
-                  </option>
-                ))}
-              </select>
-            )}
-          </Field>
-          <Field label="Оценка">
-            {(id) => (
-              <input
-                id={id}
-                inputMode="decimal"
-                placeholder="напр. 5,50"
-                required
-                value={values[i] ?? ''}
-                onChange={(e) => setValues({ ...values, [i]: e.target.value })}
-              />
-            )}
-          </Field>
-        </div>
-      ))}
+      {intro && <p>{intro}</p>}
+      {groups.map((group, i) =>
+        // Една възможна оценка: без избор на предмет, полето носи името ѝ.
+        group.anyOf.length === 1 ? (
+          <div className="form-grid" key={i}>
+            <Field label={gradeName(group.anyOf[0]!)}>
+              {(id) => (
+                <input
+                  id={id}
+                  inputMode="decimal"
+                  placeholder="напр. 5,50"
+                  required
+                  value={values[i] ?? ''}
+                  onChange={(e) => setValues({ ...values, [i]: e.target.value })}
+                />
+              )}
+            </Field>
+          </div>
+        ) : (
+          <div className="form-grid" key={i}>
+            <Field label={groups.length > 1 ? `Предмет ${i + 1}` : 'Предмет'}>
+              {(id) => (
+                <select
+                  id={id}
+                  value={chosen[i] ?? group.anyOf[0]}
+                  onChange={(e) => setChosen({ ...chosen, [i]: e.target.value })}
+                >
+                  {group.anyOf.map((k) => (
+                    <option key={k} value={k}>
+                      {gradeName(k)}
+                    </option>
+                  ))}
+                </select>
+              )}
+            </Field>
+            <Field label="Оценка">
+              {(id) => (
+                <input
+                  id={id}
+                  inputMode="decimal"
+                  placeholder="напр. 5,50"
+                  required
+                  value={values[i] ?? ''}
+                  onChange={(e) => setValues({ ...values, [i]: e.target.value })}
+                />
+              )}
+            </Field>
+          </div>
+        ),
+      )}
       {error && (
         <p role="alert" className="field-error">
           {error}

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { SaveSheet } from './SaveSheet';
 import { MissingGrades } from './GradesForm';
 import { Link, useLocation } from 'react-router-dom';
@@ -7,7 +7,9 @@ import { useMutation, queryClient } from '../lib/query';
 import { useSession } from '../lib/session';
 import { AlertCircle, Bookmark, Check, CheckCircle, Clock, X } from './icons';
 import { Empty, ErrorBox, Forecast } from './ui';
-import { number, unis } from '../lib/format';
+import { gradeName, number, unis } from '../lib/format';
+import { unlockOptions, type UnlockOption } from '../lib/unlock';
+import { revealAfterSave } from './journey';
 import type { Assessment, Column, Match, Profile } from '../lib/types';
 export const columnInfo = {
   in: { label: 'Влизаш', description: 'Балът ти покрива миналогодишния минимум', icon: CheckCircle },
@@ -217,8 +219,30 @@ export function Results({
     unknown: filter(match.unknown),
     notEligible: filter(match.notEligible),
   };
+  const [focus, setFocus] = useState<string | null>(null);
+  const [scroll, setScroll] = useState(0);
+  const options = unlockOptions(filtered.notEligible);
+  const focusOption = focus ? options.find((o) => o.id === focus) : undefined;
+  const needRows = focusOption
+    ? filtered.notEligible.filter((r) => focusOption.ids.includes(r.programme.id))
+    : filtered.notEligible;
+  // „Виж кои“ / „Виж всички“: изгледът отива на списъка, а фокусът – на заглавието му.
+  useEffect(() => {
+    if (!scroll) return;
+    const heading = document.getElementById('need-grades-title');
+    const smooth = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    heading?.closest('section')?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    heading?.focus({ preventScroll: true });
+  }, [scroll]);
   return (
     <div className="results-live" aria-live="polite" aria-atomic="false">
+      <NeedGrades
+        rows={filtered.notEligible}
+        onShow={(option) => {
+          setFocus(option?.id ?? null);
+          setScroll((n) => n + 1);
+        }}
+      />
       <div className="mobile-tabs" aria-label="Резултати">
         {kinds.map((k) => (
           <button
@@ -240,20 +264,152 @@ export function Results({
       <Forecast
         programmeId={[...filtered.in, ...filtered.close, ...filtered.out, ...filtered.unknown][0]?.programme.id}
       />
-      {(['unknown', 'notEligible'] as const).map((k) => (
-        <details className="more-results" key={k}>
-          <summary>
-            {k === 'unknown' ? 'Специалности без публикуван минимум' : 'Специалности, за които трябват още оценки'}
-            <span className="badge">{filtered[k].length}</span>
-          </summary>
-          <AdditionalResults rows={filtered[k]} />
-        </details>
-      ))}
+      {!!filtered.notEligible.length && (
+        <section className="need-list" id="need-grades" aria-labelledby="need-grades-title">
+          <div className="need-list-head">
+            <h3 id="need-grades-title" tabIndex={-1}>
+              {focusOption ? `Отключва ${optionLabel(focusOption)}` : 'Трябват още оценки'}
+              <span className="column-count">{needRows.length}</span>
+            </h3>
+            {focusOption ? (
+              <button className="text-button" onClick={() => setFocus(null)}>
+                Покажи всички ({filtered.notEligible.length})
+              </button>
+            ) : (
+              <p>Без тези оценки балът не може да се сметне. Добави ги от картата или от списъка горе.</p>
+            )}
+          </div>
+          <AdditionalResults key={focusOption?.id ?? 'all'} rows={needRows} first={6} />
+        </section>
+      )}
+      <details className="more-results">
+        <summary>
+          Специалности без публикуван минимум
+          <span className="badge">{filtered.unknown.length}</span>
+        </summary>
+        <AdditionalResults rows={filtered.unknown} />
+      </details>
     </div>
   );
 }
-function AdditionalResults({ rows }: { rows: Assessment[] }) {
-  const [limit, setLimit] = useState(8);
+
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
+/** „ДЗИ · Математика“ или „Изпит · Биология и Изпит · Химия“; алтернативите са „(или още N)“. */
+export function optionLabel(option: Pick<UnlockOption, 'groups'>) {
+  return option.groups.map((g) => alternatives(g.anyOf)).join(' и ');
+}
+/** „Диплома · Физика, Химия или Биология“: един вид оценка с няколко предмета се пише веднъж. */
+function alternatives(keys: string[]) {
+  const names = keys.map((k) => gradeName(k).split(' · '));
+  const kind = names[0]![0];
+  if (keys.length === 1 || names.some((n) => n[0] !== kind || n.length !== 2))
+    return keys.length <= 2
+      ? keys.map(gradeName).join(' или ')
+      : `${gradeName(keys[0]!)} или още ${keys.length - 1} възможни`;
+  const subjects = names.map((n) => n[1]!);
+  const listed = subjects.length > 4 ? [...subjects.slice(0, 3), `още ${subjects.length - 3}`] : subjects;
+  return `${kind} · ${listed.slice(0, -1).join(', ')} или ${listed.at(-1)}`;
+}
+
+/**
+ * Над колоните: колко специалности чакат още оценки и коя оценка отключва най-много от тях.
+ * „Въведи“ отваря формата за точно тази оценка на място; след запис колоните се обновяват.
+ */
+function NeedGrades({ rows, onShow }: { rows: Assessment[]; onShow: (option: UnlockOption | null) => void }) {
+  const { grades, setGrades } = useSession();
+  const options = unlockOptions(rows);
+  const [open, setOpen] = useState<string | null>(null);
+  const [all, setAll] = useState(false);
+  const [saved, setSaved] = useState<{ label: string; before: number } | null>(null);
+  const ref = useRef<HTMLElement>(null);
+  if (!rows.length && !saved) return null;
+  const unlocked = saved ? saved.before - rows.length : 0;
+  const shown = all ? options : options.slice(0, 3);
+  return (
+    <section className="need-grades" ref={ref} aria-labelledby="need-summary-title">
+      <div className="need-grades-intro">
+        <h3 id="need-summary-title">
+          {rows.length
+            ? `Трябват още оценки за ${plural(rows.length, 'специалност', 'специалности')}`
+            : 'Имаш всички нужни оценки'}
+        </h3>
+        {!!rows.length && <p>Добави оценка и ще видиш бала си и за тях. Най-много отключват тези:</p>}
+        <p className="need-grades-status" role="status">
+          {saved &&
+            `Записахме ${saved.label}.${unlocked > 0 ? ` Балът вече се смята за още ${plural(unlocked, 'специалност', 'специалности')}.` : ''}`}
+        </p>
+        {!!rows.length && (
+          <button className="text-button" onClick={() => onShow(null)}>
+            Виж всички {rows.length} в списъка
+          </button>
+        )}
+      </div>
+      {!!options.length && (
+        <div className="need-grades-options">
+          <ol className={all ? 'unlock-list all' : 'unlock-list'}>
+            {shown.map((o) => {
+              const label = optionLabel(o);
+              const isOpen = open === o.id;
+              return (
+                <li className="unlock-row" key={o.id}>
+                  <span className="unlock-name">{label}</span>
+                  <button
+                    className="text-button unlock-count"
+                    aria-label={`${plural(o.ids.length, 'специалност', 'специалности')}: виж кои отключва ${label}`}
+                    onClick={() => onShow(o)}
+                  >
+                    <strong>{o.ids.length}</strong> {o.ids.length === 1 ? 'специалност' : 'специалности'}
+                  </button>
+                  <button
+                    className="secondary unlock-enter"
+                    aria-expanded={isOpen}
+                    aria-label={`${isOpen ? 'Затвори' : 'Въведи'} ${label}`}
+                    onClick={() => setOpen(isOpen ? null : o.id)}
+                  >
+                    {isOpen ? 'Затвори' : 'Въведи'}
+                  </button>
+                  {isOpen && (
+                    <MissingGrades
+                      bare
+                      autoFocus
+                      intro={o.groups.length > 1 ? 'Тези специалности искат по една оценка от всяка група:' : ''}
+                      groups={o.groups}
+                      grades={grades}
+                      onChange={(next) => {
+                        setGrades(next);
+                        setOpen(null);
+                        setSaved({
+                          label: Object.keys(next)
+                            .filter((k) => grades[k] !== next[k])
+                            .map((k) => `${gradeName(k)} ${number(next[k]!)}`)
+                            .join(', '),
+                          before: rows.length,
+                        });
+                        revealAfterSave(ref.current);
+                      }}
+                    />
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+          {!all && options.length > 2 && (
+            <button
+              className={options.length > 3 ? 'text-button' : 'text-button unlock-more-mobile'}
+              onClick={() => setAll(true)}
+            >
+              Покажи всички ({options.length})
+            </button>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
+
+function AdditionalResults({ rows, first = 8 }: { rows: Assessment[]; first?: number }) {
+  const [limit, setLimit] = useState(first);
   return (
     <>
       <div className="cards-grid">
