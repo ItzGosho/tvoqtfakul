@@ -2,7 +2,9 @@
  * Трите колони: Влизаш / На косъм / Нереалистично.
  *
  * Правило:
- *  - „Влизаш“: бал ≥ минимума от 1-во класиране (последната налична година, държавна поръчка);
+ *  - „Влизаш“: бал ≥ минимума от 1-во класиране (държавна поръчка) от последната година, за която
+ *    университетът е публикувал минимуми (`forecastYear`). Старите години са само история: ако
+ *    специалността няма ред за последната година, прогноза няма (колона „unknown“);
  *  - „На косъм“: под това, но ≥ най-ниския минимум от всички класирания − граница на грешката;
  *  - „Нереалистично“: всичко останало.
  * Границата на грешката е средната грешка на прогнозата от бектеста (виж backtest.ts).
@@ -29,11 +31,16 @@ function groupAllowed(group: string, gender?: Gender): boolean {
   return gender === 'm' ? base === 'мъже' : base === 'жени';
 }
 
-export function thresholds(p: Programme, paid: boolean, gender?: Gender): Thresholds | null {
+export function thresholds(
+  p: Pick<Programme, 'minimums' | 'forecastYear'>,
+  paid: boolean,
+  gender?: Gender,
+): Thresholds | null {
   const rows = p.minimums.filter((m) => isPaid(m.group) === paid && groupAllowed(m.group, gender));
   if (rows.length === 0) return null;
-  const year = Math.max(...rows.map((m) => m.year));
+  const year = p.forecastYear ?? Math.max(...rows.map((m) => m.year));
   const ofYear = rows.filter((m) => m.year === year);
+  if (ofYear.length === 0) return null;
 
   // За всяко класиране: най-високият минимум сред допустимите групи (предпазливо).
   const perRound = new Map<string, number>();

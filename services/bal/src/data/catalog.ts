@@ -39,6 +39,11 @@ export interface Programme {
   minimums: MinRow[];
   /** Минимуми, отхвърлени като несъвместими с текущата формула (напр. по-високи от максимума ѝ). */
   rejectedMinimums: MinRow[];
+  /**
+   * Годината, по която се прави прогнозата: последната, за която университетът изобщо е публикувал
+   * минимуми. Ако специалността няма ред за нея, прогноза няма (старите години са само история).
+   */
+  forecastYear: number | null;
 }
 
 export const UNIVERSITIES: Record<string, string> = {
@@ -134,6 +139,7 @@ export function loadCatalog(dataDir = defaultDataDir(), overrides?: Overrides): 
         sourceNote: String(r.source_note ?? ''),
         minimums: [],
         rejectedMinimums: [],
+        forecastYear: null,
       });
     }
   }
@@ -186,13 +192,23 @@ export function loadCatalog(dataDir = defaultDataDir(), overrides?: Overrides): 
 
   // Защита: минимумите може да са от друга година, в която формулата е била различна (или
   // името съвпада с друга специалност). Ако някой минимум е над максимума на текущата
-  // формула, двете не са съпоставими и не ги ползваме за класификация.
+  // формула, минимумите от тази година не са съпоставими и не ги ползваме за класификация.
+  // Отхвърля се цялата година, а не само реда, но другите години остават.
   for (const p of programmes) {
-    if (p.computedMax !== null && p.minimums.some((m) => m.minBal > p.computedMax! + 0.005)) {
-      p.rejectedMinimums = p.minimums;
-      p.minimums = [];
-    }
+    if (p.computedMax === null) continue;
+    const max = p.computedMax;
+    const badYears = new Set(p.minimums.filter((m) => m.minBal > max + 0.005).map((m) => m.year));
+    if (badYears.size === 0) continue;
+    p.rejectedMinimums = p.minimums.filter((m) => badYears.has(m.year));
+    p.minimums = p.minimums.filter((m) => !badYears.has(m.year));
   }
+
+  // Прогнозата е по последната година, за която университетът е публикувал минимуми.
+  const latest = new Map<string, number>();
+  for (const p of programmes) {
+    for (const m of [...p.minimums, ...p.rejectedMinimums]) latest.set(p.uni, Math.max(latest.get(p.uni) ?? 0, m.year));
+  }
+  for (const p of programmes) p.forecastYear = latest.get(p.uni) ?? null;
 
   return catalog;
 }
