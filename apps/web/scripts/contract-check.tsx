@@ -2,7 +2,7 @@ import React from 'react';
 import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';
 import { renderToString } from 'react-dom/server';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter } from 'react-router';
 import { setup, PASSWORD } from '../../../services/api/test/helpers.js';
 import { api, ApiError } from '../src/api.js';
 import { queryClient } from '../src/query.js';
