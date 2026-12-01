@@ -1,4 +1,4 @@
-import { AlertCircle, Check, Plus, X } from './icons';
+import { AlertCircle, Check, MapPin, Plus, X } from './icons';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api, useGet } from '../lib/api';
@@ -7,7 +7,7 @@ import { useSession } from '../lib/session';
 import { ChoiceChips, InlineGrades } from './journey';
 import { UniversityCard } from './UniversityCard';
 import { Empty, ErrorBox, Forecast, Skeleton } from './ui';
-import type { Direction, Recommendations } from '../lib/types';
+import type { Direction, DirectionPick, Recommendations } from '../lib/types';
 const COLUMN_LABEL = { in: 'влизаш', close: 'близо', out: 'не достига', unknown: 'няма минимум' } as const;
 
 export function RecommendationResults({ initial }: { initial: Recommendations }) {
@@ -60,19 +60,11 @@ export function RecommendationResults({ initial }: { initial: Recommendations })
               )}
               {d && 'summary' in d && d.summary && <p className="muted direction-summary">{d.summary}</p>}
               {d && 'programmes' in d && !!d.programmes?.length && (
-                <ul className="plain direction-picks">
-                  {d.programmes.slice(0, 3).map((p) => (
-                    <li key={p.id}>
-                      <Link to={`/programmes/${p.id}`}>{p.name}</Link>
-                      <small>
-                        {' '}
-                        {p.uniName} · {p.city.name}
-                        {p.column && ` · ${COLUMN_LABEL[p.column]}`}
-                      </small>
-                    </li>
-                  ))}
-                  {!!d.more && <li className="muted">и още {d.more} в университетите по-долу</li>}
-                </ul>
+                <DirectionPicks
+                  programmes={d.programmes}
+                  more={d.more ?? 0}
+                  chosenCities={'chosenCities' in d ? (d.chosenCities ?? null) : null}
+                />
               )}
               <Link className="secondary direction-explore" to={`/directions/${code}`}>
                 Какво представлява
@@ -134,6 +126,54 @@ export function RecommendationResults({ initial }: { initial: Recommendations })
           </>
         )
       )}
+    </div>
+  );
+}
+
+const listCities = (names: string[]) =>
+  names.length > 1 ? `${names.slice(0, -1).join(', ')} или ${names[names.length - 1]}` : names[0];
+
+// Специалностите под направлението: първо в избраните градове; другите градове са отделени и казани ясно.
+function DirectionPicks({
+  programmes,
+  more,
+  chosenCities,
+}: {
+  programmes: DirectionPick[];
+  more: number;
+  chosenCities: string[] | null;
+}) {
+  const shown = programmes.slice(0, 3);
+  const inChosen = chosenCities ? shown.filter((p) => p.inChosenCity) : shown;
+  const elsewhere = chosenCities ? shown.filter((p) => !p.inChosenCity) : [];
+  const row = (p: DirectionPick) => (
+    <li key={p.id}>
+      <Link to={`/programmes/${p.id}`}>{p.name}</Link>
+      <small>
+        {' '}
+        {p.uniName} · {p.city.name}
+        {p.column && ` · ${COLUMN_LABEL[p.column]}`}
+      </small>
+    </li>
+  );
+  return (
+    <div className="direction-picks-wrap">
+      {chosenCities && !inChosen.length && (
+        <p className="direction-city-note">
+          <MapPin size={18} />
+          <span>
+            В {listCities(chosenCities)} няма специалност от това направление. Ето къде се учи в други градове.
+          </span>
+        </p>
+      )}
+      {!!inChosen.length && <ul className="plain direction-picks">{inChosen.map(row)}</ul>}
+      {!!elsewhere.length && (
+        <>
+          {!!inChosen.length && <p className="direction-picks-label">В други градове</p>}
+          <ul className="plain direction-picks direction-picks-elsewhere">{elsewhere.map(row)}</ul>
+        </>
+      )}
+      {!!more && <p className="muted direction-picks-more">и още {more} в университетите по-долу</p>}
     </div>
   );
 }

@@ -212,6 +212,8 @@ export interface DirectionPick {
   city: { id: string; name: string };
   bal: number | null;
   column: 'in' | 'close' | 'out' | 'unknown' | null;
+  /** null = не е избран град. */
+  inChosenCity?: boolean | null;
 }
 export interface Recommendations {
   directions: {
@@ -222,6 +224,10 @@ export interface Recommendations {
     summary?: string | null;
     programmes?: DirectionPick[];
     more?: number;
+    /** Имената на избраните градове; null = не е избран град. */
+    chosenCities?: string[] | null;
+    /** Колко специалности от направлението има в избраните градове. */
+    inChosenCities?: number | null;
   }[];
   abroadNote?: string;
   preferences: Preferences;
