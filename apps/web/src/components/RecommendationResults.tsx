@@ -162,7 +162,8 @@ function DirectionPicks({
         <p className="direction-city-note">
           <MapPin size={18} />
           <span>
-            В {listCities(chosenCities)} няма специалност от това направление. Ето къде се учи в други градове.
+            {/^[ВвФф]/.test(chosenCities[0] ?? '') ? 'Във' : 'В'} {listCities(chosenCities)} няма специалност от това
+            направление. Ето къде се учи в други градове.
           </span>
         </p>
       )}
