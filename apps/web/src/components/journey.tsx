@@ -1,11 +1,11 @@
-import { useRef, useState, type ReactNode } from 'react';
+import { Fragment, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../lib/api';
 import { queryClient, useMutation } from '../lib/query';
 import { useSession } from '../lib/session';
 import { GradesForm } from './GradesForm';
 import { ErrorBox, Success } from './ui';
-import { number } from '../lib/format';
+import { gradeName, number } from '../lib/format';
 import type { Grades, Gender, Profile, StepId } from '../lib/types';
 
 export function ChoiceChips({
@@ -104,7 +104,7 @@ export function NextStepCard({
  * След „Покажи шансовете“ формата се свива до един ред и страницата остава далеч надолу (на телефон
  * бутонът е под формата). Връщаме изгледа горе: до резултата (`reveal`), ако го има, иначе до свитата форма.
  */
-function revealAfterSave(anchor: HTMLElement | null, reveal?: string) {
+export function revealAfterSave(anchor: HTMLElement | null, reveal?: string) {
   const offset = (document.querySelector('.site-header')?.getBoundingClientRect().height ?? 64) + 16;
   const anchorTop = anchor ? anchor.getBoundingClientRect().top + window.scrollY : null;
   const smooth = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -161,6 +161,17 @@ export function InlineGrades({
             <span>
               ДЗИ по БЕЛ <strong>{number(grades['DZI:BEL'])}</strong>
             </span>
+            {Object.entries(grades)
+              .filter(([k]) => k !== 'DIP:AVG' && k !== 'DZI:BEL')
+              .map(([k, v]) => (
+                <Fragment key={k}>
+                  {' '}
+                  ·{' '}
+                  <span className="grades-extra">
+                    {gradeName(k)}&nbsp;<strong>{number(v)}</strong>
+                  </span>
+                </Fragment>
+              ))}
           </p>
           <button className="secondary" onClick={() => setEditing(true)}>
             Промени

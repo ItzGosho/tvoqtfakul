@@ -117,6 +117,10 @@
 .grades-summary > span {
   white-space: nowrap;
 }
+/* Добавените оценки са с дълги имена („Кандидатстудентски изпит · …“): чупят се, числото остава до името. */
+.grades-summary > .grades-extra {
+  white-space: normal;
+}
 .missing-grades h2 {
   font-size: 1.125rem;
 }
@@ -394,6 +398,136 @@
 .forecast .source {
   font-size: inherit;
 }
+/* „Трябват още оценки“ над колоните: вляво колко и защо, вдясно оценките, които отключват най-много. */
+.need-grades {
+  display: grid;
+  grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+  gap: 16px 40px;
+  align-items: start;
+  margin: 0 0 40px;
+}
+.need-grades-intro h3 {
+  font-size: 1.125rem;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.need-grades-intro p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  max-width: 68ch;
+}
+.need-grades-intro .need-grades-status {
+  color: var(--text);
+  font-weight: 550;
+}
+.need-grades-status:empty {
+  display: none;
+}
+.unlock-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.unlock-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0 20px;
+  padding: 8px 12px 8px 20px;
+}
+.unlock-row + .unlock-row {
+  border-top: 1px solid var(--border);
+}
+.unlock-name {
+  font-weight: 600;
+  line-height: 1.4;
+}
+.unlock-count {
+  color: var(--muted);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  gap: 4px;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 4px;
+}
+.unlock-count:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+.unlock-count strong {
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 650;
+}
+.unlock-enter {
+  min-width: 96px;
+}
+.unlock-enter[aria-expanded='true'] {
+  background: var(--soft);
+}
+/* Формата на място: поле(та) и бутон на един ред, полето не по-широко от нужното за оценка. */
+.unlock-row > .missing-grades {
+  grid-column: 1 / -1;
+  flex-flow: row wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+  padding: 8px 8px 16px 0;
+}
+.unlock-row > .missing-grades > p {
+  flex: 1 1 100%;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.unlock-row > .missing-grades > .form-grid {
+  flex: 0 1 22rem;
+}
+.unlock-row > .missing-grades > :is(.field-error, .notice) {
+  flex: 1 1 100%;
+}
+.unlock-row > .missing-grades > .secondary {
+  min-height: 44px;
+}
+.need-grades-options > .text-button {
+  margin-top: 4px;
+}
+@media (min-width: 641px) {
+  .need-grades-options > .unlock-more-mobile {
+    display: none;
+  }
+}
+/* Самият списък: под колоните, отворен (не сгънат), с връзка към него отгоре. */
+.need-list {
+  border-top: 1px solid var(--border);
+  padding: 24px 0 16px;
+  scroll-margin-top: 80px;
+}
+.need-list-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-bottom: 16px;
+}
+.need-list-head h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 1.125rem;
+}
+.need-list-head h3:focus {
+  outline: none;
+}
+.need-list-head p {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
 .mobile-tabs {
   display: none;
 }
@@ -507,6 +641,29 @@
   }
   .results-head h2 {
     font-size: 1.3125rem;
+  }
+  .need-grades {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .unlock-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 12px;
+    padding: 12px 12px 8px 16px;
+  }
+  .unlock-name {
+    grid-column: 1 / -1;
+  }
+  /* На телефон две оценки, за да не избутват колоните надолу; останалите са в „Покажи всички“. */
+  .unlock-list:not(.all) > .unlock-row:nth-child(n + 3) {
+    display: none;
+  }
+  .unlock-row > .missing-grades {
+    padding-right: 4px;
+  }
+  .unlock-row > .missing-grades > :is(.form-grid, .secondary) {
+    flex: 1 1 100%;
   }
   .filters {
     flex-direction: column;

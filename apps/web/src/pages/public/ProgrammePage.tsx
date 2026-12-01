@@ -51,6 +51,104 @@ export function AdmissionDates({ steps }: { steps: AdmissionStep[] }) {
   );
 }
 
+/** Разлика спрямо предишна година със знак: „+0,85“, „−1,20“, „0,00“. */
+const signed = (v: number) => (v > 0 ? `+${number(v)}` : v < 0 ? `−${number(-v)}` : number(0));
+
+/**
+ * „Как е било“: последната година е водещото число (с разликата спрямо предходната), а всички по-стари
+ * години са в таблица под нея, от най-новата към най-старата. При една година остава само числото.
+ */
+export function MinimumHistory({ history, max }: { history: ProgrammeOverview['history']; max: number }) {
+  const years = [...history].sort((a, b) => b.year - a.year);
+  const [latest, ...older] = years;
+  if (!latest) return null;
+  const previous = (i: number) => years.slice(i + 1).find((h) => h.firstRoundMin != null);
+  const before = previous(0);
+  const change =
+    latest.firstRoundMin != null && before?.firstRoundMin != null ? latest.firstRoundMin - before.firstRoundMin : null;
+  const urls = [...new Set(older.map((h) => h.sourceUrl).filter(Boolean))];
+  const sameSource = urls.length <= 1 && (!urls[0] || urls[0] === latest.sourceUrl);
+  return (
+    <>
+      <dl className="fact-blocks history-facts">
+        <div className="fact-block">
+          <dt>Минимален бал {latest.year}, първо класиране</dt>
+          <dd className="fact-value">
+            {latest.firstRoundMin == null ? 'Няма данни' : number(latest.firstRoundMin)}
+            {latest.firstRoundMin != null && <small> / {number(max)}</small>}
+          </dd>
+          {change != null && before && (
+            <dd className="fact-lead">
+              {change === 0
+                ? `Същият като през ${before.year}.`
+                : `С ${number(Math.abs(change))} т. ${change > 0 ? 'по-висок' : 'по-нисък'} от ${before.year}.`}
+            </dd>
+          )}
+          {latest.paidMin != null && <dd className="fact-lead">Платено обучение: {number(latest.paidMin)}</dd>}
+          {latest.sourceUrl && (
+            <dd className="fact-sources">
+              <Source url={latest.sourceUrl} />
+            </dd>
+          )}
+        </div>
+      </dl>
+      {!!older.length && (
+        <>
+          <h3>Предишни години</h3>
+          <div className="table-scroll history-scroll">
+            <table className="history-table">
+              <caption className="sr-only">Минимален бал по години, от най-новата</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Година</th>
+                  <th scope="col">Първо класиране</th>
+                  <th scope="col">Промяна</th>
+                  {older.some((h) => h.paidMin != null) && <th scope="col">Платено</th>}
+                  {!sameSource && (
+                    <th scope="col">
+                      <span className="sr-only">Източник</span>
+                    </th>
+                  )}
+                </tr>
+              </thead>
+              <tbody>
+                {older.map((h, i) => {
+                  const prev = previous(i + 1);
+                  const diff =
+                    h.firstRoundMin != null && prev?.firstRoundMin != null
+                      ? h.firstRoundMin - prev.firstRoundMin
+                      : null;
+                  return (
+                    <tr key={h.year}>
+                      <th scope="row">{h.year}</th>
+                      <td>
+                        <strong>{h.firstRoundMin == null ? 'Няма данни' : number(h.firstRoundMin)}</strong>
+                      </td>
+                      <td className="history-change">
+                        {diff != null && prev ? (
+                          <>
+                            {signed(diff)}
+                            <span className="sr-only"> спрямо {prev.year}</span>
+                          </>
+                        ) : (
+                          '—'
+                        )}
+                      </td>
+                      {older.some((r) => r.paidMin != null) && <td>{h.paidMin == null ? '—' : number(h.paidMin)}</td>}
+                      {!sameSource && <td>{h.sourceUrl && <Source url={h.sourceUrl}>Източник</Source>}</td>}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          {sameSource && urls[0] && urls[0] !== latest.sourceUrl && <Source url={urls[0]} />}
+        </>
+      )}
+    </>
+  );
+}
+
 const credits = (v: number) => v.toLocaleString('bg-BG', { maximumFractionDigits: 2 });
 
 export function ProgrammePage() {
@@ -130,27 +228,7 @@ export function ProgrammePage() {
       )}
       <section className="panel programme-section">
         <h2>Как е било</h2>
-        {history.length ? (
-          <dl className="fact-blocks history-facts">
-            {history.map((h) => (
-              <div className="fact-block" key={h.year}>
-                <dt>Минимален бал {h.year}, първо класиране</dt>
-                <dd className="fact-value">
-                  {h.firstRoundMin == null ? 'Няма данни' : number(h.firstRoundMin)}
-                  {h.firstRoundMin != null && <small> / {number(max)}</small>}
-                </dd>
-                {h.paidMin != null && <dd className="fact-lead">Платено обучение: {number(h.paidMin)}</dd>}
-                {h.sourceUrl && (
-                  <dd className="fact-sources">
-                    <Source url={h.sourceUrl} />
-                  </dd>
-                )}
-              </div>
-            ))}
-          </dl>
-        ) : (
-          <p>Университетът не публикува минимуми.</p>
-        )}
+        {history.length ? <MinimumHistory history={history} max={max} /> : <p>Университетът не публикува минимуми.</p>}
         {!you && <Forecast url={p.source?.url} />}
       </section>
       <section className="panel programme-section">

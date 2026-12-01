@@ -326,6 +326,24 @@ try {
   await page.waitForLoadState('networkidle');
   await shot('calculator');
   await accessibility('calculator desktop');
+  // „Трябват още оценки“ е над колоните: колко са, коя оценка отключва най-много, въвеждане на място.
+  const need = page.locator('.need-grades');
+  await need.getByRole('heading', { name: /^Трябват още оценки за \d+/ }).waitFor();
+  const needTotal = Number((await need.locator('h3').innerText()).match(/\d+/)[0]);
+  const firstOption = need.locator('.unlock-row').first();
+  const unlocks = Number(await firstOption.locator('.unlock-count strong').innerText());
+  assert(unlocks > 0 && unlocks <= needTotal);
+  await firstOption.locator('.unlock-count').click();
+  await page.getByRole('heading', { name: /^Отключва / }).waitFor();
+  assert.equal(await page.locator('#need-grades .programme-card').count(), Math.min(6, unlocks));
+  await page.getByRole('button', { name: `Покажи всички (${needTotal})` }).click();
+  await firstOption.getByRole('button', { name: /^Въведи / }).click();
+  await firstOption.locator('input').first().fill('5,00');
+  await firstOption.getByRole('button', { name: 'Изчисли с тези оценки' }).click();
+  await need.getByText(new RegExp(`Балът вече се смята за още ${unlocks} специалност`)).waitFor();
+  await need.getByRole('heading', { name: `Трябват още оценки за ${needTotal - unlocks} специалности` }).waitFor();
+  await accessibility('calculator after missing grade');
+  report.checks.push('Calculator: missing grades summary above columns, filtered list and in-place entry');
   // Гостът не вижда „Моите цели“ и „Моята посока“.
   assert.equal(await page.getByRole('link', { name: 'Моите цели' }).count(), 0);
   assert.equal(await page.getByRole('link', { name: 'Моята посока' }).count(), 0);
@@ -389,6 +407,19 @@ try {
     ),
   );
   report.checks.push('Law: score 22,30, breakdown, invert, readable formula and curriculum semesters');
+  // Минимумите по години: последната година е числото, всички по-стари са в таблица от най-новата.
+  await go('/programmes/pu-matematika-redovna');
+  const latestYear = Number((await page.locator('.history-facts dt').first().innerText()).match(/\d{4}/)[0]);
+  const olderYears = (await page.locator('.history-table tbody th').allInnerTexts()).map(Number);
+  assert(olderYears.length >= 1, 'older minimum years are listed');
+  assert.deepEqual(
+    [latestYear, ...olderYears],
+    [latestYear, ...olderYears].toSorted((a, b) => b - a),
+  );
+  await accessibility('programme minimum history');
+  report.checks.push(`Programme: minimums for ${olderYears.length + 1} years, newest first`);
+  await page.goBack();
+  await page.waitForLoadState('networkidle');
   await accessibility('programme');
   await page.getByRole('button', { name: 'Добави към целите', exact: true }).click();
   await page.getByRole('dialog').waitFor();
