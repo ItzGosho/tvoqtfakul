@@ -469,11 +469,21 @@ export default async function exploreRoutes(app: FastifyInstance, { db, bal, pop
         (prefs.cities.length && prefs.cities.includes(p.city.id) ? 100 : 0) +
         (curriculumFor(p.uni, p.name) ? 10 : 0) +
         (p.column ? COLUMN_WEIGHT[p.column] : 1);
+      // Избраните градове (имената) — за да се каже ясно, когато в тях няма специалност от направлението.
+      const chosenCities = prefs.cities.length ? prefs.cities.map((id) => cityById(id)?.name ?? id) : null;
+      const inChosen = (p: (typeof all)[number]) => (chosenCities ? prefs.cities.includes(p.city.id) : null);
       const withProgrammes = directions.map((d) => {
         const list = all.filter((p) => p.directionCode === d.code).sort((x, y) => rank(y) - rank(x));
         const seen = new Set<string>();
-        const top = list.filter((p) => !seen.has(`${p.uni}:${p.name}`) && seen.add(`${p.uni}:${p.name}`)).slice(0, 3);
-        return { ...d, programmes: top, more: Math.max(0, list.length - top.length) };
+        const unique = list.filter((p) => !seen.has(`${p.uni}:${p.name}`) && seen.add(`${p.uni}:${p.name}`));
+        const top = unique.slice(0, 3).map((p) => ({ ...p, inChosenCity: inChosen(p) }));
+        return {
+          ...d,
+          programmes: top,
+          more: Math.max(0, list.length - top.length),
+          chosenCities,
+          inChosenCities: chosenCities ? unique.filter((p) => inChosen(p)).length : null,
+        };
       });
       void popularity.bump(
         withProgrammes.slice(0, 3).map((d) => d.code),

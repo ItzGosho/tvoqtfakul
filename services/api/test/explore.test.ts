@@ -240,6 +240,20 @@ describe('бърз тест „Открий посока“', () => {
     expect((await post('/api/discover', { interests: ['tech'], workStyle: ['magic'] })).statusCode).toBe(400);
   });
 
+  it('избран град: първо специалностите там, а когато няма — казва го и показва другите градове', async () => {
+    const r = (await post('/api/discover', { interests: ['tech', 'people', 'medicine'], cities: ['varna'] })).json();
+    for (const d of r.directions) {
+      expect(d.chosenCities).toEqual(['Варна']);
+      const flags = d.programmes.map((p: { inChosenCity: boolean }) => p.inChosenCity);
+      // Избраните са най-отгоре: след първия „друг град“ няма повече от избрания.
+      expect(flags.indexOf(false) === -1 || !flags.slice(flags.indexOf(false)).includes(true)).toBe(true);
+      expect(flags.filter(Boolean).length).toBe(Math.min(3, d.inChosenCities));
+    }
+    const none = (await post('/api/discover', { interests: ['tech'] })).json();
+    expect(none.directions[0]).toMatchObject({ chosenCities: null, inChosenCities: null });
+    expect(none.directions[0].programmes[0].inChosenCity).toBeNull();
+  });
+
   it('непознат отговор → 400', async () => {
     expect((await post('/api/discover', { interests: ['magic'] })).statusCode).toBe(400);
     expect((await post('/api/discover', { interests: [] })).statusCode).toBe(400);

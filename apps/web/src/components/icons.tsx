@@ -55,6 +55,7 @@ export const Globe = icon([
   'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',
   'M2 12h20M12 2c3 3 4 6 4 10s-1 7-4 10c-3-3-4-6-4-10s1-7 4-10',
 ]);
+export const MapPin = icon(['M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0', 'M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0']);
 export const Search = icon(['M19 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0', 'm15 15 6 6']);
 export const Plus = icon(['M12 5v14M5 12h14']);
 export const ArrowRight = icon(['M5 12h14', 'm13 6 6 6-6 6']);
