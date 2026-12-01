@@ -35,6 +35,30 @@ describe('изисквания за прием (общ формат за Бъл�
     expect(h[0]).toMatchObject({ year: 2025, firstRoundMin: 20, paidMin: 18 });
     expect(h[1]).toMatchObject({ year: 2024, firstRoundMin: null, rounds: ['2'] });
   });
+
+  it('минали години: всички години, от най-новата към най-старата', () => {
+    const h = historyFrom([
+      { year: 2022, round: '1', group: 'общо', minBal: 30, sourceUrl: 'a' },
+      { year: 2026, round: '1', group: 'общо', minBal: 28, sourceUrl: 'b' },
+      { year: 2024, round: '1', group: 'общо', minBal: 25, sourceUrl: 'c' },
+      { year: 2023, round: '1', group: 'общо', minBal: 26, sourceUrl: 'd' },
+    ]);
+    expect(h.map((x) => x.year)).toEqual([2026, 2024, 2023, 2022]);
+    expect(h.map((x) => x.sourceUrl)).toEqual(['b', 'c', 'd', 'a']);
+  });
+});
+
+describe('специалност с минимуми за няколко години', () => {
+  it('Психология (ПУ): историята е 2026–2022, прогнозата е по 2026', async () => {
+    const r = await post('/api/programmes/pu-psihologiya-redovna/overview', {
+      grades: { 'DZI:BEL': 5, 'DZI:BIO': 5.5 },
+    });
+    expect(r.statusCode).toBe(200);
+    const o = r.json();
+    expect(o.history.map((x: { year: number }) => x.year)).toEqual([2026, 2025, 2024, 2023, 2022]);
+    expect(o.history.every((x: { sourceUrl: string }) => x.sourceUrl.startsWith('https://uni-plovdiv.bg/'))).toBe(true);
+    expect(o.you.thresholds.year).toBe(2026);
+  });
 });
 
 describe('всичко за една специалност', () => {
