@@ -102,7 +102,9 @@ export const QUESTIONS: Question[] = [
   {
     id: 'workStyle',
     title: 'С какво би искал да работиш всеки ден?',
-    type: 'single',
+    hint: 'Избери до 3. Може и да пропуснеш.',
+    type: 'multi',
+    max: 3,
     optional: true,
     options: [
       style('people', 'С хора', ['3.4', '3.2', '1.3', '7.5']),
@@ -169,7 +171,8 @@ export const QUESTIONS: Question[] = [
 export interface Answers {
   interests: string[];
   subjects?: string[];
-  workStyle?: string | null;
+  /** До 3 отговора; един низ се приема заради стари запазени отговори. */
+  workStyle?: string[] | string | null;
   cities?: string[];
   needsDorm?: 'yes' | 'no' | 'unknown' | null;
   workWhileStudying?: 'yes' | 'no' | 'unknown' | null;
@@ -188,7 +191,12 @@ export const answersSchema = {
   properties: {
     interests: { type: 'array', items: { enum: optionIds('interests') }, minItems: 1, maxItems: 3, uniqueItems: true },
     subjects: { type: 'array', items: { enum: optionIds('subjects') }, maxItems: 3, uniqueItems: true },
-    workStyle: { enum: [...optionIds('workStyle'), null] },
+    workStyle: {
+      anyOf: [
+        { type: 'array', items: { enum: optionIds('workStyle') }, maxItems: 3, uniqueItems: true },
+        { enum: [...optionIds('workStyle'), null] },
+      ],
+    },
     cities: { type: 'array', items: { enum: optionIds('cities') }, maxItems: 3, uniqueItems: true },
     needsDorm: { enum: ['yes', 'no', 'unknown', null] },
     workWhileStudying: { enum: ['yes', 'no', 'unknown', null] },
@@ -237,7 +245,8 @@ export function scoreDirections(a: Answers, available: Set<string>, limit = 4): 
   };
   add('interests', a.interests, (o) => `те интересува „${o.label.toLocaleLowerCase('bg')}“`);
   add('subjects', a.subjects ?? [], (o) => `силен си по ${o.label.toLocaleLowerCase('bg')}`);
-  if (a.workStyle) add('workStyle', [a.workStyle], (o) => `искаш да работиш ${o.label.toLocaleLowerCase('bg')}`);
+  const workStyle = Array.isArray(a.workStyle) ? a.workStyle : a.workStyle ? [a.workStyle] : [];
+  add('workStyle', workStyle, (o) => `искаш да работиш ${o.label.toLocaleLowerCase('bg')}`);
   if (a.practice && a.practice !== 'both')
     add('practice', [a.practice], (o) => `предпочиташ ${o.label.toLocaleLowerCase('bg').replace('повече ', '')}`);
 
