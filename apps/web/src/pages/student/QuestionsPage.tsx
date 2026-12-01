@@ -1,6 +1,6 @@
 // „Моите въпроси“: въпросите към кариерни консултанти и отговорите им (известията са само тук и в менюто).
 import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { api, useGet } from '../../lib/api';
 import { date } from '../../lib/format';
 import { Empty, ErrorBox, PageHeading, Skeleton } from '../../components/ui';

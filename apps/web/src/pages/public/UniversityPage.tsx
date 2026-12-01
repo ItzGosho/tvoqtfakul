@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router';
 import { useGet, api } from '../../lib/api';
 import { useQuery } from '../../lib/query';
 import { useSession } from '../../lib/session';

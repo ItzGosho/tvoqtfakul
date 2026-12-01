@@ -1,6 +1,6 @@
 // Обща рамка на всяка страница: заглавна лента, съдържание, долно меню (телефон) и футър.
 import { useEffect, useState } from 'react';
-import { Outlet, useLocation } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router';
 import { useSession } from '../lib/session';
 import { Footer } from './Footer';
 import { Header } from './Header';

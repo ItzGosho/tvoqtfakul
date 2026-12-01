@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router';
 import { queryClient } from '../lib/query';
 
 const darkQuery = '(prefers-color-scheme: dark)';

@@ -1,5 +1,5 @@
 import { useId, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { AlertCircle, Check, ExternalLink } from './icons';
 import { ApiError, useGet } from '../lib/api';
 import type { ProgrammeDetail } from '../lib/types';

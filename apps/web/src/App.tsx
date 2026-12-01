@@ -1,6 +1,6 @@
 import { CityPage } from './pages/public/CityPage';
 import { UniversityPage } from './pages/public/UniversityPage';
-import { Link, Navigate, Route, Routes } from 'react-router-dom';
+import { Link, Navigate, Route, Routes } from 'react-router';
 import { StatusPage } from './components/ui';
 import { CalculatorPage } from './pages/public/CalculatorPage';
 import { AboutPage } from './pages/public/AboutPage';

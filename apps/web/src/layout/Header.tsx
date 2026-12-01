@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { Compass, LogOut, Menu, Moon, Sun, X } from '../components/icons';
 import { ErrorBox } from '../components/ui';
 import { api } from '../lib/api';

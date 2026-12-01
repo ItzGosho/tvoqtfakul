@@ -3,7 +3,7 @@ import { RecommendationResults } from '../../components/RecommendationResults';
 import { useQuery } from '../../lib/query';
 import type { Recommendations } from '../../lib/types';
 import { useEffect, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router';
 import { api, useGet } from '../../lib/api';
 import { useMutation, queryClient } from '../../lib/query';
 import { useSession } from '../../lib/session';

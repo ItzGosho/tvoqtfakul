@@ -2,7 +2,7 @@
 // Работи без вход (списъкът е само в този таб); запазване на специалности → „Моите цели“.
 import { useState } from 'react';
 import { X } from '../../components/icons';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { api, useGet } from '../../lib/api';
 import { useQuery } from '../../lib/query';
 import { useSession } from '../../lib/session';

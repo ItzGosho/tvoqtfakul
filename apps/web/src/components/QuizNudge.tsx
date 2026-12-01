@@ -1,7 +1,7 @@
 // Препоръчителна (не задължителна) стъпка за всеки, който още не е минал бързия тест „Открий посока“.
 // Резултатът от теста казва кои направления да покажем първи в калкулатора (влизаш, на косъм…).
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { Compass } from './icons';
 
 const HIDDEN = 'tvoqtfakul:quiz-nudge-hidden';

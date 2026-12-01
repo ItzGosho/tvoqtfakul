@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { useGet } from '../../lib/api';
 import { ErrorBox, PageHeading, Skeleton, Stat } from '../../components/ui';
 import { number, unis } from '../../lib/format';

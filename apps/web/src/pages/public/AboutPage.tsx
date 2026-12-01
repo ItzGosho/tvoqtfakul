@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { BookOpen, Chart, Check, Compass, Shield, Users } from '../../components/icons';
 import { Source } from '../../components/ui';
 import { useGet } from '../../lib/api';

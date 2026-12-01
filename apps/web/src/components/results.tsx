@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { SaveSheet } from './SaveSheet';
 import { MissingGrades } from './GradesForm';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router';
 import { api, useGet } from '../lib/api';
 import { useMutation, queryClient } from '../lib/query';
 import { useSession } from '../lib/session';

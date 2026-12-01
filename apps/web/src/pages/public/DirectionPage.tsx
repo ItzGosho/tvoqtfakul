@@ -1,7 +1,7 @@
 // „Какво представлява“: профил на направлението, „Къде се учи“ с удобствата на университетите,
 // учебни планове за 1-ви курс и показатели от РСВУ. Всичко с източник и дата на проверка.
 import { BookOpen, Calendar, CheckCircle, AlertCircle } from '../../components/icons';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router';
 import { useGet } from '../../lib/api';
 import { date, subjects, unis } from '../../lib/format';
 import { AskPanel } from '../../components/AskPanel';

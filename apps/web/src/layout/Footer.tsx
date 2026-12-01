@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { Compass } from '../components/icons';
 import { useSession } from '../lib/session';
 import { linkGroups } from './navigation';

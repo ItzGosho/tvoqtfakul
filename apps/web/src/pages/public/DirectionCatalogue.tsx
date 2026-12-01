@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { useGet } from '../../lib/api';
 import { Empty, ErrorBox, Field, Skeleton, Source } from '../../components/ui';
 import type { Direction } from '../../lib/types';

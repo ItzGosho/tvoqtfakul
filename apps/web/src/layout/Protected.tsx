@@ -1,4 +1,4 @@
-import { Navigate, Outlet, useLocation } from 'react-router-dom';
+import { Navigate, Outlet, useLocation } from 'react-router';
 import { useSession } from '../lib/session';
 import { Empty, ErrorBox, Skeleton } from '../components/ui';
 import { homeFor } from '../lib/routes';

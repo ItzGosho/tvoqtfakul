@@ -1,5 +1,5 @@
 import { NextStepCard, nextSteps } from '../../components/journey';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { useGet } from '../../lib/api';
 import { useSession } from '../../lib/session';
 import { asMatch, Results } from '../../components/results';

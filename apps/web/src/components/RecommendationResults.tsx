@@ -1,6 +1,6 @@
 import { AlertCircle, Check, MapPin, Plus, X } from './icons';
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { api, useGet } from '../lib/api';
 import { useQuery } from '../lib/query';
 import { useSession } from '../lib/session';

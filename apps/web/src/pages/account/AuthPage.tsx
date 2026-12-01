@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
 import { api } from '../../lib/api';
 import { queryClient, useMutation } from '../../lib/query';
 import { useSession } from '../../lib/session';

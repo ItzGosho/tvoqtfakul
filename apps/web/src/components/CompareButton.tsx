@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { MAX_COMPARE, toggleCompare, useCompare, type CompareKind } from '../lib/compare';
 import { Check, Plus } from './icons';
 

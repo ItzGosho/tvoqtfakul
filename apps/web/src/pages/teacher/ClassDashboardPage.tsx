@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router';
 import { api, useAction, useGet } from '../../lib/api';
 import { queryClient, useMutation } from '../../lib/query';
 import { Confirm, Empty, ErrorBox, PageHeading, Skeleton } from '../../components/ui';

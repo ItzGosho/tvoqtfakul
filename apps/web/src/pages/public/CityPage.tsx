@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router';
 import { useGet } from '../../lib/api';
 import { ErrorBox, PageHeading, Skeleton, Source } from '../../components/ui';
 import { FactBlock } from '../../components/facts';

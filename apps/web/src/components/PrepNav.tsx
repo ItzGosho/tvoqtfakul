@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink } from 'react-router';
 import { PREP_PAGES } from '../layout/navigation';
 
 /** Табове на „Подготовка“: ДЗИ и план за БЕЛ · Втори ДЗИ · Календар. */

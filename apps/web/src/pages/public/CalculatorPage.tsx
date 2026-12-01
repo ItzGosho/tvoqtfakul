@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router';
 import { api, useGet } from '../../lib/api';
 import { useQuery } from '../../lib/query';
 import { useSession } from '../../lib/session';

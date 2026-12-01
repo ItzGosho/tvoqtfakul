@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { api, useAction } from '../../lib/api';
 import { queryClient, useMutation } from '../../lib/query';
 import { ErrorBox, Field, PageHeading, Success } from '../../components/ui';

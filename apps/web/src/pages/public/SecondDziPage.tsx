@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { api, useGet } from '../../lib/api';
 import { useQuery, useMutation } from '../../lib/query';
 import { useSession } from '../../lib/session';

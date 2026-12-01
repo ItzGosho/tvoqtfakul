@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { useGet } from '../../lib/api';
 import { Empty, ErrorBox, Field, PageHeading, Skeleton } from '../../components/ui';
 import { Search } from '../../components/icons';

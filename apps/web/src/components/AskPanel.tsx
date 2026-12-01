@@ -2,7 +2,7 @@
 // Ако няма проверена информация, предлага въпрос към консултант или официалния контакт на университета.
 // Гост: разговорът е само в този браузър (6 часа). Влязъл: на сървъра, също 6 часа.
 import { useEffect, useId, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router';
 import { api, ApiError } from '../lib/api';
 import { useSession } from '../lib/session';
 import { ExternalLink, Globe, MessageCircle, X } from './icons';

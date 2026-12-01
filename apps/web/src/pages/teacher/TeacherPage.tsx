@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { useAction, useGet } from '../../lib/api';
 import { useSession } from '../../lib/session';
 import { Empty, ErrorBox, Field, PageHeading, Skeleton, StatusPage, Success } from '../../components/ui';

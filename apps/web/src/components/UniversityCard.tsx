@@ -1,5 +1,5 @@
 import { ProgrammeRow, UniversityMissingGrades } from './UniversityProgrammes';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { ProgrammeCard } from './results';
 import { useGet } from '../lib/api';
 import { ColumnBadge } from './results';
