@@ -43,6 +43,10 @@ export function CalculatorPage() {
   const total = universities.data?.reduce((sum, u) => sum + u.programmes, 0);
   // Избран град → само университетите в него (иначе можеш да избереш „София“ и ТУ-Пловдив едновременно).
   const allowedUnis = city ? places.data?.filter((u) => u.city.id === city).map((u) => u.code) : undefined;
+  // Градовете идват от университетите (по реда им в данните), не са записани в кода.
+  const cityOptions = [...new Map((places.data ?? []).map((u) => [u.city.id, u.city.name])).entries()].map(
+    ([id, label]) => ({ id, label }),
+  );
   const uniOptions = (universities.data ?? []).filter((u) => !allowedUnis || allowedUnis.includes(u.code));
   return (
     <>
@@ -113,12 +117,7 @@ export function CalculatorPage() {
           <ChoiceChips
             label="Град"
             value={[city]}
-            options={[
-              { id: '', label: 'Всички градове' },
-              { id: 'sofia', label: 'София' },
-              { id: 'plovdiv', label: 'Пловдив' },
-              { id: 'varna', label: 'Варна' },
-            ]}
+            options={[{ id: '', label: 'Всички градове' }, ...cityOptions]}
             onChange={(v) => {
               const next = v[0] ?? '';
               setCity(next);
