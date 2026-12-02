@@ -254,6 +254,39 @@ describe('бърз тест „Открий посока“', () => {
     expect(none.directions[0].programmes[0].inChosenCity).toBeNull();
   });
 
+  it('„Английски език“ и „БЕЛ“ водят към Филология, но първо излиза точно избраното, другите са под него', async () => {
+    type Pick = { name: string; forYou?: boolean };
+    const philology = async (subjects: string[]) => {
+      const r = (await post('/api/discover', { interests: ['writing'], subjects })).json();
+      return r.directions.find((d: { code: string }) => d.code === '2.1');
+    };
+    const firstThenRest = (list: Pick[]) => {
+      const flags = list.map((p) => p.forYou);
+      return flags.indexOf(false) === -1 || !flags.slice(flags.indexOf(false)).includes(true);
+    };
+
+    const eng = await philology(['ENG']);
+    expect(eng.focus).toMatchObject({ label: 'английски език' });
+    expect(eng.focus.found).toBeGreaterThan(0);
+    expect(eng.programmes[0]).toMatchObject({ forYou: true });
+    expect(eng.programmes[0].name).toMatch(/англ/i);
+    expect(eng.programmes.some((p: Pick) => !p.forYou)).toBe(true); // „може също да ти харесат“
+    expect(firstThenRest(eng.programmes)).toBe(true);
+    for (const p of eng.programmes as Pick[])
+      expect(p.forYou).toBe(/англ/i.test(p.name.replace(/\(на [а-я]+ език\)/giu, '')));
+
+    const bel = await philology(['BEL']);
+    expect(bel.focus).toMatchObject({ label: 'български език и литература' });
+    expect(bel.programmes[0].name).toMatch(/българ/i);
+    expect(bel.programmes.filter((p: Pick) => p.forYou).every((p: Pick) => /българ/i.test(p.name))).toBe(true);
+    expect(firstThenRest(bel.programmes)).toBe(true);
+
+    // Без уточнение (само „Писане, книги и езици“) няма разделяне.
+    const plain = await philology([]);
+    expect(plain.focus).toBeNull();
+    expect(plain.programmes.every((p: Pick) => p.forYou === undefined)).toBe(true);
+  });
+
   it('непознат отговор → 400', async () => {
     expect((await post('/api/discover', { interests: ['magic'] })).statusCode).toBe(400);
     expect((await post('/api/discover', { interests: [] })).statusCode).toBe(400);

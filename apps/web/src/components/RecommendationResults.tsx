@@ -64,6 +64,7 @@ export function RecommendationResults({ initial }: { initial: Recommendations })
                   programmes={d.programmes}
                   more={d.more ?? 0}
                   chosenCities={'chosenCities' in d ? (d.chosenCities ?? null) : null}
+                  focus={'focus' in d ? (d.focus ?? null) : null}
                 />
               )}
               <Link className="secondary direction-explore" to={`/directions/${code}`}>
@@ -133,19 +134,22 @@ export function RecommendationResults({ initial }: { initial: Recommendations })
 const listCities = (names: string[]) =>
   names.length > 1 ? `${names.slice(0, -1).join(', ')} или ${names[names.length - 1]}` : names[0];
 
-// Специалностите под направлението: първо в избраните градове; другите градове са отделени и казани ясно.
+// Специалностите под направлението. Ако изборът в теста иска точно определени (напр. „Английски език“ →
+// английска филология), те са най-отгоре, а другите от направлението са под тях с надпис. Във всяка група:
+// първо избраните градове, после другите, казано ясно.
 function DirectionPicks({
   programmes,
   more,
   chosenCities,
+  focus,
 }: {
   programmes: DirectionPick[];
   more: number;
   chosenCities: string[] | null;
+  focus: { label: string; found: number } | null;
 }) {
-  const shown = programmes.slice(0, 3);
-  const inChosen = chosenCities ? shown.filter((p) => p.inChosenCity) : shown;
-  const elsewhere = chosenCities ? shown.filter((p) => !p.inChosenCity) : [];
+  const forYou = focus ? programmes.filter((p) => p.forYou) : programmes;
+  const others = focus ? programmes.filter((p) => !p.forYou) : [];
   const row = (p: DirectionPick) => (
     <li key={p.id}>
       <Link to={`/programmes/${p.id}`}>{p.name}</Link>
@@ -156,24 +160,49 @@ function DirectionPicks({
       </small>
     </li>
   );
+  const inCities = (chosenCities ?? []).length
+    ? `${/^[ВвФф]/.test(chosenCities![0] ?? '') ? 'във' : 'в'} ${listCities(chosenCities!)}`
+    : '';
+  const byCity = (list: DirectionPick[], what: string) => {
+    const inChosen = chosenCities ? list.filter((p) => p.inChosenCity) : list;
+    const elsewhere = chosenCities ? list.filter((p) => !p.inChosenCity) : [];
+    return (
+      <>
+        {chosenCities && !inChosen.length && !!list.length && (
+          <p className="direction-city-note">
+            <MapPin size={18} />
+            <span>
+              {inCities.replace(/^./, (c) => c.toLocaleUpperCase('bg'))} няма {what}. Ето къде се учи в други градове.
+            </span>
+          </p>
+        )}
+        {!!inChosen.length && <ul className="plain direction-picks">{inChosen.map(row)}</ul>}
+        {!!elsewhere.length && (
+          <>
+            {!!inChosen.length && <p className="direction-picks-label">В други градове</p>}
+            <ul className="plain direction-picks direction-picks-elsewhere">{elsewhere.map(row)}</ul>
+          </>
+        )}
+      </>
+    );
+  };
   return (
     <div className="direction-picks-wrap">
-      {chosenCities && !inChosen.length && (
+      {focus && !focus.found && (
         <p className="direction-city-note">
-          <MapPin size={18} />
+          <AlertCircle size={18} />
           <span>
-            {/^[ВвФф]/.test(chosenCities[0] ?? '') ? 'Във' : 'В'} {listCities(chosenCities)} няма специалност от това
-            направление. Ето къде се учи в други градове.
+            Специалност точно за {focus.label} няма в нито един от нашите университети. Ето други от направлението,
+            които може да ти харесат.
           </span>
         </p>
       )}
-      {!!inChosen.length && <ul className="plain direction-picks">{inChosen.map(row)}</ul>}
-      {!!elsewhere.length && (
-        <>
-          {!!inChosen.length && <p className="direction-picks-label">В други градове</p>}
-          <ul className="plain direction-picks direction-picks-elsewhere">{elsewhere.map(row)}</ul>
-        </>
+      {focus && !!focus.found && <p className="direction-picks-label direction-picks-first">За {focus.label}</p>}
+      {byCity(forYou, focus?.found ? `специалност за ${focus.label}` : 'специалност от това направление')}
+      {!!others.length && !!forYou.length && (
+        <p className="direction-picks-label">Други от направлението, които може също да ти харесат</p>
       )}
+      {byCity(others, 'други специалности от направлението')}
       {!!more && <p className="muted direction-picks-more">и още {more} в университетите по-долу</p>}
     </div>
   );

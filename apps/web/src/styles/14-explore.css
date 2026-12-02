@@ -1051,6 +1051,9 @@ ul.plain {
   font-size: 0.875rem;
   font-weight: 600;
 }
+.direction-picks-label.direction-picks-first {
+  margin-top: 0;
+}
 .direction-city-note {
   display: flex;
   gap: 8px;

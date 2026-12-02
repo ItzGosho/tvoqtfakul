@@ -14,6 +14,11 @@ interface Option {
   label: string;
   /** Направления по ПМС 125/2002 и колко точки дава изборът на всяко. */
   directions?: [code: string, points: number][];
+  /**
+   * Кои специалности в тези направления са точно за този избор. Напр. „Английски език“ и „БЕЛ“ водят към
+   * Филология, но първият иска английска, а вторият българска филология; другите остават под тях.
+   */
+  focus?: { codes: string[]; label: string; test: (programme: string) => boolean };
 }
 
 export interface Question {
@@ -32,11 +37,14 @@ const interest = (id: string, label: string, codes: string[]): Option => ({
   label,
   directions: codes.map((c, i) => [c, 3 - i * 0.5]),
 });
-const subject = (code: string, codes: string[]): Option => ({
+const subject = (code: string, codes: string[], focus?: Option['focus']): Option => ({
   id: code,
   label: subjectName(code).replace(/^./, (c) => c.toLocaleUpperCase('bg')),
   directions: codes.map((c) => [c, 1.5]),
+  ...(focus && { focus }),
 });
+/** „(на английски език)“ е езикът на обучение, не това, което се учи (напр. „Африканистика (на английски език)“). */
+const studies = (re: RegExp) => (name: string) => re.test(name.replace(/\(на [а-я]+ език\)/giu, ''));
 const style = (id: string, label: string, codes: string[]): Option => ({
   id,
   label,
@@ -88,8 +96,12 @@ export const QUESTIONS: Question[] = [
     optional: true,
     options: [
       subject('MATH', ['4.5', '4.6', '3.8', '5.3']),
-      subject('BEL', ['2.1', '3.6', '3.5']),
-      subject('ENG', ['2.1', '3.8']),
+      subject('BEL', ['2.1', '3.6', '3.5'], {
+        codes: ['2.1'],
+        label: 'български език и литература',
+        test: studies(/българ/iu),
+      }),
+      subject('ENG', ['2.1', '3.8'], { codes: ['2.1'], label: 'английски език', test: studies(/англ/iu) }),
       subject('BIO', ['7.1', '4.3']),
       subject('CHEM', ['4.2', '7.3']),
       subject('PHYS', ['4.1', '5.2']),
@@ -220,6 +232,15 @@ export function preferencesFrom(a: Answers): Preferences {
     workWhileStudying: yesNoValue(a.workWhileStudying),
     abroad: null,
   };
+}
+
+/** Изборите от теста, които искат точно определени специалности в направлението `code` (виж `Option.focus`). */
+export function focusFor(a: Answers, code: string): NonNullable<Option['focus']>[] {
+  const chosen = [
+    ...a.interests.map((id) => question('interests').options.find((o) => o.id === id)),
+    ...(a.subjects ?? []).map((id) => question('subjects').options.find((o) => o.id === id)),
+  ];
+  return chosen.flatMap((o) => (o?.focus && o.focus.codes.includes(code) ? [o.focus] : []));
 }
 
 export interface ScoredDirection {

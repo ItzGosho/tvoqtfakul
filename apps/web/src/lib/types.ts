@@ -214,6 +214,8 @@ export interface DirectionPick {
   column: 'in' | 'close' | 'out' | 'unknown' | null;
   /** null = не е избран град. */
   inChosenCity?: boolean | null;
+  /** Точно за избора в теста (напр. английска филология при „Английски език“); липсва, ако изборът не уточнява. */
+  forYou?: boolean;
 }
 export interface Recommendations {
   directions: {
@@ -228,6 +230,8 @@ export interface Recommendations {
     chosenCities?: string[] | null;
     /** Колко специалности от направлението има в избраните градове. */
     inChosenCities?: number | null;
+    /** За какво са първите специалности и колко такива има общо (0 = не се учи в нашите университети). */
+    focus?: { label: string; found: number } | null;
   }[];
   abroadNote?: string;
   preferences: Preferences;

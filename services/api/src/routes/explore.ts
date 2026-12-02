@@ -16,7 +16,7 @@ import { bgAdmission, gradeKeyName, type AdmissionStep } from '../lib/admission.
 import { uniEvents } from '../lib/calendar.js';
 import { directionByCode } from '../lib/data.js';
 import { cityById, places, universityByCode, universityCard, type UniversityProfile } from '../lib/places.js';
-import { answersSchema, preferencesFrom, QUESTIONS, scoreDirections, type Answers } from '../lib/discover.js';
+import { answersSchema, focusFor, preferencesFrom, QUESTIONS, scoreDirections, type Answers } from '../lib/discover.js';
 import { curriculumFor, historyFrom } from '../lib/programme-info.js';
 import { profileByCode } from '../lib/profiles.js';
 import { admissionsContact, amenities } from '../lib/amenities.js';
@@ -476,9 +476,21 @@ export default async function exploreRoutes(app: FastifyInstance, { db, bal, pop
         const list = all.filter((p) => p.directionCode === d.code).sort((x, y) => rank(y) - rank(x));
         const seen = new Set<string>();
         const unique = list.filter((p) => !seen.has(`${p.uni}:${p.name}`) && seen.add(`${p.uni}:${p.name}`));
-        const top = unique.slice(0, 3).map((p) => ({ ...p, inChosenCity: inChosen(p) }));
+        // Ако изборът иска точно определени специалности (напр. „Английски език“ → английска филология), те са
+        // винаги най-отгоре (`forYou`); под тях до 2 други от направлението, които може също да са интересни.
+        const focus = focusFor(answers, d.code);
+        const forYou = (p: (typeof all)[number]) => focus.some((f) => f.test(p.name));
+        const matching = focus.length ? unique.filter(forYou) : unique;
+        const rest = focus.length ? unique.filter((p) => !forYou(p)) : [];
+        const top = [...matching.slice(0, 3), ...rest.slice(0, matching.length ? 2 : 3)].map((p) => ({
+          ...p,
+          inChosenCity: inChosen(p),
+          ...(focus.length ? { forYou: forYou(p) } : {}),
+        }));
         return {
           ...d,
+          // label: за какво са първите; found: колко такива има общо (0 → не се учи в нашите университети).
+          focus: focus.length ? { label: focus.map((f) => f.label).join(' и '), found: matching.length } : null,
           programmes: top,
           more: Math.max(0, list.length - top.length),
           chosenCities,
