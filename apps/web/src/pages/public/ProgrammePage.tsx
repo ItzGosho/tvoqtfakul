@@ -157,6 +157,9 @@ export function ProgrammePage() {
   const detail = useQuery({
     queryKey: [`/api/programmes/${id}/overview`, grades, gender],
     queryFn: () => api<ProgrammeOverview>('POST', `/api/programmes/${id}/overview`, { grades, gender }),
+    // Нови оценки (напр. след запис на профил) не празнят страницата: иначе се затваря и прозорецът
+    // „Целта е запазена“. Само за същата специалност: друга не наследява чужди данни.
+    keepPreviousFor: id,
   });
   if (detail.isPending) return <Skeleton />;
   if (!detail.data) return <ErrorBox error={detail.error} retry={() => void detail.refetch()} />;

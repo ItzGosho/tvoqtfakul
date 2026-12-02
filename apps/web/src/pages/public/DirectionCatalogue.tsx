@@ -57,7 +57,7 @@ export function DirectionCatalogue() {
                         </div>
                         {d.summary && <p>{d.summary}</p>}
                         {d.hasProgrammes === false && (
-                          <small className="muted">Още нямаме специалности в нашите 8 университета.</small>
+                          <small className="muted">Още нямаме специалности в нашите университети.</small>
                         )}
                       </Link>
                     </li>

@@ -101,7 +101,7 @@ describe('университети и градове', () => {
   it('град с университетите в него', async () => {
     const c = (await env.app.inject('/api/cities/varna')).json();
     expect(c.name).toBe('Варна');
-    expect(c.universities.map((u: { code: string }) => u.code).sort()).toEqual(['IUV', 'TUV']);
+    expect(c.universities.map((u: { code: string }) => u.code).sort()).toEqual(['IUV', 'MUV', 'TUV']);
   });
 
   it('направление → университети със специалности в него', async () => {
@@ -217,7 +217,7 @@ describe('бърз тест „Открий посока“', () => {
         .directions.filter((d: { hasProgrammes: boolean }) => d.hasProgrammes)
         .map((d: { code: string }) => d.code),
     );
-    expect(available.size).toBe(38);
+    expect(available.size).toBe(44);
     const all = (await post('/api/discover', { interests: ['medicine', 'people', 'history'] })).json();
     expect(all.directions.every((d: { code: string }) => available.has(d.code))).toBe(true);
     expect(all.directions[0].code).toBe('7.1');

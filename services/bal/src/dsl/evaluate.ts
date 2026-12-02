@@ -7,7 +7,7 @@
  *  - в `max(...)` / `coalesce(...)` липсващите варианти се пропускат;
  *    неизчислим е само ако липсват всички.
  */
-import { varKey, type Node } from './ast.js';
+import { collectVars, varKey, type Node } from './ast.js';
 
 /** Входни оценки: ключ "DZI:BEL" → 2.00–6.00. */
 export type Grades = Readonly<Record<string, number>>;
@@ -33,30 +33,37 @@ export interface EvalResult {
 
 /**
  * Намира оценката за дадена променлива.
- * Допускане (документирано): ДЗИ на профилирано ниво покрива изискване за ДЗИ на общо ниво
- * по същия предмет, ако кандидатът няма отделен ДЗИ на общо ниво.
+ * Допускане (документирано): ако формулата иска ДЗИ по профилирана подготовка (DZI2), а кандидатът има само
+ * ДЗИ на общо ниво по същия предмет, ползваме него. Изключение (`strict`): формулата сама различава двете нива
+ * за предмета (напр. ВТУ: общо ниво ×2, профилирано ×2,4); тогава общото ниво не се брои за профилирано.
  */
-export function lookup(grades: Grades, key: string): number | undefined {
+export function lookup(grades: Grades, key: string, strict?: ReadonlySet<string>): number | undefined {
   const direct = grades[key];
   if (direct !== undefined) return direct;
-  if (key.startsWith('DZI2:')) return grades[`DZI:${key.slice(5)}`];
+  if (key.startsWith('DZI2:') && !strict?.has(key)) return grades[`DZI:${key.slice(5)}`];
   return undefined;
 }
 
-export function evaluate(node: Node, grades: Grades): EvalResult {
+/** DZI2 ключовете, за които формулата има и отделен DZI по същия предмет. */
+function strictKeys(node: Node): Set<string> {
+  const vars = collectVars(node);
+  return new Set([...vars].filter((k) => k.startsWith('DZI2:') && vars.has(`DZI:${k.slice(5)}`)));
+}
+
+export function evaluate(node: Node, grades: Grades, strict: ReadonlySet<string> = strictKeys(node)): EvalResult {
   switch (node.k) {
     case 'num':
       return { value: node.v, contributions: [], missing: [] };
 
     case 'var': {
       const key = varKey(node.kind, node.code);
-      const g = lookup(grades, key);
+      const g = lookup(grades, key, strict);
       if (g === undefined) return { value: null, contributions: [], missing: [{ anyOf: [key] }] };
       return { value: g, contributions: [{ key, grade: g, coef: 1, points: g }], missing: [] };
     }
 
     case 'add': {
-      const parts = node.items.map((n) => evaluate(n, grades));
+      const parts = node.items.map((n) => evaluate(n, grades, strict));
       const missing = parts.flatMap((r) => r.missing);
       if (parts.some((r) => r.value === null)) return { value: null, contributions: [], missing };
       return {
@@ -67,7 +74,7 @@ export function evaluate(node: Node, grades: Grades): EvalResult {
     }
 
     case 'mul': {
-      const parts = node.items.map((n) => evaluate(n, grades));
+      const parts = node.items.map((n) => evaluate(n, grades, strict));
       const missing = parts.flatMap((r) => r.missing);
       if (parts.some((r) => r.value === null)) return { value: null, contributions: [], missing };
       const value = parts.reduce((p, r) => p * (r.value as number), 1);
@@ -89,11 +96,18 @@ export function evaluate(node: Node, grades: Grades): EvalResult {
 
     case 'max':
     case 'coalesce': {
-      const parts = node.items.map((n) => evaluate(n, grades));
+      const parts = node.items.map((n) => evaluate(n, grades, strict));
       const available = parts.filter((r) => r.value !== null);
       if (available.length === 0) {
-        const anyOf = [...new Set(parts.flatMap((r) => r.missing.flatMap((m) => m.anyOf)))];
-        return { value: null, contributions: [], missing: [{ anyOf }] };
+        // Всяка алтернатива иска по една оценка (напр. max(DZI(MATH), EXAM(KSI_MATH))): стига коя да е от тях.
+        if (parts.every((r) => r.missing.length === 1)) {
+          const anyOf = [...new Set(parts.flatMap((r) => r.missing[0]!.anyOf))];
+          return { value: null, contributions: [], missing: [{ anyOf }] };
+        }
+        // Алтернатива иска няколко оценки заедно: обединението им би обещало бал от една оценка, а той няма да се
+        // сметне. Показваме честно най-късия път: алтернативата с най-малко липсващи групи.
+        const shortest = parts.reduce((best, r) => (r.missing.length < best.missing.length ? r : best));
+        return { value: null, contributions: [], missing: shortest.missing };
       }
       const chosen =
         node.k === 'coalesce'

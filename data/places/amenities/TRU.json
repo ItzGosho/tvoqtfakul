@@ -1,0 +1,265 @@
+{
+  "code": "TRU",
+  "checkedAt": "2026-12-02",
+  "contacts": {
+    "admissionsEmail": null,
+    "admissionsPhone": "042 699 208",
+    "admissionsPhoneAlt": [
+      "042 673 021",
+      "0889 559 989",
+      "0888 333 091"
+    ],
+    "admissionsUrl": "https://trakia-uni.bg/bg/admission/campaign-2025/",
+    "address": "Стара Загора, Студентски град, Ректорат",
+    "branches": [
+      {
+        "city": "Ямбол",
+        "unit": "Факултет „Техника и технологии“",
+        "address": "ул. „Граф Игнатиев“ 38",
+        "phone": "046 669 149, 046 669 182, 0882 000 895, 0887 337 797"
+      },
+      {
+        "city": "Хасково",
+        "unit": "Филиал – Хасково",
+        "address": "бул. „Съединение“ 48, ет. 2",
+        "phone": "038 664 375"
+      }
+    ],
+    "note": "Телефони на Комисията по прием от Приложения № 2 и 2А на справочника (прием на документи 01–19.06.2026 онлайн, в Стара Загора, Ямбол, Хасково и в бюрата на ЦКПИ). Имейл не е посочен в справочника.",
+    "sourceUrl": "https://trakia-uni.bg/wp-content/uploads/2026/08/SPRAV_2026-2027_26.08.26.pdf"
+  },
+  "dormPrices": {
+    "min": null,
+    "max": null,
+    "currency": "EUR",
+    "per": "месец",
+    "year": "2026/2027",
+    "note": "Не е намерено. Справочникът посочва само „общежития с капацитет над 1450 легла“.",
+    "sourceUrl": "https://trakia-uni.bg/wp-content/uploads/2026/08/SPRAV_2026-2027_26.08.26.pdf"
+  },
+  "workAndStudy": {
+    "forms": [
+      "редовна",
+      "задочна"
+    ],
+    "individualPlan": {
+      "available": null,
+      "summary": "Не е проверено – правилникът за учебната дейност не е намерен като достъпен PDF.",
+      "sourceUrl": null
+    },
+    "note": "Задочно обучение има в Аграрния факултет (вкл. Аграрно инженерство), ПНУП, Социална, Специална и Предучилищна педагогика, Стопанския факултет и ФТТ – Ямбол (по Приложение № 1)."
+  },
+  "fees": {
+    "summary": "Годишните такси за обучение по държавна поръчка за 2026/2027 са по РМС № 438 от 03.06.2026, Приложение № 17 (Тракийски университет). Суми в евро за бакалавър/проф. бакалавър/магистър след средно, български граждани и граждани на ЕС. Освободени от такса (ПМС № 283/2021): ПН „Енергетика“, специалностите „Медицинска сестра“ и „Акушерка“ (приети от 2025/2026) и защитените специалности от ПН „Педагогика на обучението по…“. Такси за платено обучение (извън държавна поръчка) не са намерени.",
+    "byDirection": [
+      {
+        "directionCode": "1.2",
+        "stateFundedPerYear": 440,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "I–III курс 440 €, IV курс 400 €; задочно 336 €.",
+        "sourceUrl": "https://www.strategy.bg/download/1321999"
+      },
+      {
+        "directionCode": "1.3",
+        "stateFundedPerYear": 440,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "I–III курс 440 €, IV курс 400 €. Приетите по държавна поръчка в защитени специалности от ПН „Педагогика на обучението по…“ (т. 1–8 от Прил. 1 към ПМС 283/2021) не плащат такса – кои от специалностите на ТрУ са защитени, не е проверено.",
+        "sourceUrl": "https://www.strategy.bg/download/1321999"
+      },
+      {
+        "directionCode": "3.8",
+        "stateFundedPerYear": 340,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "задочно 244 €.",
+        "sourceUrl": "https://www.strategy.bg/download/1321999"
+      },
+      {
+        "directionCode": "3.7",
+        "stateFundedPerYear": null,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "„Бизнес управление с отраслова специализация“ (съвместно с УНСС): в Приложение № 17 няма ред за ПН 3.7.",
+        "sourceUrl": "https://www.strategy.bg/download/1321999"
+      },
+      {
+        "directionCode": "4.3",
+        "stateFundedPerYear": 410,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "задочно 410 €.",
+        "sourceUrl": "https://www.strategy.bg/download/1321999"
+      },
+      {
+        "directionCode": "4.6",
+        "stateFundedPerYear": 430,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.strategy.bg/download/1321999"
+      },
+      {
+        "directionCode": "5.1",
+        "stateFundedPerYear": 420,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "задочно 410 €.",
+        "sourceUrl": "https://www.strategy.bg/download/1321999"
+      },
+      {
+        "directionCode": "5.2",
+        "stateFundedPerYear": 420,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "задочно 410 €.",
+        "sourceUrl": "https://www.strategy.bg/download/1321999"
+      },
+      {
+        "directionCode": "5.3",
+        "stateFundedPerYear": 420,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "задочно 410 €.",
+        "sourceUrl": "https://www.strategy.bg/download/1321999"
+      },
+      {
+        "directionCode": "5.4",
+        "stateFundedPerYear": 0,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "В таблицата 420 € (задочно 410 €), но по забележката към приложението приетите по държавна поръчка в ПН „Енергетика“ не плащат такса (ПМС 283/2021).",
+        "sourceUrl": "https://www.strategy.bg/download/1321999"
+      },
+      {
+        "directionCode": "5.12",
+        "stateFundedPerYear": 420,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "задочно 410 €.",
+        "sourceUrl": "https://www.strategy.bg/download/1321999"
+      },
+      {
+        "directionCode": "5.13",
+        "stateFundedPerYear": 410,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "задочно 410 €.",
+        "sourceUrl": "https://www.strategy.bg/download/1321999"
+      },
+      {
+        "directionCode": "6.1",
+        "stateFundedPerYear": 410,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "задочно 410 €.",
+        "sourceUrl": "https://www.strategy.bg/download/1321999"
+      },
+      {
+        "directionCode": "6.3",
+        "stateFundedPerYear": 410,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "задочно 410 €.",
+        "sourceUrl": "https://www.strategy.bg/download/1321999"
+      },
+      {
+        "directionCode": "6.4",
+        "stateFundedPerYear": 600,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "„Ветеринарна медицина“, магистър след средно образование.",
+        "sourceUrl": "https://www.strategy.bg/download/1321999"
+      },
+      {
+        "directionCode": "7.1",
+        "stateFundedPerYear": 570,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "„Медицина“: I–V курс 570 €, VI курс 520 €. Обучение на английски (чуждестранни студенти): 9000 € (I–II курс).",
+        "sourceUrl": "https://www.strategy.bg/download/1321999"
+      },
+      {
+        "directionCode": "7.4",
+        "stateFundedPerYear": 410,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "„Кинезитерапия“.",
+        "sourceUrl": "https://www.strategy.bg/download/1321999"
+      },
+      {
+        "directionCode": "7.5",
+        "stateFundedPerYear": 410,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "„Лекарски асистент“ 410 €; проф. бакалаври от Медицинския колеж 410 €. „Медицинска сестра“ и „Акушерка“ – в таблицата 410 €, но приетите от 2025/2026 по държавна поръчка не плащат такса (ПМС 283/2021).",
+        "sourceUrl": "https://www.strategy.bg/download/1321999"
+      }
+    ],
+    "applicationFee": {
+      "amount": 40,
+      "currency": "EUR",
+      "note": "40 € за първи изпит и 35 € за всеки следващ; 40 € за класиране с оценка от ДЗИ.",
+      "sourceUrl": "https://www.strategy.bg/download/1321999"
+    },
+    "finalDecision": {
+      "number": "РМС № 438",
+      "date": "2026-06-03",
+      "appendix": "Приложение № 17",
+      "sourceUrl": "https://www.strategy.bg/download/1321999",
+      "decisionPageUrl": "https://www.strategy.bg/bg/pris/legal-information/reseniia/170178"
+    },
+    "sourceUrl": "https://www.strategy.bg/download/1321999"
+  },
+  "scholarships": {
+    "summary": null,
+    "sourceUrl": null
+  },
+  "erasmus": {
+    "available": true,
+    "summary": "Справочникът посочва, че студентите могат да участват в „Еразъм+“ и Финансовия механизъм на ЕИП; университетът има връзки с университети в Германия, Русия, Украйна, Гърция, Франция, САЩ, Словакия, Турция, Англия, Италия, Япония и Чехия. Брой партньори не е посочен.",
+    "url": "https://erasmus.trakia-uni.bg/",
+    "sourceUrl": "https://trakia-uni.bg/wp-content/uploads/2026/08/SPRAV_2026-2027_26.08.26.pdf"
+  },
+  "careerCenter": {
+    "available": null,
+    "summary": null,
+    "url": null,
+    "sourceUrl": null
+  },
+  "studentLife": {
+    "sport": "Условия за футбол, баскетбол, волейбол, тенис, лека атлетика, аеробика, бойни изкуства, силова физкултура и др. (по справочника).",
+    "clubs": null,
+    "canteen": "Студентски столове за хранене (без цени и адреси в справочника).",
+    "sourceUrl": "https://trakia-uni.bg/wp-content/uploads/2026/08/SPRAV_2026-2027_26.08.26.pdf"
+  },
+  "accessibility": {
+    "summary": "Хората със 70%+ трайни увреждания са освободени от такса за кандидатстване и (при държавна поръчка) от такса за обучение, и имат предимство при първо класиране (до 2% от местата). Отдел/център за студенти с увреждания и достъпност на сградите не са проверени.",
+    "sourceUrl": "https://trakia-uni.bg/wp-content/uploads/2026/08/SPRAV_2026-2027_26.08.26.pdf"
+  },
+  "gaps": [
+    "Сайтът trakia-uni.bg (и erasmus.trakia-uni.bg) връща 403 с Cloudflare проверка за всички HTML страници; достъпни са само PDF-ите в /wp-content/uploads/. Не е заобикаляно.",
+    "dormPrices: наемът в общежитията не е намерен.",
+    "fees.paidPerYear: таксите за платено обучение (решение на АС) не са намерени.",
+    "scholarships, careerCenter, individualPlan, clubs: страниците са недостъпни – за ръчна проверка.",
+    "contacts.admissionsEmail: не е посочен в справочника."
+  ]
+}

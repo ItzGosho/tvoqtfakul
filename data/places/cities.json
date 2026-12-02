@@ -225,5 +225,360 @@
     "transport": "Градът се обслужва от автобуси и тролейбуси. Линия 409 стига до летището, а линии 9, 31А и тролейбус 82 – до Централна гара.",
     "transportSourceUrl": "https://visit.varna.bg/en/public-transport-in-varna.html",
     "checkedAt": "2026-11-25"
+  },
+  {
+    "id": "ruse",
+    "name": "Русе",
+    "population": {
+      "value": 136112,
+      "year": 2025,
+      "note": "община Русе към 31.12.2025 г. (73,9% от населението на областта). Общият PDF на НСИ дава само област Русе – 184 251 души, затова броят за общината е от регионалното издание на НСИ (ТСБ – Север, отдел Русе).",
+      "sourceUrl": "https://www.nsi.bg/tsb/wp-content/uploads/2026/05/Population2025_Ruse.pdf"
+    },
+    "costs": {
+      "rentRoomEur": {
+        "min": null,
+        "max": null,
+        "median": 155,
+        "note": "стая в споделено жилище / квартира. Няма източник с диапазон; дадена е медианата на само 6 активни обяви за стая в alo.bg към 02.12.2026 г., затова е ориентировъчна. Офертни цени, не договорени.",
+        "sourceUrl": "https://www.alo.bg/sredni_ceni/imoti-naemi/stai-sakvartiranti/?region_id=18&location_ids=3564",
+        "year": 2026
+      },
+      "rentStudioEur": {
+        "min": 150,
+        "max": 200,
+        "median": 300,
+        "note": "1-стаен апартамент. Диапазон: офертни нива за I тримесечие на 2026 г. (Best Place). Медиана: 62 активни обяви в alo.bg към 02.12.2026 г. Медианата е над диапазона, защото данните са по-нови: по alo.bg наемите на 1-стайни са с 36,9% по-високи от ноември 2025 г. Офертни цени, не договорени.",
+        "sourceUrl": "https://bestplace.bg/pazarni-obzori/rental-market-q1-2026/",
+        "medianSourceUrl": "https://www.alo.bg/sredni_ceni/imoti-naemi/apartamenti/?region_id=18&location_ids=3564",
+        "year": 2026
+      },
+      "transportStudentMonthlyEur": {
+        "value": 9,
+        "note": "месечна карта за всички линии за ученици над 14 г., студенти и докторанти; за една линия – 7,50 €. Единичен билет – 0,75 €. Цени по сайта на оператора „Общински транспорт Русе“ ЕАД. Страницата не уточнява условията за издаване (картов център: бул. „Генерал Скобелев“ № 45).",
+        "sourceUrl": "https://transport-ruse.com/билети-и-карти",
+        "year": 2026
+      }
+    },
+    "jobs": {
+      "unemploymentRate": {
+        "value": 5.8,
+        "unit": "%",
+        "year": 2025,
+        "note": "регистрирана безработица (Агенция по заетостта), средногодишно, област Русе; за община Русе – 3,3%.",
+        "sourceUrl": "https://www.az.government.bg/web/files/StatsFile/478/2308/godishni-danni-za-rbl-2025-g.xlsx"
+      },
+      "averageMonthlyWageEur": {
+        "value": 1178,
+        "year": 2026,
+        "period": "III тримесечие 2026",
+        "note": "средна брутна месечна заплата, област Русе, предварителни данни на НСИ (8-о място от 28 области); средно за страната – 1438 €.",
+        "sourceUrl": "https://www.nsi.bg/tsb/wp-content/uploads/2026/11/Ruse-EmplsSalary2026q3.pdf"
+      },
+      "studentJobs": "В края на септември 2026 г. 59,4% от наетите в областта работят в услугите и 36,0% – в индустрията (най-вече преработващата промишленост). В услугите най-голям дял има търговията (23,7%), така че има почасова работа в търговия и обслужване.",
+      "studentJobsSourceUrls": [
+        "https://www.nsi.bg/tsb/wp-content/uploads/2026/11/Ruse-EmplsSalary2026q3.pdf"
+      ]
+    },
+    "life": [
+      {
+        "category": "култура",
+        "text": "3 музея със 133,2 хил. посещения, 3 театъра с 660 представления и 2 кина с 11 екрана през 2025 г. (данни за областта).",
+        "sourceUrl": "https://www.nsi.bg/tsb/wp-content/uploads/2026/06/Ruse-Culturе-2025.pdf"
+      },
+      {
+        "category": "спорт и природа",
+        "text": "В Природен парк „Русенски Лом“ са Ивановските скални църкви, включени в Списъка на световното наследство на ЮНЕСКО през 1979 г.",
+        "sourceUrl": "https://visitruse.bg/most-visited"
+      },
+      {
+        "category": "студентски живот",
+        "text": "През март се провежда фестивалът „Мартенски музикални дни“, един от най-старите в България. Букурещ е на около 70 км и може да се посети за ден.",
+        "sourceUrl": "https://visitruse.bg/popular-events"
+      }
+    ],
+    "transport": "Градският транспорт е със 7 тролейбусни и 19 автобусни линии.",
+    "transportSourceUrl": "https://transport-ruse.com/разписания",
+    "checkedAt": "2026-12-02"
+  },
+  {
+    "id": "pleven",
+    "name": "Плевен",
+    "population": {
+      "value": 108440,
+      "year": 2025,
+      "note": "община Плевен към 31.12.2025 г. (област Плевен – 212 890 души).",
+      "sourceUrl": "https://www.nsi.bg/tsb/wp-content/uploads/2026/05/Население-2025-година.pdf",
+      "regionSourceUrl": "https://www.nsi.bg/file/35318/naselenie_i_demografski_procesi.pdf"
+    },
+    "costs": {
+      "rentRoomEur": {
+        "min": null,
+        "max": null,
+        "median": 160,
+        "note": "стая в споделено жилище / квартира. Няма източник с диапазон; средната цена в alo.bg към 02.12.2026 г. е изчислена от само 2 активни обяви за стая, затова е много ориентировъчна. Офертни цени, не договорени.",
+        "sourceUrl": "https://www.alo.bg/sredni_ceni/imoti-naemi/stai-sakvartiranti/?region_id=15&location_ids=3154",
+        "year": 2026
+      },
+      "rentStudioEur": {
+        "min": null,
+        "max": null,
+        "median": 300,
+        "note": "1-стаен апартамент. Средна цена по 14 активни обяви за едностаен в alo.bg към 02.12.2026 г. (−13,7% за 12 месеца; за всички апартаменти – 437 € по 71 обяви). Няма източник с диапазон. Офертни цени, не договорени.",
+        "sourceUrl": "https://www.alo.bg/sredni_ceni/imoti-naemi/apartamenti/?region_id=15&location_ids=3154",
+        "medianSourceUrl": "https://www.alo.bg/sredni_ceni/imoti-naemi/apartamenti/?region_id=15&location_ids=3154",
+        "year": 2026
+      },
+      "transportStudentMonthlyEur": {
+        "value": null,
+        "note": "Не е намерена официална цена на студентска карта. Градският транспорт се обслужва от общинското „Тролейбусен транспорт“ ЕООД; цените трябва да се проверят при превозвача или в Община Плевен.",
+        "sourceUrl": null,
+        "year": 2026
+      }
+    },
+    "jobs": {
+      "unemploymentRate": {
+        "value": 7.7,
+        "unit": "%",
+        "year": 2025,
+        "note": "регистрирана безработица (Агенция по заетостта), средногодишно, област Плевен (7,69%); за община Плевен – 5,1%.",
+        "sourceUrl": "https://www.az.government.bg/web/files/StatsFile/478/2308/godishni-danni-za-rbl-2025-g.xlsx"
+      },
+      "averageMonthlyWageEur": {
+        "value": 1151,
+        "year": 2026,
+        "period": "III тримесечие 2026",
+        "note": "средна брутна месечна заплата, област Плевен, предварителни данни на НСИ (10-то място в страната); обществен сектор 1240 €, частен 1098 €.",
+        "sourceUrl": "https://www.nsi.bg/tsb/wp-content/uploads/2026/11/Наети-лица-и-заплата-3-2026-Плевен.pdf"
+      },
+      "studentJobs": "Най-голям дял от наетите в областта (III тримесечие на 2026 г.) работят в „Хуманно здравеопазване и социална работа“ – 23,1%, следвани от преработващата промишленост (20,2%), търговията (14,6%) и образованието (10,4%). Здравеопазването е и една от двете дейности с ръст на наетите спрямо година по-рано.",
+      "studentJobsSourceUrls": [
+        "https://www.nsi.bg/tsb/wp-content/uploads/2026/11/Наети-лица-и-заплата-3-2026-Плевен.pdf"
+      ]
+    },
+    "life": [
+      {
+        "category": "култура",
+        "text": "Драматичният театър „Иван Радоев“ е основан през 1919 г. В града са Регионалният исторически музей, Панорамата „Плевенска епопея 1877 г.“, парк-музеят „Ген. М. Д. Скобелев“ и Пещерният музей на виното.",
+        "sourceUrl": "https://pleven.bg/bg/informatsiya-za-turisticheskite-obekti/grad-pleven"
+      },
+      {
+        "category": "спорт и природа",
+        "text": "Парк „Кайлъка“ край центъра има алеи, тенис кортове, велоалеи, скално катерене и езеро с лодки; в парка са и руините на крепостта „Сторгозия“.",
+        "sourceUrl": "https://pleven.bg/bg/informatsiya-za-turisticheskite-obekti/grad-pleven"
+      },
+      {
+        "category": "студентски живот",
+        "text": "Медицинският университет е основан през 1974 г. и от 1997 г. първи в България преподава медицина изцяло на английски език; в него учат студенти от над 50 държави.",
+        "sourceUrl": "https://mu-pleven.bg/forms/PL10-Pravilnik_zapriemnastudenti-2026.pdf"
+      }
+    ],
+    "transport": "Градският транспорт е с тролейбуси и автобуси на общинското „Тролейбусен транспорт“ ЕООД. Има и автогара „Плевен“.",
+    "transportSourceUrl": "https://pleven.bg/bg/informatsiya-za-turisticheskite-obekti/grad-pleven",
+    "checkedAt": "2026-12-02"
+  },
+  {
+    "id": "veliko-tarnovo",
+    "name": "Велико Търново",
+    "population": {
+      "value": null,
+      "year": 2025,
+      "note": "Данни за община Велико Търново не са в PDF-а на НСИ („Население и демографски процеси – 2025“); там е само областта: 198 803 души към 31.12.2025 г. (област Велико Търново). Население на общината – за ръчно допълване от таблиците на НСИ по общини.",
+      "regionValue": 198803,
+      "sourceUrl": "https://www.nsi.bg/file/35318/naselenie_i_demografski_procesi.pdf"
+    },
+    "costs": {
+      "rentRoomEur": {
+        "min": null,
+        "max": null,
+        "median": 180,
+        "note": "стая под наем; средна стойност по alo.bg към 02.12.2026 г. по само 7 активни обяви (5 от тях в „Център“) – ориентировъчна. Офертни цени, не договорени.",
+        "sourceUrl": "https://www.alo.bg/sredni_ceni/imoti-naemi/stai-sakvartiranti/?region_id=4&location_ids=734",
+        "year": 2026
+      },
+      "rentStudioEur": {
+        "min": null,
+        "max": null,
+        "median": 250,
+        "note": "1-стаен (едностаен) апартамент; средна стойност по alo.bg към 02.12.2026 г. по 48 активни обяви (+8,7% спрямо 11.2025). Ателие – 178 € (4 обяви). Офертни цени, не договорени.",
+        "sourceUrl": "https://www.alo.bg/sredni_ceni/imoti-naemi/apartamenti/?region_id=4&location_ids=734",
+        "medianSourceUrl": "https://www.alo.bg/sredni_ceni/imoti-naemi/apartamenti/?region_id=4&location_ids=734",
+        "year": 2026
+      },
+      "transportStudentMonthlyEur": {
+        "value": null,
+        "note": "Официална цена на студентска карта за градския транспорт във Велико Търново не е намерена (търсено в сайта на общината/общинския съвет и в уеб търсене).",
+        "sourceUrl": null,
+        "year": 2026
+      }
+    },
+    "jobs": {
+      "unemploymentRate": {
+        "value": 5.2,
+        "unit": "%",
+        "year": 2025,
+        "note": "регистрирана безработица (Агенция по заетостта), средногодишно, област Велико Търново (5,16%); за община Велико Търново – 2,6%.",
+        "sourceUrl": "https://www.az.government.bg/web/files/StatsFile/478/2308/godishni-danni-za-rbl-2025-g.xlsx"
+      },
+      "averageMonthlyWageEur": {
+        "value": 1119,
+        "year": 2026,
+        "period": "III тримесечие 2026",
+        "note": "средна брутна месечна заплата, област Велико Търново, предварителни данни на НСИ (16-о място от 28 области). Стойността е отчетена от фиг. 4 в прессъобщението на ТСБ Пловдив (стълбовидна диаграма по области, подредена по размер).",
+        "sourceUrl": "https://www.nsi.bg/tsb/wp-content/uploads/2026/11/Trud_3_trim_2026_Pdv.pdf"
+      },
+      "studentJobs": null,
+      "studentJobsSourceUrls": []
+    },
+    "life": [],
+    "transport": null,
+    "transportSourceUrl": null,
+    "checkedAt": "2026-12-02"
+  },
+  {
+    "id": "burgas",
+    "name": "Бургас",
+    "population": {
+      "value": 195912,
+      "year": 2025,
+      "note": "община Бургас към 31.12.2025 г. (за област Бургас – 391 500). PDF-ът „Население и демографски процеси – 2025“, ползван за другите градове, дава само областта Бургас, затова общината е взета от таблицата на НСИ „Население по области, общини, местоживеене и пол“ към същата дата.",
+      "sourceUrl": "https://www.nsi.bg/statistical-data/206/651"
+    },
+    "costs": {
+      "rentRoomEur": {
+        "min": null,
+        "max": null,
+        "median": 220,
+        "note": "стая в споделено жилище / квартира. Няма източник с диапазон. Стойността е „среден наем“ в alo.bg към 02.12.2026 г. по само 6 активни обяви, затова е много ориентировъчна. Офертни цени, не договорени.",
+        "sourceUrl": "https://www.alo.bg/sredni_ceni/imoti-naemi/stai-sakvartiranti/?region_id=2&location_ids=300",
+        "year": 2026
+      },
+      "rentStudioEur": {
+        "min": 220,
+        "max": 280,
+        "median": 330,
+        "note": "1-стаен апартамент. Диапазонът е за офертните нива през I тримесечие на 2026 г. (Best Place). Медианата е „среден наем“ за едностаен в alo.bg към 02.12.2026 г. по 120 обяви, с 5,3% повече от ноември 2025 г. Медианата е над диапазона. Офертни цени, не договорени.",
+        "sourceUrl": "https://bestplace.bg/pazarni-obzori/rental-market-q1-2026/",
+        "medianSourceUrl": "https://www.alo.bg/sredni_ceni/imoti-naemi/apartamenti/?region_id=2&location_ids=300",
+        "year": 2026
+      },
+      "transportStudentMonthlyEur": {
+        "value": 6.19,
+        "note": "месечна карта за ученици, студенти и докторанти редовно обучение в община Бургас без адрес в общината: 50 пътувания за 6,19 €. С адрес в община Бургас картата е без лимит за 1,00 € на месец. С държавно намаление: 9,97 € за 50 пътувания или 5,16 € за 35. Нужни са лична карта и студентска книжка. Цените са от тарифната таблица на „Бургасбус“ ЕООД, в сила от 01.03.2026 г.",
+        "sourceUrl": "https://burgasbus.info/burgasbus/wp-content/uploads/2026/03/Tarifna_tablica_site_01_03_2026_2.pdf",
+        "year": 2026
+      }
+    },
+    "jobs": {
+      "unemploymentRate": {
+        "value": 4.4,
+        "unit": "%",
+        "year": 2025,
+        "note": "регистрирана безработица (Агенция по заетостта), средногодишно, област Бургас. За община Бургас е 2,5%.",
+        "sourceUrl": "https://www.az.government.bg/web/files/StatsFile/478/2308/godishni-danni-za-rbl-2025-g.xlsx"
+      },
+      "averageMonthlyWageEur": {
+        "value": 1161,
+        "year": 2026,
+        "period": "III тримесечие 2026",
+        "note": "средна брутна месечна заплата, област Бургас, предварителни данни на НСИ (9-о място от 28 области; средно за страната 1438 €). Годишните данни за 2025 г. по области още не са публикувани.",
+        "sourceUrl": "https://www.nsi.bg/tsb/wp-content/uploads/2026/11/SRZ-III-2026-brgs.pdf"
+      },
+      "studentJobs": "В края на септември 2026 г. най-много наети има в търговията и ремонта на автомобили (16,6%) и в хотелиерството и ресторантьорството (12,3%). Областта е 4-та в страната по брой наети (113,2 хил.).",
+      "studentJobsSourceUrls": [
+        "https://www.nsi.bg/tsb/wp-content/uploads/2026/11/SRZ-III-2026-brgs.pdf"
+      ]
+    },
+    "life": [
+      {
+        "category": "култура",
+        "text": "През 2025 г. в областта има 13 музея с 228,5 хил. посещения, 3 театъра с 709 представления и 2 кина с 11 екрана (данни за областта).",
+        "sourceUrl": "https://www.nsi.bg/tsb/wp-content/uploads/2026/06/Culture-2025-brgs.pdf"
+      },
+      {
+        "category": "студентски живот",
+        "text": "Бургас кандидатства за Европейска столица на културата 2032. Академичният фолклорен ансамбъл на университета участва с проект на младите хора в подкрепа на кандидатурата.",
+        "sourceUrl": "https://btu.bg/index.php/bg/novini-m-bg/3852-akademicniat-folkloren-ansamb-l-na-bdu-predstavi-spektak-l-v-podkrepa-na-kandidaturata-na-burgas-za-evropejska-stolica-na-kulturata-2032"
+      }
+    ],
+    "transport": "Градските автобуси се обслужват от „Бургасбус“ с електронни карти. Билетите важат за всички линии от градската схема, с прекачване до 45 минути. Има и нощна линия от 23:30 до 04:00 ч.",
+    "transportSourceUrl": "https://burgasbus.info/burgasbus/?page_id=34",
+    "checkedAt": "2026-12-02"
+  },
+  {
+    "id": "stara-zagora",
+    "name": "Стара Загора",
+    "population": {
+      "value": 141748,
+      "year": 2025,
+      "note": "община Стара Загора към 31.12.2025 г. (49,4% от населението на областта, която е 286 722 души). Националният доклад на НСИ не дава броя за тази община, затова числото е от регионалния доклад на НСИ за област Стара Загора (фиг. 2). Град Стара Загора е със 120 976 души.",
+      "sourceUrl": "https://www.nsi.bg/tsb/wp-content/uploads/2026/05/Population-2025-StZ.pdf"
+    },
+    "costs": {
+      "rentRoomEur": {
+        "min": null,
+        "max": null,
+        "median": 100,
+        "note": "стая в споделено жилище / квартира. Няма източник с диапазон; дадена е медианата на само 5 активни обяви за стая в alo.bg към 02.12.2026 г., затова е ориентировъчна. Офертни цени, не договорени.",
+        "sourceUrl": "https://www.alo.bg/sredni_ceni/imoti-naemi/stai-sakvartiranti/?region_id=23&location_ids=4550",
+        "year": 2026
+      },
+      "rentStudioEur": {
+        "min": 140,
+        "max": 190,
+        "median": 280,
+        "note": "1-стаен апартамент. Диапазон: офертни нива за I тримесечие на 2026 г. (Best Place). Медиана: 29 активни обяви в alo.bg към 02.12.2026 г. Медианата е над диапазона, защото данните са по-нови: по alo.bg наемите на 1-стайни са с 11,1% по-високи от ноември 2025 г. Офертни цени, не договорени.",
+        "sourceUrl": "https://bestplace.bg/pazarni-obzori/rental-market-q1-2026/",
+        "medianSourceUrl": "https://www.alo.bg/sredni_ceni/imoti-naemi/apartamenti/?region_id=23&location_ids=4550",
+        "year": 2026
+      },
+      "transportStudentMonthlyEur": {
+        "value": 2.56,
+        "note": "персонализирана месечна карта за учащи за цялата градска мрежа, с намаление по решение на Общинския съвет; за три месеца – 7,67 €. Дава се на учащи в учебни заведения в гр. Стара Загора. Без намалението картата е 15,34 €. Цени в сила от 01.01.2026 г. Източникът дава 2,56 € и 5,00 лв. (5 лв. ÷ 1,95583 = 2,56 €).",
+        "sourceUrl": "https://www.starazagora.bg/bg/tseni-na-abonamentni-karti/",
+        "year": 2026
+      }
+    },
+    "jobs": {
+      "unemploymentRate": {
+        "value": 4.2,
+        "unit": "%",
+        "year": 2025,
+        "note": "регистрирана безработица (Агенция по заетостта), средногодишно, област Стара Загора; за община Стара Загора – 2,7%.",
+        "sourceUrl": "https://www.az.government.bg/web/files/StatsFile/478/2308/godishni-danni-za-rbl-2025-g.xlsx"
+      },
+      "averageMonthlyWageEur": {
+        "value": 1242,
+        "year": 2026,
+        "period": "III тримесечие 2026",
+        "note": "средна брутна месечна заплата, област Стара Загора, предварителни данни на НСИ (5-о място от 28 области). Годишните данни за 2025 г. по области още не са публикувани.",
+        "sourceUrl": "https://www.nsi.bg/tsb/wp-content/uploads/2026/11/SRZ-III-2026-StZ.pdf"
+      },
+      "studentJobs": "Най-много работни места има в преработващата промишленост (29,0% от наетите) и търговията (12,8%). През юни 2026 г. в Тракийския университет се проведе кариерният форум „Business Open Day“ с над 20 компании от региона, със стажове и свободни позиции за студенти.",
+      "studentJobsSourceUrls": [
+        "https://www.nsi.bg/tsb/wp-content/uploads/2026/11/SRZ-III-2026-StZ.pdf",
+        "https://www.bta.bg/bg/news/bulgaria/oficial-messages/1143496-obshtina-stara-zagora-i-trakiyski-universitet-sabirat-nad-20-kompanii-i-studenti"
+      ]
+    },
+    "life": [
+      {
+        "category": "култура",
+        "text": "Регионалният исторически музей е в сграда, завършена през 2007 г. Експозицията има над 1700 артефакта и проследява историята на града от VI хил. пр. Хр. до днес.",
+        "sourceUrl": "https://www.starazagora.bg/bg/muzei-i-galerii/regionalen-istoricheski-muzey-stara-zagora"
+      },
+      {
+        "category": "спорт и природа",
+        "text": "Зоопаркът е създаден през 1957 г. и показва 80 вида бозайници, птици и земноводни.",
+        "sourceUrl": "https://zoo.starazagora.bg/"
+      },
+      {
+        "category": "студентски живот",
+        "text": "Всяка година в началото на юни се провежда филмовият фестивал „Златната липа“ за европейско кино. Прожекциите от съпътстващата програма са с вход свободен.",
+        "sourceUrl": "https://www.starazagora.bg/bg/traditsionni-praznitsi-i-festivali/mezhdunaroden-filmov-festival-zlatnata-lipa"
+      }
+    ],
+    "transport": "Градският транспорт е с автобуси и тролейбуси. Общината публикува разписания на 11 градски автобусни и 3 тролейбусни линии.",
+    "transportSourceUrl": "https://www.starazagora.bg/bg/gradski-transport",
+    "checkedAt": "2026-12-02"
   }
 ]

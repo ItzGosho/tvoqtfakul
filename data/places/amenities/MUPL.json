@@ -1,0 +1,130 @@
+{
+  "code": "MUPL",
+  "checkedAt": "2026-12-02",
+  "contacts": {
+    "admissionsEmail": null,
+    "admissionsPhone": "+359 64 884 130",
+    "admissionsPhoneAlt": "+359 64 884 310",
+    "admissionsUrl": "https://mu-pleven.bg/index.php/bg/admission/bulgarian-students",
+    "address": "Плевен 5800, ул. „Св. Климент Охридски“ № 1, Ректорат, ет. 2, стаи 206–207 (Учебен отдел)",
+    "sourceUrl": "https://mu-pleven.bg/index.php/bg/about-mu-pleven/service-units/educational-activity-department"
+  },
+  "dormPrices": {
+    "min": null,
+    "max": null,
+    "currency": "EUR",
+    "per": "месец",
+    "year": "2026/2027",
+    "note": "Месечният наем в общежитията „Медик-1“ и „Медик-2“ не е публикуван в заповедите за кандидатстване и класиране за 2026/2027.",
+    "sourceUrl": "https://mu-pleven.bg/forms/Zapoved_klasirane_za_obstejitia_26-27-WEB-PDF.pdf"
+  },
+  "workAndStudy": {
+    "forms": [
+      "редовна",
+      "задочна",
+      "дистанционна"
+    ],
+    "individualPlan": {
+      "available": null,
+      "summary": "Не са открити публикувани правила за индивидуален учебен план.",
+      "sourceUrl": null
+    },
+    "note": "Всички специалности с прием след средно образование са само редовна форма (чл. 2 от правилника). Задочно/дистанционно се учи само в програми след висше образование."
+  },
+  "fees": {
+    "summary": "Годишните такси за държавна поръчка за 2026/2027 са в таблицата на МУ-Плевен (в евро). Платеното обучение (чл. 21, ал. 2 от ЗВО) е с отделни такси. Таксите се плащат на семестър (половината от годишната).",
+    "byDirection": [
+      {
+        "directionCode": "7.1",
+        "stateFundedPerYear": 620,
+        "paidPerYear": 7908,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Медицина: 620 € (I–IV курс), 565 € (V–VI курс). Платено: 7908 € (I–IV), 7853 € (V–VI).",
+        "sourceUrl": "https://mu-pleven.bg/forms/ksk2026/taksi_za_kandidatstvane_obuchenie_2026_2027.pdf",
+        "paidSourceUrl": "https://mu-pleven.bg/index.php/bg/priem2026-mobile/bulgarian-students/8412-21-2-3"
+      },
+      {
+        "directionCode": "7.3",
+        "stateFundedPerYear": 620,
+        "paidPerYear": 6255,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Фармация: 620 € (I–IV курс), 565 € (V курс). Платено: 6255 € (I–IV), 6200 € (V).",
+        "sourceUrl": "https://mu-pleven.bg/forms/ksk2026/taksi_za_kandidatstvane_obuchenie_2026_2027.pdf",
+        "paidSourceUrl": "https://mu-pleven.bg/index.php/bg/priem2026-mobile/bulgarian-students/8412-21-2-3"
+      },
+      {
+        "directionCode": "6.4",
+        "stateFundedPerYear": 590,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Ветеринарна медицина: 590 € (I курс), 565 € (II курс). Платено обучение не е обявено.",
+        "sourceUrl": "https://mu-pleven.bg/forms/ksk2026/taksi_za_kandidatstvane_obuchenie_2026_2027.pdf",
+        "paidSourceUrl": "https://mu-pleven.bg/index.php/bg/priem2026-mobile/bulgarian-students/8412-21-2-3"
+      },
+      {
+        "directionCode": "7.4",
+        "stateFundedPerYear": 360,
+        "paidPerYear": 3277,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Кинезитерапия и Опазване и контрол на общественото здраве: 360 €. Платено: 3277 € (I–IV курс).",
+        "sourceUrl": "https://mu-pleven.bg/forms/ksk2026/taksi_za_kandidatstvane_obuchenie_2026_2027.pdf",
+        "paidSourceUrl": "https://mu-pleven.bg/index.php/bg/priem2026-mobile/bulgarian-students/8412-21-2-3"
+      },
+      {
+        "directionCode": "7.5",
+        "stateFundedPerYear": 410,
+        "paidPerYear": 4180,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Медицински колеж (лаборант, рентгенов лаборант, помощник-фармацевт, медицинска козметика, медико-социални дейности): 410 €. За Медицинска сестра и Акушерка таблицата посочва 410 € само за III и IV курс; за I и II курс такса не е посочена. Платено: 4180 € (I–IV курс; „Медико-социални дейности“ не е в списъка).",
+        "sourceUrl": "https://mu-pleven.bg/forms/ksk2026/taksi_za_kandidatstvane_obuchenie_2026_2027.pdf",
+        "paidSourceUrl": "https://mu-pleven.bg/index.php/bg/priem2026-mobile/bulgarian-students/8412-21-2-3"
+      }
+    ],
+    "applicationFee": {
+      "amount": 36,
+      "currency": "EUR",
+      "note": "Бакалаври: 36 € за първо явяване и 26 € за всяко следващо. Магистри (Медицина, Фармация, Вет. медицина): 40 € с един изпит, 80 € с два изпита. Участие с оценка от ДЗИ, олимпиади и национални състезания: 32 €.",
+      "sourceUrl": "https://mu-pleven.bg/forms/ksk2026/taksi_za_kandidatstvane_obuchenie_2026_2027.pdf"
+    },
+    "sourceUrl": "https://mu-pleven.bg/forms/ksk2026/taksi_za_kandidatstvane_obuchenie_2026_2027.pdf"
+  },
+  "scholarships": {
+    "summary": "По ПМС 90/2000: стипендии по успех и доход (успех от 4,00 до 5,59, с доходи на семейството), стипендии за успех (успех от 5,60 до 6,00) и стипендии за социални групи (студенти без двама родители, с трайни увреждания, родители с дете до 6 г. и др.), като последните се дават от началото на първата година на обучение. Размерите не са посочени в заповедта. За зимния семестър на 2026/2027 документите се подаваха 23.09–16.10.2026 г.",
+    "sourceUrl": "https://mu-pleven.bg/forms/Zapoved-dokumenti-zimen-semestar-2026-2027.pdf"
+  },
+  "erasmus": {
+    "available": true,
+    "summary": "Сектор „Еразъм+“ организира изходяща студентска мобилност за обучение и за практика. Има двустранни споразумения за 2021–2027 г. с държави от програмата и с партньорски държави; броят им не е посочен на страницата. Контакт: erasmus.students@mu-pleven.bg, 064 884 292.",
+    "url": "https://mu-pleven.bg/index.php/bg/international-activity/sector-erasmus",
+    "sourceUrl": "https://mu-pleven.bg/index.php/bg/international-activity/sector-erasmus"
+  },
+  "careerCenter": {
+    "available": true,
+    "summary": "Център за кариерно развитие с отделен сайт. Дейностите му не са проверени подробно.",
+    "url": "http://career.mu-pleven.bg/",
+    "sourceUrl": "https://mu-pleven.bg/index.php/bg/about-mu-pleven/service-units/career-development-center"
+  },
+  "studentLife": {
+    "sport": null,
+    "clubs": "Има Студентски съвет.",
+    "canteen": null,
+    "sourceUrl": "https://mu-pleven.bg/index.php/bg/learning/students/student-council"
+  },
+  "accessibility": {
+    "summary": "При кандидатстване хората с 70%+ намалена работоспособност не плащат такса и имат по едно място за мъже/жени при първо класиране (чл. 7, чл. 20). Записват се след запознаване със списъка на заболяванията, при които не се препоръчва обучение (Приложение 9). Отделен център за студенти с увреждания не е открит.",
+    "sourceUrl": "https://mu-pleven.bg/forms/PL10-Pravilnik_zapriemnastudenti-2026.pdf"
+  },
+  "gaps": [
+    "Наем в общежитията не е публикуван.",
+    "Размери на стипендиите не са в заповедта.",
+    "Правила за индивидуален учебен план не са открити.",
+    "Имейл на Учебен отдел е скрит (JavaScript) и не е прочетен.",
+    "Спорт и столове не са проверени.",
+    "Брой партньори по Еразъм+ не е посочен."
+  ]
+}

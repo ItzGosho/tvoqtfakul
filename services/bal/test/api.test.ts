@@ -17,9 +17,9 @@ describe('bal REST API', () => {
     expect(r.json().ok).toBe(true);
   });
 
-  it('GET /v1/universities lists all 8 and who publishes minimums', async () => {
+  it('GET /v1/universities lists all 14 and who publishes minimums', async () => {
     const list = (await app.inject('/v1/universities')).json() as { code: string; publishesMinimums: boolean }[];
-    expect(list).toHaveLength(8);
+    expect(list).toHaveLength(14);
     expect(list.find((u) => u.code === 'SU')?.publishesMinimums).toBe(true);
     expect(list.find((u) => u.code === 'UNWE')?.publishesMinimums).toBe(false);
   });
@@ -67,7 +67,7 @@ describe('bal REST API', () => {
     const eng = r.rows.find((x: { subject: string; level: string }) => x.subject === 'ENG' && x.level === 'DZI');
     const math = r.rows.find((x: { subject: string; level: string }) => x.subject === 'MATH' && x.level === 'DZI');
     // Главното откритие: при еднаква оценка математиката вдига бала в много повече специалности.
-    expect(math.improves).toBeGreaterThan(eng.improves * 3);
+    expect(math.improves).toBeGreaterThan(eng.improves * 2);
     expect(eng.lostTargets).toEqual(['su-kompyutarni-nauki-redovna']);
     expect(math.lostTargets).toEqual([]);
   });

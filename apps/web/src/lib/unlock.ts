@@ -33,13 +33,20 @@ const distinct = (groups: MissingGroup[]) => [
  * - иначе точната комбинация от групи, която специалността иска (напр. изпит по биология и изпит по химия).
  * Една специалност може да е в няколко опции с по една оценка (когато приема алтернативи).
  */
-export function unlockOptions(rows: { programme: { id: string } | null; missing?: MissingGroup[] }[]) {
+export function unlockOptions(
+  rows: { programme: { id: string } | null; missing?: MissingGroup[] }[],
+  /** Оценките, които човекът вече е въвел: не ги предлагаме отново (напр. ДЗИ по БЕЛ при формула, която иска
+   *  отделно ДЗИ по профилирана подготовка по БЕЛ). */
+  have: Iterable<string> = [],
+) {
+  const entered = new Set(have);
   const needing = rows.filter((r) => r.programme && r.missing?.length) as {
     programme: { id: string };
     missing: MissingGroup[];
   }[];
   const candidates = new Set(needing.flatMap((r) => r.missing.flatMap((g) => g.anyOf)));
   for (const key of [...candidates]) if (key.startsWith('DZI2:')) candidates.add(`DZI:${key.slice(5)}`);
+  for (const key of entered) candidates.delete(key);
   const singles: UnlockOption[] = [];
   const covered = new Set<string>();
   for (const key of candidates) {
@@ -60,8 +67,14 @@ export function unlockOptions(rows: { programme: { id: string } | null; missing?
     const groups = distinct(r.missing).sort(([a], [b]) => a.localeCompare(b));
     const id = groups.map(([key]) => key).join('+');
     const option = combos.get(id) ?? { id, groups: groups.map(([, g]) => g), ids: [] };
-    option.ids.push(r.programme.id);
     combos.set(id, option);
+  }
+  // Комбинацията отключва и всяка друга специалност, чиито липсващи групи се покриват от нея (каквато и оценка
+  // от групата да се въведе), не само тези, които искат точно нея.
+  for (const option of combos.values()) {
+    const sure = (g: MissingGroup) =>
+      option.groups.some((cg) => cg.anyOf.every((key) => g.anyOf.some((need) => covers(key, need))));
+    option.ids = needing.filter((r) => r.missing.every(sure)).map((r) => r.programme.id);
   }
   return [...shown, ...combos.values()].sort((a, b) => b.ids.length - a.ids.length || a.id.localeCompare(b.id));
 }

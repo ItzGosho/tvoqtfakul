@@ -41,6 +41,15 @@ describe('parser', () => {
 });
 
 describe('evaluate', () => {
+  it('DZI2 falls back to DZI only when the formula does not tell the two levels apart', () => {
+    // Само профилирано ниво в израза: общото ниво се приема (документирано допускане).
+    expect(evaluate(parse('3*DZI2(ENG)'), { 'DZI:ENG': 5 }).value).toBe(15);
+    // ВТУ: общо ниво ×2, профилирано ×2,4. Общото ниво не бива да получава ×2,4.
+    const vtu = parse('max(2*DZI(ENG), 2.4*DZI2(ENG))');
+    expect(evaluate(vtu, { 'DZI:ENG': 5 }).value).toBe(10);
+    expect(evaluate(vtu, { 'DZI2:ENG': 5 }).value).toBe(12);
+  });
+
   const law = parse('3*DZI(BEL) + DIP_AVG');
 
   it('computes a weighted sum with a breakdown', () => {

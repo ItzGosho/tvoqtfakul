@@ -38,6 +38,12 @@ export const unis: Record<string, string> = {
   MUP: 'МУ – Пловдив',
   IUV: 'ИУ – Варна',
   TUV: 'ТУ – Варна',
+  MUV: 'МУ – Варна',
+  UAZ: 'Университет „Асен Златаров“',
+  RU: 'Русенски университет',
+  VTU: 'ВТУ',
+  TRU: 'Тракийски университет',
+  MUPL: 'МУ – Плевен',
 };
 export function gradeName(key: string) {
   if (key === 'DIP:AVG') return 'Общ успех от дипломата';

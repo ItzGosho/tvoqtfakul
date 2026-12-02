@@ -1,0 +1,277 @@
+{
+  "code": "VTU",
+  "checkedAt": "2026-12-02",
+  "contacts": {
+    "admissionsEmail": "kskinfo@ts.uni-vt.bg",
+    "admissionsPhone": "+359 62 618 206",
+    "admissionsPhoneMobile": "+359 879 392 839",
+    "admissionsUrl": "https://priemunivt.bg/",
+    "address": "5003 Велико Търново, ул. „Теодосий Търновски“ № 2",
+    "applicationEmail": "priem@ts.uni-vt.bg",
+    "sourceUrl": "https://www.uni-vt.bg/bul/pages/?page=43&zid=1"
+  },
+  "dormPrices": {
+    "min": 40.9,
+    "max": 112.48,
+    "currency": "EUR",
+    "per": "месец",
+    "year": "2026/2027",
+    "note": "Наем + договорна разлика за консумативи: 76,69 € (държавна поръчка), 112,48 € (платено обучение), 40,90 € (социално уязвими групи). Плюс еднократни гаранция, депозити и такси при настаняване (общо около 213–316 €).",
+    "sourceUrl": "https://www.uni-vt.bg/bul/pages/?page=34&zid=1"
+  },
+  "workAndStudy": {
+    "forms": [
+      "редовна",
+      "задочна"
+    ],
+    "individualPlan": {
+      "available": null,
+      "summary": "Не е проверено (правилникът за учебната дейност не е прегледан).",
+      "sourceUrl": null
+    },
+    "note": "Задочна форма има в част от специалностите (виж formulas.json); в Стопанския факултет, Право, Журналистика и Връзки с обществеността задочната форма е платено обучение."
+  },
+  "fees": {
+    "summary": "Семестриални такси за 2026/2027 по професионални направления, публикувани от ВТУ (в евро): за държавна поръчка и за платено обучение (отделна таблица за 1–2 и 3–5 курс). Тук годишната сума е 2 × семестриалната. Решението на МС за таксите не е проверено отделно.",
+    "byDirection": [
+      {
+        "directionCode": "1.2",
+        "stateFundedPerYear": 444,
+        "paidPerYear": 1600,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриално: държавна поръчка редовно 222 €, задочно 196 €; платено (1–2 курс) редовно 800 €, задочно 400 €. Годишната сума = 2 семестъра.",
+        "sourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1602&zid=1",
+        "paidSourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1604&zid=1"
+      },
+      {
+        "directionCode": "1.3",
+        "stateFundedPerYear": 424,
+        "paidPerYear": 1780,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриално: държавна поръчка редовно 212 €, задочно 212 €; платено (1–2 курс) редовно 890 €, задочно 440 €. Годишната сума = 2 семестъра.",
+        "sourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1602&zid=1",
+        "paidSourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1604&zid=1"
+      },
+      {
+        "directionCode": "2.1",
+        "stateFundedPerYear": 444,
+        "paidPerYear": 1980,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриално: държавна поръчка редовно 222 €, задочно 222 €; платено (1–2 курс) редовно 990 €, задочно 480 €. Годишната сума = 2 семестъра.",
+        "sourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1602&zid=1",
+        "paidSourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1604&zid=1"
+      },
+      {
+        "directionCode": "2.2",
+        "stateFundedPerYear": 424,
+        "paidPerYear": 1980,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриално: държавна поръчка редовно 212 €, задочно 212 €; платено (1–2 курс) редовно 990 €, задочно 470 €. Годишната сума = 2 семестъра.",
+        "sourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1602&zid=1",
+        "paidSourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1604&zid=1"
+      },
+      {
+        "directionCode": "2.3",
+        "stateFundedPerYear": 424,
+        "paidPerYear": 1800,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриално: държавна поръчка редовно 212 €, задочно 212 €; платено (1–2 курс) редовно 900 €, задочно 440 €. Годишната сума = 2 семестъра.",
+        "sourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1602&zid=1",
+        "paidSourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1604&zid=1"
+      },
+      {
+        "directionCode": "2.4",
+        "stateFundedPerYear": 0,
+        "paidPerYear": 2780,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриално: държавна поръчка редовно 0 €, задочно 0 €; платено (1–2 курс) редовно 1390 €, задочно 590 €. Годишната сума = 2 семестъра. В таблицата за държавна поръчка стои „0 (197*) €“ – звездичката не е обяснена на страницата.",
+        "sourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1602&zid=1",
+        "paidSourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1604&zid=1"
+      },
+      {
+        "directionCode": "3.1",
+        "stateFundedPerYear": 424,
+        "paidPerYear": 1000,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриално: държавна поръчка редовно 212 €, задочно – €; платено (1–2 курс) редовно 500 €, задочно – €. Годишната сума = 2 семестъра. В таблицата за платено обучение има само една стойност – приета е за редовно.",
+        "sourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1602&zid=1",
+        "paidSourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1604&zid=1"
+      },
+      {
+        "directionCode": "3.2",
+        "stateFundedPerYear": 496,
+        "paidPerYear": 1640,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриално: държавна поръчка редовно 248 €, задочно 197 €; платено (1–2 курс) редовно 820 €, задочно 410 €. Годишната сума = 2 семестъра.",
+        "sourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1602&zid=1",
+        "paidSourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1604&zid=1"
+      },
+      {
+        "directionCode": "3.3",
+        "stateFundedPerYear": null,
+        "paidPerYear": 1460,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриално: държавна поръчка редовно – €, задочно – €; платено (1–2 курс) редовно 730 €, задочно 340 €. Годишната сума = 2 семестъра. Държавна поръчка не е посочена („-“) – специалностите са само платено обучение.",
+        "sourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1602&zid=1",
+        "paidSourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1604&zid=1"
+      },
+      {
+        "directionCode": "3.4",
+        "stateFundedPerYear": 476,
+        "paidPerYear": 1360,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриално: държавна поръчка редовно 238 €, задочно 152 €; платено (1–2 курс) редовно 680 €, задочно 300 €. Годишната сума = 2 семестъра.",
+        "sourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1602&zid=1",
+        "paidSourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1604&zid=1"
+      },
+      {
+        "directionCode": "3.5",
+        "stateFundedPerYear": 476,
+        "paidPerYear": 1560,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриално: държавна поръчка редовно 238 €, задочно – €; платено (1–2 курс) редовно 780 €, задочно 370 €. Годишната сума = 2 семестъра.",
+        "sourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1602&zid=1",
+        "paidSourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1604&zid=1"
+      },
+      {
+        "directionCode": "3.6",
+        "stateFundedPerYear": 496,
+        "paidPerYear": 1740,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриално: държавна поръчка редовно 248 €, задочно – €; платено (1–2 курс) редовно 870 €, задочно 430 €. Годишната сума = 2 семестъра.",
+        "sourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1602&zid=1",
+        "paidSourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1604&zid=1"
+      },
+      {
+        "directionCode": "3.7",
+        "stateFundedPerYear": 424,
+        "paidPerYear": 1200,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриално: държавна поръчка редовно 212 €, задочно – €; платено (1–2 курс) редовно 600 €, задочно 270 €. Годишната сума = 2 семестъра.",
+        "sourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1602&zid=1",
+        "paidSourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1604&zid=1"
+      },
+      {
+        "directionCode": "3.8",
+        "stateFundedPerYear": 424,
+        "paidPerYear": 1200,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриално: държавна поръчка редовно 212 €, задочно – €; платено (1–2 курс) редовно 600 €, задочно 270 €. Годишната сума = 2 семестъра.",
+        "sourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1602&zid=1",
+        "paidSourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1604&zid=1"
+      },
+      {
+        "directionCode": "3.9",
+        "stateFundedPerYear": null,
+        "paidPerYear": 1140,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриално: държавна поръчка редовно – €, задочно – €; платено (1–2 курс) редовно 570 €, задочно 250 €. Годишната сума = 2 семестъра. Държавна поръчка не е посочена („-“) – специалностите са само платено обучение.",
+        "sourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1602&zid=1",
+        "paidSourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1604&zid=1"
+      },
+      {
+        "directionCode": "4.4",
+        "stateFundedPerYear": 496,
+        "paidPerYear": 1620,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриално: държавна поръчка редовно 248 €, задочно – €; платено (1–2 курс) редовно 810 €, задочно – €. Годишната сума = 2 семестъра. В таблицата за платено обучение има само една стойност – приета е за редовно.",
+        "sourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1602&zid=1",
+        "paidSourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1604&zid=1"
+      },
+      {
+        "directionCode": "4.5",
+        "stateFundedPerYear": null,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриално: държавна поръчка редовно – €, задочно – €; платено (1–2 курс) редовно – €, задочно – €. Годишната сума = 2 семестъра. И в двете таблици клетката е празна – таксата не е публикувана (вероятно освободени, не е потвърдено).",
+        "sourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1602&zid=1",
+        "paidSourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1604&zid=1"
+      },
+      {
+        "directionCode": "4.6",
+        "stateFundedPerYear": 476,
+        "paidPerYear": 2260,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриално: държавна поръчка редовно 238 €, задочно – €; платено (1–2 курс) редовно 1130 €, задочно – €. Годишната сума = 2 семестъра.",
+        "sourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1602&zid=1",
+        "paidSourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1604&zid=1"
+      },
+      {
+        "directionCode": "8.2",
+        "stateFundedPerYear": 558,
+        "paidPerYear": 3500,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриално: държавна поръчка редовно 279 €, задочно – €; платено (1–2 курс) редовно 1750 €, задочно – €. Годишната сума = 2 семестъра.",
+        "sourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1602&zid=1",
+        "paidSourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1604&zid=1"
+      },
+      {
+        "directionCode": "9.1",
+        "stateFundedPerYear": null,
+        "paidPerYear": 1760,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриално: държавна поръчка редовно – €, задочно – €; платено (1–2 курс) редовно 880 €, задочно 430 €. Годишната сума = 2 семестъра. Държавна поръчка не е посочена („-“) – специалностите са само платено обучение.",
+        "sourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1602&zid=1",
+        "paidSourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1604&zid=1"
+      }
+    ],
+    "sourceUrl": "https://www.uni-vt.bg/bul/pages/?page=1602&zid=1"
+  },
+  "scholarships": {
+    "summary": "Държавни стипендии (ПМС № 90/2000) за редовни студенти в държавна поръчка: по успех – 90 €/мес. при успех 6,00 и 80 €/мес. при 4,50–5,99; по успех и доход – 80 €/мес.; за приоритетни направления – 90/80 €/мес.; с оценки от ДЗИ – 71,58 €/мес.; социални (сираци, трайни увреждания, родители на деца до 6 г. и др.) – 80 €/мес. за 12 месеца без праг на успеха. Изисква се успех поне 4,50. Кандидатства се с електронен формуляр; за зимния семестър на 2026/2027 – 05–11.11.2026 (по успех/доход до 18.11.2026).",
+    "sourceUrl": "https://www.uni-vt.bg/bul/pages/?page=187&zid=1"
+  },
+  "erasmus": {
+    "available": true,
+    "summary": "Еразъм+ офис (отдел „Международно и вътрешно сътрудничество“): мобилност за обучение и стаж в ЕС и извън ЕС; процедурите се обявяват веднъж или два пъти годишно. Контакт: erasmus@ts.uni-vt.bg, 062/618 268. Брой партньори не е преброен.",
+    "url": "https://erasmus-vtu.bg/",
+    "sourceUrl": "https://erasmus-vtu.bg/"
+  },
+  "careerCenter": {
+    "available": true,
+    "summary": "Университетски кариерен център: обяви за работа, студентски стажове, срещи с работодатели, обучения и кариерен форум „Национални дни на кариерата“.",
+    "url": "https://www.uni-vt.bg/bul/pages/?zid=116&page=0",
+    "sourceUrl": "https://www.uni-vt.bg/bul/pages/?zid=116&page=0"
+  },
+  "studentLife": {
+    "sport": "Университетски спортен комплекс (ул. „Теодосий Търновски“ № 2), където се провеждат и изпитите по физическо възпитание.",
+    "clubs": null,
+    "canteen": "Студентски столове с поевтинена храна за студенти със стикер от фронтофисите на ВТУ.",
+    "sourceUrl": "https://www.uni-vt.bg/bul/pages/?page=34&zid=1",
+    "relatedSourceUrls": [
+      "https://www.uni-vt.bg/bul/pages/?zid=1&page=15"
+    ]
+  },
+  "accessibility": {
+    "summary": null,
+    "sourceUrl": null
+  },
+  "gaps": [
+    "Брой места в общежитията",
+    "Индивидуален учебен план",
+    "Достъпност / център за студенти с увреждания",
+    "Студентски клубове",
+    "Обяснение на „0 (197*) €“ за 2.4 и празната такса за 4.5",
+    "Решение на МС за таксите 2026/2027 (не е сверено)"
+  ]
+}

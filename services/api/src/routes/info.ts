@@ -13,7 +13,7 @@ import { profileByCode } from '../lib/profiles.js';
 import { admissionsContact, amenitySummary } from '../lib/amenities.js';
 
 export const NO_PROGRAMMES_NOTE =
-  'В това направление още нямаме специалности от нашите 8 университета. Можеш да прочетеш какво представлява и да провериш в други висши училища.';
+  'В това направление още нямаме специалности от нашите университети. Можеш да прочетеш какво представлява и да провериш в други висши училища.';
 import { eq } from 'drizzle-orm';
 
 function dziEvents(): IcsEvent[] {

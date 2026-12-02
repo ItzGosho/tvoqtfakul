@@ -70,11 +70,15 @@ export function useQuery<T>({
   queryFn,
   enabled = true,
   staleTime = 30_000,
+  keepPreviousFor,
 }: {
   queryKey: unknown[];
   queryFn: () => Promise<T>;
   enabled?: boolean;
   staleTime?: number;
+  /** При нов ключ (напр. нови оценки) показва предишните данни, докато дойдат новите, вместо празно зареждане –
+   *  само ако предишните са за същото (напр. същия id). */
+  keepPreviousFor?: string;
 }) {
   const key = JSON.stringify(queryKey);
   const e = entry(key);
@@ -125,10 +129,16 @@ export function useQuery<T>({
   useEffect(() => {
     if (enabled && e.invalidated && !e.pending) void run();
   }, [enabled, revision, e, run]);
+  const previous = useRef<{ scope: string; data: T } | null>(null);
+  if (keepPreviousFor !== undefined && e.data !== undefined)
+    previous.current = { scope: keepPreviousFor, data: e.data as T };
+  const kept =
+    keepPreviousFor !== undefined && previous.current?.scope === keepPreviousFor ? previous.current.data : undefined;
+  const data = (e.data ?? (e.error ? undefined : kept)) as T | undefined;
   return {
-    data: e.data as T | undefined,
+    data,
     error: e.error,
-    isPending: enabled && e.data === undefined && !e.error,
+    isPending: enabled && data === undefined && !e.error,
     isFetching: e.pending,
     refetch: run,
   };

@@ -14,6 +14,7 @@ export function ProfilePage() {
   const { setGrades, setGender } = useSession();
   const q = useGet<Profile>('/api/me/profile');
   const catalogue = useGet<Programme[]>('/bal/v1/programmes');
+  const cities = useGet<{ id: string; name: string }[]>('/api/cities');
   const mutation = useAction<Profile>('PUT', '/api/me/profile', (p) => {
     setGrades(p.grades);
     setGender(p.gender ?? undefined);
@@ -72,11 +73,7 @@ export function ProfilePage() {
                   label="Град"
                   multiple
                   value={prefs.cities}
-                  options={[
-                    { id: 'sofia', label: 'София' },
-                    { id: 'plovdiv', label: 'Пловдив' },
-                    { id: 'varna', label: 'Варна' },
-                  ]}
+                  options={(cities.data ?? []).map((c) => ({ id: c.id, label: c.name }))}
                   onChange={(cities) => mutation.mutate({ preferences: { ...prefs, cities } })}
                 />
                 {(['needsDorm', 'workWhileStudying', 'abroad'] as const).map((key) => (

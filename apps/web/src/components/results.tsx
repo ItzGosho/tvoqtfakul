@@ -202,6 +202,7 @@ export function Results({
   prefer?: string[];
 }) {
   const [tab, setTab] = useState<Column>('in');
+  const { grades } = useSession();
   const filter = (rows: Assessment[]) =>
     preferFirst(rows, prefer).filter(
       (r) =>
@@ -221,7 +222,7 @@ export function Results({
   };
   const [focus, setFocus] = useState<string | null>(null);
   const [scroll, setScroll] = useState(0);
-  const options = unlockOptions(filtered.notEligible);
+  const options = unlockOptions(filtered.notEligible, Object.keys(grades));
   const focusOption = focus ? options.find((o) => o.id === focus) : undefined;
   const needRows = focusOption
     ? filtered.notEligible.filter((r) => focusOption.ids.includes(r.programme.id))
@@ -318,7 +319,7 @@ function alternatives(keys: string[]) {
  */
 function NeedGrades({ rows, onShow }: { rows: Assessment[]; onShow: (option: UnlockOption | null) => void }) {
   const { grades, setGrades } = useSession();
-  const options = unlockOptions(rows);
+  const options = unlockOptions(rows, Object.keys(grades));
   const [open, setOpen] = useState<string | null>(null);
   const [all, setAll] = useState(false);
   const [saved, setSaved] = useState<{ label: string; before: number } | null>(null);

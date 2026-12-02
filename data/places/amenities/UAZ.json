@@ -1,0 +1,221 @@
+{
+  "code": "UAZ",
+  "checkedAt": "2026-12-02",
+  "contacts": {
+    "admissionsEmail": "ksk@btu.bg",
+    "admissionsPhone": "088 565 0060",
+    "admissionsUrl": "https://btu.bg/index.php/bg/priem",
+    "address": "Бургас, бул. „Проф. Я. Якимов“ № 1 (Учебно-информационен отдел, Студентско общежитие бл. 1, партер)",
+    "note": "Телефони за ФОН, ФТН и ФПН: 088 565 0060; 088 564 5664; 088 662 4162; 0886 680 053. Имейлът им е скрит на сайта (защита от спам). ksk@btu.bg и телефони 088 469 5143 и 0888 680 094 са посочени за ФОЗЗГ и колежите. Документите се приемат всеки работен ден от 08:00 до 16:30 ч.",
+    "sourceUrl": "https://btu.bg/index.php/bg/priem-bak-m-bg/vazhni-dati-priem-bak-m-bg"
+  },
+  "dormPrices": {
+    "min": 52,
+    "max": 110,
+    "currency": "EUR",
+    "per": "месец",
+    "year": "2026/2027",
+    "note": "Цена на легло: стая с 3 легла 52 €, с 2 легла 65 €, единична 110 €. Несубсидиран наем: 120 € в стая с 2–3 легла и 145 € в единична. Летен наем за запазване на стаята 35 € за юли и август. Депозит 30 € на учебна година. Годината на цените не е изписана изрично.",
+    "sourceUrl": "https://btu.bg/index.php/bg/studetski-obsizitia-m-bg"
+  },
+  "workAndStudy": {
+    "forms": [
+      "редовна",
+      "задочна"
+    ],
+    "individualPlan": {
+      "available": true,
+      "summary": "Правилникът за учебната дейност (юли 2026 г.) допуска индивидуално обучение в три случая: в съкратени срокове (по персонален график, утвърден от ректора), при прием под норматива за група и за студенти със специални образователни потребности (персонален план с 30% от хорариума). При индивидуално обучение се плаща пълната такса при записване. Не е посочено право на индивидуален план само заради работа.",
+      "sourceUrl": "https://btu.bg/images/rules/2026/pravilnik_uchebna_deynost_07_2026.pdf"
+    },
+    "note": "Задочна форма за бакалаври има в ФТН (без Биотехнологии и Фармацевтични биотехнологии), „Екология и опазване на околната среда“, „Стопанско управление“, „Маркетинг“, „Индустриален мениджмънт“, „Туризъм“, „Предучилищна и начална училищна педагогика“, „Социална педагогика“, „Специална педагогика“ и „Здравен мениджмънт“. Правилникът изброява и вечерна и дистанционна форма, но за бакалаври през 2026 г. не се обявяват."
+  },
+  "fees": {
+    "summary": "По правилника за прием студентите плащат семестриална такса, определена от Министерския съвет (чл. 6). Сумите по-долу са от страницата „Такси за ОКС Бакалавър“ на приема за 2026 г. Те са на семестър и тук са удвоени за година. Някои специалности са отбелязани като „освободени от такса“. Решението на МС с таксите не е проверено отделно.",
+    "byDirection": [
+      {
+        "directionCode": "1.2",
+        "stateFundedPerYear": 570,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "285 € на семестър, редовно, във всички специалности. Задочно 155 € на семестър (ПНУП, Социална и Специална педагогика).",
+        "sourceUrl": "https://btu.bg/index.php/bg/priem-bak-m-bg/taksi-za-priem-bakalavri-m-bg"
+      },
+      {
+        "directionCode": "1.3",
+        "stateFundedPerYear": 570,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "285 € на семестър, редовно (Български език и история, История и философия и трите „Педагогика на обучението по…“).",
+        "sourceUrl": "https://btu.bg/index.php/bg/priem-bak-m-bg/taksi-za-priem-bakalavri-m-bg"
+      },
+      {
+        "directionCode": "2.1",
+        "stateFundedPerYear": 520,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Българска филология: 260 € на семестър.",
+        "sourceUrl": "https://btu.bg/index.php/bg/priem-bak-m-bg/taksi-za-priem-bakalavri-m-bg"
+      },
+      {
+        "directionCode": "3.7",
+        "stateFundedPerYear": null,
+        "paidPerYear": 914,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Стопанско управление: в таблицата има такса само за платена форма – 457 € на семестър редовно и 295,50 € задочно. Такса за държавна поръчка не е посочена.",
+        "sourceUrl": "https://btu.bg/index.php/bg/priem-bak-m-bg/taksi-za-priem-bakalavri-m-bg"
+      },
+      {
+        "directionCode": "3.8",
+        "stateFundedPerYear": null,
+        "paidPerYear": 577,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Маркетинг: в таблицата има такса само за платена форма – 288,50 € на семестър редовно и 190 € задочно. Такса за държавна поръчка не е посочена.",
+        "sourceUrl": "https://btu.bg/index.php/bg/priem-bak-m-bg/taksi-za-priem-bakalavri-m-bg"
+      },
+      {
+        "directionCode": "3.9",
+        "stateFundedPerYear": 420,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Туризъм: 210 € на семестър редовно, 88 € задочно. Платено задочно – 284 € на семестър.",
+        "sourceUrl": "https://btu.bg/index.php/bg/priem-bak-m-bg/taksi-za-priem-bakalavri-m-bg"
+      },
+      {
+        "directionCode": "4.2",
+        "stateFundedPerYear": 0,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Химия, Медицинска и козметична химия, Екология и опазване на околната среда: освободени от такса.",
+        "sourceUrl": "https://btu.bg/index.php/bg/priem-bak-m-bg/taksi-za-priem-bakalavri-m-bg"
+      },
+      {
+        "directionCode": "5.2",
+        "stateFundedPerYear": 520,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Електроника и Електронни системи в промишлеността и медицината: 260 € на семестър редовно и задочно.",
+        "sourceUrl": "https://btu.bg/index.php/bg/priem-bak-m-bg/taksi-za-priem-bakalavri-m-bg"
+      },
+      {
+        "directionCode": "5.3",
+        "stateFundedPerYear": 520,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "КСТ и Софтуерно инженерство: 260 € на семестър редовно, 215 € задочно.",
+        "sourceUrl": "https://btu.bg/index.php/bg/priem-bak-m-bg/taksi-za-priem-bakalavri-m-bg"
+      },
+      {
+        "directionCode": "5.5",
+        "stateFundedPerYear": 520,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Техника и технологии в транспорта: 260 € на семестър редовно, 224 € задочно.",
+        "sourceUrl": "https://btu.bg/index.php/bg/priem-bak-m-bg/taksi-za-priem-bakalavri-m-bg"
+      },
+      {
+        "directionCode": "5.6",
+        "stateFundedPerYear": 0,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Инженерни материали: освободена от такса. Технология на материалите и мениджмънт също е отбелязана като освободена в таблицата със специалности, но я няма в таблицата с такси.",
+        "sourceUrl": "https://btu.bg/index.php/bg/priem-bak-m-bg/taksi-za-priem-bakalavri-m-bg"
+      },
+      {
+        "directionCode": "5.10",
+        "stateFundedPerYear": 0,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Всички специалности по химични технологии са освободени от такса.",
+        "sourceUrl": "https://btu.bg/index.php/bg/priem-bak-m-bg/taksi-za-priem-bakalavri-m-bg"
+      },
+      {
+        "directionCode": "5.11",
+        "stateFundedPerYear": 520,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Биотехнологии и Фармацевтични биотехнологии: 260 € на семестър.",
+        "sourceUrl": "https://btu.bg/index.php/bg/priem-bak-m-bg/taksi-za-priem-bakalavri-m-bg"
+      },
+      {
+        "directionCode": "5.13",
+        "stateFundedPerYear": 470,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Индустриален мениджмънт: 235 € на семестър редовно и задочно.",
+        "sourceUrl": "https://btu.bg/index.php/bg/priem-bak-m-bg/taksi-za-priem-bakalavri-m-bg"
+      },
+      {
+        "directionCode": "7.4",
+        "stateFundedPerYear": 520,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Здравен мениджмънт: 260 € на семестър редовно, 185 € задочно.",
+        "sourceUrl": "https://btu.bg/index.php/bg/priem-bak-m-bg/taksi-za-priem-bakalavri-m-bg"
+      },
+      {
+        "directionCode": "7.5",
+        "stateFundedPerYear": 0,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Медицинска сестра и Акушерка: освободени от такса. Лекарски асистент: 360 € на семестър (720 € на година).",
+        "sourceUrl": "https://btu.bg/index.php/bg/priem-bak-m-bg/taksi-za-priem-bakalavri-m-bg"
+      }
+    ],
+    "applicationFees": "Такса за кампания с оценка от ДЗИ – 35 €. Конкурсен изпит (биология, математика или химия) – 40 € плюс 35 €. Проверка на говорните и комуникативните възможности – 25 €.",
+    "sourceUrl": "https://btu.bg/index.php/bg/priem-bak-m-bg/taksi-za-priem-bakalavri-m-bg"
+  },
+  "scholarships": {
+    "summary": "Стипендии получават българските студенти в редовна форма, без приетите срещу заплащане. В първи семестър на първи курс се дават само социални стипендии и стипендии по чл. 8б от ПМС 90/2000. Видове: социални (12 месеца, по доход на член от семейството), за успех (минимум 4,00 и взети всички изпити), за успех в приоритетни направления (от втори семестър, 5 месеца) и по чл. 8б за първокурсници с висок резултат на ДЗИ в направленията Педагогика, Педагогика на обучението по…, Машинно инженерство, Електротехника, Транспорт, Материали, Химични технологии и Общо инженерство. На сайта стипендията по чл. 8б е 100 лв., без размер в евро. Размерът на стипендията за успех не е посочен.",
+    "sourceUrl": "https://btu.bg/index.php/bg/stipendii-m-bg"
+  },
+  "erasmus": {
+    "available": true,
+    "summary": "Има Харта Еразъм+ за 2021–2027 г. Списъкът с двустранни споразумения е с 78 партньора от 15 държави: Хърватия, Чехия, Германия, Гърция, Унгария, Латвия, Литва, Норвегия, Полша, Португалия, Румъния, Словакия, Словения, Испания и Турция. Някои от споразуменията са само за мобилност на персонала.",
+    "sourceUrl": "https://btu.bg/index.php/bg/erasmus-plus-m-bg/arasmus-plus-dvustranni-sporazumeniya-m-bg"
+  },
+  "careerCenter": {
+    "available": true,
+    "summary": "Центърът за кариерно развитие е създаден през 2006 г. Той помага при търсене на работа и стаж, подготвя кандидатури, организира фирмени представяния и съдейства на факултетите при практиките. На сайта има обяви и стипендиантски и стажантски програми. Телефони: 056 716 896 и 0885 638 088.",
+    "url": "https://btu.bg/index.php/bg/linkove/karieren-cent-r/kc-zanas-bg",
+    "sourceUrl": "https://btu.bg/index.php/bg/linkove/karieren-cent-r/kc-zanas-bg"
+  },
+  "studentLife": {
+    "sport": "Университетът има открита и закрита спортна база. Студентският съвет има комисия по спортна дейност.",
+    "clubs": "Има Академичен фолклорен ансамбъл. Студентският съвет има комисии по културно-масова дейност, социално-битови въпроси и спорт.",
+    "canteen": "Три студентски стола.",
+    "sourceUrl": "https://btu.bg/index.php/bg/za-nas-m-bg/za-universiteta-m-bg",
+    "extraSourceUrls": [
+      "https://btu.bg/index.php/bg/linkove/studentski-savet-bg/za-nas-studentski-savet",
+      "https://btu.bg/index.php/bg/novini-m-bg/3852-akademicniat-folkloren-ansamb-l-na-bdu-predstavi-spektak-l-v-podkrepa-na-kandidaturata-na-burgas-za-evropejska-stolica-na-kulturata-2032"
+    ]
+  },
+  "accessibility": {
+    "summary": null,
+    "sourceUrl": null
+  },
+  "gaps": [
+    "Достъпност: не намерих отдел или център за студенти с увреждания, нито информация за достъпни сгради. Декларацията за достъпност е само за уебсайта. Правилникът за учебната дейност допуска индивидуален план за студенти със СОП.",
+    "Брой места в общежитията: не е публикуван. Има само „три общежития“ и „място за всички студенти, които не живеят в Бургас“.",
+    "Размер на стипендиите за успех и социалните стипендии: не е публикуван на страницата.",
+    "Таксите за държавна поръчка за Стопанско управление и Маркетинг не са в таблицата: има само платена форма. Не е ясно дали тези специалности се предлагат по държавна поръчка.",
+    "Таксите не са сверени с решението на МС за 2026/2027. Взети са от страницата на университета.",
+    "Имейлът за прием на ФОН, ФТН и ФПН е скрит на сайта (JavaScript)."
+  ]
+}

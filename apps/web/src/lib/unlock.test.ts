@@ -27,7 +27,7 @@ describe('калкулатор: кои оценки отключват най-м
       row('c', ['EXAM:BIO']),
     ]);
     expect(options).toEqual([
-      { id: 'EXAM:BIO+EXAM:CHEM', groups: [{ anyOf: ['EXAM:BIO'] }, { anyOf: ['EXAM:CHEM'] }], ids: ['a', 'b'] },
+      { id: 'EXAM:BIO+EXAM:CHEM', groups: [{ anyOf: ['EXAM:BIO'] }, { anyOf: ['EXAM:CHEM'] }], ids: ['a', 'b', 'c'] },
       { id: 'EXAM:BIO', groups: [{ anyOf: ['EXAM:BIO'] }], ids: ['c'] },
     ]);
   });
@@ -37,6 +37,11 @@ describe('калкулатор: кои оценки отключват най-м
     expect(covers('DZI2:MATH', 'DZI:MATH')).toBe(false);
     const options = unlockOptions([row('a', ['DZI2:MATH']), row('b', ['DZI:MATH'])]);
     expect(options.map((o) => [o.id, o.ids])).toEqual([['DZI:MATH', ['a', 'b']]]);
+  });
+
+  it('не предлага оценка, която човекът вече е въвел', () => {
+    const options = unlockOptions([row('a', ['DZI2:BEL', 'DZI:HIST'])], ['DZI:BEL']);
+    expect(options.map((o) => o.id)).toEqual(['DZI:HIST', 'DZI2:BEL']);
   });
 
   it('без липсващи оценки няма опции', () => {

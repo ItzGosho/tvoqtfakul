@@ -338,10 +338,14 @@ try {
   assert.equal(await page.locator('#need-grades .programme-card').count(), Math.min(6, unlocks));
   await page.getByRole('button', { name: `Покажи всички (${needTotal})` }).click();
   await firstOption.getByRole('button', { name: /^Въведи / }).click();
-  await firstOption.locator('input').first().fill('5,00');
+  for (const input of await firstOption.locator('input').all()) await input.fill('5,00');
   await firstOption.getByRole('button', { name: 'Изчисли с тези оценки' }).click();
-  await need.getByText(new RegExp(`Балът вече се смята за още ${unlocks} специалност`)).waitFor();
-  await need.getByRole('heading', { name: `Трябват още оценки за ${needTotal - unlocks} специалности` }).waitFor();
+  // Подсказката не обещава повече, отколкото отключва; една оценка може да отключи и други формули.
+  const savedNote = need.getByText(/Балът вече се смята за още \d+ специалност/);
+  await savedNote.waitFor();
+  const unlocked = Number((await savedNote.innerText()).match(/още (\d+)/)[1]);
+  assert(unlocked >= unlocks, `unlocked ${unlocked} >= promised ${unlocks}`);
+  await need.getByRole('heading', { name: `Трябват още оценки за ${needTotal - unlocked} специалности` }).waitFor();
   await accessibility('calculator after missing grade');
   report.checks.push('Calculator: missing grades summary above columns, filtered list and in-place entry');
   // Гостът не вижда „Моите цели“ и „Моята посока“.
