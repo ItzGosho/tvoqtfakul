@@ -27,8 +27,16 @@ describe('parser', () => {
     expect(evaluate(parse('2*(DIP(MATH) + 1)'), { 'DIP:MATH': 5 }).value).toBe(12);
   });
 
+  it('изважда само число (НБУ: 7×А + 75×(Д−2) = 175×ТОП + 75×Д − 500); формулата остава монотонна', () => {
+    const f = parse('175*EXAM(TOP) + 75*DZI(BEL) - 500');
+    expect(evaluate(f, { 'EXAM:TOP': 5.2, 'DZI:BEL': 5 }).value).toBeCloseTo(7 * 80 + 75 * 3);
+    expect(maxPossible(f)).toBe(1000);
+    expect(invert(f, { 'DZI:BEL': 5 }, 'EXAM:TOP', 785)).toEqual({ status: 'needed', grade: 5.2 });
+  });
+
   it.each([
-    ['3*DZI(BEL) -', 'Непознат символ'],
+    ['3*DZI(BEL) -', 'След „-“ може да има само число'],
+    ['3*DZI(BEL) - DZI(MATH)', 'След „-“ може да има само число'],
     ['FOO(BEL)', 'Непозната функция'],
     ['DZI(3)', 'код на предмет'],
     ['max(DZI(BEL)', 'Очаква се „)“'],

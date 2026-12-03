@@ -547,5 +547,476 @@
       "https://trakia-uni.bg/wp-content/uploads/2026/08/SPRAV_2026-2027_26.08.26.pdf",
       "https://www.strategy.bg/download/1321999"
     ]
+  },
+  {
+    "code": "NSA",
+    "name": "Национална спортна академия „Васил Левски“",
+    "city": "sofia",
+    "country": "BG",
+    "website": "https://nsa.bg/",
+    "admissionsUrl": "https://nsa.bg/bg/page,1644",
+    "dorms": {
+      "available": true,
+      "summary": "Собствени студентски общежития в кампуса в Студентски град: блок 70 (там се настаняват новоприетите), специализирано общежитие блок 70А, блок 15, блок 61 Г и Д, блок 61 В; в блок 70 има и ресторант, а наблизо е студентската столова.",
+      "places": null,
+      "pricePerMonthEur": {
+        "min": null,
+        "max": null,
+        "year": "2026/2027",
+        "note": "Месечните наеми не са в текста на страницата („посочените наеми“ вероятно са в изображение или документ). Известно е, че при настаняване първокурсниците плащат наемите до 31.12.2026 и депозит 11,25 € за семестър, а кръглите сираци плащат 30% от наема."
+      },
+      "eligibility": "Новоприетите получават право на общежитие след заявление до Комисията по социално-битовите въпроси на учащите се (КСБВУ) и класиране по приемния бал (резултатите са по факултетен номер). Студенти с неизвестен или починал родител или отгледани в социални домове се настаняват без класиране. Студентите в платено обучение се настаняват от 12.10.2026 при свободни места; некласираните – след 05.10.2026 при свободни места.",
+      "howToApply": "Заявлението до КСБВУ се получава и подава в деканата в деня на записване; класирането се публикува на сайта не по-късно от 28.08.2026. Настаняване в блок 70 по факултети: 08.09.2026 (ОЗЗГТ), 09.09.2026 (Педагогика), 10–11.09.2026 (Спорт). Нужни са уверение, квитанция за платен семестър, настанителна заповед, договор за наем, адресна регистрация, лична карта и 3 снимки.",
+      "sourceUrls": [
+        "https://nsa.bg/bg/page,1027",
+        "https://nsa.bg/bg/page,769",
+        "https://nsa.bg/bg/page,781",
+        "https://nsa.bg/download.php?id=6471"
+      ]
+    },
+    "workStudy": {
+      "forms": ["редовна", "задочна"],
+      "summary": "Бакалаврите се обучават редовно (4 г.) и задочно (5 г.). Задочно има по „Спорт – треньор по вид спорт“, „Педагогика на обучението по физическо възпитание“ и „Треньор по БПФП и спорт в БА и МВР“ (само задочно, за служители на МО/МВР). Задочно кандидатстват навършващите 23 г. в годината на кандидатстване; едни и същи документи важат за редовна и задочна форма. Магистратурите са и в дистанционна форма. Правила за индивидуален учебен план не са проверени. Има Кариерен център (стажантски практики, връзка с работодатели).",
+      "careerCenterUrl": "https://nsa.bg/bg/page,1243",
+      "sourceUrls": [
+        "https://nsa.bg/download.php?id=6471",
+        "https://nsa.bg/bg/page,2094",
+        "https://nsa.bg/bg/page,1243"
+      ]
+    },
+    "checkedAt": "2026-12-02",
+    "sourceUrls": [
+      "https://nsa.bg/download.php?id=6471",
+      "https://nsa.bg/bg/admission/page,2149",
+      "https://nsa.bg/bg/page,2094",
+      "https://nsa.bg/bg/page,1027"
+    ]
+  },
+  {
+    "code": "UACEG",
+    "name": "Университет по архитектура, строителство и геодезия",
+    "city": "sofia",
+    "country": "BG",
+    "website": "https://uacg.bg",
+    "admissionsUrl": "https://ksk.uacg.bg/",
+    "dorms": {
+      "available": true,
+      "summary": "УАСГ има собствени общежития в Студентски град – блокове 33Б, 34А, 34Б, 35 и 36А (типови стаи с 2–3 легла, маломерни стаи с/без бокс, стаи с тераса; единични стаи за хора с увреждания в бл. 36А). Настаняването се урежда от КСБВУ (на УАСГ) със заповед на Ректора.",
+      "places": null,
+      "pricePerMonthEur": {
+        "min": null,
+        "max": null,
+        "year": "2026/2027",
+        "note": "Ценоразписът (Приложение № 1 към заповед от 09.12.2025, файл „СУБСИДИЯ НАЕМИ В ЕВРО- НОВА.pdf“) дава суми по тип стая и блок (напр. типова стая с 3 легла: „наем пр.“ 417 лв. / 213,21 €, „субсидия“ 69 лв. / 35,28 €), но колоните („наем1“, „наем2“, „Сираци и инвалиди“…) не са обяснени и не е ясно дали сумите са за стая или за легло – затова min/max не са попълнени. Наемът се плаща с карта (ПОС) на касата на общежитията или по банков път."
+      },
+      "eligibility": "Студенти и докторанти на УАСГ; без класиране (по списък) се настаняват отговарящите на чл. 15, ал. 2 от Наредбата за студентските общежития и чл. 21 от ПУПСО, останалите – по класиране. Брой места не е публикуван.",
+      "howToApply": "Първокурсници: документи лично в КСБВУ от 01.07 до 31.07.2026, молбата-декларация се заверява във факултетната канцелария; класиране на 08.09.2026; индивидуалната настанителна заповед се взима в едноседмичен срок; настаняване от управителя на общежитието 08.09–18.09.2026. Препоръчва се оглед на стаята преди плащане на наема.",
+      "sourceUrls": [
+        "https://my.uacg.bg/page/obshhezitiya-i-zali-za-xranene",
+        "https://drive.google.com/drive/folders/1I0hAsiL3_i4TP-lWMXaXo7vKVhJbPiFE",
+        "https://drive.google.com/uc?export=download&id=18gP-j9BGDEzpOSMP1l1epfiv9QOpFUdM"
+      ]
+    },
+    "workStudy": {
+      "forms": ["редовна", "задочна"],
+      "summary": "Задочна форма след средно образование има само за „Транспортно строителство“ (6 г.), „Водоснабдяване и канализация“ (5,5 г.) и „Хидростроителство“ (6 г.) – всички ОКС „магистър“. Останалите специалности са само редовни. Правила за индивидуален учебен план за студенти (не докторанти) не са открити. Има Център за кариерно развитие и следдипломна квалификация (консултации, база със свободни работни места и стажове) и публичен регистър на организации за преддипломни стажове и практики.",
+      "careerCenterUrl": "https://my.uacg.bg/page/karierno-razvitie",
+      "sourceUrls": [
+        "https://ksk.uacg.bg/assets/files/pravilnik.pdf",
+        "https://my.uacg.bg/page/karierno-razvitie",
+        "https://my.uacg.bg/page/stazove-i-praktiki"
+      ]
+    },
+    "checkedAt": "2026-12-02",
+    "sourceUrls": [
+      "https://uacg.bg/page/kandidatstvai",
+      "https://ksk.uacg.bg/",
+      "https://ksk.uacg.bg/assets/files/pravilnik.pdf",
+      "https://my.uacg.bg/page/obshhezitiya-i-zali-za-xranene",
+      "https://uacg.bg/page/taksi"
+    ]
+  },
+  {
+    "code": "AMVR",
+    "name": "Академия на МВР",
+    "city": "sofia",
+    "country": "BG",
+    "website": "https://www.mvr.bg/academy",
+    "admissionsUrl": "https://www.mvr.bg/academy/%D0%BF%D1%80%D0%B8%D0%B5%D0%BC/%D1%83%D1%87%D0%B5%D0%B1%D0%BD%D0%B0-%D0%B4%D0%B5%D0%B9%D0%BD%D0%BE%D1%81%D1%82/%D0%BF%D1%80%D0%B8%D0%B5%D0%BC-%D0%BA%D1%83%D1%80%D1%81%D0%B0%D0%BD%D1%82%D0%B8-%D0%B8-%D1%81%D1%82%D1%83%D0%B4%D0%B5%D0%BD%D1%82%D0%B8",
+    "dorms": {
+      "available": true,
+      "summary": "Академията на МВР осигурява на курсантите общежитие за целия срок на обучение (ЧЗВ на АМВР). За студентите (задочно обучение, служители на МВР) няма информация за общежитие.",
+      "places": null,
+      "pricePerMonthEur": {
+        "min": null,
+        "max": null,
+        "year": "2026/2027",
+        "note": "Цена не е публикувана."
+      },
+      "eligibility": "Курсанти (редовна форма, държавна поръчка на МВР).",
+      "howToApply": null,
+      "sourceUrls": [
+        "https://www.mvr.bg/academy/%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B5%D0%BD-%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80/%D0%BF%D1%80%D0%B5%D1%81%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80/%D1%87%D0%B5%D1%81%D1%82%D0%BE-%D0%B7%D0%B0%D0%B4%D0%B0%D0%B2%D0%B0%D0%BD%D0%B8-%D0%B2%D1%8A%D0%BF%D1%80%D0%BE%D1%81%D0%B8/%D0%BC%D0%BE%D0%B3%D0%B0-%D0%BB%D0%B8-%D0%B4%D0%B0-%D0%BF%D0%BE%D0%BB%D0%B7%D0%B2%D0%B0%D0%BC-%D0%BE%D0%B1%D1%89%D0%B5%D0%B6%D0%B8%D1%82%D0%B8%D0%B5-%D0%BF%D0%BE-%D0%B2%D1%80%D0%B5%D0%BC%D0%B5-%D0%BD%D0%B0-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%D1%82%D0%BE-%D1%81%D0%B8"
+      ]
+    },
+    "workStudy": {
+      "forms": ["редовна", "задочна"],
+      "summary": "Курсантите учат само редовно (статут на курсант, безплатно обучение, месечна стипендия, след завършване 10-годишен договор за служба в МВР). Бакалавърско задочно обучение има само за служители на МВР и на служби за сигурност и обществен ред (ППООР, Публична администрация, Пожарна и аварийна безопасност). Гражданите, които не са служители, могат да кандидатстват само като курсанти. Правила за индивидуален учебен план не са проверени; кариерен център не е открит.",
+      "careerCenterUrl": null,
+      "sourceUrls": [
+        "https://www.mvr.bg/academy/%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B5%D0%BD-%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80/%D0%BF%D1%80%D0%B5%D1%81%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80/%D1%87%D0%B5%D1%81%D1%82%D0%BE-%D0%B7%D0%B0%D0%B4%D0%B0%D0%B2%D0%B0%D0%BD%D0%B8-%D0%B2%D1%8A%D0%BF%D1%80%D0%BE%D1%81%D0%B8/%D0%BC%D0%BE%D0%B3%D0%B0-%D0%BB%D0%B8-%D0%B4%D0%B0-%D1%83%D1%87%D0%B0-%D0%B7%D0%B0%D0%B4%D0%BE%D1%87%D0%BD%D0%BE",
+        "https://www.mvr.bg/academy/%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B5%D0%BD-%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80/%D0%BF%D1%80%D0%B5%D1%81%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80/%D1%87%D0%B5%D1%81%D1%82%D0%BE-%D0%B7%D0%B0%D0%B4%D0%B0%D0%B2%D0%B0%D0%BD%D0%B8-%D0%B2%D1%8A%D0%BF%D1%80%D0%BE%D1%81%D0%B8/%D0%BA%D0%BE%D0%BB%D0%BA%D0%BE-%D1%81%D1%82%D1%80%D1%83%D0%B2%D0%B0-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%D1%82%D0%BE",
+        "https://www.mvr.bg/academy/%D0%BF%D1%80%D0%B8%D0%B5%D0%BC/%D1%83%D1%87%D0%B5%D0%B1%D0%BD%D0%B0-%D0%B4%D0%B5%D0%B9%D0%BD%D0%BE%D1%81%D1%82/%D0%BE%D0%BA%D1%81-%D0%B1%D0%B0%D0%BA%D0%B0%D0%BB%D0%B0%D0%B2%D1%8A%D1%80"
+      ]
+    },
+    "checkedAt": "2026-12-02",
+    "sourceUrls": [
+      "https://www.mvr.bg/academy/%D0%BF%D1%80%D0%B8%D0%B5%D0%BC/%D1%83%D1%87%D0%B5%D0%B1%D0%BD%D0%B0-%D0%B4%D0%B5%D0%B9%D0%BD%D0%BE%D1%81%D1%82/%D0%BF%D1%80%D0%B8%D0%B5%D0%BC-%D0%BA%D1%83%D1%80%D1%81%D0%B0%D0%BD%D1%82%D0%B8-%D0%B8-%D1%81%D1%82%D1%83%D0%B4%D0%B5%D0%BD%D1%82%D0%B8",
+      "https://www.mvr.bg/academy/%D0%BF%D1%80%D0%B8%D0%B5%D0%BC/%D1%83%D1%87%D0%B5%D0%B1%D0%BD%D0%B0-%D0%B4%D0%B5%D0%B9%D0%BD%D0%BE%D1%81%D1%82/%D0%BE%D0%BA%D1%81-%D0%B1%D0%B0%D0%BA%D0%B0%D0%BB%D0%B0%D0%B2%D1%8A%D1%80",
+      "https://www.mvr.bg/academy/%D0%BF%D1%80%D0%B8%D0%B5%D0%BC/%D1%83%D1%87%D0%B5%D0%B1%D0%BD%D0%B0-%D0%B4%D0%B5%D0%B9%D0%BD%D0%BE%D1%81%D1%82/%D0%BE%D0%BA%D1%81-%D0%B1%D0%B0%D0%BA%D0%B0%D0%BB%D0%B0%D0%B2%D1%8A%D1%80/%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F-%D0%B8-%D1%80%D0%B5%D0%B4-%D0%B7%D0%B0-%D0%BA%D0%B0%D0%BD%D0%B4%D0%B8%D0%B4%D0%B0%D1%82%D1%81%D1%82%D0%B2%D0%B0%D0%BD%D0%B5",
+      "https://www.mvr.bg/academy/%D0%BF%D1%80%D0%B8%D0%B5%D0%BC/%D1%83%D1%87%D0%B5%D0%B1%D0%BD%D0%B0-%D0%B4%D0%B5%D0%B9%D0%BD%D0%BE%D1%81%D1%82/%D0%BE%D0%BA%D1%81-%D0%B1%D0%B0%D0%BA%D0%B0%D0%BB%D0%B0%D0%B2%D1%8A%D1%80/baloobr_2021",
+      "https://www.mvr.bg/upload/4745/%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-2.pdf",
+      "https://strategy.bg/files/pc/1775118416_sRMl7apa.pdf",
+      "https://www.mvr.bg/academy/%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B5%D0%BD-%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80/%D0%BF%D1%80%D0%B5%D1%81%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80/%D1%87%D0%B5%D1%81%D1%82%D0%BE-%D0%B7%D0%B0%D0%B4%D0%B0%D0%B2%D0%B0%D0%BD%D0%B8-%D0%B2%D1%8A%D0%BF%D1%80%D0%BE%D1%81%D0%B8/%D0%BC%D0%BE%D0%B3%D0%B0-%D0%BB%D0%B8-%D0%B4%D0%B0-%D0%BF%D0%BE%D0%BB%D0%B7%D0%B2%D0%B0%D0%BC-%D0%BE%D0%B1%D1%89%D0%B5%D0%B6%D0%B8%D1%82%D0%B8%D0%B5-%D0%BF%D0%BE-%D0%B2%D1%80%D0%B5%D0%BC%D0%B5-%D0%BD%D0%B0-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%D1%82%D0%BE-%D1%81%D0%B8",
+      "https://www.mvr.bg/academy/%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B5%D0%BD-%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80/%D0%BF%D1%80%D0%B5%D1%81%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80/%D1%87%D0%B5%D1%81%D1%82%D0%BE-%D0%B7%D0%B0%D0%B4%D0%B0%D0%B2%D0%B0%D0%BD%D0%B8-%D0%B2%D1%8A%D0%BF%D1%80%D0%BE%D1%81%D0%B8/%D0%BA%D0%BE%D0%BB%D0%BA%D0%BE-%D1%81%D1%82%D1%80%D1%83%D0%B2%D0%B0-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%D1%82%D0%BE",
+      "https://www.mvr.bg/academy/%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B5%D0%BD-%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80/%D0%BF%D1%80%D0%B5%D1%81%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80/%D1%87%D0%B5%D1%81%D1%82%D0%BE-%D0%B7%D0%B0%D0%B4%D0%B0%D0%B2%D0%B0%D0%BD%D0%B8-%D0%B2%D1%8A%D0%BF%D1%80%D0%BE%D1%81%D0%B8/%D0%BC%D0%BE%D0%B3%D0%B0-%D0%BB%D0%B8-%D0%B4%D0%B0-%D1%83%D1%87%D0%B0-%D0%B7%D0%B0%D0%B4%D0%BE%D1%87%D0%BD%D0%BE",
+      "https://www.mvr.bg/academy/%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B5%D0%BD-%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80/%D0%BF%D1%80%D0%B5%D1%81%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80/%D0%BA%D0%BE%D0%BD%D1%82%D0%B0%D0%BA%D1%82%D0%B8"
+    ]
+  },
+  {
+    "code": "SA",
+    "name": "Стопанска академия „Димитър А. Ценов“",
+    "city": "svishtov",
+    "country": "BG",
+    "website": "https://www.uni-svishtov.bg/",
+    "admissionsUrl": "https://www.uni-svishtov.bg/bg/admission/bachelor",
+    "dorms": {
+      "available": true,
+      "summary": "Студентско общежитие Блок 1 на ул. „Цанко Церковски“ № 11А с 300 легла; реновирани единични и двойни стаи със собствен санитарен възел, електромер и водомер, пропускателен режим и безплатен денонощен паркинг.",
+      "places": 300,
+      "pricePerMonthEur": {
+        "min": 36,
+        "max": 100,
+        "year": "2026/2027",
+        "note": "Редовно обучение, държавна поръчка: 36 € (двойна стая) / 75 € (единична), без ток и вода. Редовно обучение срещу заплащане: 75 € / 100 €, без ток и вода. Задочно (за времето на очните занятия): 65 € / 85 €, с включени ток и вода. Редовните студенти плащат тока и водата по отделните си уреди."
+      },
+      "eligibility": "Студенти и докторанти с жилищни нужди в Свищов (без собствено или предоставено жилище в града) и без наказание „отстраняване от общежитие“. Класиране по успеха от предходната година; за първокурсниците – по бала от приема. Без класиране се настаняват напр. студенти с починал родител, от многодетни семейства, с 70%+ намалена работоспособност, отгледани в институции, родители на непълнолетни деца.",
+      "howToApply": "Комплект документи (купува се от Академичната книжарница) се подава във Фронт офис „Обслужване на студенти“, Факултетски корпус, ет. 1 – за 2026/2027 до 15.09.2026 г. Справки: (0631) 66 222; резервации в Блок 1 – 0889 404 482.",
+      "sourceUrls": [
+        "https://www.uni-svishtov.bg/bg/student-resources/aktualno/studentski-obshtezhitiya",
+        "https://www.uni-svishtov.bg/bg/admission/bachelor/info"
+      ]
+    },
+    "workStudy": {
+      "forms": ["редовна", "задочна", "дистанционна"],
+      "summary": "За КСК 2027 бакалаврите се обучават в редовна форма (държавна поръчка и срещу заплащане) и в задочна и дистанционна форма срещу заплащане; в задочна и дистанционна форма се предлагат част от специалностите. Правилникът за учебния процес допуска гъвкав изпитен график и облекчено посещение само за определени групи (напр. бременни студентки и майки на деца до 6 г.) и предсрочно завършване по индивидуален план в платеното обучение; право на свободно посещение само поради работа не е посочено. Има Кариерен център с безплатно кариерно консултиране и обяви за работа и стажове.",
+      "careerCenterUrl": "https://www.uni-svishtov.bg/bg/student-resources/karierno-konsultirane",
+      "sourceUrls": [
+        "https://www.uni-svishtov.bg/bg/admission/bachelor/majors",
+        "https://www.uni-svishtov.bg/portal/file/Pravilnik_Priem_26.pdf",
+        "https://www.uni-svishtov.bg/portal/file/Pravilnik_OUP_261.pdf",
+        "https://www.uni-svishtov.bg/bg/student-resources/rabota-i-stazhove"
+      ]
+    },
+    "checkedAt": "2026-12-02",
+    "sourceUrls": [
+      "https://www.uni-svishtov.bg/bg/admission/bachelor/majors",
+      "https://www.uni-svishtov.bg/bg/admission/bachelor/bakalavar-obrazuvane-na-bala-za-uchastie-v-klasirane",
+      "https://www.uni-svishtov.bg/portal/file/Pravilnik_Priem_26.pdf"
+    ]
+  },
+  {
+    "code": "SHU",
+    "name": "Шуменски университет „Епископ Константин Преславски“",
+    "city": "shumen",
+    "country": "BG",
+    "website": "https://shu.bg/",
+    "admissionsUrl": "https://www.shu.bg/admission/priem-sled-sredno-obrazovanie/",
+    "dorms": {
+      "available": true,
+      "summary": "Студентски общежития с капацитет над 800 легла, стопанисвани от ССО ЕАД – клон Шумен; стаите са реновирани през 2022 г., има денонощна охрана и пропускателен режим, безплатен паркинг и столово хранене.",
+      "places": null,
+      "pricePerMonthEur": {
+        "min": null,
+        "max": null,
+        "year": "2026/2027",
+        "note": "Месечният наем не е публикуван; по страницата „Общежитие“ наемът се плаща на домакинката в съответния блок. Капацитетът е „над 800 легла“ (без точен брой)."
+      },
+      "eligibility": "Право на общежитие имат студенти в редовна форма, държавна поръчка (справочник 2026). По заповедта за 2026/2027 студентите извън местата, субсидирани от държавата, могат да бъдат настанени само ако останат свободни места. Класирането е по успех или по кандидатстудентски бал; документи за доход не се изискват.",
+      "howToApply": "Заявление-декларация (по образец от сайта) със заверен успех или кандидатстудентски бал; за 2026/2027 се подаваше от 06.07 до 25.08.2026 в Корпус 3, ет. 3, каб. 310/311 или в Центъра по кандидатстудентска дейност при записване. Преди настаняване: уверение от студентската канцелария и 2 снимки; настанителната заповед се попълва и заверява в Корпус 3, каб. 311 и 310.",
+      "sourceUrls": [
+        "https://www.shu.bg/students/obshtezhitie/",
+        "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/students/obshtezhitie/zapoved-SO_2026-2027.pdf",
+        "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Spravochnici/Spravochnik%202026%20g..pdf"
+      ]
+    },
+    "workStudy": {
+      "forms": ["редовна", "задочна"],
+      "summary": "Бакалавърските специалности са в редовна форма; задочно се предлагат Английска филология, Българска филология (само платено), Връзки с обществеността (само платено), Икономика (само платено), Софтуерно инженерство, Социални дейности и Инженерна логистика. Правила за индивидуален учебен план не са проверени. Има Център за кариерно развитие (обяви за стажове и работа, включително свободни места от бюрата по труда в Североизточна България).",
+      "careerCenterUrl": "https://career.shu.bg/",
+      "sourceUrls": [
+        "https://www.shu.bg/admission/priem-sled-sredno-obrazovanie/",
+        "https://career.shu.bg/"
+      ]
+    },
+    "checkedAt": "2026-12-02",
+    "sourceUrls": [
+      "https://www.shu.bg/admission/priem-sled-sredno-obrazovanie/",
+      "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/pravilnici%202026/ppsso_2026-2027.pdf",
+      "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Spravochnici/Spravochnik%202026%20g..pdf",
+      "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf",
+      "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-profBakPL%20i%20bakPL-2026-2027.pdf",
+      "https://www.shu.bg/students/obshtezhitie/",
+      "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/students/obshtezhitie/zapoved-SO_2026-2027.pdf",
+      "https://career.shu.bg/"
+    ]
+  },
+  {
+    "code": "NBU",
+    "name": "Нов български университет",
+    "city": "sofia",
+    "country": "BG",
+    "website": "https://www.nbu.bg/",
+    "admissionsUrl": "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie",
+    "dorms": {
+      "available": false,
+      "summary": "НБУ няма собствени общежития. Има партньорства с организации за студентско настаняване (Kitchen 59, Aviva Living, Flatimo.bg, Forrent.bg, UniDorm); студентите договарят условията директно с тях.",
+      "places": null,
+      "pricePerMonthEur": {
+        "min": null,
+        "max": null,
+        "year": "2026/2027",
+        "note": "Цените при партньорите не са публикувани на сайта на НБУ."
+      },
+      "eligibility": null,
+      "howToApply": "Директно при партньорите на НБУ (вж. страницата „Студентско настаняване“).",
+      "sourceUrls": ["https://www.nbu.bg/bg/students/studentsko-nastanqvane"]
+    },
+    "workStudy": {
+      "forms": ["редовна", "дистанционна"],
+      "summary": "Бакалавърските програми са в редовна форма, а 10 от тях и в дистанционна (ДО); университетът препоръчва дистанционната форма на работещите. Възможни са индивидуални програми. Има система за студентски труд и стаж в университетските звена (почасово, 1,84 €/ч. за есенния семестър 2026/2027) и Център за кариерно развитие.",
+      "careerCenterUrl": "https://www.nbu.bg/bg/alumni/centyr-za-karierno-razvitie",
+      "sourceUrls": [
+        "https://www.nbu.bg/bg/kandidat-studenti/naj-chesto-zadavani-vyprosi",
+        "https://www.nbu.bg/bg/students/studentski-trud-i-stazh",
+        "https://www.nbu.bg/bg/alumni/centyr-za-karierno-razvitie",
+        "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022"
+      ]
+    },
+    "checkedAt": "2026-12-02",
+    "sourceUrls": [
+      "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie",
+      "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022",
+      "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/klasirane-i-baloobrazuvane",
+      "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/top-i-specializirani-izpiti",
+      "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/zapisvane-i-taksi-za-obuchenie",
+      "https://www.nbu.bg/bg/students/studentsko-nastanqvane"
+    ]
+  },
+  {
+    "code": "SWU",
+    "name": "Югозападен университет „Неофит Рилски“",
+    "city": "blagoevgrad",
+    "country": "BG",
+    "website": "https://www.swu.bg",
+    "admissionsUrl": "https://www.swu.bg/bg/prospectivestbg/admse",
+    "dorms": {
+      "available": true,
+      "summary": "Две студентски общежития с общо 900 места и един студентски стол. Общежитие № 1 е в ремонт (за 2026/2027 не се приемат желания за него); към 16.11.2026 няма свободни места в общежитие № 2.",
+      "places": 900,
+      "pricePerMonthEur": {
+        "min": null,
+        "max": null,
+        "year": "2026/2027",
+        "note": "Месечният наем е определен със заповед (PDF), но тя е сканирано изображение и сумите не могат да се прочетат автоматично – за ръчна проверка: https://www.swu.bg/images/documents/housing/zap_housing_0926.pdf"
+      },
+      "eligibility": "Студенти, докторанти и специализанти в редовна форма с жилищни нужди в Благоевград. На общо основание: II–V курс по държавна поръчка с успех поне Добър (4,00) и без невзети изпити. По право, без класиране: сираци, студенти с 70%+ увреждане, отгледани в институции, от многодетни семейства, студентски семейства, редовни докторанти и др.",
+      "howToApply": "Онлайн заявление (stud.swu.bg/StudentRequests/Web). За 2026/2027: първокурсници 11.07–25.08.2026; II–V курс 22.06–22.07.2026. Документите по право се изпращат по имейл или на адрес УК-1, стая 114А.",
+      "sourceUrls": [
+        "https://www.swu.bg/bg/studentsbg/housingbg",
+        "https://www.swu.bg/bg/housing2627n",
+        "https://www.swu.bg/images/documents/regular/Spravochnik_26-27__WEB_new.pdf"
+      ]
+    },
+    "workStudy": {
+      "forms": ["редовна", "задочна"],
+      "summary": "Бакалаврите се обучават в редовна и задочна форма (4 години); справочникът споменава и дистанционна форма. Студентите могат да придобият втора специалност в рамките на същата степен, а при някои специалности – да завършат в съкратен срок. Правила за индивидуален план за работещи не са проверени. Има Център за кариерно развитие (стажове, „Дни на кариерата“).",
+      "careerCenterUrl": "https://career.swu.bg/sppbg/abspbg",
+      "sourceUrls": [
+        "https://www.swu.bg/images/documents/regular/Spravochnik_26-27__WEB_new.pdf",
+        "https://www.swu.bg/images/documents/regular/Scoring_2026.pdf"
+      ]
+    },
+    "checkedAt": "2026-12-02",
+    "sourceUrls": [
+      "https://www.swu.bg/bg/prospectivestbg/admse",
+      "https://www.swu.bg/images/documents/regular/Scoring_2026.pdf",
+      "https://www.swu.bg/images/documents/regular/Spravochnik_26-27__WEB_new.pdf",
+      "https://www.swu.bg/bg/studentsbg/housingbg"
+    ]
+  },
+  {
+    "code": "UCTM",
+    "name": "Химикотехнологичен и металургичен университет",
+    "city": "sofia",
+    "website": "https://uctm.edu",
+    "admissionsUrl": "https://uctm.edu/bg/case-study/bakalavur",
+    "dorms": {
+      "available": true,
+      "summary": "Над 1500 легла в блокове № 20, 37, 42А и 60Б в Студентски град. Блокове 20, 37 и 42А са за несемейни студенти – стаи с 3 легла (докторанти и, по възможност, отлични студенти от горните курсове – по двама); блок 60Б (боксониери и гарсониери) е за семейни, гарсониери има и в бл. 20. Общежитията са с охрана, контролиран достъп и вендинг машини. Редовните студенти могат да живеят целогодишно, задочните – по време на очните занятия.",
+      "places": 1500,
+      "pricePerMonthEur": {
+        "min": null,
+        "max": null,
+        "year": "2026/2027",
+        "note": "Месечният наем не е публикуван като текст (Правилникът за вътрешния ред в СО за 2026 е сканиран PDF). По реда за настаняване 2025/2026 при настаняване се плащат наемът за септември, такса за зимния семестър 20 лв., чип и адресна карта 10 лв. и депозит за стаята 150–200 лв.; наемите се определят с участието на Студентския съвет."
+      },
+      "eligibility": "Дирекция „Студентски общежития“ класира кандидатите по Правилника за управление, стопанисване и ползване на студентските общежития на ХТМУ; преференции за сираци, хора с увреждания, семейни студенти с деца и др. Първокурсниците се класират отделно (класирането за 2025/2026 е обявено на 17.09.2025).",
+      "howToApply": "Заявление за настаняване (за новоприети, несемейни) – по образец от сайта, изпраща се онлайн на имейла на Дирекция СО (kazi_krastev@abv.bg). След класирането: плащане в касата (ст. 434, Ректорат), после при управителя на блока с бележките, две снимки, лична карта и адресна карта. За 2025/2026 настаняването на първокурсници беше 23.09–01.10.2025; ненастанените до 01.10 губят правото си за годината.",
+      "sourceUrls": [
+        "https://uctm.edu/bg/career/hostels-info",
+        "https://mmu2.uctm.edu/uctm/downloads/social_d/red_nastaniavane_2025.pdf",
+        "https://mmu2.uctm.edu/uctm/umo/priem/Spravochnik_26-27.pdf"
+      ]
+    },
+    "workStudy": {
+      "forms": ["редовна", "задочна"],
+      "summary": "Правилникът за прием 2026 обхваща редовна и задочна форма; по справочника 2026/2027 почти всички бакалавърски специалности са и задочни (само редовни са „Зелени технологии“, „Химично инженерство (на немски език)“ и „Химично и биохимично инженерство (на френски език)“). Годишната такса за държавна поръчка е еднаква за двете форми (500 € за новоприети през 2026/2027). Деканатът за продължаващо и дистанционно обучение предлага платено паралелно обучение вечер (след втори курс). Има Кариерен център с форуми на фирми и стажове. Правила за индивидуален учебен план не са проверени.",
+      "careerCenterUrl": "https://mmu2.uctm.edu/career/",
+      "sourceUrls": [
+        "https://mmu2.uctm.edu/uctm/downloads/norm_docs/2026/prav_bak_mag_sled_sredno_obr_2026_final_AS11022026.pdf",
+        "https://mmu2.uctm.edu/uctm/umo/priem/Spravochnik_26-27.pdf",
+        "https://mmu2.uctm.edu/uctm/downloads/norm_docs/2026/zap_taksi_01072026/zap_taksi_2026-2027.pdf"
+      ]
+    },
+    "checkedAt": "2026-12-02",
+    "sourceUrls": [
+      "https://mmu2.uctm.edu/uctm/downloads/norm_docs/2026/prav_bak_mag_sled_sredno_obr_2026_final_AS11022026.pdf",
+      "https://uctm.edu/bg/case-study/bakalavur",
+      "https://mmu2.uctm.edu/uctm/umo/priem/Spravochnik_26-27.pdf",
+      "https://mmu2.uctm.edu/uctm/downloads/norm_docs/2026/zap_taksi_01072026/zap_taksi_2026-2027.pdf",
+      "https://uctm.edu/bg/career/hostels-info"
+    ]
+  },
+  {
+    "code": "LTU",
+    "name": "Лесотехнически университет",
+    "city": "sofia",
+    "website": "https://ltu.bg",
+    "admissionsUrl": "https://ltu.bg/прием/",
+    "dorms": {
+      "available": true,
+      "summary": "Сектор „Студентски общежития“ (ССО) стопанисва блокове 21А, 21Б и 60А (Студентски град) – всеки с управител и портиерна; директорът на ССО е в бл. 21А, ст. 105. Брой легла не е публикуван на страницата.",
+      "places": null,
+      "pricePerMonthEur": {
+        "min": null,
+        "max": null,
+        "year": "2026/2027",
+        "note": "Наемите не са публикувани на страницата за общежития; заповедта за такси 2026/2027 съдържа само такси за обучение и кандидатстване."
+      },
+      "eligibility": null,
+      "howToApply": "Не е описано на сайта; справки в ССО (бл. 21А, тел. +359 2 423 39 24, +359 2 862 78 90).",
+      "sourceUrls": ["https://ltu.bg/обучение/студентски-общежития/"]
+    },
+    "workStudy": {
+      "forms": ["редовна", "задочна"],
+      "summary": "По правилника за прием 2026/2027 задочно се учат „Горско стопанство“, „Технология на дървесината и мебелите“, „Екология и опазване на околната среда“, „Агрономство“, „Растителна защита“ и „Планинско земеделие“ (8 семестъра редовно, 10 задочно); останалите специалности са само редовни. Държавната такса за задочно е в повечето специалности равна на редовната (за V курс задочно – 150 €/семестър). Отделен кариерен център: career.ltu.bg. Правила за индивидуален учебен план не са проверени.",
+      "careerCenterUrl": "https://career.ltu.bg/",
+      "sourceUrls": [
+        "https://ltu.bg/wp-content/uploads/2026/UO/Website_Pravilnik_bach_2026.pdf",
+        "https://ltu.bg/wp-content/uploads/zap_taxes_2026-2027_website.pdf"
+      ]
+    },
+    "checkedAt": "2026-12-02",
+    "sourceUrls": [
+      "https://ltu.bg/wp-content/uploads/2026/UO/Website_Pravilnik_bach_2026.pdf",
+      "https://ltu.bg/прием/балообразуване/",
+      "https://ltu.bg/прием/",
+      "https://ltu.bg/wp-content/uploads/zap_taxes_2026-2027_website.pdf",
+      "https://ltu.bg/обучение/студентски-общежития/",
+      "https://ltu.bg/прием/контакти/"
+    ]
+  },
+  {
+    "code": "AU",
+    "name": "Аграрен университет – Пловдив",
+    "city": "plovdiv",
+    "country": "BG",
+    "website": "https://www.au-plovdiv.bg/",
+    "admissionsUrl": "https://www.au-plovdiv.bg/прием-на-студенти-и-докторанти/окс-бакалавър",
+    "dorms": {
+      "available": true,
+      "summary": "Три студентски общежития до учебните корпуси с над 800 легла, плюс хранителен комплекс в кампуса на бул. „Менделеев“ 12.",
+      "places": null,
+      "pricePerMonthEur": {
+        "min": null,
+        "max": null,
+        "year": null,
+        "note": "Цените не са открити. Връзката „Общежития“ в сайта на АУ води към https://austudents.eu/accomodations/, а този адрес не се отваряше при проверката (домейнът не се откриваше).",
+        "sourceUrl": "https://www.au-plovdiv.bg/университетски-кампус"
+      },
+      "eligibility": null,
+      "howToApply": null,
+      "sourceUrls": ["https://www.au-plovdiv.bg/университетски-кампус"]
+    },
+    "workStudy": {
+      "forms": ["редовна", "задочна"],
+      "summary": "Правилникът за прием 2027/2028 обявява редовно и задочно обучение. Бакалавърската програма трае 4 години в редовна и 5 години в задочна форма. Задочно се предлагат всички специалности освен „Агрономство (Декоративно градинарство и озеленяване)“. Отделни правила за работещи студенти или за индивидуален учебен план не са открити. Има Център за кариерно развитие и връзки с бизнеса. Той дава кариерни консултации, обяви за стажове и работа и организира фирмени представяния.",
+      "careerCenterUrl": "https://www.au-plovdiv.bg/центрове-и-звена/център-за-кариерно-развитие-и-връзки-с-бизнеса",
+      "sourceUrls": [
+        "https://www.au-plovdiv.bg/docs/ksk/2027/4-Правилник-за-прием-2027-2028.pdf",
+        "https://www.au-plovdiv.bg/прием-на-студенти-и-докторанти/окс-бакалавър/специалности",
+        "https://www.au-plovdiv.bg/центрове-и-звена/център-за-кариерно-развитие-и-връзки-с-бизнеса"
+      ]
+    },
+    "checkedAt": "2026-12-02",
+    "sourceUrls": [
+      "https://www.au-plovdiv.bg/прием-на-студенти-и-докторанти/окс-бакалавър",
+      "https://www.au-plovdiv.bg/прием-на-студенти-и-докторанти/окс-бакалавър/справочник",
+      "https://www.au-plovdiv.bg/docs/ksk/2027/4-Правилник-за-прием-2027-2028.pdf"
+    ]
+  },
+  {
+    "code": "UFT",
+    "name": "Университет по хранителни технологии – Пловдив",
+    "city": "plovdiv",
+    "country": "BG",
+    "website": "https://uft-plovdiv.bg/",
+    "admissionsUrl": "https://uft-plovdiv.bg/bakalavri/",
+    "dorms": {
+      "available": true,
+      "summary": "Студентските общежития „Марица“ имат пет блока. Страницата на общежитията посочва 1123 легла, а справочникът за кандидат-студенти 2026/2027 – „пет студентски общежития с 1500 легла“. Отоплението, водата и токът са включени в месечния наем. Страницата рекламира и новооткрито общежитие близо до учебните корпуси с общи кухни, перални, бърз интернет и охрана 24/7.",
+      "places": 1123,
+      "pricePerMonthEur": {
+        "min": 45,
+        "max": 64,
+        "year": "2026",
+        "note": "Месечен наем за редовни студенти в държавна поръчка: 45–46 € в блокове 4 и 5, 55–57 € в блок 1, 58–60 € в блок 2 и 62–64 € в блок 3. Цената зависи от площта на стаята (19 или 24–25 кв. м). Без субсидия (например ако живееш сам в стая) наемът е 81–99 €. За кръгли сираци, хора със 70%+ увреждане и майки с три деца наемът е 21–35 €. Депозитът е 6 € на семестър. Заповед № 46 от 22.01.2026 г. е в сила от 01.02.2026 г.",
+        "sourceUrl": "https://uft-plovdiv.bg/site_files/file/STUD_OB/2026/НАЕМ%202026.pdf"
+      },
+      "eligibility": "Право имат редовните студенти в държавна поръчка. Първокурсниците се класират по бала от приема и по дохода. Средният месечен доход на член от семейството трябва да е до 920 €. В горните курсове класирането е по успех (поне 4,50 и най-много един условен изпит) или по успех и доход. Без класиране се настаняват студентски семейства, сираци, хора от многодетни семейства, хора със 70%+ увреждане, отгледаните в институции и самотни родители.",
+      "howToApply": "Първокурсниците подават документите в УХТ в един от трите периода: 06–08.07, 13–15.07 или 20–22.07.2026. Нужни са заявление-декларация (Приложение 2.1 или 2.2), уверение от учебния отдел и удостоверение за брутните доходи на родителите за последните 6 месеца. Настаняването на първи курс е на 17.09.2026. Студентите от II–IV курс подават документи в СО „Марица“ – 3, стая 101, от 01.09 до 10.09.2026. Справки: 032/603-657 и 032/603-891.",
+      "sourceUrls": [
+        "https://uft-plovdiv.bg/obshtejitiq/",
+        "https://uft-plovdiv.bg/site_files/file/STUD_OB/2026/НАЕМ%202026.pdf",
+        "https://uft-plovdiv.bg/site_files/file/STUD_OB/2026/ДОКУМЕНТИ_СО-2026%20г..pdf",
+        "https://uft-plovdiv.bg/site_files/file/STUD_OB/2026/КРИТЕРИИ-2026г..pdf"
+      ]
+    },
+    "workStudy": {
+      "forms": ["редовна", "задочна"],
+      "summary": "Приемът е в редовна и задочна форма, като формата се посочва в заявлението. Редовното обучение може да е с модулна организация на учебния процес (чл. 41 от правилника за учебната дейност). Кандидатите за задочна форма могат да учат и в редовна модулна форма. Работещите на трудов договор, чиято длъжност отговаря на специалността, се състезават помежду си за до 40% от местата в задочна форма (чл. 20, ал. 2–3). Справочникът не казва кои специалности имат задочна форма. Центърът по качество и кариерно развитие публикува обяви за работа, стажове и стипендии от фирми.",
+      "careerCenterUrl": "https://uft-plovdiv.bg/karierno-razvitie/",
+      "sourceUrls": [
+        "https://uft-plovdiv.bg/site_files/file/KSK2026/Справочник%20КСК_2026_F.pdf",
+        "https://uft-plovdiv.bg/karierno-razvitie/"
+      ]
+    },
+    "checkedAt": "2026-12-02",
+    "sourceUrls": [
+      "https://uft-plovdiv.bg/bakalavri/",
+      "https://uft-plovdiv.bg/kandidat-studenti/",
+      "https://uft-plovdiv.bg/site_files/file/KSK2026/Справочник%20КСК_2026_F.pdf"
+    ]
   }
 ]

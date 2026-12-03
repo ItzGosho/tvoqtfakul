@@ -1,0 +1,108 @@
+{
+  "code": "AMVR",
+  "checkedAt": "2026-12-02",
+  "contacts": {
+    "admissionsEmail": "academy@mvr.bg",
+    "admissionsPhone": "+359 2 982 9238",
+    "admissionsPhonesOther": [
+      "+359 2 982 9314",
+      "+359 2 982 9236",
+      "+359 2 982 9212"
+    ],
+    "admissionsUrl": "https://www.mvr.bg/academy/%D0%BF%D1%80%D0%B8%D0%B5%D0%BC/%D1%83%D1%87%D0%B5%D0%B1%D0%BD%D0%B0-%D0%B4%D0%B5%D0%B9%D0%BD%D0%BE%D1%81%D1%82/%D0%BF%D1%80%D0%B8%D0%B5%D0%BC-%D0%BA%D1%83%D1%80%D1%81%D0%B0%D0%BD%D1%82%D0%B8-%D0%B8-%D1%81%D1%82%D1%83%D0%B4%D0%B5%D0%BD%D1%82%D0%B8",
+    "address": "София, бул. „Александър Малинов“ № 1",
+    "facebook": "https://www.facebook.com/academy.mvr.bg",
+    "note": "Имейлът е общият на Академията (academy@mvr.bg); телефоните са „за информация и въпроси, свързани с приема“. Работно време 08:00–12:00 и 12:30–16:30.",
+    "sourceUrl": "https://www.mvr.bg/academy/%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B5%D0%BD-%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80/%D0%BF%D1%80%D0%B5%D1%81%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80/%D0%BA%D0%BE%D0%BD%D1%82%D0%B0%D0%BA%D1%82%D0%B8"
+  },
+  "dormPrices": {
+    "min": null,
+    "max": null,
+    "currency": null,
+    "per": "месец",
+    "year": "2026/2027",
+    "note": "Общежитие се осигурява на курсантите за целия срок на обучение; цена не е публикувана.",
+    "sourceUrl": "https://www.mvr.bg/academy/%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B5%D0%BD-%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80/%D0%BF%D1%80%D0%B5%D1%81%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80/%D1%87%D0%B5%D1%81%D1%82%D0%BE-%D0%B7%D0%B0%D0%B4%D0%B0%D0%B2%D0%B0%D0%BD%D0%B8-%D0%B2%D1%8A%D0%BF%D1%80%D0%BE%D1%81%D0%B8/%D0%BC%D0%BE%D0%B3%D0%B0-%D0%BB%D0%B8-%D0%B4%D0%B0-%D0%BF%D0%BE%D0%BB%D0%B7%D0%B2%D0%B0%D0%BC-%D0%BE%D0%B1%D1%89%D0%B5%D0%B6%D0%B8%D1%82%D0%B8%D0%B5-%D0%BF%D0%BE-%D0%B2%D1%80%D0%B5%D0%BC%D0%B5-%D0%BD%D0%B0-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%D1%82%D0%BE-%D1%81%D0%B8"
+  },
+  "workAndStudy": {
+    "forms": [
+      "редовна",
+      "задочна"
+    ],
+    "individualPlan": {
+      "available": null,
+      "summary": "Не е проверено.",
+      "sourceUrl": null
+    },
+    "note": "Курсантите – само редовно; задочно бакалавърско обучение – само за служители на МВР, ГД „Охрана“, ГД „Изпълнение на наказанията“, МО и служби за сигурност/обществен ред (чл. 20, 20а от Наредба № 8121з-273)."
+  },
+  "fees": {
+    "summary": "Обучението на курсантите е безплатно (държавна поръчка на МВР), с месечна стипендия и задължение за 10-годишен договор за служба в МВР след завършване. Годишните такси за обучение на студентите (задочно) „ще бъдат публикувани след издаване на министерската заповед“ – към 02.12.2026 не са публикувани на страницата. Такса за кандидатстване за ОКС „бакалавър“: 15 € (30 лв.). Такса за медицинските изследвания на кандидат-курсантите в МИ-МВР: 31 €.",
+    "byDirection": [
+      {
+        "directionCode": "9.1",
+        "stateFundedPerYear": 0,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Курсанти (ППООР, Гранична полиция): безплатно. Такса за студенти (задочно ППООР) не е публикувана.",
+        "sourceUrl": "https://www.mvr.bg/academy/%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B5%D0%BD-%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80/%D0%BF%D1%80%D0%B5%D1%81%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80/%D1%87%D0%B5%D1%81%D1%82%D0%BE-%D0%B7%D0%B0%D0%B4%D0%B0%D0%B2%D0%B0%D0%BD%D0%B8-%D0%B2%D1%8A%D0%BF%D1%80%D0%BE%D1%81%D0%B8/%D0%BA%D0%BE%D0%BB%D0%BA%D0%BE-%D1%81%D1%82%D1%80%D1%83%D0%B2%D0%B0-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%D1%82%D0%BE",
+        "paidSourceUrl": "https://www.mvr.bg/academy/%D0%BF%D1%80%D0%B8%D0%B5%D0%BC/%D1%83%D1%87%D0%B5%D0%B1%D0%BD%D0%B0-%D0%B4%D0%B5%D0%B9%D0%BD%D0%BE%D1%81%D1%82/%D0%BE%D0%BA%D1%81-%D0%B1%D0%B0%D0%BA%D0%B0%D0%BB%D0%B0%D0%B2%D1%8A%D1%80/bankovi_smetki_taksi_2019"
+      },
+      {
+        "directionCode": "5.7",
+        "stateFundedPerYear": 0,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Курсанти (Пожарна и аварийна безопасност): безплатно. Такса за студенти (задочно) не е публикувана.",
+        "sourceUrl": "https://www.mvr.bg/academy/%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B5%D0%BD-%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80/%D0%BF%D1%80%D0%B5%D1%81%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80/%D1%87%D0%B5%D1%81%D1%82%D0%BE-%D0%B7%D0%B0%D0%B4%D0%B0%D0%B2%D0%B0%D0%BD%D0%B8-%D0%B2%D1%8A%D0%BF%D1%80%D0%BE%D1%81%D0%B8/%D0%BA%D0%BE%D0%BB%D0%BA%D0%BE-%D1%81%D1%82%D1%80%D1%83%D0%B2%D0%B0-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%D1%82%D0%BE",
+        "paidSourceUrl": "https://www.mvr.bg/academy/%D0%BF%D1%80%D0%B8%D0%B5%D0%BC/%D1%83%D1%87%D0%B5%D0%B1%D0%BD%D0%B0-%D0%B4%D0%B5%D0%B9%D0%BD%D0%BE%D1%81%D1%82/%D0%BE%D0%BA%D1%81-%D0%B1%D0%B0%D0%BA%D0%B0%D0%BB%D0%B0%D0%B2%D1%8A%D1%80/bankovi_smetki_taksi_2019"
+      },
+      {
+        "directionCode": "3.7",
+        "stateFundedPerYear": null,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Публична администрация е само задочно за служители; таксите не са публикувани.",
+        "sourceUrl": "https://www.mvr.bg/academy/%D0%BF%D1%80%D0%B8%D0%B5%D0%BC/%D1%83%D1%87%D0%B5%D0%B1%D0%BD%D0%B0-%D0%B4%D0%B5%D0%B9%D0%BD%D0%BE%D1%81%D1%82/%D0%BE%D0%BA%D1%81-%D0%B1%D0%B0%D0%BA%D0%B0%D0%BB%D0%B0%D0%B2%D1%8A%D1%80/bankovi_smetki_taksi_2019"
+      }
+    ],
+    "sourceUrl": "https://www.mvr.bg/academy/%D0%BF%D1%80%D0%B8%D0%B5%D0%BC/%D1%83%D1%87%D0%B5%D0%B1%D0%BD%D0%B0-%D0%B4%D0%B5%D0%B9%D0%BD%D0%BE%D1%81%D1%82/%D0%BE%D0%BA%D1%81-%D0%B1%D0%B0%D0%BA%D0%B0%D0%BB%D0%B0%D0%B2%D1%8A%D1%80/bankovi_smetki_taksi_2019"
+  },
+  "scholarships": {
+    "summary": "Курсантите получават ежемесечни стипендии по време на обучението (размер не е посочен в ЧЗВ).",
+    "sourceUrl": "https://www.mvr.bg/academy/%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B5%D0%BD-%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80/%D0%BF%D1%80%D0%B5%D1%81%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80/%D1%87%D0%B5%D1%81%D1%82%D0%BE-%D0%B7%D0%B0%D0%B4%D0%B0%D0%B2%D0%B0%D0%BD%D0%B8-%D0%B2%D1%8A%D0%BF%D1%80%D0%BE%D1%81%D0%B8/%D0%BA%D0%BE%D0%BB%D0%BA%D0%BE-%D1%81%D1%82%D1%80%D1%83%D0%B2%D0%B0-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%D1%82%D0%BE"
+  },
+  "erasmus": {
+    "available": true,
+    "summary": "АМВР участва в „Еразъм+“ с курсантска/студентска мобилност и има списък с партньори по програмата (броят не е преброен).",
+    "sourceUrl": "https://www.mvr.bg/academy/%D0%B4%D0%B5%D0%B9%D0%BD%D0%BE%D1%81%D1%82%D0%B8/%D0%BC%D0%B5%D0%B6%D0%B4%D1%83%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D0%B0-%D0%B4%D0%B5%D0%B9%D0%BD%D0%BE%D1%81%D1%82/erasm/dvustranni_spor"
+  },
+  "careerCenter": {
+    "available": null,
+    "summary": "Не е открит кариерен център – курсантите се разпределят на служба в МВР по 10-годишен договор.",
+    "url": null,
+    "sourceUrl": "https://www.mvr.bg/academy/%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B5%D0%BD-%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80/%D0%BF%D1%80%D0%B5%D1%81%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80/%D1%87%D0%B5%D1%81%D1%82%D0%BE-%D0%B7%D0%B0%D0%B4%D0%B0%D0%B2%D0%B0%D0%BD%D0%B8-%D0%B2%D1%8A%D0%BF%D1%80%D0%BE%D1%81%D0%B8/%D0%BA%D0%BE%D0%BB%D0%BA%D0%BE-%D1%81%D1%82%D1%80%D1%83%D0%B2%D0%B0-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%D1%82%D0%BE"
+  },
+  "studentLife": {
+    "sport": "Център за бойна подготовка и спорт; спортен комплекс „Раковски“, стрелкови комплекс „Гео Милев“, тенис база „Борисова градина“, СЦ „Герена“; курсантите участват в състезания (кикбокс, самбо, волейбол, пожароприложен спорт и др.).",
+    "clubs": null,
+    "canteen": null,
+    "sourceUrl": "https://www.mvr.bg/academy/%D0%B4%D0%B5%D0%B9%D0%BD%D0%BE%D1%81%D1%82%D0%B8/%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%BD%D0%B0-%D0%B4%D0%B5%D0%B9%D0%BD%D0%BE%D1%81%D1%82/%D0%BA%D1%83%D0%BB%D1%82%D1%83%D1%80%D0%B0-%D0%B8-%D1%81%D0%BF%D0%BE%D1%80%D1%82"
+  },
+  "accessibility": {
+    "summary": null,
+    "sourceUrl": null
+  },
+  "gaps": [
+    "Цена на общежитието",
+    "Такси за задочно обучение 2026/2027 (министерска заповед не е публикувана на страницата)",
+    "Размер на курсантската стипендия",
+    "Индивидуален учебен план",
+    "Кариерен център",
+    "Достъпност за хора с увреждания",
+    "Столова / клубове"
+  ]
+}

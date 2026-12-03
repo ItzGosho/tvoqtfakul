@@ -1,0 +1,118 @@
+{
+  "code": "SA",
+  "checkedAt": "2026-12-02",
+  "contacts": {
+    "admissionsEmail": "ksk@uni-svishtov.bg",
+    "admissionsPhone": "0885 090 009",
+    "admissionsPhoneCallCenter": "0883 433 663",
+    "admissionsUrl": "https://www.uni-svishtov.bg/bg/admission/bachelor",
+    "address": "5250 Свищов, ул. „Ем. Чакъров“ № 2 (Кандидатстудентски център)",
+    "sourceUrl": "https://www.uni-svishtov.bg/bg/admission/bachelor/bakalavar-obrazuvane-na-bala-za-uchastie-v-klasirane",
+    "relatedSourceUrls": [
+      "https://www.uni-svishtov.bg/bg/admission/bachelor/kontakti-ksk-tsentar",
+      "https://www.uni-svishtov.bg/portal/file/Pravilnik_Priem_26.pdf"
+    ]
+  },
+  "dormPrices": {
+    "min": 36,
+    "max": 100,
+    "currency": "EUR",
+    "per": "месец",
+    "year": "2026/2027",
+    "note": "Блок 1 (300 легла). Редовно, държавна поръчка: 36 € двойна / 75 € единична стая, без ток и вода; редовно срещу заплащане: 75 € / 100 €, без ток и вода; задочно (по време на очните занятия): 65 € / 85 € с включени ток и вода. Документи до 15.09.2026 във Фронт офис „Обслужване на студенти“.",
+    "sourceUrl": "https://www.uni-svishtov.bg/bg/student-resources/aktualno/studentski-obshtezhitiya"
+  },
+  "workAndStudy": {
+    "forms": [
+      "редовна",
+      "задочна",
+      "дистанционна"
+    ],
+    "individualPlan": {
+      "available": true,
+      "summary": "Индивидуален план в Правилника за учебния процес е предвиден за предсрочно завършване в платеното обучение (след взети изпити за първите 2 години, с такси за целия срок; чл. 38). Гъвкав изпитен график и облекчено посещение по решение на декана – за определени групи, напр. бременни студентки и студентки-майки на деца до 6 г. в редовна форма (чл. 47); за работещи студенти отделно право не е посочено.",
+      "sourceUrl": "https://www.uni-svishtov.bg/portal/file/Pravilnik_OUP_261.pdf"
+    },
+    "note": "Работещите обикновено избират задочна или дистанционна форма (само срещу заплащане). Задочна форма няма в 5 специалности (Бизнес статистика и анализи, Индустриален бизнес и предприемачество, Бизнес икономика, Туристически бизнес и мениджмънт, ФБДЗ на руски), а дистанционна – в 5 (Макроикономика, Стопанско управление, Международен бизнес, Туристически бизнес и мениджмънт, ФБДЗ на руски), по учебните планове на страниците на специалностите."
+  },
+  "fees": {
+    "summary": "Таксите се утвърждават от Министерския съвет по предложение на Академичния съвет. За прием 2026/2027 годишната такса за държавна поръчка (редовно) е 360 € (180 € на семестър) и в двете направления. Срещу заплащане (годишно): „Икономика“ – редовно 1732 €, задочно 660 €, дистанционно 800 €; „Администрация и управление“ – редовно 1240 €, задочно 660 €, дистанционно 800 €. Обучение на чужд език срещу заплащане: редовно 1900 €, задочно и дистанционно 1500 € годишно. Платените такси могат да се разсрочат на 2 вноски на семестър. Таксите за КСК 2027 (2027/2028) още не са публикувани.",
+    "byDirection": [
+      {
+        "directionCode": "3.7",
+        "stateFundedPerYear": 360,
+        "paidPerYear": 1240,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Държавна поръчка – 180 € на семестър (редовно). Срещу заплащане: редовно 1240 € (620 € на семестър), задочно 660 €, дистанционно 800 €.",
+        "sourceUrl": "https://www.uni-svishtov.bg/bg/admission/bachelor/bakalavar-obrazuvane-na-bala-za-uchastie-v-klasirane/taksi-za-obuchenie-priem-bakalavar"
+      },
+      {
+        "directionCode": "3.8",
+        "stateFundedPerYear": 360,
+        "paidPerYear": 1732,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Държавна поръчка – 180 € на семестър (редовно). Срещу заплащане: редовно 1732 € (866 € на семестър), задочно 660 €, дистанционно 800 €. Специалностите на чужд език: редовно 1900 €, задочно/дистанционно 1500 €.",
+        "sourceUrl": "https://www.uni-svishtov.bg/bg/admission/bachelor/bakalavar-obrazuvane-na-bala-za-uchastie-v-klasirane/taksi-za-obuchenie-priem-bakalavar"
+      }
+    ],
+    "applicationFee": {
+      "amount": 35,
+      "currency": "EUR",
+      "note": "КСК 2027: 35 € за кандидатстване с един изпит или с ДЗИ, +15 € за всеки следващ изпит, 50 € за ДЗИ и конкурсен изпит; с ОКИМ – без такса. Освободени: 70%+ увреждане, кръгли сираци до 26 г., майки с 3+ деца, близнаци и др.",
+      "sourceUrl": "https://www.uni-svishtov.bg/bg/admission/bachelor/apply-bachelor/taksi"
+    },
+    "relatedSourceUrls": [
+      "https://www.uni-svishtov.bg/bg/education/bachelor/taksi-za-obuchenie",
+      "https://www.uni-svishtov.bg/bg/admission/bachelor/majors"
+    ],
+    "sourceUrl": "https://www.uni-svishtov.bg/bg/admission/bachelor/bakalavar-obrazuvane-na-bala-za-uchastie-v-klasirane/taksi-za-obuchenie-priem-bakalavar"
+  },
+  "scholarships": {
+    "summary": "Държавни стипендии (ПМС № 90/2000) за редовни студенти в държавна поръчка: социална (напр. без двама родители, с 50%+ увреждане, родители на деца до 6 г.; изплаща се 12 месеца, вкл. в I семестър на I курс), „по успех и доход“ (успех поне 4,00 и доход на член от семейството до 998,75 € месечно) и „за успех“ (успех 5,70–6,00). Освен социалната, стипендия се дава от втория семестър, за 5 месеца на семестър. Размерът се определя от ректора за всеки семестър по предложение на Студентския съвет (сума не е публикувана в правилата). Документите се подават на хартия (молба-декларация). Сайтът обявява и външни стипендии (БНБ, „Буров“, фонд „Кацарови“ и др.).",
+    "sourceUrl": "https://www.uni-svishtov.bg/portal/getFile/37/%D0%9F%D0%A0%D0%90%D0%92%D0%98%D0%9B%D0%90_%D0%A1%D0%A2%D0%98%D0%9F%D0%95%D0%9D%D0%94%D0%98%D0%98_%2009-2026-p.pdf",
+    "relatedSourceUrls": [
+      "https://www.uni-svishtov.bg/bg/student-resources/aktualno/studentski-stipendii_1921",
+      "https://www.uni-svishtov.bg/bg/student-resources/rabota-i-stazhove"
+    ]
+  },
+  "erasmus": {
+    "available": true,
+    "summary": "Студенти от всички специалности и форми могат да учат или да карат практика в чужбина: дългосрочно (2–12 месеца) или краткосрочно смесено (5–30 дни физически + виртуална част), до 12 месеца общо за цикъл. Има допълнителна подкрепа за „зелен“ транспорт и за участници с по-малко възможности. Партньори по „Еразъм+“ има в над 20 европейски държави (напр. Германия, Гърция, Испания, Италия, Полша, Румъния, Турция), както и в държави извън програмата (напр. Албания, Сърбия, Грузия, Молдова). Точният брой партньори не е преброен надеждно.",
+    "url": "https://www.uni-svishtov.bg/bg/international-affairs/mezhdunarodna-deynost-erazam-plus",
+    "sourceUrl": "https://www.uni-svishtov.bg/bg/international-affairs/mezhdunarodna-deynost-erazam-plus/studentska-mobilnost",
+    "relatedSourceUrls": [
+      "https://www.uni-svishtov.bg/bg/international-affairs/mezhdunarodna-deynost-erazam-plus/mezhdunarodna-deynost-partnyori-po-erazam"
+    ]
+  },
+  "careerCenter": {
+    "available": true,
+    "summary": "Кариерен център с безплатно индивидуално и групово кариерно консултиране за студенти, завършили и кандидат-студенти (CV, мотивационно писмо, интервю); регистрира фирми работодатели и обявява работни места и стажове (раздел „Работа и стажове“). Провеждат се „Икономически дни на кариерата“ (2026).",
+    "url": "https://www.uni-svishtov.bg/bg/student-resources/karierno-konsultirane",
+    "sourceUrl": "https://www.uni-svishtov.bg/bg/student-resources/karierno-konsultirane",
+    "relatedSourceUrls": [
+      "https://www.uni-svishtov.bg/bg/student-resources/rabota-i-stazhove"
+    ]
+  },
+  "studentLife": {
+    "sport": "Студентско туристическо дружество „Академик“ – около 30 похода и пътувания годишно.",
+    "clubs": "Студентски дом на културата: фолклорен ансамбъл, представителен студентски театър, изложби; Студентски съвет.",
+    "canteen": null,
+    "sourceUrl": "https://www.uni-svishtov.bg/bg/student-resources/studentski-savet/studentski-dom-na-kulturata",
+    "relatedSourceUrls": [
+      "https://www.uni-svishtov.bg/bg/student-resources/studentski-savet/std-akademik-svishtov"
+    ]
+  },
+  "accessibility": {
+    "summary": null,
+    "sourceUrl": null
+  },
+  "gaps": [
+    "accessibility: не е намерена страница за студенти с увреждания / достъпна среда (търсено само в менюто на сайта). Правилникът за прием дава право на устен изпит на незрящи кандидати и такива с медицински причини (чл. 16, ал. 9).",
+    "studentLife.canteen: не е проверено дали има студентски стол.",
+    "scholarships: размерът на стипендиите не е публикуван (определя се от ректора всеки семестър).",
+    "fees: таксите за прием 2027/2028 не са публикувани; дадени са тези за 2026/2027 от страницата на СА (решението на МС не е отваряно).",
+    "erasmus: точният брой партньори не е преброен."
+  ]
+}

@@ -785,3 +785,427 @@ tru-rehabilitator-redovna,7.5,source,high,"https://trakia-uni.bg/wp-content/uplo
 tru-meditsinski-laborant-redovna,7.5,source,high,"https://trakia-uni.bg/wp-content/uploads/2026/08/SPRAV_2026-2027_26.08.26.pdf стр. 6 и 8–32 (раздел „Специалности и професионална реализация“, заглавие „Професионално направление …“)"
 tru-meditsinski-kozmetik-redovna,7.5,source,high,"https://trakia-uni.bg/wp-content/uploads/2026/08/SPRAV_2026-2027_26.08.26.pdf стр. 6 и 8–32 (раздел „Специалности и професионална реализация“, заглавие „Професионално направление …“)"
 tru-meditsinski-optik-redovna,7.5,source,high,"https://trakia-uni.bg/wp-content/uploads/2026/08/SPRAV_2026-2027_26.08.26.pdf стр. 6 и 8–32 (раздел „Специалности и професионална реализация“, заглавие „Професионално направление …“)"
+nsa-sport-trenyor-po-vid-sport-redovna,7.6,source,high,https://nsa.bg/download.php?id=6471 (Приложение № 1 по ПН; кодове 7.6/1.3/7.5/7.4 – списък магистри стр. 30–31)
+nsa-sport-trenyor-po-vid-sport-zadochna,7.6,source,high,https://nsa.bg/download.php?id=6471 (Приложение № 1 по ПН; кодове 7.6/1.3/7.5/7.4 – списък магистри стр. 30–31)
+nsa-sport-trenyor-po-boyno-prilozhna-fizicheska-podgotovka-i-ohranitel-redovna,7.6,source,high,https://nsa.bg/download.php?id=6471 (Приложение № 1 по ПН; кодове 7.6/1.3/7.5/7.4 – списък магистри стр. 30–31)
+nsa-sport-trenyor-po-boyno-prilozhna-fizicheska-podgotovka-i-sport-v-ba-i-mvr-zadochna,7.6,source,high,https://nsa.bg/download.php?id=6471 (Приложение № 1 по ПН; кодове 7.6/1.3/7.5/7.4 – списък магистри стр. 30–31)
+nsa-sport-trenyor-po-konditsionna-podgotovka-redovna,7.6,source,high,https://nsa.bg/download.php?id=6471 (Приложение № 1 по ПН; кодове 7.6/1.3/7.5/7.4 – списък магистри стр. 30–31)
+nsa-adaptirana-fizicheska-aktivnost-i-sport-redovna,7.6,source,high,https://nsa.bg/download.php?id=6471 (Приложение № 1 по ПН; кодове 7.6/1.3/7.5/7.4 – списък магистри стр. 30–31)
+nsa-sporten-menidzhmant-redovna,7.6,source,high,https://nsa.bg/download.php?id=6471 (Приложение № 1 по ПН; кодове 7.6/1.3/7.5/7.4 – списък магистри стр. 30–31)
+nsa-sportna-animatsiya-redovna,7.6,source,high,https://nsa.bg/download.php?id=6471 (Приложение № 1 по ПН; кодове 7.6/1.3/7.5/7.4 – списък магистри стр. 30–31)
+nsa-sport-sporten-komentator-redovna,7.6,source,high,https://nsa.bg/download.php?id=6471 (Приложение № 1 по ПН; кодове 7.6/1.3/7.5/7.4 – списък магистри стр. 30–31)
+nsa-sport-uelnes-i-spa-konsultant-redovna,7.6,source,high,https://nsa.bg/download.php?id=6471 (Приложение № 1 по ПН; кодове 7.6/1.3/7.5/7.4 – списък магистри стр. 30–31)
+nsa-pedagogika-na-obuchenieto-po-fizichesko-vazpitanie-redovna,1.3,source,high,https://nsa.bg/download.php?id=6471 (Приложение № 1 по ПН; кодове 7.6/1.3/7.5/7.4 – списък магистри стр. 30–31)
+nsa-pedagogika-na-obuchenieto-po-fizichesko-vazpitanie-zadochna,1.3,source,high,https://nsa.bg/download.php?id=6471 (Приложение № 1 по ПН; кодове 7.6/1.3/7.5/7.4 – списък магистри стр. 30–31)
+nsa-kineziterapiya-redovna,7.4,source,high,https://nsa.bg/download.php?id=6471 (Приложение № 1 по ПН; кодове 7.6/1.3/7.5/7.4 – списък магистри стр. 30–31)
+nsa-meditsinska-sestra-redovna,7.5,source,high,https://nsa.bg/download.php?id=6471 (Приложение № 1 по ПН; кодове 7.6/1.3/7.5/7.4 – списък магистри стр. 30–31)
+uaceg-arhitektura-redovna,5.7,inferred,high,"https://www.neaa.government.bg/129-profesionalni-napravlenija/453-akreditirani-profesionalni-napravlenija-v-uasg (НАОА: УАСГ има едно акредитирано ПН – 5.7 Архитектура, строителство и геодезия)"
+uaceg-urbanizam-redovna,5.7,inferred,high,"https://www.neaa.government.bg/129-profesionalni-napravlenija/453-akreditirani-profesionalni-napravlenija-v-uasg (НАОА: УАСГ има едно акредитирано ПН – 5.7 Архитектура, строителство и геодезия)"
+uaceg-landshaftna-arhitektura-i-landshaftno-planirane-redovna,5.7,inferred,high,"https://www.neaa.government.bg/129-profesionalni-napravlenija/453-akreditirani-profesionalni-napravlenija-v-uasg (НАОА: УАСГ има едно акредитирано ПН – 5.7 Архитектура, строителство и геодезия)"
+uaceg-stroitelstvo-na-sgradi-i-saorazheniya-redovna,5.7,inferred,high,"https://www.neaa.government.bg/129-profesionalni-napravlenija/453-akreditirani-profesionalni-napravlenija-v-uasg (НАОА: УАСГ има едно акредитирано ПН – 5.7 Архитектура, строителство и геодезия)"
+uaceg-stroitelstvo-na-sgradi-i-saorazheniya-angloezichno-obuchenie-redovna,5.7,inferred,high,"https://www.neaa.government.bg/129-profesionalni-napravlenija/453-akreditirani-profesionalni-napravlenija-v-uasg (НАОА: УАСГ има едно акредитирано ПН – 5.7 Архитектура, строителство и геодезия)"
+uaceg-upravlenie-v-stroitelstvoto-redovna,5.7,inferred,high,"https://www.neaa.government.bg/129-profesionalni-napravlenija/453-akreditirani-profesionalni-napravlenija-v-uasg (НАОА: УАСГ има едно акредитирано ПН – 5.7 Архитектура, строителство и геодезия)"
+uaceg-transportno-stroitelstvo-redovna,5.7,inferred,high,"https://www.neaa.government.bg/129-profesionalni-napravlenija/453-akreditirani-profesionalni-napravlenija-v-uasg (НАОА: УАСГ има едно акредитирано ПН – 5.7 Архитектура, строителство и геодезия)"
+uaceg-transportno-stroitelstvo-zadochna,5.7,inferred,high,"https://www.neaa.government.bg/129-profesionalni-napravlenija/453-akreditirani-profesionalni-napravlenija-v-uasg (НАОА: УАСГ има едно акредитирано ПН – 5.7 Архитектура, строителство и геодезия)"
+uaceg-vodosnabdyavane-i-kanalizatsiya-redovna,5.7,inferred,high,"https://www.neaa.government.bg/129-profesionalni-napravlenija/453-akreditirani-profesionalni-napravlenija-v-uasg (НАОА: УАСГ има едно акредитирано ПН – 5.7 Архитектура, строителство и геодезия)"
+uaceg-vodosnabdyavane-i-kanalizatsiya-zadochna,5.7,inferred,high,"https://www.neaa.government.bg/129-profesionalni-napravlenija/453-akreditirani-profesionalni-napravlenija-v-uasg (НАОА: УАСГ има едно акредитирано ПН – 5.7 Архитектура, строителство и геодезия)"
+uaceg-hidrostroitelstvo-redovna,5.7,inferred,high,"https://www.neaa.government.bg/129-profesionalni-napravlenija/453-akreditirani-profesionalni-napravlenija-v-uasg (НАОА: УАСГ има едно акредитирано ПН – 5.7 Архитектура, строителство и геодезия)"
+uaceg-hidrostroitelstvo-zadochna,5.7,inferred,high,"https://www.neaa.government.bg/129-profesionalni-napravlenija/453-akreditirani-profesionalni-napravlenija-v-uasg (НАОА: УАСГ има едно акредитирано ПН – 5.7 Архитектура, строителство и геодезия)"
+uaceg-inzhenerna-ekologiya-redovna,5.7,inferred,high,"https://www.neaa.government.bg/129-profesionalni-napravlenija/453-akreditirani-profesionalni-napravlenija-v-uasg (НАОА: УАСГ има едно акредитирано ПН – 5.7 Архитектура, строителство и геодезия)"
+uaceg-geodeziya-redovna,5.7,source,high,"https://ksk.uacg.bg/assets/files/pravilnik.pdf (Приложение 3: „акредитирана в професионално направление „Архитектура, строителство и геодезия““)"
+uaceg-ustroystvo-i-upravlenie-na-zemi-i-imoti-redovna,5.7,inferred,high,"https://www.neaa.government.bg/129-profesionalni-napravlenija/453-akreditirani-profesionalni-napravlenija-v-uasg (НАОА: УАСГ има едно акредитирано ПН – 5.7 Архитектура, строителство и геодезия)"
+amvr-protivodeystvie-na-prestapnostta-i-opazvane-na-obshtestveniya-red-redovna,9.1,source,high,"Таблица № 1 към чл. 2, ал. 1 на Наредба № 8121з-273 (проект за изменение, МВР, 02.04.2026) https://strategy.bg/files/pc/1775118416_sRMl7apa.pdf"
+amvr-granichna-politsiya-redovna,9.1,source,high,"Таблица № 1 към чл. 2, ал. 1 на Наредба № 8121з-273 (проект за изменение, МВР, 02.04.2026) https://strategy.bg/files/pc/1775118416_sRMl7apa.pdf"
+amvr-pozharna-i-avariyna-bezopasnost-redovna,5.7,source,high,"Таблица № 1 към чл. 2, ал. 1 на Наредба № 8121з-273 (проект за изменение, МВР, 02.04.2026) https://strategy.bg/files/pc/1775118416_sRMl7apa.pdf"
+sa-agrarna-ikonomika-redovna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-agrarna-ikonomika-zadochna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-agrarna-ikonomika-distantsionna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-biznes-ikonomika-na-angliyski-ezik-redovna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-biznes-ikonomika-na-angliyski-ezik-distantsionna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-biznes-informatika-redovna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-biznes-informatika-zadochna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-biznes-informatika-distantsionna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-biznes-statistika-i-analizi-redovna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-biznes-statistika-i-analizi-distantsionna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-zastrahovane-i-sotsialno-delo-redovna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-zastrahovane-i-sotsialno-delo-zadochna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-zastrahovane-i-sotsialno-delo-distantsionna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-ikonomika-na-turizma-redovna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-ikonomika-na-turizma-zadochna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-ikonomika-na-turizma-distantsionna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-ikonomika-na-targoviyata-redovna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-ikonomika-na-targoviyata-zadochna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-ikonomika-na-targoviyata-distantsionna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-industrialen-biznes-i-predpriemachestvo-redovna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-industrialen-biznes-i-predpriemachestvo-distantsionna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-makroikonomika-redovna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-makroikonomika-zadochna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-marketing-redovna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-marketing-zadochna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-marketing-distantsionna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-mezhdunaroden-biznes-na-angliyski-ezik-redovna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-mezhdunaroden-biznes-na-angliyski-ezik-zadochna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-mezhdunarodni-ikonomicheski-otnosheniya-redovna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-mezhdunarodni-ikonomicheski-otnosheniya-zadochna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-mezhdunarodni-ikonomicheski-otnosheniya-distantsionna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-stopanski-i-finansov-kontrol-redovna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-stopanski-i-finansov-kontrol-zadochna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-stopanski-i-finansov-kontrol-distantsionna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-schetovodstvo-i-kontrol-redovna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-schetovodstvo-i-kontrol-zadochna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-schetovodstvo-i-kontrol-distantsionna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-turisticheski-biznes-i-menidzhmant-na-angliyski-ezik-redovna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-upravlenie-na-proekti-redovna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-upravlenie-na-proekti-zadochna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-upravlenie-na-proekti-distantsionna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-finansi-redovna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-finansi-zadochna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-finansi-distantsionna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-finansi-bankovo-delo-i-zastrahovane-na-ruski-ezik-redovna,3.8,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-publichna-administratsiya-redovna,3.7,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-publichna-administratsiya-zadochna,3.7,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-publichna-administratsiya-distantsionna,3.7,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-stopansko-upravlenie-redovna,3.7,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+sa-stopansko-upravlenie-zadochna,3.7,source,high,https://www.uni-svishtov.bg/bg/admission/bachelor/majors
+shu-pedagogika-na-obuchenieto-po-balgarski-ezik-i-istoriya-redovna,1.3,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-pedagogika-na-obuchenieto-po-istoriya-i-geografiya-redovna,1.3,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-angliyska-filologiya-redovna,2.1,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-angliyska-filologiya-zadochna,2.1,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-balgarska-filologiya-redovna,2.1,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-balgarska-filologiya-zadochna,2.1,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-balgaristika-i-medii-redovna,2.1,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-prilozhna-germanistika-redovna,2.1,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-prilozhna-lingvistika-angliyski-ezik-i-nemski-ezik-redovna,2.1,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-prilozhna-lingvistika-angliyski-ezik-i-ruski-ezik-redovna,2.1,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-ruska-filologiya-s-biznes-komunikatsiya-redovna,2.1,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-turska-filologiya-s-biznes-komunikatsiya-redovna,2.1,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-arheologiya-redovna,2.2,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-istoriya-redovna,2.2,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-teologiya-redovna,2.4,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-vrazki-s-obshtestvenostta-zadochna,3.5,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-profBakPL%20i%20bakPL-2026-2027.pdf (таблица „Такси за платено обучение“ 2026/2027 по професионални направления)
+shu-informatsionni-tehnologii-informatika-i-matematika-redovna,1.3,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-pedagogika-na-obuchenieto-po-ikonomika-i-matematika-redovna,1.3,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-ikonomika-zadochna,3.8,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-profBakPL%20i%20bakPL-2026-2027.pdf (таблица „Такси за платено обучение“ 2026/2027 по професионални направления)
+shu-biznes-matematika-redovna,4.5,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-kompyutaren-dizayn-i-multimediya-redovna,4.6,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-digitalni-tehnologii-i-izkustven-intelekt-redovna,4.6,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-softuerno-inzhenerstvo-redovna,4.6,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-softuerno-inzhenerstvo-zadochna,4.6,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-pedagogika-na-obuchenieto-po-biologiya-i-himiya-redovna,1.3,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-pedagogika-na-obuchenieto-po-geografiya-i-biologiya-redovna,1.3,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-pedagogika-na-obuchenieto-po-prirodni-nauki-redovna,1.3,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-turizam-redovna,3.9,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-profBakPL%20i%20bakPL-2026-2027.pdf (таблица „Такси за платено обучение“ 2026/2027 по професионални направления)
+shu-astronomiya-redovna,4.1,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-meditsinska-himiya-redovna,4.2,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-ekologiya-i-opazvane-na-okolnata-sreda-redovna,4.3,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-ustoychivo-razvitie-i-turizam-redovna,4.3,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-profBakPL%20i%20bakPL-2026-2027.pdf (таблица „Такси за платено обучение“ 2026/2027 по професионални направления)
+shu-geografiya-i-regionalna-politika-redovna,4.4,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-rastitelna-zashtita-redovna,6.2,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-nachalna-uchilishtna-pedagogika-i-chuzhd-ezik-redovna,1.2,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-pedagogika-redovna,1.2,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-preduchilishtna-i-nachalna-uchilishtna-pedagogika-redovna,1.2,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-preduchilishtna-pedagogika-redovna,1.2,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-sotsialna-pedagogika-redovna,1.2,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-spetsialna-pedagogika-redovna,1.2,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-pedagogika-na-obuchenieto-po-izobrazitelno-izkustvo-redovna,1.3,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-pedagogika-na-obuchenieto-po-muzika-redovna,1.3,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-pedagogika-na-obuchenieto-po-tehnika-i-tehnologii-redovna,1.3,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-pedagogika-na-obuchenieto-po-fizichesko-vazpitanie-redovna,1.3,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-sotsialni-deynosti-redovna,3.4,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-sotsialni-deynosti-zadochna,3.4,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-kompyutarni-tehnologii-za-avtomatizatsiya-na-proizvodstvoto-redovna,5.3,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-inteligentni-komunikatsionni-sistemi-i-mrezhi-redovna,5.3,inferred,medium,Няма в таблиците с такси 2026/2027 (нова за 2027); вероятно наследник на „Комуникационни и информационни системи“ (5.3 Комуникационна и компютърна техника) във Факултета по технически науки; https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf
+shu-sistemi-za-sigurnost-redovna,5.3,inferred,medium,Няма в таблиците с такси 2026/2027 (нова за 2027); вероятно наследник на „Сигнално-охранителни системи и сигурност“ (5.3 Комуникационна и компютърна техника) във Факултета по технически науки; https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf
+shu-tehnologii-za-kibersigurnost-redovna,5.3,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-geodeziya-redovna,5.7,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-inzhenerna-logistika-redovna,5.13,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-inzhenerna-logistika-zadochna,5.13,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-nachalna-uchilishtna-pedagogika-i-informatsionni-tehnologii-dobrich-redovna,1.2,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-nachalna-uchilishtna-pedagogika-i-chuzhd-ezik-dobrich-redovna,1.2,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-preduchilishtna-pedagogika-i-chuzhd-ezik-dobrich-redovna,1.2,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+shu-informatika-i-informatsionni-tehnologii-dobrich-redovna,4.6,source,high,https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf (таблица „Държавна такса за обучение“ 2026/2027 по професионални направления)
+nbu-preduchilishtna-i-nachalna-uchilishtna-pedagogika-redovna,1.2,source,high,ПН „Педагогика“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-anglitsistika-angliyski-ezik-kultura-i-literatura-redovna,2.1,source,high,ПН „Филология“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-anglitsistika-angliyski-ezik-kultura-i-literatura-distantsionna,2.1,source,high,ПН „Филология“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-arabistika-arabski-ezik-kultura-i-literatura-redovna,2.1,source,high,ПН „Филология“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-balgaristika-balgarski-ezik-kultura-i-literatura-redovna,2.1,source,high,ПН „Филология“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-germanistika-s-vtori-chuzhd-ezik-angliyski-redovna,2.1,source,high,ПН „Филология“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-ispanistika-s-vtori-chuzhd-ezik-angliyski-redovna,2.1,source,high,ПН „Филология“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-prilozhni-chuzhdi-ezitsi-za-administratsiya-i-upravlenie-na-angliyski-i-vtori-chuzhd-ezik-redovna,2.1,source,high,ПН „Филология“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-prilozhni-chuzhdi-ezitsi-za-administratsiya-i-upravlenie-na-angliyski-i-vtori-chuzhd-ezik-distantsionna,2.1,source,high,ПН „Филология“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-rusistika-s-vtori-chuzhd-ezik-angliyski-redovna,2.1,source,high,ПН „Филология“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-egiptologiya-egipetski-ezik-kultura-i-literatura-redovna,2.2,source,high,ПН „История и археология“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-istoriya-i-arheologiya-redovna,2.2,source,high,ПН „История и археология“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-istoriya-i-arheologiya-distantsionna,2.2,source,high,ПН „История и археология“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-filosofiya-redovna,2.3,source,high,ПН „Философия“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-filosofiya-distantsionna,2.3,source,high,ПН „Философия“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-antropologiya-redovna,3.1,source,high,"ПН „Социология, антропология и науки за културата“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022"
+nbu-sotsiologiya-redovna,3.1,source,high,"ПН „Социология, антропология и науки за културата“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022"
+nbu-psihologiya-redovna,3.2,source,high,ПН „Психология“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-psihologiya-na-angliyski-ezik-redovna,3.2,source,high,ПН „Психология“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-mezhdunarodna-politika-na-frenski-ezik-redovna,3.3,source,high,ПН „Политически науки“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-politikata-i-obshtestvoto-na-angliyski-ezik-redovna,3.3,source,high,ПН „Политически науки“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-politicheski-nauki-redovna,3.3,source,high,ПН „Политически науки“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-sotsialna-rabota-redovna,3.4,source,high,ПН „Социални дейности“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-vrazki-s-obshtestvenostta-redovna,3.5,source,high,ПН „Обществени комуникации и информационни науки“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-zhurnalistika-redovna,3.5,source,high,ПН „Обществени комуникации и информационни науки“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-pravo-redovna,3.6,source,high,ПН „Право“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-publichna-administratsiya-redovna,3.7,source,high,ПН „Администрация и управление“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-upravlenie-na-biznesa-i-predpriemachestvo-redovna,3.7,source,high,ПН „Администрация и управление“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-upravlenie-na-biznesa-i-predpriemachestvo-distantsionna,3.7,source,high,ПН „Администрация и управление“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-marketing-redovna,3.8,source,high,ПН „Икономика“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-marketing-distantsionna,3.8,source,high,ПН „Икономика“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-schetovodstvo-i-kontroling-redovna,3.8,source,high,ПН „Икономика“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-schetovodstvo-i-kontroling-distantsionna,3.8,source,high,ПН „Икономика“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-finansi-redovna,3.8,source,high,ПН „Икономика“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-finansi-distantsionna,3.8,source,high,ПН „Икономика“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-biznes-ikonomika-savmestna-programa-s-universiteta-v-york-redovna,3.8,source,high,ПН „Икономика“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-turizam-redovna,3.9,source,high,ПН „Туризъм“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-turizam-distantsionna,3.9,source,high,ПН „Туризъм“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-biologiya-obshta-i-prilozhna-redovna,4.3,source,high,ПН „Биологически науки“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-kletachna-biologiya-i-virusologiya-redovna,4.3,source,high,ПН „Биологически науки“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-ekologiya-i-opazvane-na-okolnata-sreda-redovna,4.4,source,high,ПН „Науки за земята“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-ekologiya-i-opazvane-na-okolnata-sreda-distantsionna,4.4,source,high,ПН „Науки за земята“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-informatika-redovna,4.6,source,high,ПН „Информатика и компютърни науки“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-informatsionni-tehnologii-redovna,4.6,source,high,ПН „Информатика и компютърни науки“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-mrezhovi-tehnologii-na-angliyski-ezik-redovna,4.6,source,high,ПН „Информатика и компютърни науки“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-multimediya-i-kompyutarna-grafika-redovna,4.6,source,high,ПН „Информатика и компютърни науки“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-kibertehnologii-i-izkustven-intelekt-redovna,5.3,source,high,ПН „Комуникационна и компютърна техника“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-telekomunikatsii-i-kompyutarni-tehnologii-redovna,5.3,source,high,ПН „Комуникационна и компютърна техника“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-arhitektura-redovna,5.7,source,high,"ПН „Архитектура, строителство и геодезия“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022"
+nbu-logopediya-redovna,7.4,source,high,ПН „Обществено здраве“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-izkustvoznanie-i-artmenidzhmant-redovna,8.1,source,high,ПН „Теория на изкуствата“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-vizualni-izkustva-redovna,8.2,source,high,ПН „Изобразително изкуство“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-interioren-dizayn-redovna,8.2,source,high,ПН „Изобразително изкуство“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-moda-redovna,8.2,source,high,ПН „Изобразително изкуство“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-ueb-dizayn-i-grafichna-reklama-redovna,8.2,source,high,ПН „Изобразително изкуство“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-muzika-redovna,8.3,source,high,ПН „Музикално и танцово изкуство“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-animatsionno-kino-redovna,8.4,source,high,ПН „Театрално и филмово изкуство“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-grafichen-dizayn-redovna,8.4,source,high,ПН „Театрално и филмово изкуство“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-kino-i-televiziya-redovna,8.4,source,high,ПН „Театрално и филмово изкуство“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-reklama-redovna,8.4,source,high,ПН „Театрално и филмово изкуство“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-teatar-redovna,8.4,source,high,ПН „Театрално и филмово изкуство“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-fotografiya-i-videografiya-redovna,8.4,source,high,ПН „Театрално и филмово изкуство“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+nbu-grazhdanska-i-korporativna-sigurnost-redovna,9.1,source,high,ПН „Национална сигурност“ в списъка „Бакалавърски програми 2027/2028“ https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/bakalavyrski-programi-2021-2022
+swu-finansi-redovna,3.8,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-finansi-zadochna,3.8,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-schetovodstvo-i-kontrol-redovna,3.8,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-schetovodstvo-i-kontrol-zadochna,3.8,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-biznes-marketing-i-reklama-redovna,3.8,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-biznes-marketing-i-reklama-zadochna,3.8,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-ikonomika-na-publichnata-sfera-redovna,3.8,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-mezhdunaroden-biznes-redovna,3.8,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-sotsialna-pedagogika-redovna,1.2,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-sotsialna-pedagogika-zadochna,1.2,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-spetsialna-pedagogika-redovna,1.2,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-spetsialna-pedagogika-zadochna,1.2,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-preduchilishtna-i-nachalna-uchilishtna-pedagogika-redovna,1.2,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-preduchilishtna-i-nachalna-uchilishtna-pedagogika-zadochna,1.2,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-preduchilishtna-pedagogika-i-chuzhd-ezik-redovna,1.2,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-nachalna-uchilishtna-pedagogika-i-chuzhd-ezik-redovna,1.2,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-pedagogika-na-obuchenieto-po-matematika-informatika-i-informatsionni-tehnologii-redovna,1.3,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-pedagogika-na-obuchenieto-po-matematika-informatika-i-informatsionni-tehnologii-zadochna,1.3,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-pedagogika-na-obuchenieto-po-fizika-i-matematika-redovna,1.3,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-pedagogika-na-obuchenieto-po-tehnologii-i-predpriemachestvo-redovna,1.3,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-pedagogika-na-obuchenieto-po-tehnologii-i-predpriemachestvo-zadochna,1.3,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-pedagogika-na-obuchenieto-po-himiya-i-fizika-redovna,1.3,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-pedagogika-na-obuchenieto-po-himiya-i-chovekat-i-prirodata-redovna,1.3,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-pedagogika-na-obuchenieto-po-geografiya-i-istoriya-redovna,1.3,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-pedagogika-na-obuchenieto-po-balgarski-ezik-i-chuzhd-ezik-ruski-redovna,1.3,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-pedagogika-na-obuchenieto-po-balgarski-ezik-i-chuzhd-ezik-gratski-redovna,1.3,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-pedagogika-na-obuchenieto-po-balgarski-ezik-i-chuzhd-ezik-kitayski-redovna,1.3,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-pedagogika-na-obuchenieto-po-balgarski-ezik-i-chuzhd-ezik-angliyski-redovna,1.3,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-balgarska-filologiya-redovna,2.1,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-balgarska-filologiya-zadochna,2.1,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-angliyska-filologiya-redovna,2.1,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-angliyski-ezik-prevod-i-komunikatsii-redovna,2.1,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-chuzhd-ezik-ruski-nemski-ili-frenski-i-vtori-chuzhd-ezik-angliyski-i-biznes-administratsiya-redovna,2.1,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-prilozhna-lingvistika-angliyski-ezik-i-frenski-ezik-redovna,2.1,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-prilozhna-lingvistika-angliyski-ezik-i-nemski-ezik-redovna,2.1,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-prilozhna-lingvistika-angliyski-ezik-i-gratski-ezik-redovna,2.1,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-prilozhna-lingvistika-angliyski-ezik-i-ruski-ezik-redovna,2.1,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-angliyski-ezik-i-etnologiya-redovna,2.1,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-kulturologiya-i-kulturen-menidzhmant-redovna,3.1,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-kultura-i-medii-redovna,3.1,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-kultura-i-kulturen-turizam-redovna,3.1,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-istoriya-redovna,2.2,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-istoriya-i-arheologiya-redovna,2.2,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-arhivistika-i-informatsionna-sigurnost-redovna,2.2,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-vrazki-s-obshtestvenostta-redovna,3.5,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-sotsialni-deynosti-redovna,3.4,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-sotsialni-deynosti-zadochna,3.4,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-filosofiya-redovna,2.3,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-filosofiya-zadochna,2.3,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-sotsiologiya-redovna,3.1,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-sotsiologiya-zadochna,3.1,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-psihologiya-redovna,3.2,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-psihologiya-zadochna,3.2,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-politologiya-redovna,3.3,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-mezhdunarodni-otnosheniya-redovna,3.3,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-pravo-redovna,3.6,inferred,high,Няма в списъка с бакалавърски програми (ОКС „магистър“); ПН 3.6 Право по ПМС 125/2002
+swu-pravo-zadochna,3.6,inferred,high,Няма в списъка с бакалавърски програми (ОКС „магистър“); ПН 3.6 Право по ПМС 125/2002
+swu-publichna-administratsiya-redovna,3.7,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-publichna-administratsiya-zadochna,3.7,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-biznes-menidzhmant-i-predpriemachestvo-redovna,3.7,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-biznes-menidzhmant-i-predpriemachestvo-zadochna,3.7,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-turizam-redovna,3.9,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-ustoychiv-turizam-redovna,3.9,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-optichni-tehnologii-redovna,4.1,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-fizika-redovna,4.1,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-meditsinska-fizika-redovna,4.1,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-himiya-redovna,4.2,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-meditsinska-himiya-redovna,4.2,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-ekologiya-i-opazvane-na-okolnata-sreda-redovna,4.4,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-geografiya-i-regionalna-politika-redovna,4.4,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-teritorialno-razvitie-i-ustoychiva-ikonomika-redovna,4.4,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-matematika-redovna,4.5,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-informatika-redovna,4.6,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-informatsionni-sistemi-i-tehnologii-redovna,4.6,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-kompyutarni-sistemi-i-tehnologii-redovna,5.3,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-kompyutarni-sistemi-i-tehnologii-zadochna,5.3,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-informatsionni-i-komunikatsionni-tehnologii-redovna,5.3,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-informatsionni-i-komunikatsionni-tehnologii-zadochna,5.3,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-prilozhni-elektronni-sistemi-redovna,5.2,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-inteligentni-biznes-sistemi-i-logistika-redovna,5.3,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-dizayn-i-tehnologii-za-obleklo-i-tekstil-redovna,5.1,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-logopediya-redovna,7.4,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-kineziterapiya-redovna,7.4,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-meditsinska-sestra-redovna,7.5,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-akusherka-redovna,7.5,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-lekarski-asistent-redovna,7.5,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-natsionalna-sigurnost-redovna,9.1,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-fizichesko-vazpitanie-i-sport-redovna,1.3,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-sport-redovna,7.6,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-pedagogika-na-muzikalnoto-izkustvo-redovna,1.3,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-izpalnitelsko-izkustvo-narodni-instrumenti-ili-narodno-peene-redovna,8.3,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-izpalnitelsko-izkustvo-pop-i-dzhaz-redovna,8.3,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-elektronni-tehnologii-v-muzikata-redovna,8.3,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-pedagogika-na-obuchenieto-po-izobrazitelno-izkustvo-redovna,1.3,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-moda-redovna,8.2,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-balgarska-narodna-horeografiya-redovna,8.3,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-savremenna-horeografiya-redovna,8.3,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-aktyorsko-maystorstvo-redovna,8.4,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-produtsentstvo-v-razvlekatelnite-industrii-i-audio-vizualni-izkustva-redovna,8.4,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-filmovo-i-televizionno-operatorstvo-redovna,8.4,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-filmov-i-televizionen-montazh-redovna,8.4,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+swu-filmova-i-televizionna-rezhisura-redovna,8.4,source,high,https://www.swu.bg/bg/prospectivestbg/admse/82-bprogrammescat/101-bprogramsbgart
+uctm-avtomatika-i-informatsionni-tehnologii-redovna,5.2,source,high,"https://mmu2.uctm.edu/uctm/downloads/norm_docs/2026/prav_bak_mag_sled_sredno_obr_2026_final_AS11022026.pdf (чл. 5, т. 2 и чл. 7: ДЗИ по информатика/ИТ „за специалностите от професионално направление 5.2“) + https://uctm.edu/bg/case-study/bakalavur"
+uctm-avtomatika-i-informatsionni-tehnologii-zadochna,5.2,source,high,"https://mmu2.uctm.edu/uctm/downloads/norm_docs/2026/prav_bak_mag_sled_sredno_obr_2026_final_AS11022026.pdf (чл. 5, т. 2 и чл. 7: ДЗИ по информатика/ИТ „за специалностите от професионално направление 5.2“) + https://uctm.edu/bg/case-study/bakalavur"
+uctm-biomateriali-za-prilozheniya-v-meditsinata-redovna,5.6,inferred,medium,https://uctm.edu/bg/case-study/bakalavur
+uctm-biomateriali-za-prilozheniya-v-meditsinata-zadochna,5.6,inferred,medium,https://uctm.edu/bg/case-study/bakalavur
+uctm-bioproduktovo-inzhenerstvo-hartiya-i-opakovki-redovna,5.10,inferred,high,https://uctm.edu/bg/case-study/bakalavur
+uctm-bioproduktovo-inzhenerstvo-hartiya-i-opakovki-zadochna,5.10,inferred,high,https://uctm.edu/bg/case-study/bakalavur
+uctm-biotehnologii-redovna,5.11,inferred,high,https://uctm.edu/bg/case-study/bakalavur
+uctm-biotehnologii-zadochna,5.11,inferred,high,https://uctm.edu/bg/case-study/bakalavur
+uctm-biotehnologii-na-angliyski-ezik-redovna,5.11,inferred,high,https://uctm.edu/bg/case-study/bakalavur
+uctm-biomeditsinsko-inzhenerstvo-redovna,5.11,inferred,low,https://uctm.edu/bg/case-study/bakalavur
+uctm-biomeditsinsko-inzhenerstvo-zadochna,5.11,inferred,low,https://uctm.edu/bg/case-study/bakalavur
+uctm-biomeditsinsko-inzhenerstvo-na-angliyski-ezik-redovna,5.11,inferred,low,https://uctm.edu/bg/case-study/bakalavur
+uctm-goriva-i-bioenergiyni-tehnologii-redovna,5.10,inferred,high,https://uctm.edu/bg/case-study/bakalavur
+uctm-goriva-i-bioenergiyni-tehnologii-zadochna,5.10,inferred,high,https://uctm.edu/bg/case-study/bakalavur
+uctm-digitalni-i-konventsionalni-pechatni-tehnologii-i-dizayn-redovna,5.10,inferred,medium,https://uctm.edu/bg/case-study/bakalavur
+uctm-digitalni-i-konventsionalni-pechatni-tehnologii-i-dizayn-zadochna,5.10,inferred,medium,https://uctm.edu/bg/case-study/bakalavur
+uctm-energiyna-i-ekologichna-efektivnost-redovna,5.13,inferred,low,https://uctm.edu/bg/case-study/bakalavur
+uctm-energiyna-i-ekologichna-efektivnost-zadochna,5.13,inferred,low,https://uctm.edu/bg/case-study/bakalavur
+uctm-zeleni-tehnologii-redovna,5.10,inferred,medium,https://uctm.edu/bg/case-study/bakalavur
+uctm-industrialna-bezopasnost-redovna,5.10,inferred,high,https://uctm.edu/bg/case-study/bakalavur
+uctm-industrialna-bezopasnost-zadochna,5.10,inferred,high,https://uctm.edu/bg/case-study/bakalavur
+uctm-industrialna-farmatsiya-redovna,5.11,inferred,medium,https://uctm.edu/bg/case-study/bakalavur
+uctm-industrialna-farmatsiya-zadochna,5.11,inferred,medium,https://uctm.edu/bg/case-study/bakalavur
+uctm-industrialen-menidzhmant-redovna,5.13,inferred,medium,https://uctm.edu/bg/case-study/bakalavur
+uctm-industrialen-menidzhmant-zadochna,5.13,inferred,medium,https://uctm.edu/bg/case-study/bakalavur
+uctm-inteligentni-sistemi-i-izkustven-intelekt-redovna,5.2,source,medium,"https://mmu2.uctm.edu/uctm/downloads/norm_docs/2026/prav_bak_mag_sled_sredno_obr_2026_final_AS11022026.pdf (чл. 5, т. 2 и чл. 7: ДЗИ по информатика/ИТ „за специалностите от професионално направление 5.2“) + https://uctm.edu/bg/case-study/bakalavur"
+uctm-inteligentni-sistemi-i-izkustven-intelekt-zadochna,5.2,source,medium,"https://mmu2.uctm.edu/uctm/downloads/norm_docs/2026/prav_bak_mag_sled_sredno_obr_2026_final_AS11022026.pdf (чл. 5, т. 2 и чл. 7: ДЗИ по информатика/ИТ „за специалностите от професионално направление 5.2“) + https://uctm.edu/bg/case-study/bakalavur"
+uctm-inzhenerna-ekologiya-i-opazvane-na-okolnata-sreda-redovna,5.10,inferred,medium,https://uctm.edu/bg/case-study/bakalavur
+uctm-inzhenerna-ekologiya-i-opazvane-na-okolnata-sreda-zadochna,5.10,inferred,medium,https://uctm.edu/bg/case-study/bakalavur
+uctm-inzhenerna-elektrohimiya-i-koroziya-redovna,5.10,inferred,high,https://uctm.edu/bg/case-study/bakalavur
+uctm-inzhenerna-elektrohimiya-i-koroziya-zadochna,5.10,inferred,high,https://uctm.edu/bg/case-study/bakalavur
+uctm-inzhenerna-informatika-redovna,5.2,source,medium,"https://mmu2.uctm.edu/uctm/downloads/norm_docs/2026/prav_bak_mag_sled_sredno_obr_2026_final_AS11022026.pdf (чл. 5, т. 2 и чл. 7: ДЗИ по информатика/ИТ „за специалностите от професионално направление 5.2“) + https://uctm.edu/bg/case-study/bakalavur"
+uctm-inzhenerna-informatika-zadochna,5.2,source,medium,"https://mmu2.uctm.edu/uctm/downloads/norm_docs/2026/prav_bak_mag_sled_sredno_obr_2026_final_AS11022026.pdf (чл. 5, т. 2 и чл. 7: ДЗИ по информатика/ИТ „за специалностите от професионално направление 5.2“) + https://uctm.edu/bg/case-study/bakalavur"
+uctm-inzhenerni-materiali-i-materialoznanie-redovna,5.6,inferred,high,https://uctm.edu/bg/case-study/bakalavur
+uctm-inzhenerni-materiali-i-materialoznanie-zadochna,5.6,inferred,high,https://uctm.edu/bg/case-study/bakalavur
+uctm-metalurgiya-redovna,5.9,inferred,high,https://uctm.edu/bg/case-study/bakalavur
+uctm-metalurgiya-zadochna,5.9,inferred,high,https://uctm.edu/bg/case-study/bakalavur
+uctm-neorganichni-tehnologii-redovna,5.10,inferred,high,https://uctm.edu/bg/case-study/bakalavur
+uctm-neorganichni-tehnologii-zadochna,5.10,inferred,high,https://uctm.edu/bg/case-study/bakalavur
+uctm-parfyumeriya-i-kozmetika-redovna,5.10,inferred,high,https://uctm.edu/bg/case-study/bakalavur
+uctm-parfyumeriya-i-kozmetika-zadochna,5.10,inferred,high,https://uctm.edu/bg/case-study/bakalavur
+uctm-polimerno-inzhenerstvo-redovna,5.10,inferred,high,https://uctm.edu/bg/case-study/bakalavur
+uctm-polimerno-inzhenerstvo-zadochna,5.10,inferred,high,https://uctm.edu/bg/case-study/bakalavur
+uctm-tehnologichen-dizayn-na-tekstila-i-kozhite-redovna,5.10,inferred,high,https://uctm.edu/bg/case-study/bakalavur
+uctm-tehnologichen-dizayn-na-tekstila-i-kozhite-zadochna,5.10,inferred,high,https://uctm.edu/bg/case-study/bakalavur
+uctm-tehnologiya-na-stakloto-keramikata-i-svarzvashtite-veshtestva-redovna,5.10,inferred,high,https://uctm.edu/bg/case-study/bakalavur
+uctm-tehnologiya-na-stakloto-keramikata-i-svarzvashtite-veshtestva-zadochna,5.10,inferred,high,https://uctm.edu/bg/case-study/bakalavur
+uctm-fin-organichen-sintez-redovna,5.10,inferred,high,https://uctm.edu/bg/case-study/bakalavur
+uctm-fin-organichen-sintez-zadochna,5.10,inferred,high,https://uctm.edu/bg/case-study/bakalavur
+uctm-himichno-inzhenerstvo-redovna,5.10,inferred,high,https://uctm.edu/bg/case-study/bakalavur
+uctm-himichno-inzhenerstvo-zadochna,5.10,inferred,high,https://uctm.edu/bg/case-study/bakalavur
+uctm-himichno-inzhenerstvo-na-nemski-ezik-redovna,5.10,inferred,high,https://uctm.edu/bg/case-study/bakalavur
+uctm-himichno-i-biohimichno-inzhenerstvo-na-frenski-ezik-redovna,5.10,inferred,medium,https://uctm.edu/bg/case-study/bakalavur
+uctm-chista-energiya-i-ustoychivo-razvitie-redovna,5.10,inferred,medium,https://uctm.edu/bg/case-study/bakalavur
+uctm-chista-energiya-i-ustoychivo-razvitie-zadochna,5.10,inferred,medium,https://uctm.edu/bg/case-study/bakalavur
+ltu-gorsko-stopanstvo-redovna,6.5,source,high,https://ltu.bg/wp-content/uploads/2025/06/Spravochnik-FGS.pdf
+ltu-gorsko-stopanstvo-zadochna,6.5,source,high,https://ltu.bg/wp-content/uploads/2025/06/Spravochnik-FGS.pdf
+ltu-tehnologiya-na-darvesinata-i-mebelite-redovna,6.5,source,high,https://ltu.bg/wp-content/uploads/2025/06/SPRAVOCHNIK_TDM.pdf
+ltu-tehnologiya-na-darvesinata-i-mebelite-zadochna,6.5,source,high,https://ltu.bg/wp-content/uploads/2025/06/SPRAVOCHNIK_TDM.pdf
+ltu-kompyutarni-tehnologii-v-mebelnata-industriya-redovna,5.13,source,high,https://ltu.bg/wp-content/uploads/2025/06/SPRAVOCHNIK_KTMI.pdf
+ltu-inzheneren-dizayn-interior-i-dizayn-za-mebeli-redovna,5.13,source,high,https://ltu.bg/wp-content/uploads/2025/06/SPRAVOCHNIK_ID.pdf
+ltu-landshaftna-arhitektura-redovna,6.5,source,high,https://ltu.bg/wp-content/uploads/2025/06/Spravochnik-LA.pdf
+ltu-ekologiya-i-opazvane-na-okolnata-sreda-redovna,4.4,source,high,https://ltu.bg/wp-content/uploads/2025/06/Spravochnik-EOOS.pdf
+ltu-ekologiya-i-opazvane-na-okolnata-sreda-zadochna,4.4,source,high,https://ltu.bg/wp-content/uploads/2025/06/Spravochnik-EOOS.pdf
+ltu-alternativen-turizam-redovna,3.9,source,high,https://ltu.bg/wp-content/uploads/2025/06/Spravochnik-AT.pdf
+ltu-stopansko-upravlenie-redovna,3.7,source,high,https://ltu.bg/wp-content/uploads/2025/06/Spravochnik-SU.pdf
+ltu-agronomstvo-redovna,6.1,source,high,https://ltu.bg/wp-content/uploads/%D0%A1%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%87%D0%BD%D0%B8%D0%BA-%D0%90%D0%A4-%D0%91%D0%B0%D0%BA-07.2025-%D0%90%D0%B3%D1%80.pdf
+ltu-agronomstvo-zadochna,6.1,source,high,https://ltu.bg/wp-content/uploads/%D0%A1%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%87%D0%BD%D0%B8%D0%BA-%D0%90%D0%A4-%D0%91%D0%B0%D0%BA-07.2025-%D0%90%D0%B3%D1%80.pdf
+ltu-planinsko-zemedelie-redovna,6.1,source,high,https://ltu.bg/wp-content/uploads/%D0%A1%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%87%D0%BD%D0%B8%D0%BA-%D0%90%D0%A4-%D0%91%D0%B0%D0%BA-07.2025-%D0%9F%D0%BB%D0%97.pdf
+ltu-planinsko-zemedelie-zadochna,6.1,source,high,https://ltu.bg/wp-content/uploads/%D0%A1%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%87%D0%BD%D0%B8%D0%BA-%D0%90%D0%A4-%D0%91%D0%B0%D0%BA-07.2025-%D0%9F%D0%BB%D0%97.pdf
+ltu-rastitelna-zashtita-redovna,6.2,source,high,https://ltu.bg/wp-content/uploads/%D0%A1%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%87%D0%BD%D0%B8%D0%BA-%D0%90%D0%A4-%D0%91%D0%B0%D0%BA-07.2025-%D0%A0%D0%97.pdf
+ltu-rastitelna-zashtita-zadochna,6.2,source,high,https://ltu.bg/wp-content/uploads/%D0%A1%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%87%D0%BD%D0%B8%D0%BA-%D0%90%D0%A4-%D0%91%D0%B0%D0%BA-07.2025-%D0%A0%D0%97.pdf
+ltu-veterinarna-meditsina-redovna,6.4,source,high,https://ltu.bg/wp-content/uploads/2025/06/Spravochnik-VM.pdf
+au-agronomstvo-polevadstvo-redovna,6.1,source,high,https://www.au-plovdiv.bg/прием-на-студенти-и-докторанти/окс-бакалавър/специалности (таблица по проф. направления)
+au-agronomstvo-polevadstvo-zadochna,6.1,source,high,https://www.au-plovdiv.bg/прием-на-студенти-и-докторанти/окс-бакалавър/специалности (таблица по проф. направления)
+au-zooinzhenerstvo-redovna,6.3,source,high,https://www.au-plovdiv.bg/прием-на-студенти-и-докторанти/окс-бакалавър/специалности (таблица по проф. направления)
+au-zooinzhenerstvo-zadochna,6.3,source,high,https://www.au-plovdiv.bg/прием-на-студенти-и-докторанти/окс-бакалавър/специалности (таблица по проф. направления)
+au-zooinzhenerstvo-s-informatsionni-tehnologii-redovna,6.3,source,high,https://www.au-plovdiv.bg/прием-на-студенти-и-докторанти/окс-бакалавър/специалности (таблица по проф. направления)
+au-zooinzhenerstvo-s-informatsionni-tehnologii-zadochna,6.3,source,high,https://www.au-plovdiv.bg/прием-на-студенти-и-докторанти/окс-бакалавър/специалности (таблица по проф. направления)
+au-agronomstvo-lozaro-gradinarstvo-i-biologichno-proizvodstvo-redovna,6.1,source,high,https://www.au-plovdiv.bg/прием-на-студенти-и-докторанти/окс-бакалавър/специалности (таблица по проф. направления)
+au-agronomstvo-lozaro-gradinarstvo-i-biologichno-proizvodstvo-zadochna,6.1,source,high,https://www.au-plovdiv.bg/прием-на-студенти-и-докторанти/окс-бакалавър/специалности (таблица по проф. направления)
+au-agronomstvo-hidromelioratsii-redovna,6.1,source,high,https://www.au-plovdiv.bg/прием-на-студенти-и-докторанти/окс-бакалавър/специалности (таблица по проф. направления)
+au-agronomstvo-hidromelioratsii-zadochna,6.1,source,high,https://www.au-plovdiv.bg/прием-на-студенти-и-докторанти/окс-бакалавър/специалности (таблица по проф. направления)
+au-agrarno-inzhenerstvo-redovna,5.13,source,high,https://www.au-plovdiv.bg/прием-на-студенти-и-докторанти/окс-бакалавър/специалности (таблица по проф. направления)
+au-agrarno-inzhenerstvo-zadochna,5.13,source,high,https://www.au-plovdiv.bg/прием-на-студенти-и-докторанти/окс-бакалавър/специалности (таблица по проф. направления)
+au-agronomstvo-dekorativno-gradinarstvo-i-ozelenyavane-redovna,6.1,source,high,https://www.au-plovdiv.bg/прием-на-студенти-и-докторанти/окс-бакалавър/специалности (таблица по проф. направления)
+au-rastitelna-zashtita-redovna,6.2,source,high,https://www.au-plovdiv.bg/прием-на-студенти-и-докторанти/окс-бакалавър/специалности (таблица по проф. направления)
+au-rastitelna-zashtita-zadochna,6.2,source,high,https://www.au-plovdiv.bg/прием-на-студенти-и-докторанти/окс-бакалавър/специалности (таблица по проф. направления)
+au-ekologiya-i-opazvane-na-okolnata-sreda-redovna,4.4,source,high,https://www.au-plovdiv.bg/прием-на-студенти-и-докторанти/окс-бакалавър/специалности (таблица по проф. направления)
+au-ekologiya-i-opazvane-na-okolnata-sreda-zadochna,4.4,source,high,https://www.au-plovdiv.bg/прием-на-студенти-и-докторанти/окс-бакалавър/специалности (таблица по проф. направления)
+au-bioikonomika-redovna,3.8,source,high,https://www.au-plovdiv.bg/прием-на-студенти-и-докторанти/окс-бакалавър/специалности (таблица по проф. направления)
+au-bioikonomika-zadochna,3.8,source,high,https://www.au-plovdiv.bg/прием-на-студенти-и-докторанти/окс-бакалавър/специалности (таблица по проф. направления)
+au-biznes-ikonomika-redovna,3.8,source,high,https://www.au-plovdiv.bg/прием-на-студенти-и-докторанти/окс-бакалавър/специалности (таблица по проф. направления)
+au-biznes-ikonomika-zadochna,3.8,source,high,https://www.au-plovdiv.bg/прием-на-студенти-и-докторанти/окс-бакалавър/специалности (таблица по проф. направления)
+au-ikonomika-i-upravlenie-na-regionalnoto-razvitie-redovna,3.8,source,high,https://www.au-plovdiv.bg/прием-на-студенти-и-докторанти/окс-бакалавър/специалности (таблица по проф. направления)
+au-ikonomika-i-upravlenie-na-regionalnoto-razvitie-zadochna,3.8,source,high,https://www.au-plovdiv.bg/прием-на-студенти-и-докторанти/окс-бакалавър/специалности (таблица по проф. направления)
+au-agraren-turizam-redovna,3.9,source,high,https://www.au-plovdiv.bg/прием-на-студенти-и-докторанти/окс-бакалавър/специалности (таблица по проф. направления)
+au-agraren-turizam-zadochna,3.9,source,high,https://www.au-plovdiv.bg/прием-на-студенти-и-докторанти/окс-бакалавър/специалности (таблица по проф. направления)
+uft-tehnologiya-i-kachestvo-na-hrani-redovna,5.12,source,high,https://uft-plovdiv.bg/site_files/file/KSK2026/Справочник%20КСК_2026_F.pdf (Таблица 1)
+uft-tehnologiya-i-kachestvo-na-parfyumeriyata-kozmetikata-rastitelnite-masla-shokoladovite-i-tyutyunevite-izdeliya-redovna,5.12,source,high,https://uft-plovdiv.bg/site_files/file/KSK2026/Справочник%20КСК_2026_F.pdf (Таблица 1)
+uft-tehnologiya-na-zarnenite-hlebnite-i-sladkarskite-produkti-redovna,5.12,source,high,https://uft-plovdiv.bg/site_files/file/KSK2026/Справочник%20КСК_2026_F.pdf (Таблица 1)
+uft-tehnologiya-kontrol-i-kachestvo-na-napitkite-redovna,5.12,source,high,https://uft-plovdiv.bg/site_files/file/KSK2026/Справочник%20КСК_2026_F.pdf (Таблица 1)
+uft-analiz-i-kontrol-na-hrani-i-hranitelni-dobavki-redovna,5.12,source,high,https://uft-plovdiv.bg/site_files/file/KSK2026/Справочник%20КСК_2026_F.pdf (Таблица 1)
+uft-ekotehnologii-i-prodovolstvena-sigurnost-redovna,5.12,source,high,https://uft-plovdiv.bg/site_files/file/KSK2026/Справочник%20КСК_2026_F.pdf (Таблица 1)
+uft-ketaring-redovna,5.12,source,high,https://uft-plovdiv.bg/site_files/file/KSK2026/Справочник%20КСК_2026_F.pdf (Таблица 1)
+uft-hrani-hranene-i-dietetika-redovna,5.12,source,high,https://uft-plovdiv.bg/site_files/file/KSK2026/Справочник%20КСК_2026_F.pdf (Таблица 1)
+uft-hranene-i-turizam-redovna,5.12,source,high,https://uft-plovdiv.bg/site_files/file/KSK2026/Справочник%20КСК_2026_F.pdf (Таблица 1)
+uft-opakovane-i-logistika-redovna,5.12,source,high,https://uft-plovdiv.bg/site_files/file/KSK2026/Справочник%20КСК_2026_F.pdf (Таблица 1)
+uft-hranitelni-i-farmatsevtichni-biotehnologii-redovna,5.11,source,high,https://uft-plovdiv.bg/site_files/file/KSK2026/Справочник%20КСК_2026_F.pdf (Таблица 1)
+uft-food-gastronomy-and-tourism-redovna,5.12,source,high,https://uft-plovdiv.bg/site_files/file/KSK2026/Справочник%20КСК_2026_F.pdf (Таблица 2)
+uft-industrial-engineering-and-management-food-cosmetics-and-bioproducts-redovna,5.12,source,high,https://uft-plovdiv.bg/site_files/file/KSK2026/Справочник%20КСК_2026_F.pdf (Таблица 2)
+uft-biotechnology-for-food-and-health-redovna,5.11,source,high,https://uft-plovdiv.bg/site_files/file/KSK2026/Справочник%20КСК_2026_F.pdf (Таблица 2)
+uft-food-and-culinary-management-redovna,5.12,source,high,https://uft-plovdiv.bg/site_files/file/KSK2026/Справочник%20КСК_2026_F.pdf (Таблица 2)
+uft-mashini-i-aparati-za-hranitelno-vkusovata-i-biotehnologichnata-promishlenost-redovna,5.1,source,high,https://uft-plovdiv.bg/site_files/file/KSK2026/Справочник%20КСК_2026_F.pdf (Таблица 1)
+uft-mehatronika-robotika-i-izkustven-intelekt-redovna,5.2,source,high,https://uft-plovdiv.bg/site_files/file/KSK2026/Справочник%20КСК_2026_F.pdf (Таблица 1)
+uft-kompyutarni-sistemi-i-tehnologii-redovna,5.3,source,high,https://uft-plovdiv.bg/site_files/file/KSK2026/Справочник%20КСК_2026_F.pdf (Таблица 1)
+uft-toplinna-hladilna-i-klimatichna-tehnika-redovna,5.4,source,high,https://uft-plovdiv.bg/site_files/file/KSK2026/Справочник%20КСК_2026_F.pdf (Таблица 1)
+uft-turizam-hotelierstvo-i-restorantyorstvo-redovna,3.9,source,high,https://uft-plovdiv.bg/site_files/file/KSK2026/Справочник%20КСК_2026_F.pdf (Таблица 1)
+uft-industrialen-menidzhmant-redovna,5.13,source,high,https://uft-plovdiv.bg/site_files/file/KSK2026/Справочник%20КСК_2026_F.pdf (Таблица 1)
+uft-ikonomika-i-digitalen-marketing-redovna,3.8,source,high,https://uft-plovdiv.bg/site_files/file/KSK2026/Справочник%20КСК_2026_F.pdf (Таблица 1)

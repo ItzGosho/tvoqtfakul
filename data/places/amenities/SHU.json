@@ -1,0 +1,269 @@
+{
+  "code": "SHU",
+  "checkedAt": "2026-12-02",
+  "contacts": {
+    "admissionsEmail": "ksk@shu.bg",
+    "admissionsPhone": "+359 54 832 106",
+    "admissionsPhoneMobile": "+359 885 605 858",
+    "admissionsUrl": "https://www.shu.bg/admission/priem-sled-sredno-obrazovanie/",
+    "address": "9700 Шумен, ул. „Университетска“ № 115 (Център за кандидатстудентска дейност, Корпус 1)",
+    "sourceUrl": "https://www.shu.bg/admission/priem/"
+  },
+  "dormPrices": {
+    "min": null,
+    "max": null,
+    "currency": "EUR",
+    "per": "месец",
+    "year": "2026/2027",
+    "note": "Наемът не е публикуван на сайта на ШУ (плаща се на домакинката в блока). Общежитията се стопанисват от ССО ЕАД – клон Шумен.",
+    "sourceUrl": "https://www.shu.bg/students/obshtezhitie/"
+  },
+  "workAndStudy": {
+    "forms": [
+      "редовна",
+      "задочна"
+    ],
+    "individualPlan": {
+      "available": null,
+      "summary": "Не е проверено (Правилникът за структурата и организацията на процеса на обучение не е прегледан).",
+      "sourceUrl": null
+    },
+    "note": "Задочно: Английска филология, Българска филология (платено), Връзки с обществеността (платено), Икономика (платено), Софтуерно инженерство, Социални дейности, Инженерна логистика."
+  },
+  "fees": {
+    "summary": "Държавните такси (държавна поръчка) и таксите за платено обучение за I курс 2026/2027 са публикувани като семестриални суми в евро по професионални направления и специалности. Тук годишната сума е 2 × семестриалната. Кръгли сираци до 25 г., лица със 70%+ увреждане, военноинвалиди и отгледани в домове се освобождават от такса за една специалност (чл. 5, ал. 2 от Правилника). Някои специалности са без семестриална такса по ПМС (бележка в таблицата; кои точно – не се извлече от PDF-а). Решението на МС не е проверено отделно.",
+    "byDirection": [
+      {
+        "directionCode": "1.2",
+        "stateFundedPerYear": 270,
+        "paidPerYear": 1524,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриални такси за I курс 2026/2027, редовна форма: държавна поръчка 135 €, платено 762 €. Годишната сума = 2 семестъра. Всички специалности в направлението (вкл. професионален бакалавър в Колежа – Добрич).",
+        "sourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf",
+        "paidSourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-profBakPL%20i%20bakPL-2026-2027.pdf"
+      },
+      {
+        "directionCode": "1.3",
+        "stateFundedPerYear": 270,
+        "paidPerYear": 1766,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриални такси за I курс 2026/2027, редовна форма: държавна поръчка 135 €, платено 883 €. Годишната сума = 2 семестъра.",
+        "sourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf",
+        "paidSourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-profBakPL%20i%20bakPL-2026-2027.pdf"
+      },
+      {
+        "directionCode": "2.1",
+        "stateFundedPerYear": 330,
+        "paidPerYear": 1852,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриални такси за I курс 2026/2027, редовна форма: държавна поръчка 165 €, платено 926 €. Годишната сума = 2 семестъра. Задочно (Английска филология): държавна 165 €, платено 546 € на семестър; Българска филология задочно – само платено 546 €.",
+        "sourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf",
+        "paidSourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-profBakPL%20i%20bakPL-2026-2027.pdf"
+      },
+      {
+        "directionCode": "2.2",
+        "stateFundedPerYear": 330,
+        "paidPerYear": 1946,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриални такси за I курс 2026/2027, редовна форма: държавна поръчка 165 €, платено 973 €. Годишната сума = 2 семестъра.",
+        "sourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf",
+        "paidSourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-profBakPL%20i%20bakPL-2026-2027.pdf"
+      },
+      {
+        "directionCode": "2.4",
+        "stateFundedPerYear": 330,
+        "paidPerYear": 1530,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриални такси за I курс 2026/2027, редовна форма: държавна поръчка 165 €, платено 765 €. Годишната сума = 2 семестъра.",
+        "sourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf",
+        "paidSourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-profBakPL%20i%20bakPL-2026-2027.pdf"
+      },
+      {
+        "directionCode": "3.4",
+        "stateFundedPerYear": 350,
+        "paidPerYear": 1678,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриални такси за I курс 2026/2027, редовна форма: държавна поръчка 175 €, платено 839 €. Годишната сума = 2 семестъра. Задочно: държавна 175 €, платено 507 € на семестър.",
+        "sourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf",
+        "paidSourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-profBakPL%20i%20bakPL-2026-2027.pdf"
+      },
+      {
+        "directionCode": "3.5",
+        "stateFundedPerYear": null,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриални такси за I курс 2026/2027, редовна форма: държавна поръчка – €, платено – €. Годишната сума = 2 семестъра. Връзки с обществеността – само задочно и само платено: 366 € на семестър (732 € годишно); редовна форма няма.",
+        "sourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf",
+        "paidSourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-profBakPL%20i%20bakPL-2026-2027.pdf"
+      },
+      {
+        "directionCode": "3.8",
+        "stateFundedPerYear": null,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриални такси за I курс 2026/2027, редовна форма: държавна поръчка – €, платено – €. Годишната сума = 2 семестъра. Икономика – само задочно и само платено: 383 € на семестър (766 € годишно); редовна форма няма.",
+        "sourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf",
+        "paidSourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-profBakPL%20i%20bakPL-2026-2027.pdf"
+      },
+      {
+        "directionCode": "3.9",
+        "stateFundedPerYear": null,
+        "paidPerYear": 846,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриални такси за I курс 2026/2027, редовна форма: държавна поръчка – €, платено 423 €. Годишната сума = 2 семестъра. Туризъм – само платено обучение.",
+        "sourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf",
+        "paidSourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-profBakPL%20i%20bakPL-2026-2027.pdf"
+      },
+      {
+        "directionCode": "4.1",
+        "stateFundedPerYear": 330,
+        "paidPerYear": 2910,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриални такси за I курс 2026/2027, редовна форма: държавна поръчка 165 €, платено 1455 €. Годишната сума = 2 семестъра.",
+        "sourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf",
+        "paidSourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-profBakPL%20i%20bakPL-2026-2027.pdf"
+      },
+      {
+        "directionCode": "4.2",
+        "stateFundedPerYear": 330,
+        "paidPerYear": 1676,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриални такси за I курс 2026/2027, редовна форма: държавна поръчка 165 €, платено 838 €. Годишната сума = 2 семестъра.",
+        "sourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf",
+        "paidSourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-profBakPL%20i%20bakPL-2026-2027.pdf"
+      },
+      {
+        "directionCode": "4.3",
+        "stateFundedPerYear": 390,
+        "paidPerYear": 1672,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриални такси за I курс 2026/2027, редовна форма: държавна поръчка 195 €, платено 836 €. Годишната сума = 2 семестъра. Екология и опазване на околната среда; Устойчиво развитие и туризъм е само платено (836 €).",
+        "sourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf",
+        "paidSourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-profBakPL%20i%20bakPL-2026-2027.pdf"
+      },
+      {
+        "directionCode": "4.4",
+        "stateFundedPerYear": 350,
+        "paidPerYear": 1948,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриални такси за I курс 2026/2027, редовна форма: държавна поръчка 175 €, платено 974 €. Годишната сума = 2 семестъра.",
+        "sourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf",
+        "paidSourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-profBakPL%20i%20bakPL-2026-2027.pdf"
+      },
+      {
+        "directionCode": "4.5",
+        "stateFundedPerYear": 330,
+        "paidPerYear": 2830,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриални такси за I курс 2026/2027, редовна форма: държавна поръчка 165 €, платено 1415 €. Годишната сума = 2 семестъра.",
+        "sourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf",
+        "paidSourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-profBakPL%20i%20bakPL-2026-2027.pdf"
+      },
+      {
+        "directionCode": "4.6",
+        "stateFundedPerYear": 370,
+        "paidPerYear": 2348,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриални такси за I курс 2026/2027, редовна форма: държавна поръчка 185 €, платено 1174 €. Годишната сума = 2 семестъра. Задочно (Софтуерно инженерство): държавна 185 €, платено 680 € на семестър.",
+        "sourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf",
+        "paidSourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-profBakPL%20i%20bakPL-2026-2027.pdf"
+      },
+      {
+        "directionCode": "5.3",
+        "stateFundedPerYear": 370,
+        "paidPerYear": 2000,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриални такси за I курс 2026/2027, редовна форма: държавна поръчка 185 €, платено 1000 €. Годишната сума = 2 семестъра. По таблиците 2026/2027 (специалностите с имената им за 2026).",
+        "sourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf",
+        "paidSourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-profBakPL%20i%20bakPL-2026-2027.pdf"
+      },
+      {
+        "directionCode": "5.7",
+        "stateFundedPerYear": 390,
+        "paidPerYear": 2638,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриални такси за I курс 2026/2027, редовна форма: държавна поръчка 195 €, платено 1319 €. Годишната сума = 2 семестъра. Геодезия е ОКС „магистър след средно образование“; платената такса 1319 € на семестър е за 1–5 курс.",
+        "sourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf",
+        "paidSourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-profBakPL%20i%20bakPL-2026-2027.pdf"
+      },
+      {
+        "directionCode": "5.13",
+        "stateFundedPerYear": 370,
+        "paidPerYear": 2444,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриални такси за I курс 2026/2027, редовна форма: държавна поръчка 185 €, платено 1222 €. Годишната сума = 2 семестъра. Задочно: държавна 185 €, платено 704 € на семестър.",
+        "sourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf",
+        "paidSourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-profBakPL%20i%20bakPL-2026-2027.pdf"
+      },
+      {
+        "directionCode": "6.2",
+        "stateFundedPerYear": 390,
+        "paidPerYear": 1796,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Семестриални такси за I курс 2026/2027, редовна форма: държавна поръчка 195 €, платено 898 €. Годишната сума = 2 семестъра.",
+        "sourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-DP%20bak%20i%20prof.bak-2026-2027.pdf",
+        "paidSourceUrl": "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Taksi%20I%20kurs/taksi-1%20kurs-profBakPL%20i%20bakPL-2026-2027.pdf"
+      }
+    ],
+    "sourceUrl": "https://www.shu.bg/students/taksi/"
+  },
+  "scholarships": {
+    "summary": "Стипендии от държавния бюджет за студенти в редовна форма, държавна поръчка: „Успех“, „Успех и доход“ и „Приоритетно направление“; първокурсниците имат право след първия семестър. Има и целогодишни социални стипендии (родители на деца до 6 г., без родители, с ТЕЛК, от приемни семейства) и фирмена стипендия на „Алкомет“ АД. Размерът не е посочен на страницата. Кандидатства се със заявление по график със заповед на ректора (Корпус 3, ет. 3, ст. 310).",
+    "sourceUrl": "https://www.shu.bg/students/stipendii/"
+  },
+  "erasmus": {
+    "available": true,
+    "summary": "Еразъм+ с харта 2021–2027, мобилности за обучение и практика и смесени интензивни програми (BIP); координира Центърът за международно сътрудничество (erasmus@shu.bg). Таблицата „Партньорства“ (двустранни споразумения) има 81 институции от около 30 държави (най-много от Украйна, Русия и Турция).",
+    "sourceUrl": "https://erasmus.shu.bg/",
+    "partnersSourceUrl": "https://www.shu.bg/international/partners/"
+  },
+  "careerCenter": {
+    "available": true,
+    "summary": "Център за кариерно развитие: обяви за стажове и работа (вкл. седмични списъци със свободни места от бюрата по труда в Североизточна България), помощ за CV и мотивационни писма, срещи с работодатели.",
+    "url": "https://career.shu.bg/",
+    "sourceUrl": "https://career.shu.bg/"
+  },
+  "studentLife": {
+    "sport": "Занятия по спорт по разпис за всеки семестър (публикувани на страницата за студенти).",
+    "clubs": "Студентски съвет, който финансира културна, спортна, научна и международна дейност (поне 1% от таксите за обучение).",
+    "canteen": "Столово хранене в общежитията (справочник 2026).",
+    "sourceUrl": "https://www.shu.bg/studentksi-savet/",
+    "sourceUrls": [
+      "https://www.shu.bg/studentksi-savet/",
+      "https://www.shu.bg/wp-content/uploads/file-manager-advanced/users/ksk/Spravochnici/Spravochnik%202026%20g..pdf",
+      "https://www.shu.bg/students/obshtezhitie/"
+    ]
+  },
+  "accessibility": {
+    "summary": null,
+    "sourceUrl": null
+  },
+  "gaps": [
+    "Месечен наем в общежитие – не е публикуван.",
+    "Индивидуален учебен план – не е проверено.",
+    "Достъпност (център/отдел за студенти с увреждания, достъпни сгради) – не е проверено.",
+    "Размер на стипендиите – не е на страницата.",
+    "Кои специалности са без семестриална такса по ПМС – звездичките не се извлякоха от PDF-а с таксите.",
+    "Таксите за 2027/2028 не са публикувани; дадени са за 2026/2027.",
+    "„Интелигентни комуникационни системи и мрежи“ и „Системи за сигурност“ (нови за 2027) нямат такси в таблиците 2026/2027."
+  ]
+}

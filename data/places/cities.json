@@ -580,5 +580,209 @@
     "transport": "Градският транспорт е с автобуси и тролейбуси. Общината публикува разписания на 11 градски автобусни и 3 тролейбусни линии.",
     "transportSourceUrl": "https://www.starazagora.bg/bg/gradski-transport",
     "checkedAt": "2026-12-02"
+  },
+  {
+    "id": "svishtov",
+    "name": "Свищов",
+    "population": {
+      "value": 25291,
+      "year": 2025,
+      "note": "община Свищов към 31.12.2025 г.; в градовете на общината (т.е. гр. Свищов) – 17 115 души, в селата – 8 176. Свищов е в област Велико Търново. Таблица на НСИ „Население към 31.12.2025 г. по области, общини, местоживеене и пол“ (същата, от която са и данните по общини за другите градове).",
+      "sourceUrl": "https://www.nsi.bg/statistical-data/206/651"
+    },
+    "costs": {
+      "rentRoomEur": {
+        "min": null,
+        "max": null,
+        "median": 70,
+        "note": "стая под наем; средна стойност по alo.bg към 02.12.2026 г. по ЕДНА-единствена активна обява – само ориентир, не статистика. Офертни цени, не договорени. За сравнение: студентското общежитие на СА (Блок 1) струва 36–100 € на месец (виж университета).",
+        "sourceUrl": "https://www.alo.bg/sredni_ceni/imoti-naemi/stai-sakvartiranti/?region_id=4&location_ids=968",
+        "year": 2026
+      },
+      "rentStudioEur": {
+        "min": null,
+        "max": null,
+        "median": null,
+        "note": "1-стаен апартамент: към 02.12.2026 г. alo.bg няма активни обяви за апартаменти под наем в гр. Свищов, затова средна цена няма. Друг официален източник за наемите в Свищов не е намерен.",
+        "sourceUrl": "https://www.alo.bg/sredni_ceni/imoti-naemi/apartamenti/?region_id=4&location_ids=968",
+        "medianSourceUrl": null,
+        "year": 2026
+      },
+      "transportStudentMonthlyEur": {
+        "value": null,
+        "note": "Официална цена на студентска карта за градския транспорт в Свищов не е намерена (уеб търсене; сайтът на общината не е проверен подробно). Градът е малък и СА, общежитието (ул. „Цанко Церковски“ 11А) и центърът са на пешеходно разстояние – това не е проверено с официален източник.",
+        "sourceUrl": null,
+        "year": 2026
+      }
+    },
+    "jobs": {
+      "unemploymentRate": {
+        "value": 5.2,
+        "unit": "%",
+        "year": 2025,
+        "note": "регистрирана безработица (Агенция по заетостта), средногодишно, област Велико Търново (5,16%) – за съпоставимост с другите градове, при които също е дадена областта. За община Свищов – 5,9% (5,91%; 2024 г. – 6,08%).",
+        "sourceUrl": "https://www.az.government.bg/web/files/StatsFile/478/2308/godishni-danni-za-rbl-2025-g.xlsx"
+      },
+      "averageMonthlyWageEur": {
+        "value": 1119,
+        "year": 2026,
+        "period": "III тримесечие 2026",
+        "note": "средна брутна месечна заплата, област Велико Търново (в която е Свищов), предварителни данни на НСИ (16-о място от 28 области); за община Свищов няма данни. Стойността е от фиг. 4 в прессъобщението на ТСБ Пловдив (стълбовидна диаграма по области, подредена по размер); средно за страната – 1438 €.",
+        "sourceUrl": "https://www.nsi.bg/tsb/wp-content/uploads/2026/11/Trud_3_trim_2026_Pdv.pdf"
+      },
+      "studentJobs": null,
+      "studentJobsSourceUrls": []
+    },
+    "life": [
+      {
+        "category": "студентски живот",
+        "text": "Към Стопанската академия има Студентски дом на културата: фолклорен ансамбъл за народни песни и танци, представителен студентски театър, изложби на студенти.",
+        "sourceUrl": "https://www.uni-svishtov.bg/bg/student-resources/studentski-savet/studentski-dom-na-kulturata"
+      },
+      {
+        "category": "спорт и природа",
+        "text": "Студентското туристическо дружество „Академик“ – Свищов (приемник на академичното дружество от 1937 г.) прави около 30 похода и пътувания годишно (авто, вело и пешеходни) с над 600 участници.",
+        "sourceUrl": "https://www.uni-svishtov.bg/bg/student-resources/studentski-savet/std-akademik-svishtov"
+      }
+    ],
+    "transport": null,
+    "transportSourceUrl": null,
+    "checkedAt": "2026-12-02"
+  },
+  {
+    "id": "shumen",
+    "name": "Шумен",
+    "population": {
+      "value": null,
+      "year": 2025,
+      "note": "Данни за община Шумен няма в PDF-а на НСИ („Население и демографски процеси – 2025“); там е само областта: 148 601 души към 31.12.2025 г. (област Шумен, таблица 2). Регионално издание на НСИ за населението на общината не беше намерено. Население на общината – за ръчно допълване.",
+      "regionValue": 148601,
+      "sourceUrl": "https://www.nsi.bg/file/35318/naselenie_i_demografski_procesi.pdf"
+    },
+    "costs": {
+      "rentRoomEur": {
+        "min": null,
+        "max": null,
+        "median": null,
+        "note": "В alo.bg към 02.12.2026 г. няма активни обяви за стаи и съквартиранти в гр. Шумен, затова няма статистика.",
+        "sourceUrl": "https://www.alo.bg/sredni_ceni/imoti-naemi/stai-sakvartiranti/?region_id=26&location_ids=5191",
+        "year": 2026
+      },
+      "rentStudioEur": {
+        "min": null,
+        "max": null,
+        "median": 250,
+        "note": "1-стаен (едностаен) апартамент; средна стойност (медиана на обявите) по alo.bg към 02.12.2026 г. по 25 активни обяви (+13,4% спрямо 11.2025). Всички апартаменти – 363 €/мес. (169 обяви). Офертни цени, не договорени.",
+        "sourceUrl": "https://www.alo.bg/sredni_ceni/imoti-naemi/apartamenti/?region_id=26&location_ids=5191",
+        "medianSourceUrl": "https://www.alo.bg/sredni_ceni/imoti-naemi/apartamenti/?region_id=26&location_ids=5191",
+        "year": 2026
+      },
+      "transportStudentMonthlyEur": {
+        "value": null,
+        "note": "Официална цена на студентска карта за градския транспорт в Шумен не е намерена (кратко уеб търсене без резултат).",
+        "sourceUrl": null,
+        "year": 2026
+      }
+    },
+    "jobs": {
+      "unemploymentRate": {
+        "value": 10.1,
+        "unit": "%",
+        "year": 2025,
+        "note": "регистрирана безработица (Агенция по заетостта), средногодишно, област Шумен (10,12%); за община Шумен – 3,8%.",
+        "sourceUrl": "https://www.az.government.bg/web/files/StatsFile/478/2308/godishni-danni-za-rbl-2025-g.xlsx"
+      },
+      "averageMonthlyWageEur": {
+        "value": 1192,
+        "year": 2026,
+        "period": "III тримесечие 2026",
+        "note": "средна брутна месечна заплата, област Шумен, предварителни данни на НСИ (ТСБ – Североизток, отдел Шумен); за септември 2026 г. – 1202 €, 7-о място от 28 области; средно за страната – 1458 € (септември).",
+        "sourceUrl": "https://www.nsi.bg/tsb/wp-content/uploads/2026/11/32_Trud_3trim2026.pdf"
+      },
+      "studentJobs": "В края на септември 2026 г. най-много наети в областта има в преработващата промишленост (28,8%) и в търговията (12,5%). В хотелиерството и ресторантьорството наетите намаляват с 23,8% спрямо юни, т.е. работата там е сезонна.",
+      "studentJobsSourceUrls": [
+        "https://www.nsi.bg/tsb/wp-content/uploads/2026/11/32_Trud_3trim2026.pdf"
+      ]
+    },
+    "life": [],
+    "transport": null,
+    "transportSourceUrl": null,
+    "checkedAt": "2026-12-02"
+  },
+  {
+    "id": "blagoevgrad",
+    "name": "Благоевград",
+    "population": {
+      "value": null,
+      "year": 2025,
+      "note": "Данни за община Благоевград не са в PDF-а на НСИ („Население и демографски процеси – 2025“); там е само областта: 285 644 души към 31.12.2025 г. (област Благоевград). Население на общината – за ръчно допълване от таблиците на НСИ по общини.",
+      "regionValue": 285644,
+      "sourceUrl": "https://www.nsi.bg/file/35318/naselenie_i_demografski_procesi.pdf"
+    },
+    "costs": {
+      "rentRoomEur": {
+        "min": null,
+        "max": null,
+        "median": 150,
+        "note": "стая под наем; средна стойност по alo.bg към 02.12.2026 г. по само 1 активна обява (кв. „Център“) – силно ориентировъчна. Офертни цени, не договорени.",
+        "sourceUrl": "https://www.alo.bg/sredni_ceni/imoti-naemi/stai-sakvartiranti/?region_id=1&location_ids=19",
+        "year": 2026
+      },
+      "rentStudioEur": {
+        "min": null,
+        "max": null,
+        "median": 255,
+        "note": "1-стаен (едностаен) апартамент; средна стойност по alo.bg към 02.12.2026 г. по 12 активни обяви (+12,5% спрямо 11.2025). Офертни цени, не договорени.",
+        "sourceUrl": "https://www.alo.bg/sredni_ceni/imoti-naemi/apartamenti/?region_id=1&location_ids=19",
+        "medianSourceUrl": "https://www.alo.bg/sredni_ceni/imoti-naemi/apartamenti/?region_id=1&location_ids=19",
+        "year": 2026
+      },
+      "transportStudentMonthlyEur": {
+        "value": null,
+        "note": "Официална цена на студентска карта за градския транспорт в Благоевград не е намерена (сайтът на общината/превозвача не е проверен). За ръчно допълване.",
+        "sourceUrl": null,
+        "year": 2026
+      }
+    },
+    "jobs": {
+      "unemploymentRate": {
+        "value": 8.9,
+        "unit": "%",
+        "year": 2025,
+        "note": "регистрирана безработица (Агенция по заетостта), средногодишно, област Благоевград (8,92%); за община Благоевград – 4,2%. По Наблюдението на работната сила на НСИ коефициентът на безработица (15–64 г.) за областта е 3,9%.",
+        "sourceUrl": "https://www.az.government.bg/web/files/StatsFile/478/2308/godishni-danni-za-rbl-2025-g.xlsx"
+      },
+      "averageMonthlyWageEur": {
+        "value": null,
+        "year": 2026,
+        "period": null,
+        "note": "Тримесечните данни на НСИ за средната заплата в област Благоевград не са проверени – за ръчно допълване.",
+        "sourceUrl": null
+      },
+      "studentJobs": "През 2025 г. заетите в област Благоевград са 132,5 хил.; коефициентът на заетост (15–64 г.) е 71,8%, а безработицата по НРС – 3,9%.",
+      "studentJobsSourceUrls": [
+        "https://www.nsi.bg/tsb/wp-content/uploads/2026/05/RABOTNA-SILA_2025_BLG_1.pdf"
+      ]
+    },
+    "life": [
+      {
+        "category": "култура",
+        "text": "6 музея със 193,6 хил. посещения, 2 театъра с 308 представления и 4 кина през 2025 г. (данни за областта).",
+        "sourceUrl": "https://www.nsi.bg/tsb/wp-content/uploads/2026/07/Culture_2025_BLG_1.pdf"
+      },
+      {
+        "category": "спорт и природа",
+        "text": "Градът е на двата бряга на р. Бистрица в подножието на Рила; покрай реката има пешеходна пътека до парк „Бачиново“.",
+        "sourceUrl": "https://www.swu.bg/images/documents/regular/Spravochnik_26-27__WEB_new.pdf"
+      },
+      {
+        "category": "студентски живот",
+        "text": "В града има два университета. Студентите могат да гледат спектаклите на Драматичния театър „Никола Вапцаров“, Камерната опера и Ансамбъл „Пирин“ и да посетят Възрожденския комплекс „Вароша“.",
+        "sourceUrl": "https://www.swu.bg/images/documents/regular/Spravochnik_26-27__WEB_new.pdf"
+      }
+    ],
+    "transport": "Благоевград е на 90 км южно от София, с автобусни и железопътни връзки и към Северна Македония и Гърция.",
+    "transportSourceUrl": "https://www.swu.bg/images/documents/regular/Spravochnik_26-27__WEB_new.pdf",
+    "checkedAt": "2026-12-02"
   }
 ]

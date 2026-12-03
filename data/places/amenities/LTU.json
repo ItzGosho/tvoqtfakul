@@ -1,0 +1,146 @@
+{
+  "code": "LTU",
+  "checkedAt": "2026-12-02",
+  "contacts": {
+    "admissionsEmail": null,
+    "admissionsPhone": "+359 2 868 86 32",
+    "admissionsPhoneMobile": "+359 888 705 894",
+    "admissionsUrl": "https://ltu.bg/прием/",
+    "address": "София 1797, бул. „Климент Охридски“ 10",
+    "sourceUrl": "https://ltu.bg/прием/контакти/"
+  },
+  "dormPrices": {
+    "min": null,
+    "max": null,
+    "currency": "EUR",
+    "per": "месец",
+    "year": "2026/2027",
+    "note": "Наемите не са публикувани. Общежития: бл. 21А, 21Б, 60А.",
+    "sourceUrl": "https://ltu.bg/обучение/студентски-общежития/"
+  },
+  "workAndStudy": {
+    "forms": [
+      "редовна",
+      "задочна"
+    ],
+    "individualPlan": {
+      "available": null,
+      "summary": null,
+      "sourceUrl": null
+    },
+    "note": "Задочно: Горско стопанство, ТДМ, ЕООС, Агрономство, Растителна защита, Планинско земеделие (10 семестъра)."
+  },
+  "fees": {
+    "summary": "Заповед № РД-4951/19.06.2026 на основание РМС № 438/03.06.2026. Таксите са на семестър; тук годишната е 2 × семестриалната за I курс, редовно. Студентите по държавна поръчка в „Технология на дървесината и мебелите“ са освободени от такса. Платено обучение – по-високи суми по курсове. „Ветеринарна медицина“ на английски – 2750 €/семестър (I курс).",
+    "byDirection": [
+      {
+        "directionCode": "3.7",
+        "stateFundedPerYear": 240,
+        "paidPerYear": 930,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "„Стопанско управление“: 120 €/сем.; платено I курс 465 €/сем.",
+        "sourceUrl": "https://ltu.bg/wp-content/uploads/zap_taxes_2026-2027_website.pdf"
+      },
+      {
+        "directionCode": "3.9",
+        "stateFundedPerYear": 240,
+        "paidPerYear": 820,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "„Алтернативен туризъм“: 120 €/сем. (I–III курс); платено I курс 410 €/сем.",
+        "sourceUrl": "https://ltu.bg/wp-content/uploads/zap_taxes_2026-2027_website.pdf"
+      },
+      {
+        "directionCode": "4.4",
+        "stateFundedPerYear": 440,
+        "paidPerYear": 2326,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "ЕООС: 220 €/сем. (I–III курс), задочно също 220; платено I курс 1163 €/сем. (задочно 534).",
+        "sourceUrl": "https://ltu.bg/wp-content/uploads/zap_taxes_2026-2027_website.pdf"
+      },
+      {
+        "directionCode": "5.13",
+        "stateFundedPerYear": 520,
+        "paidPerYear": 2110,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Инженерен дизайн, КТМИ: 260 €/сем. (I–III курс); платено I курс 1055 €/сем.",
+        "sourceUrl": "https://ltu.bg/wp-content/uploads/zap_taxes_2026-2027_website.pdf"
+      },
+      {
+        "directionCode": "6.1",
+        "stateFundedPerYear": 480,
+        "paidPerYear": 4406,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Агрономство, Планинско земеделие: 240 €/сем. редовно, 210 задочно; платено I курс 2203 €/сем.",
+        "sourceUrl": "https://ltu.bg/wp-content/uploads/zap_taxes_2026-2027_website.pdf"
+      },
+      {
+        "directionCode": "6.2",
+        "stateFundedPerYear": 480,
+        "paidPerYear": 2698,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Растителна защита: 240 €/сем. редовно, 210 задочно; платено I курс 1349 €/сем.",
+        "sourceUrl": "https://ltu.bg/wp-content/uploads/zap_taxes_2026-2027_website.pdf"
+      },
+      {
+        "directionCode": "6.4",
+        "stateFundedPerYear": 620,
+        "paidPerYear": 5168,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Ветеринарна медицина: 310 €/сем. (I–II курс); платено I курс 2584 €/сем.; курсове I–VI.",
+        "sourceUrl": "https://ltu.bg/wp-content/uploads/zap_taxes_2026-2027_website.pdf"
+      },
+      {
+        "directionCode": "6.5",
+        "stateFundedPerYear": 480,
+        "paidPerYear": 3648,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Горско стопанство: 240 €/сем. (I–III курс); ТДМ – същата такса, но приетите по държавна поръчка са освободени; Ландшафтна архитектура – 220 €/сем., платено 1816 €/сем.",
+        "sourceUrl": "https://ltu.bg/wp-content/uploads/zap_taxes_2026-2027_website.pdf"
+      }
+    ],
+    "applicationFee": {
+      "amount": 40,
+      "currency": "EUR",
+      "note": "40 € за всеки изпит/оценка от ДЗИ; 180 € за Ветеринарна медицина на английски.",
+      "sourceUrl": "https://ltu.bg/wp-content/uploads/zap_taxes_2026-2027_website.pdf"
+    },
+    "sourceUrl": "https://ltu.bg/wp-content/uploads/zap_taxes_2026-2027_website.pdf"
+  },
+  "scholarships": {
+    "summary": null,
+    "sourceUrl": null
+  },
+  "erasmus": {
+    "available": null,
+    "summary": null,
+    "sourceUrl": null
+  },
+  "careerCenter": {
+    "available": true,
+    "summary": null,
+    "url": "https://career.ltu.bg/",
+    "sourceUrl": "https://ltu.bg/"
+  },
+  "studentLife": {
+    "sport": null,
+    "clubs": null,
+    "canteen": null,
+    "sourceUrl": null
+  },
+  "accessibility": {
+    "summary": null,
+    "sourceUrl": null
+  },
+  "gaps": [
+    "Наеми и брой легла в общежитията",
+    "Стипендии, Еразъм, студентски живот, достъпност – не са проверени поради срока"
+  ]
+}

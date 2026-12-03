@@ -17,9 +17,16 @@ export function readableFormula(expression?: string | null): string | null {
     }
     if (node.k === 'max') return `по-високото от (${node.items.map(render).join('; ')})`;
     if (node.k === 'coalesce') return `първата налична оценка от (${node.items.map(render).join('; ')})`;
-    return node.items
-      .map((item) => (node.k === 'mul' && item.k === 'add' ? `(${render(item)})` : render(item)))
-      .join(node.k === 'mul' ? ' × ' : ' + ');
+    if (node.k === 'add')
+      // „− 500“ (изваждане на число, напр. НБУ), а не „+ -500“.
+      return node.items
+        .map((item, i) =>
+          item.k === 'num' && item.v < 0
+            ? `${i ? ' − ' : '−'}${render({ k: 'num', v: -item.v })}`
+            : `${i ? ' + ' : ''}${render(item)}`,
+        )
+        .join('');
+    return node.items.map((item) => (item.k === 'add' ? `(${render(item)})` : render(item))).join(' × ');
   }
   try {
     return render(parse(expression));

@@ -1,0 +1,832 @@
+{
+  "code": "NBU",
+  "checkedAt": "2026-12-02",
+  "contacts": {
+    "admissionsEmail": "cstudent@nbu.bg",
+    "admissionsPhone": "+359 2 8110 110",
+    "admissionsUrl": "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie",
+    "address": "София, ул. „Монтевидео“ 21, корпус 1, централно фоайе (Студентски център)",
+    "hours": "понеделник – петък, 09:00–17:30 ч.",
+    "sourceUrl": "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/dokumenti-i-taksi-za-kandidatstvane"
+  },
+  "dormPrices": {
+    "min": null,
+    "max": null,
+    "currency": "EUR",
+    "per": "месец",
+    "year": "2026/2027",
+    "note": "НБУ няма собствени общежития. Университетът има партньорства с организации за студентско настаняване (Kitchen 59, Aviva Living, Flatimo.bg, Forrent.bg, UniDorm); условията и цените се договарят директно с тях и не са публикувани на сайта на НБУ.",
+    "sourceUrl": "https://www.nbu.bg/bg/students/studentsko-nastanqvane"
+  },
+  "workAndStudy": {
+    "forms": [
+      "редовна",
+      "дистанционна"
+    ],
+    "individualPlan": {
+      "available": true,
+      "summary": "НБУ предлага „индивидуални програми“: студентът избира водеща стандартна програма и записва курсове от нея и от други програми. Отделно, университетът препоръчва на работещите дистанционната форма, а в редовната форма графикът може да се комбинира с електронно обучение (MOODLE).",
+      "sourceUrl": "https://www.nbu.bg/bg/kandidat-studenti/naj-chesto-zadavani-vyprosi"
+    },
+    "studentJobs": {
+      "summary": "Система за студентски труд и стаж в университетските звена: конкурс в началото на всеки семестър, подбор по документи и интервю, почасово заплащане (есенен семестър 2026/2027: 1,84 €/ч.). Условия: успех поне 4,50, записан семестър, без стипендия от НБУ.",
+      "sourceUrl": "https://www.nbu.bg/bg/students/studentski-trud-i-stazh"
+    },
+    "note": "Бакалавърските програми с дистанционна форма (ДО) за прием 2027: Англицистика, Приложни чужди езици за администрация и управление, История и археология, Философия, Управление на бизнеса и предприемачество, Маркетинг, Счетоводство и контролинг, Финанси, Туризъм, Екология и опазване на околната среда."
+  },
+  "fees": {
+    "summary": "НБУ е частен университет: няма държавна поръчка и всички студенти плащат семестриална такса, определена от университета. Таксите в таблицата са за новоприети студенти от випуск 2026/2027 (граждани на България и ЕС) и остават непроменени за целия период на обучение, ако няма прекъсване. Бакалаврите плащат 1350–2000 € на семестър (2700–4000 € годишно); магистърските програми след средно образование „Право“ и „Архитектура“ - по 2000 € на семестър. Таблица за випуск 2027/2028 още не е публикувана. Отстъпки: 25% за втори и следващ член на семейството, 50% за студенти с 50%+ трайно намалена работоспособност, 50% за пълни сираци до 26 г.; студентите могат да ползват студентски кредит. Таксата на съвместната програма с University of York („Бизнес икономика“) не е в таблицата.",
+    "byDirection": [
+      {
+        "directionCode": "1.2",
+        "stateFundedPerYear": null,
+        "paidPerYear": 2700,
+        "paidPerYearMax": 2700,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Редовно обучение, годишно = 2 семестриални такси (2700 €). По програми: Предучилищна и начална училищна педагогика: 1350 €/семестър.",
+        "sourceUrl": "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/zapisvane-i-taksi-za-obuchenie"
+      },
+      {
+        "directionCode": "2.1",
+        "stateFundedPerYear": null,
+        "paidPerYear": 2700,
+        "paidPerYearMax": 3100,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Редовно обучение, годишно = 2 семестриални такси (2700–3100 €). По програми: Англицистика (Английски език, култура и литература): 1550 €/семестър; Англицистика (Английски език, култура и литература) (дистанционно): 1550 €/семестър; Арабистика (Арабски език, култура и литература): 1350 €/семестър; Българистика (Български език, култура и литература): 1350 €/семестър; Германистика (с втори чужд език английски): 1350 €/семестър; Испанистика (с втори чужд език английски): 1350 €/семестър; Приложни чужди езици за администрация и управление (на английски и втори чужд език): 1550 €/семестър; Приложни чужди езици за администрация и управление (на английски и втори чужд език) (дистанционно): 1550 €/семестър; Русистика (с втори чужд език английски): 1350 €/семестър.",
+        "sourceUrl": "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/zapisvane-i-taksi-za-obuchenie"
+      },
+      {
+        "directionCode": "2.2",
+        "stateFundedPerYear": null,
+        "paidPerYear": 2700,
+        "paidPerYearMax": 2700,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Редовно обучение, годишно = 2 семестриални такси (2700 €). По програми: Египтология (Египетски език, култура и литература): 1350 €/семестър; История и археология: 1350 €/семестър; История и археология (дистанционно): 1350 €/семестър.",
+        "sourceUrl": "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/zapisvane-i-taksi-za-obuchenie"
+      },
+      {
+        "directionCode": "2.3",
+        "stateFundedPerYear": null,
+        "paidPerYear": 2700,
+        "paidPerYearMax": 2700,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Редовно обучение, годишно = 2 семестриални такси (2700 €). По програми: Философия: 1350 €/семестър; Философия (дистанционно): 1350 €/семестър.",
+        "sourceUrl": "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/zapisvane-i-taksi-za-obuchenie"
+      },
+      {
+        "directionCode": "3.1",
+        "stateFundedPerYear": null,
+        "paidPerYear": 2700,
+        "paidPerYearMax": 2700,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Редовно обучение, годишно = 2 семестриални такси (2700 €). По програми: Антропология: 1350 €/семестър; Социология: 1350 €/семестър.",
+        "sourceUrl": "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/zapisvane-i-taksi-za-obuchenie"
+      },
+      {
+        "directionCode": "3.2",
+        "stateFundedPerYear": null,
+        "paidPerYear": 4000,
+        "paidPerYearMax": 4000,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Редовно обучение, годишно = 2 семестриални такси (4000 €). По програми: Психология: 2000 €/семестър; Психология (на английски език): 2000 €/семестър.",
+        "sourceUrl": "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/zapisvane-i-taksi-za-obuchenie"
+      },
+      {
+        "directionCode": "3.3",
+        "stateFundedPerYear": null,
+        "paidPerYear": 3100,
+        "paidPerYearMax": 3100,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Редовно обучение, годишно = 2 семестриални такси (3100 €). По програми: Международна политика (на френски език): 1550 €/семестър; Политиката и обществото (на английски език): 1550 €/семестър; Политически науки: 1550 €/семестър.",
+        "sourceUrl": "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/zapisvane-i-taksi-za-obuchenie"
+      },
+      {
+        "directionCode": "3.4",
+        "stateFundedPerYear": null,
+        "paidPerYear": 2700,
+        "paidPerYearMax": 2700,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Редовно обучение, годишно = 2 семестриални такси (2700 €). По програми: Социална работа: 1350 €/семестър.",
+        "sourceUrl": "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/zapisvane-i-taksi-za-obuchenie"
+      },
+      {
+        "directionCode": "3.5",
+        "stateFundedPerYear": null,
+        "paidPerYear": 3100,
+        "paidPerYearMax": 3100,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Редовно обучение, годишно = 2 семестриални такси (3100 €). По програми: Връзки с обществеността: 1550 €/семестър; Журналистика: 1550 €/семестър.",
+        "sourceUrl": "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/zapisvane-i-taksi-za-obuchenie"
+      },
+      {
+        "directionCode": "3.6",
+        "stateFundedPerYear": null,
+        "paidPerYear": 4000,
+        "paidPerYearMax": 4000,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Редовно обучение, годишно = 2 семестриални такси (4000 €). По програми: Право: 2000 €/семестър.",
+        "sourceUrl": "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/zapisvane-i-taksi-za-obuchenie"
+      },
+      {
+        "directionCode": "3.7",
+        "stateFundedPerYear": null,
+        "paidPerYear": 3100,
+        "paidPerYearMax": 3900,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Редовно обучение, годишно = 2 семестриални такси (3100–3900 €). По програми: Публична администрация: 1550 €/семестър; Управление на бизнеса и предприемачество: 1950 €/семестър; Управление на бизнеса и предприемачество (дистанционно): 1750 €/семестър.",
+        "sourceUrl": "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/zapisvane-i-taksi-za-obuchenie"
+      },
+      {
+        "directionCode": "3.8",
+        "stateFundedPerYear": null,
+        "paidPerYear": 3100,
+        "paidPerYearMax": 3500,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Редовно обучение, годишно = 2 семестриални такси (3100–3500 €). По програми: Маркетинг: 1750 €/семестър; Маркетинг (дистанционно): 1550 €/семестър; Счетоводство и контролинг: 1550 €/семестър; Счетоводство и контролинг (дистанционно): 1550 €/семестър; Финанси: 1550 €/семестър; Финанси (дистанционно): 1550 €/семестър.",
+        "sourceUrl": "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/zapisvane-i-taksi-za-obuchenie"
+      },
+      {
+        "directionCode": "3.9",
+        "stateFundedPerYear": null,
+        "paidPerYear": 3100,
+        "paidPerYearMax": 3100,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Редовно обучение, годишно = 2 семестриални такси (3100 €). По програми: Туризъм: 1550 €/семестър; Туризъм (дистанционно): 1550 €/семестър.",
+        "sourceUrl": "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/zapisvane-i-taksi-za-obuchenie"
+      },
+      {
+        "directionCode": "4.3",
+        "stateFundedPerYear": null,
+        "paidPerYear": 3100,
+        "paidPerYearMax": 3100,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Редовно обучение, годишно = 2 семестриални такси (3100 €). По програми: Биология - обща и приложна: 1550 €/семестър; Клетъчна биология и вирусология: 1550 €/семестър.",
+        "sourceUrl": "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/zapisvane-i-taksi-za-obuchenie"
+      },
+      {
+        "directionCode": "4.4",
+        "stateFundedPerYear": null,
+        "paidPerYear": 2700,
+        "paidPerYearMax": 2700,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Редовно обучение, годишно = 2 семестриални такси (2700 €). По програми: Екология и опазване на околната среда: 1350 €/семестър; Екология и опазване на околната среда (дистанционно): 1350 €/семестър.",
+        "sourceUrl": "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/zapisvane-i-taksi-za-obuchenie"
+      },
+      {
+        "directionCode": "4.6",
+        "stateFundedPerYear": null,
+        "paidPerYear": 3500,
+        "paidPerYearMax": 4000,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Редовно обучение, годишно = 2 семестриални такси (3500–4000 €). По програми: Информатика: 1950 €/семестър; Информационни технологии: 1950 €/семестър; Мрежови технологии (на английски език): 2000 €/семестър; Мултимедия и компютърна графика: 1750 €/семестър.",
+        "sourceUrl": "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/zapisvane-i-taksi-za-obuchenie"
+      },
+      {
+        "directionCode": "5.3",
+        "stateFundedPerYear": null,
+        "paidPerYear": 3500,
+        "paidPerYearMax": 3700,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Редовно обучение, годишно = 2 семестриални такси (3500–3700 €). По програми: Кибертехнологии и изкуствен интелект: 1850 €/семестър; Телекомуникации и компютърни технологии: 1750 €/семестър.",
+        "sourceUrl": "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/zapisvane-i-taksi-za-obuchenie"
+      },
+      {
+        "directionCode": "5.7",
+        "stateFundedPerYear": null,
+        "paidPerYear": 4000,
+        "paidPerYearMax": 4000,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Редовно обучение, годишно = 2 семестриални такси (4000 €). По програми: Архитектура: 2000 €/семестър.",
+        "sourceUrl": "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/zapisvane-i-taksi-za-obuchenie"
+      },
+      {
+        "directionCode": "7.4",
+        "stateFundedPerYear": null,
+        "paidPerYear": 2700,
+        "paidPerYearMax": 2700,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Редовно обучение, годишно = 2 семестриални такси (2700 €). По програми: Логопедия: 1350 €/семестър.",
+        "sourceUrl": "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/zapisvane-i-taksi-za-obuchenie"
+      },
+      {
+        "directionCode": "8.1",
+        "stateFundedPerYear": null,
+        "paidPerYear": 2700,
+        "paidPerYearMax": 2700,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Редовно обучение, годишно = 2 семестриални такси (2700 €). По програми: Изкуствознание и артмениджмънт: 1350 €/семестър.",
+        "sourceUrl": "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/zapisvane-i-taksi-za-obuchenie"
+      },
+      {
+        "directionCode": "8.2",
+        "stateFundedPerYear": null,
+        "paidPerYear": 3500,
+        "paidPerYearMax": 3900,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Редовно обучение, годишно = 2 семестриални такси (3500–3900 €). По програми: Визуални изкуства: 1750 €/семестър; Интериорен дизайн: 1950 €/семестър; Мода: 1950 €/семестър; Уеб дизайн и графична реклама: 1950 €/семестър.",
+        "sourceUrl": "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/zapisvane-i-taksi-za-obuchenie"
+      },
+      {
+        "directionCode": "8.3",
+        "stateFundedPerYear": null,
+        "paidPerYear": 3100,
+        "paidPerYearMax": 3100,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Редовно обучение, годишно = 2 семестриални такси (3100 €). По програми: Музика: 1550 €/семестър.",
+        "sourceUrl": "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/zapisvane-i-taksi-za-obuchenie"
+      },
+      {
+        "directionCode": "8.4",
+        "stateFundedPerYear": null,
+        "paidPerYear": 3100,
+        "paidPerYearMax": 3900,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Редовно обучение, годишно = 2 семестриални такси (3100–3900 €). По програми: Анимационно кино: 1950 €/семестър; Графичен дизайн: 1950 €/семестър; Кино и телевизия: 1950 €/семестър; Реклама: 1950 €/семестър; Театър: 1550 €/семестър; Фотография и видеография: 1550 €/семестър.",
+        "sourceUrl": "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/zapisvane-i-taksi-za-obuchenie"
+      },
+      {
+        "directionCode": "9.1",
+        "stateFundedPerYear": null,
+        "paidPerYear": 3100,
+        "paidPerYearMax": 3100,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Редовно обучение, годишно = 2 семестриални такси (3100 €). По програми: Гражданска и корпоративна сигурност: 1550 €/семестър.",
+        "sourceUrl": "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/zapisvane-i-taksi-za-obuchenie"
+      }
+    ],
+    "byProgramme": [
+      {
+        "programme": "Предучилищна и начална училищна педагогика",
+        "form": "редовна",
+        "directionCode": "1.2",
+        "perSemester": 1350,
+        "perYear": 2700,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Англицистика (Английски език, култура и литература)",
+        "form": "редовна",
+        "directionCode": "2.1",
+        "perSemester": 1550,
+        "perYear": 3100,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Англицистика (Английски език, култура и литература)",
+        "form": "дистанционна",
+        "directionCode": "2.1",
+        "perSemester": 1550,
+        "perYear": 3100,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Арабистика (Арабски език, култура и литература)",
+        "form": "редовна",
+        "directionCode": "2.1",
+        "perSemester": 1350,
+        "perYear": 2700,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Българистика (Български език, култура и литература)",
+        "form": "редовна",
+        "directionCode": "2.1",
+        "perSemester": 1350,
+        "perYear": 2700,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Германистика (с втори чужд език английски)",
+        "form": "редовна",
+        "directionCode": "2.1",
+        "perSemester": 1350,
+        "perYear": 2700,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Испанистика (с втори чужд език английски)",
+        "form": "редовна",
+        "directionCode": "2.1",
+        "perSemester": 1350,
+        "perYear": 2700,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Приложни чужди езици за администрация и управление (на английски и втори чужд език)",
+        "form": "редовна",
+        "directionCode": "2.1",
+        "perSemester": 1550,
+        "perYear": 3100,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Приложни чужди езици за администрация и управление (на английски и втори чужд език)",
+        "form": "дистанционна",
+        "directionCode": "2.1",
+        "perSemester": 1550,
+        "perYear": 3100,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Русистика (с втори чужд език английски)",
+        "form": "редовна",
+        "directionCode": "2.1",
+        "perSemester": 1350,
+        "perYear": 2700,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Египтология (Египетски език, култура и литература)",
+        "form": "редовна",
+        "directionCode": "2.2",
+        "perSemester": 1350,
+        "perYear": 2700,
+        "currency": "EUR"
+      },
+      {
+        "programme": "История и археология",
+        "form": "редовна",
+        "directionCode": "2.2",
+        "perSemester": 1350,
+        "perYear": 2700,
+        "currency": "EUR"
+      },
+      {
+        "programme": "История и археология",
+        "form": "дистанционна",
+        "directionCode": "2.2",
+        "perSemester": 1350,
+        "perYear": 2700,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Философия",
+        "form": "редовна",
+        "directionCode": "2.3",
+        "perSemester": 1350,
+        "perYear": 2700,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Философия",
+        "form": "дистанционна",
+        "directionCode": "2.3",
+        "perSemester": 1350,
+        "perYear": 2700,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Антропология",
+        "form": "редовна",
+        "directionCode": "3.1",
+        "perSemester": 1350,
+        "perYear": 2700,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Социология",
+        "form": "редовна",
+        "directionCode": "3.1",
+        "perSemester": 1350,
+        "perYear": 2700,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Психология",
+        "form": "редовна",
+        "directionCode": "3.2",
+        "perSemester": 2000,
+        "perYear": 4000,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Психология (на английски език)",
+        "form": "редовна",
+        "directionCode": "3.2",
+        "perSemester": 2000,
+        "perYear": 4000,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Международна политика (на френски език)",
+        "form": "редовна",
+        "directionCode": "3.3",
+        "perSemester": 1550,
+        "perYear": 3100,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Политиката и обществото (на английски език)",
+        "form": "редовна",
+        "directionCode": "3.3",
+        "perSemester": 1550,
+        "perYear": 3100,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Политически науки",
+        "form": "редовна",
+        "directionCode": "3.3",
+        "perSemester": 1550,
+        "perYear": 3100,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Социална работа",
+        "form": "редовна",
+        "directionCode": "3.4",
+        "perSemester": 1350,
+        "perYear": 2700,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Връзки с обществеността",
+        "form": "редовна",
+        "directionCode": "3.5",
+        "perSemester": 1550,
+        "perYear": 3100,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Журналистика",
+        "form": "редовна",
+        "directionCode": "3.5",
+        "perSemester": 1550,
+        "perYear": 3100,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Право",
+        "form": "редовна",
+        "directionCode": "3.6",
+        "perSemester": 2000,
+        "perYear": 4000,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Публична администрация",
+        "form": "редовна",
+        "directionCode": "3.7",
+        "perSemester": 1550,
+        "perYear": 3100,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Управление на бизнеса и предприемачество",
+        "form": "редовна",
+        "directionCode": "3.7",
+        "perSemester": 1950,
+        "perYear": 3900,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Управление на бизнеса и предприемачество",
+        "form": "дистанционна",
+        "directionCode": "3.7",
+        "perSemester": 1750,
+        "perYear": 3500,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Маркетинг",
+        "form": "редовна",
+        "directionCode": "3.8",
+        "perSemester": 1750,
+        "perYear": 3500,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Маркетинг",
+        "form": "дистанционна",
+        "directionCode": "3.8",
+        "perSemester": 1550,
+        "perYear": 3100,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Счетоводство и контролинг",
+        "form": "редовна",
+        "directionCode": "3.8",
+        "perSemester": 1550,
+        "perYear": 3100,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Счетоводство и контролинг",
+        "form": "дистанционна",
+        "directionCode": "3.8",
+        "perSemester": 1550,
+        "perYear": 3100,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Финанси",
+        "form": "редовна",
+        "directionCode": "3.8",
+        "perSemester": 1550,
+        "perYear": 3100,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Финанси",
+        "form": "дистанционна",
+        "directionCode": "3.8",
+        "perSemester": 1550,
+        "perYear": 3100,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Бизнес икономика (съвместна програма с университета в Йорк)",
+        "form": "редовна",
+        "directionCode": "3.8",
+        "perSemester": null,
+        "perYear": null,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Туризъм",
+        "form": "редовна",
+        "directionCode": "3.9",
+        "perSemester": 1550,
+        "perYear": 3100,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Туризъм",
+        "form": "дистанционна",
+        "directionCode": "3.9",
+        "perSemester": 1550,
+        "perYear": 3100,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Биология - обща и приложна",
+        "form": "редовна",
+        "directionCode": "4.3",
+        "perSemester": 1550,
+        "perYear": 3100,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Клетъчна биология и вирусология",
+        "form": "редовна",
+        "directionCode": "4.3",
+        "perSemester": 1550,
+        "perYear": 3100,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Екология и опазване на околната среда",
+        "form": "редовна",
+        "directionCode": "4.4",
+        "perSemester": 1350,
+        "perYear": 2700,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Екология и опазване на околната среда",
+        "form": "дистанционна",
+        "directionCode": "4.4",
+        "perSemester": 1350,
+        "perYear": 2700,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Информатика",
+        "form": "редовна",
+        "directionCode": "4.6",
+        "perSemester": 1950,
+        "perYear": 3900,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Информационни технологии",
+        "form": "редовна",
+        "directionCode": "4.6",
+        "perSemester": 1950,
+        "perYear": 3900,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Мрежови технологии (на английски език)",
+        "form": "редовна",
+        "directionCode": "4.6",
+        "perSemester": 2000,
+        "perYear": 4000,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Мултимедия и компютърна графика",
+        "form": "редовна",
+        "directionCode": "4.6",
+        "perSemester": 1750,
+        "perYear": 3500,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Кибертехнологии и изкуствен интелект",
+        "form": "редовна",
+        "directionCode": "5.3",
+        "perSemester": 1850,
+        "perYear": 3700,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Телекомуникации и компютърни технологии",
+        "form": "редовна",
+        "directionCode": "5.3",
+        "perSemester": 1750,
+        "perYear": 3500,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Архитектура",
+        "form": "редовна",
+        "directionCode": "5.7",
+        "perSemester": 2000,
+        "perYear": 4000,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Логопедия",
+        "form": "редовна",
+        "directionCode": "7.4",
+        "perSemester": 1350,
+        "perYear": 2700,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Изкуствознание и артмениджмънт",
+        "form": "редовна",
+        "directionCode": "8.1",
+        "perSemester": 1350,
+        "perYear": 2700,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Визуални изкуства",
+        "form": "редовна",
+        "directionCode": "8.2",
+        "perSemester": 1750,
+        "perYear": 3500,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Интериорен дизайн",
+        "form": "редовна",
+        "directionCode": "8.2",
+        "perSemester": 1950,
+        "perYear": 3900,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Мода",
+        "form": "редовна",
+        "directionCode": "8.2",
+        "perSemester": 1950,
+        "perYear": 3900,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Уеб дизайн и графична реклама",
+        "form": "редовна",
+        "directionCode": "8.2",
+        "perSemester": 1950,
+        "perYear": 3900,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Музика",
+        "form": "редовна",
+        "directionCode": "8.3",
+        "perSemester": 1550,
+        "perYear": 3100,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Анимационно кино",
+        "form": "редовна",
+        "directionCode": "8.4",
+        "perSemester": 1950,
+        "perYear": 3900,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Графичен дизайн",
+        "form": "редовна",
+        "directionCode": "8.4",
+        "perSemester": 1950,
+        "perYear": 3900,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Кино и телевизия",
+        "form": "редовна",
+        "directionCode": "8.4",
+        "perSemester": 1950,
+        "perYear": 3900,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Реклама",
+        "form": "редовна",
+        "directionCode": "8.4",
+        "perSemester": 1950,
+        "perYear": 3900,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Театър",
+        "form": "редовна",
+        "directionCode": "8.4",
+        "perSemester": 1550,
+        "perYear": 3100,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Фотография и видеография",
+        "form": "редовна",
+        "directionCode": "8.4",
+        "perSemester": 1550,
+        "perYear": 3100,
+        "currency": "EUR"
+      },
+      {
+        "programme": "Гражданска и корпоративна сигурност",
+        "form": "редовна",
+        "directionCode": "9.1",
+        "perSemester": 1550,
+        "perYear": 3100,
+        "currency": "EUR"
+      }
+    ],
+    "applicationFee": {
+      "amount": 20.45,
+      "currency": "EUR",
+      "note": "ТОП – 20,45 € (40 лв.); второ и всяко следващо явяване на ТОП в рамките на кампанията е безплатно. Специализиран изпит – 20,45 €. Кандидатите в неравностойно положение не плащат такси за кандидатстване.",
+      "sourceUrl": "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/dokumenti-i-taksi-za-kandidatstvane"
+    },
+    "sourceUrl": "https://www.nbu.bg/bg/kandidat-studenti/priem-sled-sredno-obrazovanie/zapisvane-i-taksi-za-obuchenie"
+  },
+  "scholarships": {
+    "summary": "Академични (за успех и за изява) и социални стипендии на НБУ в пълен или частичен размер (75%, 50%, 25%) от семестриалната такса, за два семестъра; квотите се обявяват до 15 октомври. Студенти с успех 6,00 след първа година получават гарантирана стипендия за успех. Има и стипендии от дарителски фондове (напр. „Александър Божков“ за департаменти „Администрация и управление“ и „Икономика“ - за първокурсници с успех поне 5,00 и над 80 т. от ТОП; „Чарлз Мозер“ за политически науки). Студент има право на една стипендия от НБУ; няма право по време на „Еразъм+“.",
+    "sourceUrl": "https://www.nbu.bg/bg/students/stipendii"
+  },
+  "erasmus": {
+    "available": true,
+    "summary": "НБУ участва в „Еразъм+“ от 1999 г.; мобилност за обучение от 3 до 12 месеца в университети от ЕС по двустранни договори. Брой партньори не е посочен на страницата. Еразъм офис: корпус 1, офис 303, erasmus@nbu.bg.",
+    "sourceUrl": "https://nbu.bg/bg/students/erazym-studentska-mobilnost/erasmus"
+  },
+  "careerCenter": {
+    "available": true,
+    "summary": "Център за кариерно развитие (корпус 1, офис 101): кариерни форуми (вкл. „Кариери и студенти“), бизнес академии, работодателски презентации, стажантски програми, менторски инициативи и кариерни консултации.",
+    "url": "https://www.nbu.bg/bg/alumni/centyr-za-karierno-razvitie",
+    "sourceUrl": "https://www.nbu.bg/bg/alumni/centyr-za-karierno-razvitie"
+  },
+  "studentLife": {
+    "sport": "Спортен комплекс в кампуса (часове се заявяват; напр. бадминтон 20,45 €), студентски спортен клуб и спортни отбори към Студентския съвет.",
+    "clubs": "Студентски клубове към Студентския съвет, напр. „Настолни игри“, „Фотографска работилница“, „На високо“ (планинарство), „Изкуствознание“, клуб по психология „Лицеум“.",
+    "canteen": null,
+    "sourceUrl": "https://www.nbu.bg/bg/students/studentski-syvet/studentski-klubove",
+    "sportSourceUrl": "https://nbu.bg/bg/za-nbu/nov-bylgarski-universitet/universitetski-kampus/sporten-kompleks"
+  },
+  "accessibility": {
+    "summary": "Център за подкрепа на студенти със специални образователни потребности (корпус 1, стая 114): програми за подкрепа, за обучение и оценяване на студенти с дислексия и система за тюторство. Сградите: панорамен асансьор в корпус 1 и асансьори в корпус 2, пет рампи плюс преносими рампи, стълбищни транспортьори и моторизирана платформа, пътеки за незрящи и брайлова табела, специално читателско място в библиотеката, достъпни тоалетни, автоматични врати, места за паркиране.",
+    "sourceUrl": "https://nbu.bg/bg/za-nbu/nov-bylgarski-universitet/universitetski-kampus/predimstva-za-hora-s-uvrezhdaniq",
+    "sourceUrls": [
+      "https://nbu.bg/bg/za-nbu/nov-bylgarski-universitet/universitetski-kampus/predimstva-za-hora-s-uvrezhdaniq",
+      "https://cssn.nbu.bg/"
+    ]
+  },
+  "gaps": [
+    "Цени на настаняване: НБУ няма общежития; цените при партньорите не са публикувани.",
+    "Студентски стол: в кампуса има „Ресторанти и кафе-клубове“ (меню на сайта), но цени/условия не са проверени - canteen = null.",
+    "Такси за випуск 2027/2028 не са публикувани; ползвани са тези за випуск 2026/2027.",
+    "Такса за „Бизнес икономика“ (съвместна програма с University of York) не е посочена (таблицата за съвместните програми е празна в HTML).",
+    "Брой Еразъм партньори не е посочен."
+  ]
+}

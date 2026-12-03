@@ -1,0 +1,130 @@
+{
+  "code": "UCTM",
+  "checkedAt": "2026-12-02",
+  "contacts": {
+    "admissionsEmail": "ksd@uctm.edu",
+    "admissionsPhone": "+359 2 816 31 81",
+    "admissionsPhoneMobile": "+359 877 07 01 08",
+    "admissionsUrl": "https://uctm.edu/bg/case-study/bakalavur",
+    "address": "София 1797, бул. „Климент Охридски“ 8, сграда А, ет. 2, ст. 201",
+    "sourceUrl": "https://uctm.edu/bg/case-study/bakalavur"
+  },
+  "dormPrices": {
+    "min": null,
+    "max": null,
+    "currency": "BGN",
+    "per": "месец",
+    "year": "2025/2026",
+    "note": "Месечният наем не е публикуван като текст. При настаняване (ред за 2025/2026): наем за септември, такса за зимния семестър 20 лв., чип и адресна карта 10 лв., депозит 150–200 лв.",
+    "sourceUrl": "https://mmu2.uctm.edu/uctm/downloads/social_d/red_nastaniavane_2025.pdf"
+  },
+  "workAndStudy": {
+    "forms": [
+      "редовна",
+      "задочна"
+    ],
+    "individualPlan": {
+      "available": null,
+      "summary": null,
+      "sourceUrl": null
+    },
+    "note": "Повечето бакалавърски специалности имат и задочна форма (справочник 2026/2027). Деканатът за продължаващо и дистанционно обучение предлага платени курсове (редовно, вечерно, задочно, дистанционно)."
+  },
+  "fees": {
+    "summary": "Заповед № Р-ФХ-94/04.06.2026 на основание РМС № 438/03.06.2026: годишна такса за новоприети в ОКС „бакалавър“ и „магистър“ след средно (държавна поръчка) – 500 € редовно и задочно (еднаква за всички направления); за II–III курс – 460 €. Специалностите, отбелязани на сайта като „освободени от семестриална такса“ (защитени/приоритетни), не плащат. Братя и сестри до 26 г. в едно домакинство (редовно) плащат една такса. Таксите се плащат в началото на всеки семестър. Чуждестранни студенти (трети държави) – 2400–3500 €/год. според направлението. Таксите за обучение срещу заплащане (R-FX-116) са в сканиран PDF и не са прочетени.",
+    "byDirection": [
+      {
+        "directionCode": "5.2",
+        "stateFundedPerYear": 500,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Без освобождаване (АИТ, Инженерна информатика, ИСИИ).",
+        "sourceUrl": "https://mmu2.uctm.edu/uctm/downloads/norm_docs/2026/zap_taksi_01072026/zap_taksi_2026-2027.pdf"
+      },
+      {
+        "directionCode": "5.6",
+        "stateFundedPerYear": 500,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Биоматериали и Инженерни материали – освободени от семестриална такса.",
+        "sourceUrl": "https://mmu2.uctm.edu/uctm/downloads/norm_docs/2026/zap_taksi_01072026/zap_taksi_2026-2027.pdf"
+      },
+      {
+        "directionCode": "5.9",
+        "stateFundedPerYear": 500,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "„Металургия“ – защитена, освободена от такса.",
+        "sourceUrl": "https://mmu2.uctm.edu/uctm/downloads/norm_docs/2026/zap_taksi_01072026/zap_taksi_2026-2027.pdf"
+      },
+      {
+        "directionCode": "5.10",
+        "stateFundedPerYear": 500,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Повечето специалности (без „Дигитални и конвенционални печатни технологии и дизайн“ и „Инженерна екология и опазване на околната среда“) са освободени от семестриална такса.",
+        "sourceUrl": "https://mmu2.uctm.edu/uctm/downloads/norm_docs/2026/zap_taksi_01072026/zap_taksi_2026-2027.pdf"
+      },
+      {
+        "directionCode": "5.11",
+        "stateFundedPerYear": 500,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Биотехнологии, БМИ, Индустриална фармация – без освобождаване.",
+        "sourceUrl": "https://mmu2.uctm.edu/uctm/downloads/norm_docs/2026/zap_taksi_01072026/zap_taksi_2026-2027.pdf"
+      },
+      {
+        "directionCode": "5.13",
+        "stateFundedPerYear": 500,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "„Енергийна и екологична ефективност“ – освободена; „Индустриален мениджмънт“ – не.",
+        "sourceUrl": "https://mmu2.uctm.edu/uctm/downloads/norm_docs/2026/zap_taksi_01072026/zap_taksi_2026-2027.pdf"
+      }
+    ],
+    "applicationFee": {
+      "amount": 30,
+      "currency": "EUR",
+      "note": "30 € за кандидатстване с изпит (15 € за всеки следващ) или с ДЗИ.",
+      "sourceUrl": "https://mmu2.uctm.edu/uctm/downloads/norm_docs/2026/zap_taksi_01072026/zap_taksi_2026-2027.pdf"
+    },
+    "sourceUrl": "https://mmu2.uctm.edu/uctm/downloads/norm_docs/2026/zap_taksi_01072026/zap_taksi_2026-2027.pdf"
+  },
+  "scholarships": {
+    "summary": null,
+    "sourceUrl": null
+  },
+  "erasmus": {
+    "available": true,
+    "summary": "Еразъм+, DAAD, AUF и стипендии на френското правителство; двойни дипломи с ТУ – Хамбург и Магдебург (немски), CTI-акредитирано обучение на френски.",
+    "url": "https://erasmus.uctm.edu/",
+    "sourceUrl": "https://mmu2.uctm.edu/uctm/umo/priem/Spravochnik_26-27.pdf"
+  },
+  "careerCenter": {
+    "available": true,
+    "summary": "Кариерен център – ежегодни форуми на фирми от химическата, фармацевтичната и металургичната промишленост, стажантски програми и работни позиции.",
+    "url": "https://mmu2.uctm.edu/career/",
+    "sourceUrl": "https://mmu2.uctm.edu/uctm/umo/priem/Spravochnik_26-27.pdf"
+  },
+  "studentLife": {
+    "sport": "Спортна база: тенис, волейбол, бадминтон, баскетбол, плуване, туризъм; ежегодни турнири и учебни лагери.",
+    "clubs": null,
+    "canteen": null,
+    "sourceUrl": "https://mmu2.uctm.edu/uctm/umo/priem/Spravochnik_26-27.pdf"
+  },
+  "accessibility": {
+    "summary": null,
+    "sourceUrl": null
+  },
+  "gaps": [
+    "Месечен наем в общежитията (Правилник СО 2026 – сканиран: https://mmu2.uctm.edu/uctm/downloads/norm_docs/2026/SO/pvr_so_2026.pdf)",
+    "Такси за платено обучение (сканиран: https://mmu2.uctm.edu/uctm/downloads/norm_docs/2025/R-FX-116_07082025_GDPR.pdf)",
+    "Стипендии, индивидуален план, достъпност – не са проверени"
+  ]
+}

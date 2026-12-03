@@ -1,0 +1,153 @@
+{
+  "code": "UFT",
+  "checkedAt": "2026-12-02",
+  "contacts": {
+    "admissionsEmail": "ksk_uft@uft-plovdiv.bg",
+    "admissionsPhone": "+359 32 643 637",
+    "admissionsUrl": "https://uft-plovdiv.bg/bakalavri/",
+    "address": "Пловдив, бул. „Марица“ 26",
+    "note": "Справочникът посочва отдел „Учебен“ (032/643-637) и ksk_uft@uft-plovdiv.bg. Студентският информационен център е на +359 32 603 892 / 603 893 и student_info@uft-plovdiv.bg. За общежитията: +359 32 603 891, st_comm@uft-plovdiv.bg.",
+    "sourceUrl": "https://uft-plovdiv.bg/site_files/file/KSK2026/Справочник%20КСК_2026_F.pdf"
+  },
+  "dormPrices": {
+    "min": 45,
+    "max": 64,
+    "currency": "EUR",
+    "per": "месец",
+    "year": "2026",
+    "note": "Цените са за редовни студенти в държавна поръчка в СО „Марица“: блокове 4 и 5 – 45–46 €, блок 1 – 55–57 €, блок 2 – 58–60 €, блок 3 – 62–64 €. Цената зависи от площта на стаята. Отоплението, водата и токът са включени. Без субсидия наемът е 81–99 €, за сираци, хора със 70%+ увреждане и майки с три деца е 21–35 €. Депозитът е 6 € на семестър. Заповед № 46/22.01.2026 г. е в сила от 01.02.2026 г.",
+    "sourceUrl": "https://uft-plovdiv.bg/site_files/file/STUD_OB/2026/НАЕМ%202026.pdf"
+  },
+  "workAndStudy": {
+    "forms": [
+      "редовна",
+      "задочна"
+    ],
+    "individualPlan": {
+      "available": true,
+      "summary": "Редовното обучение може да е с модулна организация на учебния процес (чл. 41 от Правилника за организация на учебната дейност). Кандидатите за задочна форма могат да учат и в редовна модулна форма, като подписват декларация, че изпълняват изискванията на чл. 41. Работещите на трудов договор, чиято длъжност отговаря на специалността, се състезават помежду си за до 40% от местата в задочна форма.",
+      "sourceUrl": "https://uft-plovdiv.bg/site_files/file/KSK2026/Справочник%20КСК_2026_F.pdf"
+    },
+    "note": "Справочникът не казва кои специалности имат задочна форма. В таблицата с такси за 2026/2027 има задочни такси за всички направления."
+  },
+  "fees": {
+    "summary": "Годишните такси за държавна поръчка за 2026/2027 са определени със заповед на ректора № 491/23.06.2026 г. въз основа на РМС № 438/03.06.2026 г. Приетите по държавна поръчка в ПН „Енергетика“ и в специалност „Машини и апарати за хранително-вкусовата и биотехнологичната промишленост“ не плащат такса (ПМС № 283/19.08.2021 г.). Студентите с отличен успех плащат с 10/15/20% по-малко във II/III/IV курс. Чуждестранните граждани по чл. 95, ал. 8 от ЗВО плащат 3000 € на година. Таксите за платено обучение на българи не са в заповедта.",
+    "byDirection": [
+      {
+        "directionCode": "3.8",
+        "stateFundedPerYear": 400,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Задочно 247 €.",
+        "sourceUrl": "https://uft-plovdiv.bg/site_files/file/novini/2026/taksi26_27.pdf"
+      },
+      {
+        "directionCode": "3.9",
+        "stateFundedPerYear": 400,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Задочно 239 €.",
+        "sourceUrl": "https://uft-plovdiv.bg/site_files/file/novini/2026/taksi26_27.pdf"
+      },
+      {
+        "directionCode": "5.1",
+        "stateFundedPerYear": 550,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Задочно 550 €. Специалност „Машини и апарати за ХВБП“ е освободена от такса (ПМС № 283/2021).",
+        "sourceUrl": "https://uft-plovdiv.bg/site_files/file/novini/2026/taksi26_27.pdf"
+      },
+      {
+        "directionCode": "5.2",
+        "stateFundedPerYear": 550,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Задочно 550 €.",
+        "sourceUrl": "https://uft-plovdiv.bg/site_files/file/novini/2026/taksi26_27.pdf"
+      },
+      {
+        "directionCode": "5.3",
+        "stateFundedPerYear": 550,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Задочно 497 €.",
+        "sourceUrl": "https://uft-plovdiv.bg/site_files/file/novini/2026/taksi26_27.pdf"
+      },
+      {
+        "directionCode": "5.4",
+        "stateFundedPerYear": 0,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "В таблицата е 550 € (и задочно 550 €), но забележката освобождава приетите по държавна поръчка в ПН „Енергетика“ (ПМС № 283/2021).",
+        "sourceUrl": "https://uft-plovdiv.bg/site_files/file/novini/2026/taksi26_27.pdf"
+      },
+      {
+        "directionCode": "5.11",
+        "stateFundedPerYear": 550,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Задочно 550 €.",
+        "sourceUrl": "https://uft-plovdiv.bg/site_files/file/novini/2026/taksi26_27.pdf"
+      },
+      {
+        "directionCode": "5.12",
+        "stateFundedPerYear": 550,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Задочно 550 €. При платено обучение в „Food, Gastronomy and Tourism“ и „Industrial Engineering and Management“ студентите с поне 80 точки (от 100) на състезания на УХТ имат 50% отстъпка от таксата, определена от АС. Самата такса не е посочена.",
+        "sourceUrl": "https://uft-plovdiv.bg/site_files/file/novini/2026/taksi26_27.pdf"
+      },
+      {
+        "directionCode": "5.13",
+        "stateFundedPerYear": 550,
+        "paidPerYear": null,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "note": "Задочно 422 €.",
+        "sourceUrl": "https://uft-plovdiv.bg/site_files/file/novini/2026/taksi26_27.pdf"
+      }
+    ],
+    "sourceUrl": "https://uft-plovdiv.bg/site_files/file/novini/2026/taksi26_27.pdf"
+  },
+  "scholarships": {
+    "summary": "За зимния семестър на 2026/2027 се кандидатства от 28.10 до 09.11.2026 г. в онлайн платформа. Нужни са среден успех поне 4,00 от предходните два семестъра и всички изпити взети. Месечният доход на член от семейството трябва да е до 1800 € (за 01.04–30.09.2026). При успех от 5,50 нагоре доходът не се гледа. В приоритетните направления (ПМС № 90/2000) стипендия се дава само по успех. Сираци, студенти с увреждания и родители на деца до 6 г. получават стипендия без изискване за успех и доход. Класирането е по успех. Размерът не е посочен.",
+    "sourceUrl": "https://uft-plovdiv.bg/site_files/file/novini/2026/Критерий%20зимен%20семестър%2026_27%20финал.pdf"
+  },
+  "erasmus": {
+    "available": true,
+    "summary": "УХТ има Еразъм харта. Справочникът споменава партньорства с University of Applied Sciences Aeres (Нидерландия) и Университета на Западен Бретан (Франция), с възможност за двойни дипломи. Страницата на Еразъм+ публикува класиране на студенти за 2025–2026 и контакт за чуждестранни студенти: erasmusuft@gmail.com.",
+    "url": "https://uft-plovdiv.bg/erasmus-3/",
+    "sourceUrl": "https://uft-plovdiv.bg/erasmus-3/"
+  },
+  "careerCenter": {
+    "available": true,
+    "summary": "Центърът по качество и кариерно развитие публикува обяви за работа, платени стажове и фирмени стипендии, предимно от хранително-вкусовата промишленост. Примери от 2026 г.: Liebherr, Фантастико, Teva/Балканфарма, Родопа Троян, Пощенска банка.",
+    "url": "https://uft-plovdiv.bg/karierno-razvitie/",
+    "sourceUrl": "https://uft-plovdiv.bg/karierno-razvitie/"
+  },
+  "studentLife": {
+    "sport": "Собствена спортна база в Пловдив: плувен басейн, зали за спортни игри, открити тенис кортове. Спортно-оздравителен лагер до язовир „Батак“.",
+    "clubs": "Студентски танцов състав „Пълдин“.",
+    "canteen": "В университета има учебен ресторант, където могат да се хранят студенти и преподаватели.",
+    "sourceUrl": "https://uft-plovdiv.bg/site_files/file/KSK2026/Справочник%20КСК_2026_F.pdf"
+  },
+  "accessibility": {
+    "summary": null,
+    "sourceUrl": null
+  },
+  "gaps": [
+    "fees.paidPerYear: таксите за платено обучение (решение на АС) не са в заповедта за таксите.",
+    "scholarships: размерът на стипендиите не е посочен.",
+    "dorms: броят легла се разминава – 1123 на страницата на общежитията и 1500 в справочника.",
+    "workAndStudy: справочникът не казва кои специалности имат задочна форма.",
+    "accessibility: не е търсено/намерено звено за студенти с увреждания."
+  ]
+}

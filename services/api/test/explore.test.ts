@@ -217,7 +217,7 @@ describe('бърз тест „Открий посока“', () => {
         .directions.filter((d: { hasProgrammes: boolean }) => d.hasProgrammes)
         .map((d: { code: string }) => d.code),
     );
-    expect(available.size).toBe(44);
+    expect(available.size).toBe(49);
     const all = (await post('/api/discover', { interests: ['medicine', 'people', 'history'] })).json();
     expect(all.directions.every((d: { code: string }) => available.has(d.code))).toBe(true);
     expect(all.directions[0].code).toBe('7.1');
@@ -285,6 +285,18 @@ describe('бърз тест „Открий посока“', () => {
     const plain = await philology([]);
     expect(plain.focus).toBeNull();
     expect(plain.programmes.every((p: Pick) => p.forYou === undefined)).toBe(true);
+  });
+
+  it('новите интереси водят към новите университети: полиция → Академията на МВР, спорт → НСА', async () => {
+    const security = (await post('/api/discover', { interests: ['security'] })).json();
+    expect(security.directions[0].code).toBe('9.1');
+    expect(security.universities.map((u: { code: string }) => u.code)).toContain('AMVR');
+    const sport = (await post('/api/discover', { interests: ['sport'] })).json();
+    expect(sport.directions[0].code).toBe('7.6');
+    expect(sport.universities.map((u: { code: string }) => u.code)).toContain('NSA');
+    const farming = (await post('/api/discover', { interests: ['farming'], cities: ['plovdiv'] })).json();
+    expect(farming.directions[0].code).toBe('6.1');
+    expect(farming.directions[0].programmes[0].uni).toBe('AU');
   });
 
   it('непознат отговор → 400', async () => {

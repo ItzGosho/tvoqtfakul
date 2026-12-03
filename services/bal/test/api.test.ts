@@ -66,8 +66,9 @@ describe('bal REST API', () => {
     ).json();
     const eng = r.rows.find((x: { subject: string; level: string }) => x.subject === 'ENG' && x.level === 'DZI');
     const math = r.rows.find((x: { subject: string; level: string }) => x.subject === 'MATH' && x.level === 'DZI');
-    // Главното откритие: при еднаква оценка математиката вдига бала в много повече специалности.
-    expect(math.improves).toBeGreaterThan(eng.improves * 2);
+    // Главното откритие: при еднаква оценка математиката вдига бала в много повече специалности
+    // (по-малко от 2 пъти, откакто СА и НБУ приемат ДЗИ по кой да е предмет).
+    expect(math.improves).toBeGreaterThan(eng.improves * 1.5);
     expect(eng.lostTargets).toEqual(['su-kompyutarni-nauki-redovna']);
     expect(math.lostTargets).toEqual([]);
   });

@@ -13,7 +13,13 @@ const withExpr = catalog.programmes.filter((p) => p.expr);
  * директно (виж data/formulas/README_MUS.md). Трябва ръчна проверка в справочника на МУ-София.
  * Ако някой поправи формулата, тестът ще изисква да се махне оттук.
  */
-const KNOWN_MAX_MISMATCHES = ['mus-lekarski-asistent-redovna', 'mus-kineziterapiya-redovna'];
+// ЮЗУ „Дизайн и технологии за облекло и текстил“: документът казва 24, а формулата стига 18; 24 се получава само
+// с удвоения държавен изпит за професионална квалификация, който езикът не изразява (виж notes).
+const KNOWN_MAX_MISMATCHES = [
+  'mus-lekarski-asistent-redovna',
+  'mus-kineziterapiya-redovna',
+  'swu-dizayn-i-tehnologii-za-obleklo-i-tekstil-redovna',
+];
 
 describe('data/formulas', () => {
   it('has the expected number of programmes', () => {

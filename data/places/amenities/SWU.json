@@ -1,0 +1,369 @@
+{
+  "code": "SWU",
+  "checkedAt": "2026-12-02",
+  "contacts": {
+    "admissionsEmail": "admission@swu.bg",
+    "admissionsPhone": "+359 73 588 546",
+    "admissionsPhoneMobile": "+359 886 700 885",
+    "admissionsUrl": "https://www.swu.bg/bg/prospectivestbg/admse",
+    "address": "Благоевград, ул. „Иван Михайлов“ № 66, Учебен корпус № 1",
+    "sourceUrl": "https://www.swu.bg/images/documents/regular/Spravochnik_26-27__WEB_new.pdf"
+  },
+  "dormPrices": {
+    "min": null,
+    "max": null,
+    "currency": "EUR",
+    "per": "месец",
+    "year": "2026/2027",
+    "note": "Наемът е определен със заповед, публикувана като сканиран PDF – сумите не са прочетени автоматично (за ръчна проверка). Към 16.11.2026 няма свободни места в общежитие № 2; общежитие № 1 е в ремонт.",
+    "sourceUrl": "https://www.swu.bg/images/documents/housing/zap_housing_0926.pdf"
+  },
+  "workAndStudy": {
+    "forms": [
+      "редовна",
+      "задочна"
+    ],
+    "individualPlan": {
+      "available": null,
+      "summary": "Не е проверено дали работещи студенти могат да учат по индивидуален план.",
+      "sourceUrl": null
+    },
+    "note": "Задочна форма има за част от бакалаврите (напр. Финанси, Педагогика, Психология, Компютърни системи и технологии, Право – виж formulas.json). Възможни са втора специалност и съкратен срок за някои специалности (справочник 2026/2027, стр. 5)."
+  },
+  "fees": {
+    "summary": "Годишните такси за държавна поръчка за 2026/2027 са на страницата на ЮЗУ (бакалавър редовно/задочно, в евро). За платено обучение таксата за I и II курс е отделна (по-висока) от тази за III–V курс; paidPerYear е за I–II курс, редовно. Такса за кандидатстване: 15 € за изпит или за класиране с ДЗИ.",
+    "byDirection": [
+      {
+        "directionCode": "1.2",
+        "stateFundedPerYear": 550,
+        "stateFundedPerYearPartTime": 353,
+        "paidPerYear": 1500,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2373-feespaycityzenbul2627",
+        "paidSourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2372-feespay2627"
+      },
+      {
+        "directionCode": "1.3",
+        "stateFundedPerYear": 600,
+        "stateFundedPerYearPartTime": 333,
+        "paidPerYear": 1470,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2373-feespaycityzenbul2627",
+        "paidSourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2372-feespay2627",
+        "note": "Без такса за приетите по специалности от 1 до 8 от списъка на защитените специалности (Приложение № 1 към ПМС № 283/2021)."
+      },
+      {
+        "directionCode": "2.1",
+        "stateFundedPerYear": 550,
+        "stateFundedPerYearPartTime": 452,
+        "paidPerYear": 1550,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2373-feespaycityzenbul2627",
+        "paidSourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2372-feespay2627"
+      },
+      {
+        "directionCode": "2.2",
+        "stateFundedPerYear": 550,
+        "stateFundedPerYearPartTime": null,
+        "paidPerYear": 1760,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2373-feespaycityzenbul2627",
+        "paidSourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2372-feespay2627"
+      },
+      {
+        "directionCode": "2.3",
+        "stateFundedPerYear": 550,
+        "stateFundedPerYearPartTime": 452,
+        "paidPerYear": 1552,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2373-feespaycityzenbul2627",
+        "paidSourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2372-feespay2627"
+      },
+      {
+        "directionCode": "3.1",
+        "stateFundedPerYear": 550,
+        "stateFundedPerYearPartTime": 273,
+        "paidPerYear": 1300,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2373-feespaycityzenbul2627",
+        "paidSourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2372-feespay2627"
+      },
+      {
+        "directionCode": "3.2",
+        "stateFundedPerYear": 720,
+        "stateFundedPerYearPartTime": 321,
+        "paidPerYear": 1600,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2373-feespaycityzenbul2627",
+        "paidSourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2372-feespay2627"
+      },
+      {
+        "directionCode": "3.3",
+        "stateFundedPerYear": 550,
+        "stateFundedPerYearPartTime": null,
+        "paidPerYear": 1300,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2373-feespaycityzenbul2627",
+        "paidSourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2372-feespay2627"
+      },
+      {
+        "directionCode": "3.4",
+        "stateFundedPerYear": 550,
+        "stateFundedPerYearPartTime": 333,
+        "paidPerYear": 1300,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2373-feespaycityzenbul2627",
+        "paidSourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2372-feespay2627"
+      },
+      {
+        "directionCode": "3.5",
+        "stateFundedPerYear": 550,
+        "stateFundedPerYearPartTime": 283,
+        "paidPerYear": 1300,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2373-feespaycityzenbul2627",
+        "paidSourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2372-feespay2627"
+      },
+      {
+        "directionCode": "3.6",
+        "stateFundedPerYear": 600,
+        "stateFundedPerYearPartTime": 445,
+        "paidPerYear": 1600,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2373-feespaycityzenbul2627",
+        "paidSourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2372-feespay2627",
+        "note": "Право е ОКС „магистър“ след средно образование: 600 € редовно, 445 € задочно."
+      },
+      {
+        "directionCode": "3.7",
+        "stateFundedPerYear": 480,
+        "stateFundedPerYearPartTime": 204,
+        "paidPerYear": 1200,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2373-feespaycityzenbul2627",
+        "paidSourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2372-feespay2627"
+      },
+      {
+        "directionCode": "3.8",
+        "stateFundedPerYear": 500,
+        "stateFundedPerYearPartTime": 241,
+        "paidPerYear": 1200,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2373-feespaycityzenbul2627",
+        "paidSourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2372-feespay2627"
+      },
+      {
+        "directionCode": "3.9",
+        "stateFundedPerYear": 480,
+        "stateFundedPerYearPartTime": null,
+        "paidPerYear": 1200,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2373-feespaycityzenbul2627",
+        "paidSourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2372-feespay2627"
+      },
+      {
+        "directionCode": "4.1",
+        "stateFundedPerYear": 500,
+        "stateFundedPerYearPartTime": null,
+        "paidPerYear": 1530,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2373-feespaycityzenbul2627",
+        "paidSourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2372-feespay2627",
+        "note": "Приетите по държавна поръчка не плащат такса (ПМС № 283/2021)."
+      },
+      {
+        "directionCode": "4.2",
+        "stateFundedPerYear": 500,
+        "stateFundedPerYearPartTime": null,
+        "paidPerYear": 1930,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2373-feespaycityzenbul2627",
+        "paidSourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2372-feespay2627",
+        "note": "Приетите по държавна поръчка не плащат такса (ПМС № 283/2021)."
+      },
+      {
+        "directionCode": "4.4",
+        "stateFundedPerYear": 500,
+        "stateFundedPerYearPartTime": null,
+        "paidPerYear": 1475,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2373-feespaycityzenbul2627",
+        "paidSourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2372-feespay2627"
+      },
+      {
+        "directionCode": "4.5",
+        "stateFundedPerYear": 500,
+        "stateFundedPerYearPartTime": null,
+        "paidPerYear": 1670,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2373-feespaycityzenbul2627",
+        "paidSourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2372-feespay2627",
+        "note": "Приетите по държавна поръчка не плащат такса (ПМС № 283/2021)."
+      },
+      {
+        "directionCode": "4.6",
+        "stateFundedPerYear": 630,
+        "stateFundedPerYearPartTime": null,
+        "paidPerYear": 1940,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2373-feespaycityzenbul2627",
+        "paidSourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2372-feespay2627"
+      },
+      {
+        "directionCode": "5.1",
+        "stateFundedPerYear": 550,
+        "stateFundedPerYearPartTime": null,
+        "paidPerYear": 1910,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2373-feespaycityzenbul2627",
+        "paidSourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2372-feespay2627"
+      },
+      {
+        "directionCode": "5.2",
+        "stateFundedPerYear": 550,
+        "stateFundedPerYearPartTime": 483,
+        "paidPerYear": 1870,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2373-feespaycityzenbul2627",
+        "paidSourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2372-feespay2627"
+      },
+      {
+        "directionCode": "5.3",
+        "stateFundedPerYear": 630,
+        "stateFundedPerYearPartTime": 575,
+        "paidPerYear": 1980,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2373-feespaycityzenbul2627",
+        "paidSourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2372-feespay2627"
+      },
+      {
+        "directionCode": "7.4",
+        "stateFundedPerYear": 660,
+        "stateFundedPerYearPartTime": null,
+        "paidPerYear": 1750,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2373-feespaycityzenbul2627",
+        "paidSourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2372-feespay2627"
+      },
+      {
+        "directionCode": "7.5",
+        "stateFundedPerYear": 800,
+        "stateFundedPerYearPartTime": null,
+        "paidPerYear": 2920,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2373-feespaycityzenbul2627",
+        "paidSourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2372-feespay2627",
+        "note": "Държавна поръчка: Медицинска сестра и Акушерка – 800 €, Лекарски асистент – 850 €. Приетите в „Медицинска сестра“ и „Акушерка“ от 2025/2026 не плащат такса (ПМС № 283/2021)."
+      },
+      {
+        "directionCode": "7.6",
+        "stateFundedPerYear": 800,
+        "stateFundedPerYearPartTime": null,
+        "paidPerYear": 3000,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2373-feespaycityzenbul2627",
+        "paidSourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2372-feespay2627"
+      },
+      {
+        "directionCode": "8.2",
+        "stateFundedPerYear": 660,
+        "stateFundedPerYearPartTime": null,
+        "paidPerYear": 2200,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2373-feespaycityzenbul2627",
+        "paidSourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2372-feespay2627"
+      },
+      {
+        "directionCode": "8.3",
+        "stateFundedPerYear": 660,
+        "stateFundedPerYearPartTime": null,
+        "paidPerYear": 3470,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2373-feespaycityzenbul2627",
+        "paidSourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2372-feespay2627"
+      },
+      {
+        "directionCode": "8.4",
+        "stateFundedPerYear": 660,
+        "stateFundedPerYearPartTime": null,
+        "paidPerYear": 3100,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2373-feespaycityzenbul2627",
+        "paidSourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2372-feespay2627"
+      },
+      {
+        "directionCode": "9.1",
+        "stateFundedPerYear": 660,
+        "stateFundedPerYearPartTime": null,
+        "paidPerYear": 1600,
+        "currency": "EUR",
+        "year": "2026/2027",
+        "sourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2373-feespaycityzenbul2627",
+        "paidSourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2372-feespay2627",
+        "note": "През юли 2026 г. е обявен и отделен прием за платено обучение."
+      }
+    ],
+    "sourceUrl": "https://www.swu.bg/bg/studentsbg/feesbg/78-studentscat/2373-feespaycityzenbul2627"
+  },
+  "scholarships": {
+    "summary": null,
+    "sourceUrl": "https://www.swu.bg/bg/studentsbg/scholarshipsbg"
+  },
+  "erasmus": {
+    "available": true,
+    "summary": "Университетът участва в програма „Еразъм+“; броят на партньорите не е проверен.",
+    "url": "https://erasmus.swu.bg/",
+    "sourceUrl": "https://www.swu.bg/images/documents/regular/Spravochnik_26-27__WEB_new.pdf"
+  },
+  "careerCenter": {
+    "available": true,
+    "summary": "Център за кариерно развитие: консултации, обяви за стаж и работа, стажантски програми, семинари, фирмени презентации и кариерен форум „Дни на кариерата“.",
+    "url": "https://career.swu.bg/sppbg/abspbg",
+    "sourceUrl": "https://www.swu.bg/images/documents/regular/Spravochnik_26-27__WEB_new.pdf"
+  },
+  "studentLife": {
+    "sport": "Закрит спортен комплекс и съоръжения за волейбол, хандбал, баскетбол, фитнес, тенис на маса, тенис на корт и футболно игрище.",
+    "clubs": "Университетски студентски експериментален театър (УСЕТ); студентски спортни първенства, турнири и ревюта; национален студентски фестивал на изкуствата.",
+    "canteen": "Един студентски стол; кафе-бар с тераса в кампуса. Университетски център „Бачиново“ (3 км от центъра).",
+    "sourceUrl": "https://www.swu.bg/images/documents/regular/Spravochnik_26-27__WEB_new.pdf"
+  },
+  "accessibility": {
+    "summary": null,
+    "sourceUrl": null
+  },
+  "gaps": [
+    "dormPrices: сумите в заповедта за наем (сканиран PDF) не са прочетени – https://www.swu.bg/images/documents/housing/zap_housing_0926.pdf",
+    "scholarships: страницата за стипендии не е прочетена.",
+    "accessibility: не е проверено.",
+    "workAndStudy.individualPlan: не е проверено.",
+    "fees: за 2.2, 3.3, 3.9, 4.x, 5.1, 7.4, 7.6, 8.x, 9.1 в таблицата няма сума за бакалавър задочно (stateFundedPerYearPartTime = null)."
+  ]
+}

@@ -2,15 +2,15 @@
  * Парсър на езика за формули (recursive descent).
  *
  * Граматика:
- *   expr    := term ('+' term)*
+ *   expr    := term ('+' term | '-' NUMBER)*
  *   term    := factor ('*' factor)*
  *   factor  := NUMBER | '(' expr ')' | call | 'DIP_AVG'
  *   call    := ('DZI' | 'DZI2' | 'DIP' | 'EXAM') '(' CODE ')'
  *            | ('max' | 'coalesce') '(' expr (',' expr)* ')'
  *
- * Няма изваждане и деление: формулите за бал са суми от положителни коефициенти
- * по оценки. Това прави всяка формула монотонна (по-висока оценка никога не
- * намалява бала), на което разчита обръщането (invert.ts).
+ * Няма деление, а изваждане има само на число (напр. НБУ: 7×А + 75×(Д−2) = 175×ТОП + 75×Д − 500):
+ * формулите за бал са суми от положителни коефициенти по оценки плюс константа. Това прави всяка
+ * формула монотонна (по-висока оценка никога не намалява бала), на което разчита обръщането (invert.ts).
  */
 import type { Node, VarKind } from './ast.js';
 
@@ -27,7 +27,7 @@ export class ParseError extends Error {
 type Token =
   | { t: 'num'; v: number; pos: number }
   | { t: 'ident'; v: string; pos: number }
-  | { t: 'sym'; v: '+' | '*' | '(' | ')' | ','; pos: number }
+  | { t: 'sym'; v: '+' | '-' | '*' | '(' | ')' | ','; pos: number }
   | { t: 'eof'; pos: number };
 
 const VAR_FUNCS = new Set<VarKind>(['DZI', 'DZI2', 'DIP', 'EXAM']);
@@ -48,8 +48,8 @@ function tokenize(src: string): Token[] {
       const m = /^[A-Za-z_][A-Za-z_0-9]*/.exec(src.slice(i))!;
       tokens.push({ t: 'ident', v: m[0], pos: i });
       i += m[0].length;
-    } else if ('+*(),'.includes(ch)) {
-      tokens.push({ t: 'sym', v: ch as '+' | '*' | '(' | ')' | ',', pos: i });
+    } else if ('+-*(),'.includes(ch)) {
+      tokens.push({ t: 'sym', v: ch as '+' | '-' | '*' | '(' | ')' | ',', pos: i });
       i++;
     } else {
       throw new ParseError(`Непознат символ „${ch}“`, i);
@@ -71,9 +71,15 @@ export function parse(src: string): Node {
 
   function expr(): Node {
     const items = [term()];
-    while (peek().t === 'sym' && (peek() as { v: string }).v === '+') {
+    for (let tok = peek(); tok.t === 'sym' && (tok.v === '+' || tok.v === '-'); tok = peek()) {
       next();
-      items.push(term());
+      if (tok.v === '+') items.push(term());
+      else {
+        // Само „− число“: изваждането на оценка би направило формулата немонотонна.
+        const n = next();
+        if (n.t !== 'num') throw new ParseError('След „-“ може да има само число', n.pos);
+        items.push({ k: 'num', v: -n.v });
+      }
     }
     return items.length === 1 ? items[0]! : { k: 'add', items };
   }
