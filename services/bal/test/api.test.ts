@@ -17,9 +17,15 @@ describe('bal REST API', () => {
     expect(r.json().ok).toBe(true);
   });
 
-  it('GET /v1/universities lists all 14 and who publishes minimums', async () => {
-    const list = (await app.inject('/v1/universities')).json() as { code: string; publishesMinimums: boolean }[];
-    expect(list).toHaveLength(14);
+  it('GET /v1/universities lists every university in the data (25) and who publishes minimums', async () => {
+    const list = (await app.inject('/v1/universities')).json() as {
+      code: string;
+      programmes: number;
+      publishesMinimums: boolean;
+    }[];
+    expect(list).toHaveLength(25);
+    // Всеки университет от данните има специалности в каталога (иначе списъкът и каталогът са се разминали).
+    expect(list.filter((u) => u.programmes === 0).map((u) => u.code)).toEqual([]);
     expect(list.find((u) => u.code === 'SU')?.publishesMinimums).toBe(true);
     expect(list.find((u) => u.code === 'UNWE')?.publishesMinimums).toBe(false);
   });

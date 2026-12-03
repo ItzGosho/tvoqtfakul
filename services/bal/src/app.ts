@@ -12,7 +12,7 @@ import rateLimit from '@fastify/rate-limit';
 import swagger from '@fastify/swagger';
 import swaggerUi from '@fastify/swagger-ui';
 import { collectVars, evaluate, invert, maxPossible, parse, ParseError, round2, type Grades } from './dsl/index.js';
-import { defaultDataDir, loadCatalog, UNIVERSITIES, type Catalog, type Programme } from './data/catalog.js';
+import { defaultDataDir, loadCatalog, loadUniversities, type Catalog, type Programme } from './data/catalog.js';
 import { classify, thresholds, type Column, type Gender } from './data/classify.js';
 import { backtest, type BacktestResult } from './data/backtest.js';
 import { emptyOverrides, readOverrides, writeOverrides, type Overrides } from './data/overrides.js';
@@ -155,8 +155,9 @@ export async function buildApp(opts: AppOptions = {}): Promise<FastifyInstance> 
     programmes: state.catalog.programmes.length,
   }));
 
+  const universities = loadUniversities(dataDir);
   app.get('/v1/universities', { schema: { tags: ['каталог'] } }, async () =>
-    Object.entries(UNIVERSITIES).map(([code, name]) => ({
+    Object.entries(universities).map(([code, name]) => ({
       code,
       name,
       programmes: state.catalog.programmes.filter((p) => p.uni === code).length,

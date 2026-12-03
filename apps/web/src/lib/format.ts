@@ -44,6 +44,17 @@ export const unis: Record<string, string> = {
   VTU: 'ВТУ',
   TRU: 'Тракийски университет',
   MUPL: 'МУ – Плевен',
+  AMVR: 'Академия на МВР',
+  SWU: 'ЮЗУ – Благоевград',
+  NBU: 'НБУ',
+  SA: 'Стопанска академия – Свищов',
+  SHU: 'Шуменски университет',
+  UACEG: 'УАСГ',
+  UCTM: 'ХТМУ',
+  LTU: 'Лесотехнически университет',
+  AU: 'Аграрен университет',
+  UFT: 'УХТ – Пловдив',
+  NSA: 'НСА',
 };
 export function gradeName(key: string) {
   if (key === 'DIP:AVG') return 'Общ успех от дипломата';

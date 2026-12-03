@@ -46,22 +46,16 @@ export interface Programme {
   forecastYear: number | null;
 }
 
-export const UNIVERSITIES: Record<string, string> = {
-  SU: 'Софийски университет „Св. Климент Охридски“',
-  UNWE: 'УНСС',
-  TUS: 'Технически университет – София',
-  PU: 'Пловдивски университет „Паисий Хилендарски“',
-  MUS: 'Медицински университет – София',
-  MUP: 'Медицински университет – Пловдив',
-  IUV: 'Икономически университет – Варна',
-  TUV: 'Технически университет – Варна',
-  MUV: 'Медицински университет – Варна',
-  UAZ: 'Университет „Проф. д-р Асен Златаров“',
-  RU: 'Русенски университет „Ангел Кънчев“',
-  VTU: 'Великотърновски университет „Св. св. Кирил и Методий“',
-  TRU: 'Тракийски университет',
-  MUPL: 'Медицински университет – Плевен',
-};
+/**
+ * Университетите (код → име) от `data/places/universities.json`, в реда от файла. Списъкът не се пише в кода,
+ * за да не изостава от данните: на 3.12 твърдо записаните 14 кода скриха 11 нови университета.
+ */
+export function loadUniversities(dataDir: string): Record<string, string> {
+  const file = join(dataDir, 'places', 'universities.json');
+  if (!existsSync(file)) return {};
+  const rows = JSON.parse(readFileSync(file, 'utf8')) as { code: string; name: string }[];
+  return Object.fromEntries(rows.map((u) => [u.code, u.name]));
+}
 
 export function defaultDataDir(): string {
   if (process.env.TVOQTFAKUL_DATA_DIR) return resolve(process.env.TVOQTFAKUL_DATA_DIR);

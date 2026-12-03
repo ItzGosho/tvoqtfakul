@@ -1,7 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { Client, as, setup } from './helpers.js';
 import { sentences, type AssistantEngine } from '../src/ai/assistant.js';
-import { Knowledge, tokenize, unisMentioned } from '../src/ai/knowledge.js';
+import { Knowledge, placesMentioned, tokenize, unisMentioned } from '../src/ai/knowledge.js';
+import { readFileSync } from 'node:fs';
 import { assistantChats } from '../src/db/schema.js';
 import { GUEST_DAILY_LIMIT } from '../src/routes/assistant.js';
 
@@ -39,6 +40,18 @@ describe('база знания', () => {
   it('разпознава университети', () => {
     expect(unisMentioned('Колко струва общежитие в УНСС?')).toEqual(['UNWE']);
     expect(unisMentioned('ТУ-Варна или Технически университет София')).toEqual(expect.arrayContaining(['TUV', 'TUS']));
+  });
+  it('познава всеки университет от данните по име и по град (новите не се изпускат)', () => {
+    const read = (f: string) => JSON.parse(readFileSync(new URL(`../../../data/places/${f}`, import.meta.url), 'utf8'));
+    const cities = new Map<string, string>(
+      read('cities.json').map((c: { id: string; name: string }) => [c.id, c.name]),
+    );
+    const unis: { code: string; name: string; city: string }[] = read('universities.json');
+    expect(unis.length).toBe(25);
+    for (const u of unis) {
+      expect(unisMentioned(`Какво е общежитието в ${u.name}?`), u.name).toContain(u.code);
+      expect(placesMentioned(`Има ли общежития в ${cities.get(u.city)}?`), u.city).toContain(u.code);
+    }
   });
   it('откъсите имат източник и контекстът повдига свързаните', () => {
     const k = Knowledge.build();
