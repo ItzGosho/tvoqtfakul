@@ -18,7 +18,7 @@
     "node": ">=22"
   },
   "devDependencies": {
-    "docx": "^9.16.0",
+    "docx": "^9.16.2",
     "prettier": "3.10.1"
   }
 }
