@@ -11,7 +11,17 @@ const dist = join(here, '../dist');
 const site = (process.env.SITE_URL ?? 'https://tvoqtfakul.tech').replace(/\/$/, '');
 const json = (p) => JSON.parse(readFileSync(join(data, p), 'utf8'));
 
-const pages = ['/', '/directions', '/calculator', '/compare', '/second-dzi', '/dzi', '/calendar', '/how-it-works', '/privacy'];
+const pages = [
+  '/',
+  '/directions',
+  '/calculator',
+  '/compare',
+  '/second-dzi',
+  '/dzi',
+  '/calendar',
+  '/how-it-works',
+  '/privacy',
+];
 const directions = json('fit/directions.json').areas.flatMap((a) => a.directions.map((d) => `/directions/${d.code}`));
 const universities = json('places/universities.json').map((u) => `/universities/${u.code}`);
 const cities = json('places/cities.json').map((c) => `/cities/${c.id}`);
