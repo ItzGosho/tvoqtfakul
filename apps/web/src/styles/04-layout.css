@@ -159,7 +159,8 @@
   max-width: 1344px;
   margin: 0 auto;
   padding: 48px var(--gutter) 72px;
-  min-height: calc(100vh - 260px);
+  /* Футърът е под края на екрана, докато данните се зареждат: иначе подскача надолу (CLS). */
+  min-height: 100vh;
 }
 .page-heading {
   display: flex;

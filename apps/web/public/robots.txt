@@ -1,0 +1,16 @@
+# „Твоят факултет“: публичните страници са за индексиране, профилите и панелите не са.
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /consultant
+Disallow: /teacher
+Disallow: /classes
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /settings
+Disallow: /questions
+Disallow: /login
+Disallow: /register
+
+Sitemap: https://tvoqtfakul.tech/sitemap.xml

@@ -14,6 +14,13 @@ need() { python3 -c "import json,sys; d=json.load(sys.stdin); assert $1, d" || {
 c "$B/api/health" | need "d['ok']" 'health'
 ok health
 c -o /dev/null -D - "$B/" | grep -qi "content-security-policy: default-src 'self'" && ok 'CSP на началната страница'
+c -D - -o /dev/null "$B/robots.txt" | grep -qi '^content-type: text/plain' || { echo '✗ robots.txt не е text/plain'; exit 1; }
+c "$B/robots.txt" | grep -q '^User-agent:' && ok 'robots.txt'
+c "$B/sitemap.xml" | python3 -c "import sys,re; x=sys.stdin.read(); assert x.startswith('<?xml') and len(re.findall('<loc>', x)) >= 1200, len(x)" || { echo '✗ sitemap.xml'; exit 1; }
+ok 'sitemap.xml'
+JSF=$(c "$B/" | grep -oE '/assets/[^"]+\.js' | head -1)
+c -D - -o /dev/null "$B$JSF" | grep -qi 'cache-control: public, max-age=31536000, immutable' || { echo '✗ кеш за /assets/'; exit 1; }
+ok 'кеш за /assets/ (1 година)'
 c "$B/bal/v1/universities" | need "len(d) >= 25" 'bal: поне 25 университета'
 ok 'bal: поне 25 университета'
 c "$B/api/discover/questions" | need "len(d['questions']) == 8" 'тест: 8 въпроса'
